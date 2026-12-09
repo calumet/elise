@@ -3,6 +3,18 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.54.0
+
+### Añade
+
+**`TabsList` admite `fill`.** La fila ocupa todo el ancho y cada pestaña
+crece por igual, como los días de una semana en un teléfono. Antes no había
+forma de repartir el ancho, porque `TabsTrigger` no admite clases.
+
+**`TabsContent` admite `padding="none"`,** como `PopoverContent`. Su
+relleno de 16 px corría el contenido respecto al título y la fila de pestañas
+que tiene encima.
+
 ## `@calumet/elise-ui` 0.53.1
 
 ### Corrige

@@ -20,6 +20,21 @@ export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List> & {
    * hacia el inicio lo mismo que ese relleno, que cambia con la variante.
    */
   flush?: boolean;
+
+  /**
+   * Reparte el ancho entre las pestañas: la fila ocupa todo el ancho y cada
+   * pestaña crece por igual, como los días de una semana en un teléfono.
+   */
+  fill?: boolean;
+};
+
+/** Props de {@link TabsContent}. */
+export type TabsContentProps = React.ComponentProps<typeof TabsPrimitive.Content> & {
+  /**
+   * `none` quita el relleno del panel, para que su contenido quede alineado
+   * con el título y la fila de pestañas que tiene encima.
+   */
+  padding?: "base" | "none";
 };
 
 /* El relleno de la pestaña de cada variante, que `flush` le devuelve a la fila. */
@@ -48,6 +63,7 @@ function TabsList({
   className,
   variant = "underline",
   flush = false,
+  fill = false,
   ...props
 }: TabsListProps): React.JSX.Element {
   return (
@@ -68,6 +84,7 @@ function TabsList({
           className={cn(
             "inline-flex items-center gap-1 text-base font-semibold",
             variant === "underline" ? "border-b border-border" : "flex-wrap",
+            fill && "flex w-full *:flex-1",
             className,
           )}
           {...props}
@@ -101,13 +118,15 @@ function TabsTrigger({
 /** El panel de una pestaña, enlazado a su disparador. */
 function TabsContent({
   className,
+  padding = "base",
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Content>): React.JSX.Element {
+}: TabsContentProps): React.JSX.Element {
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
       className={cn(
-        "mt-2 rounded-sm p-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
+        "mt-2 rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
+        padding === "base" && "p-4",
         className,
       )}
       {...props}
