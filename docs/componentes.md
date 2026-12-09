@@ -1305,7 +1305,8 @@ por `paginationEnd`.
 
 **`loading`.** Atenúa las filas en vez de taparlas con un panel: la tabla que ya
 estaba sigue leyéndose mientras llega la siguiente página, que es lo que hace
-falta cuando se cambia de página y no cuando se carga por primera vez.
+falta cuando se cambia de página y no cuando se carga por primera vez. Los `filters` siguen
+activos, para que un buscador que consulta al escribir no pierda el foco.
 
 #### ColorPicker
 

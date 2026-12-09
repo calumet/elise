@@ -123,19 +123,12 @@ export function exportToCSV(data: Record<string, string>[], name: string): boole
   }
 
   const headers = Object.keys(data[0]);
+  // Los encabezados se escapan igual que los valores: también son texto del usuario.
+  const field = (value: string) =>
+    /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
   const csvContent = [
-    headers.join(","),
-    ...data.map((row) =>
-      headers
-        .map((header) => {
-          const value = row[header] || "";
-          if (value.includes(",") || value.includes('"') || value.includes("\n")) {
-            return `"${value.replace(/"/g, '""')}"`;
-          }
-          return value;
-        })
-        .join(","),
-    ),
+    headers.map(field).join(","),
+    ...data.map((row) => headers.map((header) => field(row[header] || "")).join(",")),
   ].join("\n");
 
   const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
