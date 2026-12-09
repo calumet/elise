@@ -182,7 +182,7 @@ produce el defecto que ya evitan.
 | El glifo de un botón de icono suyo, a plomo  | `Alert`, `Dialog`, `Sheet`, `Toast` y `AppShell`                |
 | Que un botón no se encoja ni parta su rótulo | `Button`, que trae `shrink-0` y `whitespace-nowrap`             |
 | Repartir las pestañas a lo ancho de la fila  | `TabsList` con `fill`                                           |
-| Quitar el relleno de un panel                | `padding` en `Box`, `Section`, `PopoverContent` y `TabsContent` |
+| El relleno de un panel                       | `padding` en `Box`, `Section`, `PopoverContent` y `TabsContent` |
 
 Un campo escrito a mano con un `<label>` suelto pierde el `aria-describedby`,
 así que el lector de pantalla no anuncia ni la ayuda ni el error.

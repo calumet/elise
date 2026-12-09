@@ -15,7 +15,7 @@ URL. Al actualizar, un formulario sin `method` rompe el lint.
 `whitespace-*`, que ya trae. `TabsList` no acepta `grid`, `grid-*` ni `w-*`:
 va `fill`. `Box`, `Section`, `PopoverContent` y `TabsContent` no aceptan
 `p-*`: va su propiedad `padding`. Los mensajes remiten a `fill` y a
-`padding="none"`, que piden `elise-ui` 0.54.0 o posterior.
+`padding`, que piden `elise-ui` 0.54.0 o posterior.
 
 ### Añade
 

@@ -18,8 +18,8 @@ export function Casos({
       <form data-espera="elise(form-method)" onSubmit={enviar} />
       <form data-espera="elise(form-method)" action="/buscar" />
       <form method="post" onSubmit={enviar} />
-      <form data-espera="elise(form-method)" action={enviar} />
-      <form data-espera="elise(form-method)" action={destino} />
+      <form data-espera="elise(form-method)" action={`/buscar/${destino}`} />
+      <form action={enviar} />
       <form data-espera="elise(form-method)" method="" />
       <form method="get" action={destino} />
       <form {...resto} />

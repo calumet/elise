@@ -67,8 +67,9 @@ sobra con el runtime automático de React 19 y añade dos:
 | `elise/form-method`        | `error`   | Todo `<form>` lleva `method`             |
 
 `elise/form-method` sale de [Lo que no se escribe](reglas-ui.md#4-lo-que-no-se-escribe).
-Tampoco acepta `method=""`, que sale por GET igual. No se queja de un `<form>`
-con props esparcidas, que no puede leer. Va en el plugin propio del paquete, `plugin.js`, que el
+Tampoco acepta `method=""`, que sale por GET igual. Calla ante props esparcidas y ante una expresión
+en `method` o en `action`: React envía por POST una acción que es función y rechaza un `method` a
+su lado, y desde el código no se distingue de una URL en variable. Va en el plugin propio del paquete, `plugin.js`, que el
 preset carga desde su ruta: no se instala aparte.
 
 `react/prop-types` no hace falta apagarla: Oxlint no la implementa.

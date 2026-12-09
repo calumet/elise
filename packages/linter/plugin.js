@@ -93,6 +93,12 @@ const formMethod = {
         // `method=""` también sale por GET.
         const method = attribute(node, "method");
         if (method && !(method.value?.type === "Literal" && method.value.value === "")) return;
+        // Una función en `action` la envía React por POST, y rechaza un `method` a su lado. Desde
+        // aquí no se distingue de una URL en variable, que sí sale por GET: se deja pasar.
+        const action = attribute(node, "action")?.value;
+        const literal = action?.type === "JSXExpressionContainer" ? action.expression : action;
+        if (action && !method && literal?.type !== "Literal" && literal?.type !== "TemplateLiteral")
+          return;
         context.report({
           node,
           message:
@@ -119,9 +125,13 @@ const preferPrimitives = {
         if (!className) return;
         const primitive = primitiveFor(node.name.name, utilities(literals(className.value)));
         if (!primitive) return;
+        // Las primitivas aceptan `as`: un `<li>` hecho pila sigue siendo `<li>`.
+        const tag = node.name.name;
+        const native = { List: ["ul", "ol"], Text: ["p"] }[primitive] ?? ["div"];
+        const as = primitive !== "Heading" && !native.includes(tag) ? ` with \`as="${tag}"\`` : "";
         context.report({
           node,
-          message: `Use \`${primitive}\` from @calumet/elise-ui instead of a \`<${node.name.name}>\` with layout or text classes. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.`,
+          message: `Use \`${primitive}\`${as} from @calumet/elise-ui instead of a \`<${node.name.name}>\` with layout or text classes. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.`,
         });
       },
     };

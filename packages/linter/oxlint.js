@@ -172,7 +172,8 @@ const CONTRACTS = [
     message: {
       ...DENY_MESSAGE,
       layout:
-        "To spread the tabs across the row, use `fill`. See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
+        "To spread the tabs across the row, use `fill`; a screen's width belongs to `Container`. " +
+        "See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
     },
   },
   {
@@ -182,7 +183,7 @@ const CONTRACTS = [
     message: {
       ...DENY_MESSAGE,
       spacing:
-        "{{component}} owns its padding: use its `padding` prop. See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
+        "{{component}} owns its padding: use its `padding` prop, and ask Elise for a side it lacks. See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
     },
   },
 ];
