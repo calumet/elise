@@ -48,10 +48,11 @@ export type ChipProps = Omit<React.ComponentProps<"span">, "color"> & {
    *
    * - `button`, el normal: un botón de verdad, que entra solo en el orden de
    *   tabulación.
-   * - `span`: `<span role="button">`. Para dentro del disparador de un
-   *   combobox, que ya es un `<button>` y no admite otro anidado sin romper el
-   *   árbol. El click se atiende igual y el disparador sigue siendo lo
-   *   enfocable.
+   * - `span`: el dibujo con su click, sin rol ni foco. Para dentro del
+   *   disparador de un combobox, que ya es un `<button>`: lo que va dentro de
+   *   un botón es presentacional para un lector de pantalla, así que un rol de
+   *   botón ahí no llegaba a nadie, y un `tabIndex` lo volvía enfocable dentro
+   *   de otro control. Con teclado se quita desmarcando la opción en la lista.
    * - `presentation`: solo el dibujo, sin rol ni click. Para una copia que
    *   existe para medir su ancho y nunca se toca; con rol de botón serían
    *   controles fantasma, encima superpuestos a los de verdad.
@@ -105,9 +106,7 @@ function RemoveButton({
   const attrs =
     mode === "button"
       ? { type: "button" as const, disabled, "aria-label": label }
-      : mode === "span"
-        ? { role: "button", tabIndex: -1, "aria-label": label }
-        : { "aria-hidden": true };
+      : { "aria-hidden": true };
 
   return (
     <Tag

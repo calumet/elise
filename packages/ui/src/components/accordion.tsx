@@ -123,7 +123,9 @@ function AccordionContent({
       )}
       {...props}
     >
-      <div className={variant === "card" ? "px-3 pt-0 pb-4" : "px-4 pt-3 pb-4"}>{children}</div>
+      {/* En `flush` el contenido no tiene fondo propio: un relleno lateral se
+          sumaría al del contenedor y lo correría respecto del resto de la página. */}
+      <div className={variant === "card" ? "px-3 pt-0 pb-4" : "pt-3 pb-4"}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }

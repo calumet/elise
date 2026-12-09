@@ -1,6 +1,6 @@
 {
   "name": "@calumet/elise-themes",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "license": "MIT",
   "exports": "./jsr/index.js",
   "publish": {

@@ -3,6 +3,52 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.54.1
+
+### Corrige
+
+**El quitar de una ficha dentro del MultiSelect ya no es un control anidado.**
+Era un `span` con `role="button"` y `tabIndex={-1}` dentro del `button`
+disparador: un lector de pantalla no anuncia ese rol, porque lo que va dentro
+de un botón es presentacional, y el `tabIndex` lo volvía enfocable dentro de
+otro control. `removeAs="span"` queda como dibujo con su click, con
+`aria-hidden`. Con teclado se quita desmarcando la opción en la lista.
+
+**El contenido de un `Accordion` `flush` ya no lleva relleno lateral.** No
+tiene fondo propio, así que su `px-4` se sumaba al del contenedor: a 360px el
+contenido arrancaba en 40px mientras el resto de la página arrancaba en 24px.
+La franja del disparador conserva su relleno, que separa el rótulo del borde de
+la franja.
+
+**`CommandGroup` ya no suma su relleno lateral al de `CommandList`.** Pasa de
+`p-1` a `py-1`, así que las opciones de un grupo quedan a 4px del borde del
+panel, como las que no van en grupo. El rótulo del grupo pasa de `px-2` a
+`px-3`, el relleno de las opciones, y su texto arranca donde arranca el de
+ellas; antes quedaba 4px a la izquierda. `CommandDialog` deja el `px-2` de sus
+grupos y el de sus opciones, que no tenía efecto.
+
+## `@calumet/elise-blocks` 0.7.1
+
+### Corrige
+
+**Cada fila de `SortableTree` declara su profundidad en `data-level`.** Su
+sangría es un relleno a propósito, y el atributo lo dice.
+
+## `@calumet/elise-themes` 0.1.23
+
+### Corrige
+
+**El editor de temas pierde dos rellenos laterales sueltos.** El rótulo de cada
+grupo y el «cambiar» de cada decisión sumaban 4px al relleno de su contenedor.
+
+## `@calumet/elise-editor` 0.2.2
+
+### Corrige
+
+**El espacio donde se parte una línea ya no cuelga fuera del párrafo.** El
+editor pasa de `white-space: pre-wrap` a `break-spaces`, que lleva ese espacio
+a la línea siguiente. Con `pre-wrap` se salía 1.6px de la caja.
+
 ## `@calumet/elise-linter` 0.10.0
 
 ### Rompe

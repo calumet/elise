@@ -30,6 +30,17 @@
     return cs.visibility !== "hidden" && cs.display !== "none" && cs.opacity !== "0";
   };
 
+  const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  /* Devuelve [r,g,b,a] de cualquier formato CSS, oklch incluido, dejando que
+     el canvas haga la conversión. */
+  const aRgba = (css) => {
+    cv.clearRect(0, 0, 1, 1);
+    cv.fillStyle = css;
+    cv.fillRect(0, 0, 1, 1);
+    const d = cv.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2], d[3] / 255];
+  };
+
   const ownText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
 
   /* Solaparse a propósito se declara de dos maneras, y las dos se respetan: un
@@ -315,16 +326,6 @@
   /* --- contraste --- */
 
   const checkContrast = (all, annotate) => {
-    const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-    /* Devuelve [r,g,b,a] de cualquier formato CSS, oklch incluido, dejando que
-       el canvas haga la conversión. */
-    const aRgba = (css) => {
-      cv.clearRect(0, 0, 1, 1);
-      cv.fillStyle = css;
-      cv.fillRect(0, 0, 1, 1);
-      const d = cv.getImageData(0, 0, 1, 1).data;
-      return [d[0], d[1], d[2], d[3] / 255];
-    };
     const compose = (front, background) =>
       [0, 1, 2].map((i) => front[i] * front[3] + background[i] * (1 - front[3]));
     const lum = (c) => {
@@ -383,6 +384,75 @@
     }
   };
 
+  /* --- relleno lateral sobre relleno lateral --- */
+
+  /* El relleno separa el contenido de un borde que se ve: un fondo, un filete,
+     una sombra, la caja de un control o el borde de la pantalla. Una caja que
+     no pinta nada y arranca justo donde empieza el contenido de su contenedor
+     no puede sumar un relleno propio: corre lo que lleva respecto del resto de
+     la página. Una caja corrida a propósito con un margen negativo, como el
+     carril de un carrusel, ya no arranca en ese borde y no cuenta. */
+  const checkPadding = (all, annotate) => {
+    const CONTROL =
+      'button, a[href], input, select, textarea, summary, [tabindex], [role="button"], [role="tab"], [role="option"], [role="menuitem"], [role="treeitem"], [role="row"], [role="link"]';
+    const pad = (cs, side) => parseFloat(cs[`padding-${side}`]) || 0;
+    const border = (cs, side) => parseFloat(cs[`border-${side}-width`]) || 0;
+    /* Una lista con viñetas usa su relleno para la viñeta, y una sangría
+       declarada con `data-level` o `aria-level` corre la fila a propósito. */
+    const exempt = (el, cs) =>
+      el.matches("[data-level], [aria-level]") ||
+      ((cs.display === "list-item" || /^(UL|OL)$/.test(el.tagName)) && cs.listStyleType !== "none");
+    const drawsEdge = (el, cs, side) =>
+      el.matches(CONTROL) ||
+      aRgba(cs.backgroundColor)[3] > 0 ||
+      cs.backgroundImage !== "none" ||
+      cs.boxShadow !== "none" ||
+      border(cs, side) > 0;
+    const edge = (el, cs, side, inner) => {
+      const r = el.getBoundingClientRect();
+      const inset = inner ? border(cs, side) + pad(cs, side) : 0;
+      return side === "left" ? r.left + inset : r.right - inset;
+    };
+
+    /* El rótulo de un grupo lleva el relleno de las filas de su lista para que
+       su texto arranque donde arranca el de ellas: lo que lo justifica es un
+       control vecino que empieza en el mismo borde con el mismo relleno. */
+    const alignsWithControl = (el, cs, side) =>
+      [...(el.parentElement?.querySelectorAll(CONTROL) ?? [])].some((c) => {
+        const ccs = getComputedStyle(c);
+        return (
+          Math.abs(edge(c, ccs, side, false) - edge(el, cs, side, false)) <= 1 &&
+          Math.abs(edge(c, ccs, side, true) - edge(el, cs, side, true)) <= 1
+        );
+      });
+
+    for (const el of all) {
+      const cs = getComputedStyle(el);
+      if (cs.display.startsWith("inline") || cs.display === "contents" || exempt(el, cs)) continue;
+      for (const [side, name] of [
+        ["left", "izquierda"],
+        ["right", "derecha"],
+      ]) {
+        const own = pad(cs, side);
+        if (own < 4 || drawsEdge(el, cs, side) || alignsWithControl(el, cs, side)) continue;
+        for (let n = el.parentElement; n && n !== document.documentElement; n = n.parentElement) {
+          const ns = getComputedStyle(n);
+          if (exempt(n, ns)) break;
+          if (pad(ns, side) > 0) {
+            if (Math.abs(edge(el, cs, side, false) - edge(n, ns, side, true)) <= 1)
+              annotate(
+                "padding",
+                el,
+                `${own}px a la ${name} sobre los ${pad(ns, side)}px de ${path(n)}`,
+              );
+            break;
+          }
+          if (drawsEdge(n, ns, side)) break;
+        }
+      }
+    }
+  };
+
   window.__visualProbe = () => {
     const failures = [];
     const annotate = (check, el, detail) => failures.push({ check, path: path(el), detail });
@@ -399,6 +469,7 @@
     checkClip(all, annotate);
     checkAlignment(annotate);
     checkContrast(all, annotate);
+    checkPadding(all, annotate);
 
     return failures;
   };

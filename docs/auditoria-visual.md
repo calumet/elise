@@ -1,8 +1,8 @@
 # Auditoría visual
 
-`pnpm audit:visual` abre el showcase en un Chromium headless y comprueba, sobre
-el DOM ya renderizado, cosas que el typecheck no ve y una captura no delata a
-simple vista.
+`pnpm audit:visual` corre con Playwright Test sobre el showcase en un Chromium
+headless y comprueba, sobre el DOM ya renderizado, cosas que el typecheck no ve
+y una captura no delata a simple vista.
 
 No sustituye mirar la pantalla. Atrapa la clase de defecto que se nota tarde:
 dos iconos que se pisan por medio pixel, una fila corrida respecto de sus
@@ -11,37 +11,41 @@ hermanas, un fondo que desborda una esquina redondeada.
 ## Uso
 
 ```bash
-# 1. el showcase tiene que estar corriendo
-pnpm --filter showcase dev
-
-# 2. en otra terminal
-pnpm audit:visual                                    # claro y oscuro, tres anchos
-node scripts/visual-audit.mjs -- --theme=light        # un solo tema
-node scripts/visual-audit.mjs -- --widths=360        # un solo ancho
-node scripts/visual-audit.mjs -- --open             # ademas abre cada panel
-node scripts/visual-audit.mjs -- --url=http://…      # contra otra URL
+pnpm build                                           # el showcase se audita construido
+pnpm audit:visual                                    # dos temas, tres anchos, con paneles
+pnpm audit:visual --project=light-360                # una combinación de tema y ancho
+pnpm audit:visual --grep="sin paneles"               # solo la página, sin abrir paneles
+AUDIT_URL=http://localhost:3000 pnpm audit:visual    # contra otra URL
 ```
 
-Sale con código 1 si hay hallazgos, para poder colgarlo de CI.
+Sin `AUDIT_URL`, Playwright levanta el showcase con `vite preview` en el puerto
+5173, o usa el que ya esté corriendo ahí. Sale con código 1 si hay hallazgos.
 
-Cada tema se recorre en tres anchos: 360, 768 y 1280. Lo que se rompe por
+Cada combinación de tema y ancho es un proyecto: `light-360`, `light-768`,
+`light-1280`, `dark-360`, `dark-768` y `dark-1280`. Lo que se rompe por
 responsive se rompe donde aprieta, así que auditar solo en escritorio no ve
-nada; las piezas caben de sobra y el defecto aparece cuando dejan de caber. El
-informe se queda con la primera vez que ve cada hallazgo, o sea el ancho más
-estrecho donde se nota.
+nada; las piezas caben de sobra y el defecto aparece cuando dejan de caber.
+Playwright reparte los proyectos entre sus workers, en paralelo.
 
-`--open` es el modo que importa antes de dar por hecho un componente con panel,
-porque la mitad de los defectos de alineación y de recorte solo existen con el
-menú desplegado.
+Cada proyecto corre dos pruebas. «página sin paneles» mide la página entera.
+«paneles abiertos» pulsa cada disparador de panel, mide con el panel abierto y lo
+cierra, porque la mitad de los defectos de alineación y de recorte solo existen
+con el menú desplegado. Con un panel abierto se mide la página entera, ya que
+abrirlo también mueve lo que tiene alrededor.
+
+Las esperas no son tiempos fijos. Con las transiciones congeladas, un panel se
+pinta en el siguiente frame, así que tras abrirlo se espera a que el disparador
+cambie de estado, y tras Escape a que se vaya la capa flotante. Lo que se abre
+en línea, como un acordeón, no se cierra con Escape y se deja abierto.
 
 Si el entorno ya trae un Chromium, `CHROMIUM_PATH` evita que Playwright
 descargue el suyo.
 
-Son dos archivos porque son dos programas en dos runtimes.
-`scripts/visual-audit.mjs` es el conductor y corre en Node: abre el navegador,
-recorre temas y anchos e imprime el informe. `scripts/visual-probe.js` es lo que
-mide, se inyecta en la página y corre dentro del navegador, con una función por
-chequeo.
+Son dos archivos de pruebas y una sonda. `scripts/visual-audit.config.mjs`
+declara los proyectos y el servidor. `scripts/visual-audit.spec.mjs` abre la
+página, recorre los paneles e imprime el informe. `scripts/visual-probe.js` es lo
+que mide: se inyecta en la página y corre dentro del navegador, con una función
+por chequeo.
 
 ## Que comprueba
 
@@ -58,8 +62,10 @@ chequeo.
 | **Recorte**       | Un hijo opaco que pinta sobre la esquina redondeada de su contenedor              |
 | **Alineación**    | Filas de una misma lista cuyo texto no arranca en la misma x                      |
 | **Contraste**     | Pares texto/fondo por debajo de WCAG AA, componiendo capas semitransparentes      |
+| **axe-core**      | Las reglas `color-contrast` y `nested-interactive` de axe, como segundo juez      |
 
-Las escalas viven al principio del script y tienen que seguir a `elise.css`.
+Las escalas viven al principio de `visual-audit.spec.mjs` y tienen que seguir a
+`elise.css`.
 Cuando cambia un token de radio o de tipografía, se cambia ahí también.
 
 ## Por que cada chequeo
@@ -82,6 +88,13 @@ encontro tarde:
   casillas del `OTPField`, el `SegmentedControl` arrastrando el ancho de toda
   su rejilla, el «filas por página» de la tabla, y el mínimo de 191px que un
   `<input>` le imponía a cualquier campo compuesto.
+- **axe-core** encontró en su primera pasada el quitar de las fichas del
+  MultiSelect: un `span` con `role="button"` y `tabIndex={-1}` dentro del
+  `button` disparador. La sonda no lo veía, porque busca `button`, enlaces y
+  campos anidados, y no roles.
+- El **desborde** encontró en el editor el espacio donde se parte una línea,
+  que con `white-space: pre-wrap` colgaba 1.6px fuera del párrafo. Solo con las
+  fuentes de macOS; en la CI la línea se partía en otro sitio.
 - El **contraste** encontro `destructive` sólido en oscuro a 4.02:1, y después
   los `outline` de Badge y Button, que usaban el color sólido como texto y
   dejaban `warning` en 2.18:1.
@@ -124,6 +137,10 @@ las que ya cayó esta herramienta:
   propósito, y lo dice en `data-level`. La alineación se compara dentro de cada
   profundidad, así que una lista sin el atributo se mide igual que siempre y una
   con él sigue delatando la fila que se desvía de sus hermanas.
+- **La descripción de un control deshabilitado.** WCAG 1.4.3 exime del
+  contraste el texto de un control inactivo. La sonda ya lo exime, y axe exime
+  el rótulo pero no la descripción, así que antes de correr axe se marcan las
+  descripciones que apunta el `aria-describedby` de un control deshabilitado.
 - **Un panel flotante encima de la página.** Los botones de un diálogo o de un
   panel lateral pisan lo que haya debajo porque para eso están. El solapamiento
   compara solo controles que cuelgan del mismo antecesor posicionado, de modo

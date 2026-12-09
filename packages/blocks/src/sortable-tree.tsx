@@ -540,6 +540,7 @@ function SortableTreeRow({
     <li
       ref={setDroppableNodeRef}
       data-slot="sortable-tree-item"
+      data-level={depth + 1}
       className="relative"
       style={{ paddingInlineStart: depth * INDENT }}
     >

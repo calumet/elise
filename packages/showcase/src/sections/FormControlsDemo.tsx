@@ -52,7 +52,7 @@ const FormControlsDemo = () => {
           }
           onCheckedChange={(v) => setMarcadas(v === true ? [...TEMAS] : [])}
         />
-        <div className="space-y-2 ps-7">
+        <div className="ms-7 space-y-2">
           {TEMAS.map((t) => (
             <Checkbox
               key={t}
