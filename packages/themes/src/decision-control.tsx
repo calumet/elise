@@ -378,7 +378,7 @@ const Color = ({
               ))}
             </span>
           </span>
-          <span className="shrink-0 pr-1 text-xs font-medium text-foreground">{change}</span>
+          <span className="shrink-0 text-xs font-medium text-foreground">{change}</span>
         </button>
       </Swatch>
     </div>

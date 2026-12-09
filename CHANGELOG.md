@@ -20,6 +20,27 @@ contenido arrancaba en 40px mientras el resto de la página arrancaba en 24px.
 La franja del disparador conserva su relleno, que separa el rótulo del borde de
 la franja.
 
+**`CommandGroup` ya no suma su relleno lateral al de `CommandList`.** Pasa de
+`p-1` a `py-1`, así que las opciones de un grupo quedan a 4px del borde del
+panel, como las que no van en grupo. El rótulo del grupo pasa de `px-2` a
+`px-3`, el relleno de las opciones, y su texto arranca donde arranca el de
+ellas; antes quedaba 4px a la izquierda. `CommandDialog` deja el `px-2` de sus
+grupos y el de sus opciones, que no tenía efecto.
+
+## `@calumet/elise-blocks` 0.7.1
+
+### Corrige
+
+**Cada fila de `SortableTree` declara su profundidad en `data-level`.** Su
+sangría es un relleno a propósito, y el atributo lo dice.
+
+## `@calumet/elise-themes` 0.1.23
+
+### Corrige
+
+**El editor de temas pierde dos rellenos laterales sueltos.** El rótulo de cada
+grupo y el «cambiar» de cada decisión sumaban 4px al relleno de su contenedor.
+
 ## `@calumet/elise-editor` 0.2.2
 
 ### Corrige

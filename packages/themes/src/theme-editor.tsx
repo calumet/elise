@@ -35,7 +35,7 @@ const GROUPS: readonly { id: DecisionGroup; label: string }[] = [
 ];
 
 const GroupLabel = ({ group }: { group: { id: DecisionGroup; label: string } }) => (
-  <span className="px-1 pt-1 text-2xs font-semibold tracking-wider text-muted-foreground uppercase">
+  <span className="pt-1 text-2xs font-semibold tracking-wider text-muted-foreground uppercase">
     {useLabel(`group.${group.id}`, group.label)}
   </span>
 );
