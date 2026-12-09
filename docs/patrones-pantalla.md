@@ -102,7 +102,10 @@ barra en pie. Se declara al lado del cuerpo y sale cuando `empty` lo dice; con
 eso la franja de paginar desaparece, ya que sin filas no hay páginas.
 
 ```tsx
-<Table empty={filas.length === 0} filters={<SearchField … />}>
+<Table
+  empty={filas.length === 0}
+  filters={<SearchField … value={escrito} onValueChange={setEscrito} onValueCommit={buscar} />}
+>
   <TableHeader>…</TableHeader>
   <TableBody>…</TableBody>
   <TableEmpty>
@@ -110,6 +113,11 @@ eso la franja de paginar desaparece, ya que sin filas no hay páginas.
   </TableEmpty>
 </Table>
 ```
+
+**El buscador consulta solo.** Con las filas en memoria basta con
+`onValueChange`. Si cada búsqueda va al servidor, `onValueCommit` la lanza tras
+una pausa al escribir, con Intro o al vaciar, sin que la pantalla monte un
+formulario ni su propio temporizador.
 
 **La tabla decide entre tabla y lista.** `Table` con `variant="auto"` pasa a
 lista por debajo de 490px, donde tres columnas ya no caben sin partir el texto

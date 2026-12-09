@@ -364,7 +364,10 @@ comparten la misma capa de campo que `Field`: `label`, `labelHidden`,
 - **`NumberField`.** `min`, `max`, `step`, prefijo y sufijo. Las flechas del
   teclado suben y bajan.
 - **`SearchField`.** Lupa al principio y aspa al final en cuanto hay algo
-  escrito. El `input` es de tipo `search`, así que Escape lo vacía.
+  escrito. El `input` es de tipo `search`, así que Escape lo vacía. Con
+  `onValueCommit` avisa de la búsqueda que toca hacer, sin espacios en los
+  extremos: 300ms después de la última tecla (`commitDelay`), o al instante con
+  Intro o al vaciarlo. No repite el texto que ya avisó.
 - **`TagInput`.** Intro o coma cierra una etiqueta; Retroceso con el campo vacío
   quita la última. Cada etiqueta es un `Chip`.
 - **`Rating`.** Se puntúa con las flechas. Con `readOnly` sale del tabulador.
