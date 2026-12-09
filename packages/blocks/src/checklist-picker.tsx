@@ -9,7 +9,7 @@
 import { Box } from "@calumet/elise-ui/box";
 import { Checkbox } from "@calumet/elise-ui/checkbox";
 import { DIALOG_BODY } from "@calumet/elise-ui/dialog";
-import { SearchField } from "@calumet/elise-ui/search-field";
+import { SearchField, fold } from "@calumet/elise-ui/search-field";
 import { BlockStack } from "@calumet/elise-ui/stack";
 import { Tabs, TabsList, TabsTrigger } from "@calumet/elise-ui/tabs";
 import { Text } from "@calumet/elise-ui/text";
@@ -88,9 +88,6 @@ export const includedLabels = (
   }
   return result;
 };
-
-const fold = (text: string, locale?: string): string =>
-  text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase(locale);
 
 const matches = (text: string, term: string, locale?: string): boolean =>
   fold(text, locale).includes(term);

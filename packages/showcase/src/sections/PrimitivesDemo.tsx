@@ -9,6 +9,14 @@ import { Grid } from "@calumet/elise-ui/grid";
 import { Heading } from "@calumet/elise-ui/heading";
 import { Kbd } from "@calumet/elise-ui/kbd";
 import { Link } from "@calumet/elise-ui/link";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@calumet/elise-ui/pagination";
 import { Separator } from "@calumet/elise-ui/separator";
 import { BlockStack, InlineStack } from "@calumet/elise-ui/stack";
 import { Text } from "@calumet/elise-ui/text";
@@ -258,6 +266,29 @@ const PrimitivesDemo = () => (
           </BlockStack>
         </BlockStack>
       </Box>
+    </BlockStack>
+
+    <BlockStack gap={3}>
+      <Text size="sm" weight="semibold">
+        Paginación por enlaces: cada página tiene su dirección
+      </Text>
+      <Pagination>
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationPrevious href="#primitivas" />
+          </PaginationItem>
+          {[1, 2, 3].map((pagina) => (
+            <PaginationItem key={pagina}>
+              <PaginationLink href="#primitivas" isActive={pagina === 2}>
+                {pagina}
+              </PaginationLink>
+            </PaginationItem>
+          ))}
+          <PaginationItem>
+            <PaginationNext href="#primitivas" disabled />
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
     </BlockStack>
   </BlockStack>
 );

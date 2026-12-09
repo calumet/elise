@@ -139,7 +139,14 @@ function PaginationLink({ className, isActive, ...props }: PaginationLinkProps):
 }
 
 /** Props de los pasos de la franja: anterior, siguiente, primera y última. */
-export type PaginationButtonProps = React.ComponentProps<"button">;
+export type PaginationButtonProps = React.ComponentProps<"button"> & {
+  /**
+   * Hace del paso un enlace, para la paginación en la que cada página tiene su
+   * dirección. Con `disabled` se ignora: un enlace no se puede apagar, y el
+   * paso que no lleva a ninguna parte vuelve a ser un botón apagado.
+   */
+  href?: string;
+};
 
 /**
  * Un paso: anterior, siguiente, primera, última. Van siempre rellenos, porque
@@ -148,9 +155,18 @@ export type PaginationButtonProps = React.ComponentProps<"button">;
 const PaginationStep: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<PaginationButtonProps> & React.RefAttributes<HTMLButtonElement>
 > = React.forwardRef<HTMLButtonElement, PaginationButtonProps>(
-  ({ className, type = "button", ...props }, ref) => (
-    <button ref={ref} type={type} className={cn(BOX, "bg-fill-tertiary", className)} {...props} />
-  ),
+  ({ className, type = "button", href, ...props }, ref) =>
+    href !== undefined && !props.disabled ? (
+      <a
+        href={href}
+        aria-label={props["aria-label"]}
+        className={cn(BOX, "bg-fill-tertiary", className)}
+      >
+        {props.children}
+      </a>
+    ) : (
+      <button ref={ref} type={type} className={cn(BOX, "bg-fill-tertiary", className)} {...props} />
+    ),
 );
 PaginationStep.displayName = "PaginationStep";
 

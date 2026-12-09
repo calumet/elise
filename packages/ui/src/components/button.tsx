@@ -45,9 +45,11 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 /* `whitespace-nowrap` va junto al `overflow-hidden`, no por separado: dentro de
    una fila flex el botón encoge por debajo de su contenido, y con las dos
    sueltas el rótulo se parte en dos renglones y el recorte se lleva el segundo.
-   Es la misma pareja que ya llevan `Badge` y `SegmentedControl`. */
+   Es la misma pareja que ya llevan `Badge` y `SegmentedControl`. `shrink-0`
+   cierra el caso: sin él la fila lo encoge igual y el recorte corta el rótulo
+   por la derecha. Quien quiera que ceda le pone `shrink`. */
 const baseClasses =
-  "relative inline-flex cursor-pointer items-center justify-center gap-2 text-center font-medium tracking-tight whitespace-nowrap rounded-md border border-transparent overflow-hidden transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:ring-offset-background [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-md";
+  "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 text-center font-medium tracking-tight whitespace-nowrap rounded-md border border-transparent overflow-hidden transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:ring-offset-background [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-md";
 
 /* El apagado es un cambio de tokens, no una capa de opacidad encima: sumar las
    dos apaga dos veces y el rótulo baja de contraste más de lo que se pretendía.

@@ -3,6 +3,49 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.53.0
+
+### Añade
+
+**`onValueCommit` y `commitDelay` en `SearchField`.** Avisan de la búsqueda que
+toca hacer, sin espacios en los extremos: 300ms después de la última tecla, o al
+instante con Intro o al vaciar el campo. No repiten el texto que ya avisaron, y
+un valor que llega de fuera, como al quitar los filtros, cuenta como la búsqueda
+vigente. Es lo que necesita una tabla que consulta al servidor, que hasta ahora
+montaba su formulario y solo buscaba con Intro o al vaciar del todo.
+
+```tsx
+<SearchField label="Buscar" value={escrito} onValueChange={setEscrito} onValueCommit={buscar} />
+```
+
+**`fold`.** Pliega un texto para buscar en él, sin tildes ni mayúsculas. Se
+exporta junto a `SearchField`; `ChecklistPicker` ya la usaba por dentro.
+
+**`href` en los pasos de `Pagination`.** `PaginationPrevious`, `PaginationNext`,
+`PaginationFirst` y `PaginationLast` pasan a ser enlaces cuando lo llevan, para
+la paginación en la que cada página tiene su dirección. Con `disabled` siguen
+siendo un botón apagado.
+
+**`weight` en `Link`.** El grueso del texto, con los valores de `Text`. Sin él
+hereda el de alrededor. El nombre de una fila de tabla lleva `weight="medium"`.
+
+### Corrige
+
+**`Button` no encoge dentro de una fila flex.** Llevaba `whitespace-nowrap` y
+`overflow-hidden`, pero la fila lo comprimía igual y el recorte cortaba el
+rótulo. Quien lo ponía con `flex-none` ya puede quitarlo; quien quiera que ceda
+le pone `shrink`.
+
+`elise-toasts`, `elise-alerts`, `elise-tables` y `elise-themes` suben un parche
+para seguir a esta versión en JSR.
+
+## `@calumet/elise-blocks` 0.6.1
+
+### Cambia
+
+**`ChecklistPicker` usa la `fold` de `elise-ui`.** El peer de `elise-ui` pasa a
+`>=0.53.0`.
+
 ## `@calumet/elise-ui` 0.52.0
 
 ### Cambia

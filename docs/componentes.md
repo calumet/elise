@@ -63,11 +63,14 @@ Donde la fila o la lista ya dicen qué es pulsable, `underline="hover"` lo deja
 sin subrayar hasta apuntarlo. Va con el tono que toque: `muted` en un pie o una
 lista, que pasa al principal al apuntarlo; `neutral` para el nombre de una
 fila; el de siempre para un llamado suelto. Ver
-[Reglas de interfaz](reglas-ui.md#11-algo-que-se-pulsa).
+[Reglas de interfaz](reglas-ui.md#11-algo-que-se-pulsa). `weight` le da grueso propio,
+como el `medium` del nombre de una fila; sin él hereda el de alrededor.
 
 ```tsx
 <Link href="/escuelas/sistemas" tone="muted" underline="hover">Ingeniería de Sistemas</Link>
-<Link href={`/productos/${id}`} tone="neutral" underline="hover">{nombre}</Link>
+<Link href={`/productos/${id}`} tone="neutral" underline="hover" weight="medium">
+  {nombre}
+</Link>
 <Link href="/docs" underline="hover">Ver el catálogo <ArrowRight /></Link>
 ```
 
@@ -743,6 +746,10 @@ que el rótulo puede llevar dos líneas:
 `Collapsible` sigue sin aspecto propio, para cuando el disparador es otra cosa,
 como un botón.
 | Pagination, PaginationContent, PaginationItem | `@calumet/elise-ui/pagination` | — |
+
+Con `href`, los pasos (`PaginationPrevious`, `PaginationNext`, `PaginationFirst` y
+`PaginationLast`) son enlaces, para la paginación en la que cada página tiene su
+dirección. Con `disabled` vuelven a ser un botón apagado.
 | UserMenu | `@calumet/elise-ui/user-menu` | [DropdownMenu](https://www.radix-ui.com/primitives/docs/components/dropdown-menu) |
 
 #### Lo que no es una sección, en el cajón de móvil

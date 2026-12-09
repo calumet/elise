@@ -160,7 +160,7 @@ const PantallaListado = () => {
                         href="#pantallas"
                         tone="neutral"
                         underline="hover"
-                        className="font-medium"
+                        weight="medium"
                       >
                         {producto.nombre}
                       </Link>
