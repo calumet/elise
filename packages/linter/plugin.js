@@ -72,20 +72,27 @@ const CHECKED = new Set([
   ...["1", "2", "3", "4", "5", "6"].map((n) => `h${n}`),
 ]);
 
+/** La pila o la rejilla que piden las clases de maquetación, o `null`. */
+const layoutFor = (classes, has) => {
+  // Un `gap` fuera de la escala de las pilas, como `gap-0.5`, no tiene primitiva que lo diga.
+  if ([...classes].some((c) => /^(gap(-x|-y)?|space-[xy])-/.test(c) && !SCALE.test(c))) return null;
+  // `inline-flex` e `inline-grid` quedan fuera: las primitivas son de bloque.
+  if (has(/^inline-(flex|grid)$/)) return null;
+  if (has(/^grid$|^grid-(cols|rows)-/)) return "Grid";
+  if (classes.has("flex")) return classes.has("flex-col") ? "BlockStack" : "InlineStack";
+  if (has(/^space-y-/)) return "BlockStack";
+  if (has(/^space-x-/)) return "InlineStack";
+  if (has(/^gap(-x|-y)?-/)) return "BlockStack` or `InlineStack";
+  return null;
+};
+
 /** Qué primitiva reemplaza al elemento, o `null` si sus clases no piden ninguna. */
 const primitiveFor = (tag, classes) => {
   const has = (re) => [...classes].some((c) => re.test(c));
-  // Un `gap` fuera de la escala de las pilas, como `gap-0.5`, no tiene primitiva que lo diga.
-  const offScale = [...classes].some((c) => /^(gap(-x|-y)?|space-[xy])-/.test(c) && !SCALE.test(c));
   // Va primero: `List` ya trae su columna y su `gap`, y pedir una pila le quitaría los marcadores.
   if ((tag === "ul" || tag === "ol") && has(/^list-(disc|decimal)$/)) return "List";
-  // `inline-flex` e `inline-grid` quedan fuera: las primitivas son de bloque.
-  const layout = !offScale && !has(/^inline-(flex|grid)$/);
-  if (layout && has(/^grid$|^grid-(cols|rows)-/)) return "Grid";
-  if (layout && classes.has("flex")) return classes.has("flex-col") ? "BlockStack" : "InlineStack";
-  if (layout && has(/^space-y-/)) return "BlockStack";
-  if (layout && has(/^space-x-/)) return "InlineStack";
-  if (layout && has(/^gap(-x|-y)?-/)) return "BlockStack` or `InlineStack";
+  const layout = layoutFor(classes, has);
+  if (layout) return layout;
   if (has(TEXT_SIZE) || has(FONT_WEIGHT)) return HEADING.test(tag) ? "Heading" : "Text";
   return null;
 };
