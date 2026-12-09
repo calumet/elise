@@ -15,6 +15,8 @@ export default defineConfig(
       "**/.turbo/**",
       "**/build/**",
       "**/.next/**",
+      // Fallan a propósito; los comprueba `check:linter`.
+      "packages/linter/casos/**",
     ],
     overrides: [
       {
@@ -37,6 +39,7 @@ export default defineConfig(
           "shadcn/no-inline-styles": "off",
           "shadcn/require-static-classes": "off",
           "shadcn/no-arbitrary-values": "off",
+          "elise/prefer-primitives": "off",
         },
       },
       {

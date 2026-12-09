@@ -119,6 +119,26 @@ toast se va solo.
 cabecera y su título ocho veces en una pantalla de ajustes termina con uno de
 los ocho en otro tamaño.
 
+### 1.7. Maquetar y escribir texto
+
+| Trabajo                          | Componente    | En lugar de                          |
+| -------------------------------- | ------------- | ------------------------------------ |
+| Apilar en columna                | `BlockStack`  | `<div className="flex flex-col">`    |
+| Poner en fila                    | `InlineStack` | `<div className="flex">`             |
+| Repartir en columnas             | `Grid`        | `<div className="grid grid-cols-*">` |
+| Un texto con tamaño, peso o tono | `Text`        | `<span className="text-sm">`         |
+| Un título                        | `Heading`     | `<h2 className="text-xl">`           |
+| Una lista de puntos o de pasos   | `List`        | `<ul className="list-disc">`         |
+
+La primitiva toma el espaciado y el tamaño de la escala de la
+[sección 2](#2-quién-es-dueño-de-cada-medida). Con clases sueltas cada pantalla
+elige su propio `gap-*` y su `text-*`, y dos pantallas vecinas terminan con
+medidas distintas para lo mismo.
+
+Un elemento HTML sin clases de maquetación ni de texto sigue siendo HTML: un
+`<div className="relative">` o un `<span>` dentro de un párrafo no piden
+primitiva.
+
 ## 2. Quién es dueño de cada medida
 
 Ninguna pantalla declara sus propios valores. Cuando un componente necesita una
@@ -150,16 +170,19 @@ botón 4px más bajo, y la fila se lee torcida.
 Estas cosas están hechas dentro de los componentes. Rehacerlas por fuera
 produce el defecto que ya evitan.
 
-| Qué                                         | Quién lo hace                                    |
-| ------------------------------------------- | ------------------------------------------------ |
-| Enlazar rótulo, ayuda y error a un control  | `Field`, y los campos que traen su capa de campo |
-| Anillo de foco                              | Todos los componentes con `focus-visible`        |
-| `rel` al abrir en otra pestaña              | `Link` cuando recibe `target="_blank"`           |
-| Nombre accesible de una región              | `Section`, con `heading` o `accessibilityLabel`  |
-| Sacar del tabulador lo que está tapado      | `AppShellMain` y `Table` con `inert`             |
-| Respetar `prefers-reduced-motion`           | Los tokens de movimiento                         |
-| El tono secundario de cada superficie       | La superficie, que declara su par de texto       |
-| El glifo de un botón de icono suyo, a plomo | `Alert`, `Dialog`, `Sheet`, `Toast` y `AppShell` |
+| Qué                                          | Quién lo hace                                                   |
+| -------------------------------------------- | --------------------------------------------------------------- |
+| Enlazar rótulo, ayuda y error a un control   | `Field`, y los campos que traen su capa de campo                |
+| Anillo de foco                               | Todos los componentes con `focus-visible`                       |
+| `rel` al abrir en otra pestaña               | `Link` cuando recibe `target="_blank"`                          |
+| Nombre accesible de una región               | `Section`, con `heading` o `accessibilityLabel`                 |
+| Sacar del tabulador lo que está tapado       | `AppShellMain` y `Table` con `inert`                            |
+| Respetar `prefers-reduced-motion`            | Los tokens de movimiento                                        |
+| El tono secundario de cada superficie        | La superficie, que declara su par de texto                      |
+| El glifo de un botón de icono suyo, a plomo  | `Alert`, `Dialog`, `Sheet`, `Toast` y `AppShell`                |
+| Que un botón no se encoja ni parta su rótulo | `Button`, que trae `shrink-0` y `whitespace-nowrap`             |
+| Repartir las pestañas a lo ancho de la fila  | `TabsList` con `fill`                                           |
+| El relleno de un panel                       | `padding` en `Box`, `Section`, `PopoverContent` y `TabsContent` |
 
 Un campo escrito a mano con un `<label>` suelto pierde el `aria-describedby`,
 así que el lector de pantalla no anuncia ni la ayuda ni el error.
@@ -215,6 +238,17 @@ la propiedad va en `style` cuando el valor es libre.
 
 **Un segundo juego de anchos.** Una pantalla que declara `max-w-5xl` deja de
 coincidir con las demás en cuanto alguien toca la escala.
+
+**Clases que cambian el aspecto de un componente.** Si el diseño pide algo que
+el componente no da, se pide en Elise. Una clase encima, como `grid-cols-7` en
+un `TabsList` o `p-0` en un `TabsContent`, se queda desfasada cuando el
+componente cambia y esconde el hueco a quien lo tiene que cerrar. Las dos
+tienen hoy su propiedad: `fill` y `padding="none"`.
+
+**Un `<form>` sin `method`.** Si se envía antes de que React hidrate, el
+navegador lo manda por GET y deja cada campo en la URL, la contraseña incluida.
+`method="post"` no cambia el envío por `onSubmit`, que llama a
+`preventDefault`.
 
 **Referencias a otros sistemas de diseño en el código.** Un comentario se
 sostiene por lo que explica. De dónde salió cada decisión está en

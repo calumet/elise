@@ -1,6 +1,6 @@
 {
   "name": "@calumet/elise-linter",
-  "version": "0.9.4",
+  "version": "0.10.0",
   "description": "Reglas compartidas de Oxlint/Oxfmt para Elise.",
   "keywords": [
     "elise",
@@ -18,6 +18,7 @@
   "files": [
     "oxlint.js",
     "oxlint.d.ts",
+    "plugin.js",
     "oxfmt.js",
     "oxfmt.d.ts"
   ],

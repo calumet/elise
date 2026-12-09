@@ -21,6 +21,9 @@ const plugin = (name) => {
   }
 };
 
+/** Las reglas propias, que viajan dentro del paquete. */
+const ELISE = new URL("./plugin.js", import.meta.url).href;
+
 export const base = {
   plugins: ["typescript", "import"],
   categories: {
@@ -57,10 +60,12 @@ export const base = {
 
 export const react = {
   plugins: [...base.plugins, "react", "jsx-a11y"],
+  jsPlugins: [ELISE],
   categories: base.categories,
   env: base.env,
   rules: {
     ...base.rules,
+    "elise/form-method": "error",
     "react/react-in-jsx-scope": "off",
     "react/jsx-pascal-case": "error",
     "react/set-state-in-effect": "error",
@@ -150,17 +155,41 @@ const CONTRACTS = [
   {
     pattern: "^Button$",
     allow: ["layout"],
-    deny: DENY,
+    deny: [...DENY, "whitespace-*", "flex-none", "shrink-0"],
     message: {
       ...DENY_MESSAGE,
+      layout:
+        "A screen's width belongs to `Container`, and a Button already brings `shrink-0` and " +
+        "`whitespace-nowrap`. See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
       spacing: "Use a {{component}} `size`: {{sizes|sm, md, lg, xl, icon, icon-sm}}.",
       default: "Use a {{component}} `variant` or `tone`.",
+    },
+  },
+  {
+    pattern: "^TabsList$",
+    allow: ["layout", "spacing"],
+    deny: [...DENY, "flex", "inline-flex", "grid", "grid-*", "w-*", "*:flex-*"],
+    message: {
+      ...DENY_MESSAGE,
+      layout:
+        "To spread the tabs across the row, use `fill`; a screen's width belongs to `Container`. " +
+        "See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
+    },
+  },
+  {
+    pattern: "^(Box|Section|PopoverContent|TabsContent)$",
+    allow: ["layout", "spacing"],
+    deny: [...DENY, "p-*", "px-*", "py-*", "pt-*", "pb-*", "ps-*", "pe-*", "pl-*", "pr-*"],
+    message: {
+      ...DENY_MESSAGE,
+      spacing:
+        "{{component}} owns its padding: use its `padding` props, and ask Elise for one it lacks. See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
     },
   },
 ];
 
 export const designSystem = ({ severity = "error", contracts = [], rules, settings } = {}) => ({
-  jsPlugins: [plugin("@shadcn/lint")],
+  jsPlugins: [plugin("@shadcn/lint"), ELISE],
   settings: {
     shadcn: {
       componentImports: ["^@calumet/elise-(ui|tables|alerts|toasts)(/|$)"],
@@ -189,6 +218,8 @@ export const designSystem = ({ severity = "error", contracts = [], rules, settin
       },
     ],
     // `no-unknown-classes` la da `tailwind()`.
+    // En aviso mientras los proyectos saldan lo que ya tenían.
+    "elise/prefer-primitives": severity === "off" ? "off" : "warn",
     ...rules,
   },
 });
@@ -203,7 +234,7 @@ export const elise = ({ theme, designSystem: dsOptions, rules, ...rest } = {}) =
     plugins: react.plugins,
     categories: react.categories,
     env: react.env,
-    jsPlugins: parts.flatMap((p) => p.jsPlugins),
+    jsPlugins: [...new Set([...react.jsPlugins, ...parts.flatMap((p) => p.jsPlugins)])],
     settings: Object.assign({}, ...parts.map((p) => p.settings)),
     rules: Object.assign({}, react.rules, ...parts.map((p) => p.rules), rules),
     ...rest,

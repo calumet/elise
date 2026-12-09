@@ -21,7 +21,7 @@ const LoginCard = () => {
         <h3 className="text-lg font-semibold tracking-tight">Iniciar sesión</h3>
         <p className="text-base text-muted-foreground">Demo de inputs con borde y PasswordField.</p>
       </div>
-      <Form className="space-y-3" onSubmit={onSubmit}>
+      <Form method="post" className="space-y-3" onSubmit={onSubmit}>
         <FormField name="email">
           <FormLabel>Email</FormLabel>
           <FormControl asChild>

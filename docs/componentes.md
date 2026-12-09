@@ -1420,7 +1420,7 @@ cabecera, la barra va al final de la fila.
 
 ```tsx
 <AppShellMain>
-  <form>…</form>
+  <form method="post">…</form>
   <AppShellSaveBar dirty={sucio} saving={guardando} onSave={guardar} onDiscard={descartar} />
 </AppShellMain>
 ```

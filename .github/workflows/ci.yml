@@ -38,6 +38,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Reglas del linter
+        run: pnpm check:linter
+
       - name: Peers entre paquetes
         run: pnpm check:peers
 

@@ -60,7 +60,7 @@ function ContactForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate>
+    <form method="post" onSubmit={onSubmit} noValidate>
       <FormField form={form} name="nombre" label="Nombre" required>
         <Input placeholder="Tu nombre" />
       </FormField>
