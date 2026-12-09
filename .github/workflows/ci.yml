@@ -66,12 +66,6 @@ jobs:
   auditoria-visual:
     runs-on: ubuntu-latest
     continue-on-error: true
-    # Las pruebas de paneles tardan más de un minuto cada una y el runner solo
-    # da dos workers: se reparten en tres jobs.
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3]
     permissions:
       contents: read
       packages: read
@@ -97,4 +91,4 @@ jobs:
 
       # Playwright levanta el showcase construido y reparte temas y anchos entre sus workers.
       - name: Auditar
-        run: pnpm audit:visual --shard=${{ matrix.shard }}/3
+        run: pnpm audit:visual
