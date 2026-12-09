@@ -116,7 +116,9 @@ export const EditorContentArea = ({
           {...aria}
           placeholder={hint}
           renderPlaceholder={renderPlaceholder}
-          style={{ minHeight: undefined }}
+          /* Con `pre-wrap`, el espacio donde se parte una línea cuelga fuera
+             del párrafo; `break-spaces` lo pasa a la línea siguiente. */
+          style={{ minHeight: undefined, whiteSpace: "break-spaces" }}
           aria-controls={menu.open ? menu.id : undefined}
           aria-activedescendant={
             menu.open && menu.matches.length ? menu.optionId(menu.active) : undefined

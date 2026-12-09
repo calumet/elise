@@ -72,6 +72,7 @@ const RichField = ({
           <PlateContent
             aria-label={label}
             placeholder={placeholder}
+            style={{ whiteSpace: "break-spaces" }}
             renderPlaceholder={({ attributes, children }) => (
               <span
                 {...attributes}
