@@ -270,7 +270,7 @@ export function DateField({
                 <CalendarIcon aria-hidden="true" className="size-icon-md" />
               </button>
             </PopoverTrigger>
-            <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+            <PopoverContent className="w-auto overflow-hidden" padding="none" align="start">
               <Calendar
                 mode="single"
                 selected={selected}

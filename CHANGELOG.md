@@ -31,6 +31,18 @@ contenido de alrededor, desplazando la fila lo mismo que el relleno de la
 pestaña en cada variante. Quien lo compensaba con un margen negativo puede
 quitarlo.
 
+**`drawerOpen` y `onDrawerOpenChange` en `NavigationMenu`.** Dan el estado del
+cajón de móvil a la app, que hasta ahora tenía que leer el `data-state` interno
+para cambiar la cabecera con él.
+
+**`padding` en `PopoverContent`.** Con `"none"` quita el relleno del panel, para
+meter un `Command` sin anularlo con `p-0`. `ComboboxContent`, `DatePicker` y
+`DateField` pasan a usarlo.
+
+**`width` en `SelectTrigger` y `ComboboxTrigger`.** Con `"auto"` quedan al ancho
+de lo que llevan, para una barra de filtros. El ancho fijo de un
+`ComboboxTrigger` ya no necesita una caja alrededor.
+
 **`weight` en `Link`.** El grueso del texto, con los valores de `Text`. Sin él
 hereda el de alrededor. El nombre de una fila de tabla lleva `weight="medium"`.
 

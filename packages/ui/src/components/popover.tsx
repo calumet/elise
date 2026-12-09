@@ -26,32 +26,43 @@ export const PopoverTrigger: typeof PopoverPrimitive.Trigger = PopoverPrimitive.
 /** Fija a qué elemento se ancla el panel, cuando no es el disparador. */
 export const PopoverAnchor: typeof PopoverPrimitive.Anchor = PopoverPrimitive.Anchor;
 
+/** Props de {@link PopoverContent}. */
+export type PopoverContentProps = React.ComponentPropsWithoutRef<
+  typeof PopoverPrimitive.Content
+> & {
+  /**
+   * `none` quita el relleno del panel, para lo que ya trae el suyo, como un
+   * `Command`: sus filas y su buscador llegan al borde del panel.
+   */
+  padding?: "base" | "none";
+};
+
 /** El panel flotante, que se reubica solo si no entra donde debía. */
 export const PopoverContent: React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>> &
+  React.PropsWithoutRef<PopoverContentProps> &
     React.RefAttributes<React.ComponentRef<typeof PopoverPrimitive.Content>>
-> = React.forwardRef<
-  React.ComponentRef<typeof PopoverPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>
->(({ className, style, align = "center", sideOffset = 8, ...props }, ref) => {
-  const theme = useThemeScope();
-  return (
-    <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Content
-        data-slot="popover-content"
-        style={{ ...theme.variables, ...style }}
-        ref={ref}
-        align={align}
-        sideOffset={sideOffset}
-        className={cn(
-          theme.classes,
-          POPOVER_PANEL,
-          "z-popover outline-none data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=closed]:fade-out data-[state=open]:animate-in data-[state=open]:zoom-in-95 data-[state=open]:fade-in",
-          className,
-        )}
-        {...props}
-      />
-    </PopoverPrimitive.Portal>
-  );
-});
+> = React.forwardRef<React.ComponentRef<typeof PopoverPrimitive.Content>, PopoverContentProps>(
+  ({ className, style, align = "center", sideOffset = 8, padding = "base", ...props }, ref) => {
+    const theme = useThemeScope();
+    return (
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Content
+          data-slot="popover-content"
+          style={{ ...theme.variables, ...style }}
+          ref={ref}
+          align={align}
+          sideOffset={sideOffset}
+          className={cn(
+            theme.classes,
+            POPOVER_PANEL,
+            padding === "none" && "p-0",
+            "z-popover outline-none data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=closed]:fade-out data-[state=open]:animate-in data-[state=open]:zoom-in-95 data-[state=open]:fade-in",
+            className,
+          )}
+          {...props}
+        />
+      </PopoverPrimitive.Portal>
+    );
+  },
+);
 PopoverContent.displayName = PopoverPrimitive.Content.displayName;

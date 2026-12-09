@@ -16,6 +16,7 @@ import {
 } from "@calumet/elise-ui/navigation-menu";
 import { Text } from "@calumet/elise-ui/text";
 import { UserMenu } from "@calumet/elise-ui/user-menu";
+import { useState } from "react";
 
 type Entrada = string | { rotulo: string; detalle: string };
 
@@ -139,48 +140,54 @@ const PortalHeaderDemo = (): React.JSX.Element => (
   </div>
 );
 
-const PortalHeader = (): React.JSX.Element => (
-  <div className="w-full overflow-hidden rounded-xl border border-border bg-card">
-    <NavigationMenu variant="plain">
-      <div className="flex flex-wrap items-center gap-3 px-4 py-3">
-        <Text weight="bold" size="lg" className="shrink-0">
-          EISI
-        </Text>
-        <NavigationMenuList>
-          <NavigationMenuDrawerHeader>
-            <Button variant="ghost" size="icon-sm" aria-label="Redes">
-              <Share2 />
-            </Button>
-            <Button variant="ghost" size="icon-sm" aria-label="Escribinos">
-              <AtSign />
-            </Button>
-            <div className="ms-auto flex items-center gap-2">
-              <Button variant="outline" size="sm">
-                Registrarse
+const PortalHeader = (): React.JSX.Element => {
+  const [abierto, setAbierto] = useState(false);
+  return (
+    <div className="w-full overflow-hidden rounded-xl border border-border bg-card">
+      <Text size="xs" tone="muted" className="px-4 pt-2">
+        Despliegue de móvil {abierto ? "abierto" : "cerrado"}, leído con onDrawerOpenChange.
+      </Text>
+      <NavigationMenu variant="plain" drawerOpen={abierto} onDrawerOpenChange={setAbierto}>
+        <div className="flex flex-wrap items-center gap-3 px-4 py-3">
+          <Text weight="bold" size="lg" className="shrink-0">
+            EISI
+          </Text>
+          <NavigationMenuList>
+            <NavigationMenuDrawerHeader>
+              <Button variant="ghost" size="icon-sm" aria-label="Redes">
+                <Share2 />
               </Button>
-              <Button size="sm">Ingresar</Button>
-            </div>
-          </NavigationMenuDrawerHeader>
+              <Button variant="ghost" size="icon-sm" aria-label="Escribinos">
+                <AtSign />
+              </Button>
+              <div className="ms-auto flex items-center gap-2">
+                <Button variant="outline" size="sm">
+                  Registrarse
+                </Button>
+                <Button size="sm">Ingresar</Button>
+              </div>
+            </NavigationMenuDrawerHeader>
 
-          {secciones}
+            {secciones}
 
-          <NavigationMenuDrawerFooter>
-            <Text size="xs" tone="muted">
-              Universidad Industrial de Santander
-            </Text>
-          </NavigationMenuDrawerFooter>
-        </NavigationMenuList>
-        <UserMenu name="Juan Lipez" detail="Estudiante de pregrado">
-          <DropdownMenuItem>Mi perfil</DropdownMenuItem>
-          <DropdownMenuItem>Mis trámites</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>Cerrar sesión</DropdownMenuItem>
-        </UserMenu>
-        <NavigationMenuToggle />
-      </div>
-    </NavigationMenu>
-    <div className="h-[30rem] bg-background" />
-  </div>
-);
+            <NavigationMenuDrawerFooter>
+              <Text size="xs" tone="muted">
+                Universidad Industrial de Santander
+              </Text>
+            </NavigationMenuDrawerFooter>
+          </NavigationMenuList>
+          <UserMenu name="Juan Lipez" detail="Estudiante de pregrado">
+            <DropdownMenuItem>Mi perfil</DropdownMenuItem>
+            <DropdownMenuItem>Mis trámites</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>Cerrar sesión</DropdownMenuItem>
+          </UserMenu>
+          <NavigationMenuToggle />
+        </div>
+      </NavigationMenu>
+      <div className="h-[30rem] bg-background" />
+    </div>
+  );
+};
 
 export default PortalHeaderDemo;

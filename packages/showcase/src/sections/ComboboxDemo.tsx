@@ -197,6 +197,34 @@ const ComboboxDemo = () => {
 
       <BlockStack gap={2}>
         <Text size="sm" weight="semibold">
+          En una barra de filtros
+        </Text>
+        <InlineStack gap={2} align="center">
+          <Combobox value={pais} onValueChange={setPais}>
+            <ComboboxTrigger width="auto" className="w-44" aria-label="País">
+              <ComboboxValue placeholder="País">
+                {paises.find((p) => p.value === pais)?.label}
+              </ComboboxValue>
+            </ComboboxTrigger>
+            <ComboboxContent>
+              <ComboboxInput placeholder="Buscar país…" />
+              <ComboboxList>
+                {paises.map((p) => (
+                  <ComboboxItem key={p.value} value={p.value}>
+                    {p.label}
+                  </ComboboxItem>
+                ))}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+          <Text size="xs" tone="muted">
+            Con `width="auto"`, el ancho fijo va en el disparador y no en un envoltorio.
+          </Text>
+        </InlineStack>
+      </BlockStack>
+
+      <BlockStack gap={2}>
+        <Text size="sm" weight="semibold">
           Dentro de un diálogo
         </Text>
         <Text size="xs" tone="muted">

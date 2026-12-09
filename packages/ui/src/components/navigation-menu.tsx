@@ -83,16 +83,41 @@ export type NavigationMenuProps = React.ComponentPropsWithoutRef<
 > & {
   /** Por defecto `surface`. `plain` deja la fila sin superficie, ni al apuntarla ni abierta. */
   variant?: NavigationMenuVariant;
+
+  /**
+   * Si el despliegue de móvil está abierto, para controlarlo desde fuera. Con
+   * `onDrawerOpenChange` la cabecera puede cambiar con él, por ejemplo dejar de
+   * ir clara sobre un fondo oscuro mientras el despliegue la tapa.
+   */
+  drawerOpen?: boolean;
+
+  /** Avisa cuando el despliegue de móvil se abre o se cierra. */
+  onDrawerOpenChange?: (open: boolean) => void;
 };
 
 export const NavigationMenu: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<NavigationMenuProps> &
     React.RefAttributes<React.ComponentRef<typeof NavigationMenuPrimitive.Root>>
 > = React.forwardRef<React.ComponentRef<typeof NavigationMenuPrimitive.Root>, NavigationMenuProps>(
-  ({ className, children, nonce, variant = "surface", ...props }, ref) => {
-    const [expanded, setExpanded] = React.useState(false);
+  (
+    { className, children, nonce, variant = "surface", drawerOpen, onDrawerOpenChange, ...props },
+    ref,
+  ) => {
+    const [internal, setInternal] = React.useState(false);
+    const controlled = drawerOpen !== undefined;
+    const expanded = controlled ? drawerOpen : internal;
+    const setExpanded = React.useCallback(
+      (open: boolean) => {
+        if (!controlled) setInternal(open);
+        onDrawerOpenChange?.(open);
+      },
+      [controlled, onDrawerOpenChange],
+    );
 
-    const ctx = React.useMemo(() => ({ expanded, setExpanded, variant }), [expanded, variant]);
+    const ctx = React.useMemo(
+      () => ({ expanded, setExpanded, variant }),
+      [expanded, setExpanded, variant],
+    );
 
     return (
       <Navigation.Provider value={ctx}>

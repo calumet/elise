@@ -358,6 +358,11 @@ En una barra, `SelectTrigger` acepta además `variant="toolbar"`: queda
 transparente, más ceñido y con el borde marcado, porque ahí no es un campo que
 se rellene ni se valide, y con la caja de campo compite con los que sí lo son.
 
+Un campo ocupa el ancho de su contenedor, como pide un formulario. En una barra
+de filtros, `SelectTrigger` y `ComboboxTrigger` aceptan `width="auto"` para
+quedar al ancho de lo que llevan; un ancho fijo, si hace falta, va en su
+`className`, sin envolverlos en otra caja.
+
 #### Los seis campos compuestos
 
 `NumberField`, `SearchField`, `TagInput`, `Rating`, `TimePicker` y `DateField`
@@ -813,6 +818,19 @@ uno `auto` vale lo que sobra. Por eso el riel se centra con `flex` en el área.
 Con `max-md:contents` en los dos, el cajón de móvil sigue cayendo en su propia
 línea.
 
+#### Lo que cambia con el cajón abierto
+
+`drawerOpen` y `onDrawerOpenChange` dan el estado del cajón de móvil a la app,
+como el `open` y `onOpenChange` de Radix. Sirve para que la cabecera cambie con
+él, por ejemplo dejar de ir clara sobre una portada oscura mientras el cajón la
+tapa. Sin ellas, el cajón guarda su estado por dentro.
+
+```tsx
+<NavigationMenu drawerOpen={abierto} onDrawerOpenChange={setAbierto}>
+  …
+</NavigationMenu>
+```
+
 ### Feedback
 
 | Componente                                                                             | Import                           | Radix                                                                           |
@@ -965,6 +983,10 @@ su tinte:
 | Popover, PopoverTrigger, PopoverContent                                            | `@calumet/elise-ui/popover`    | [Popover](https://www.radix-ui.com/primitives/docs/components/popover)      |
 | HoverCard, HoverCardTrigger, HoverCardContent                                      | `@calumet/elise-ui/hover-card` | [HoverCard](https://www.radix-ui.com/primitives/docs/components/hover-card) |
 | Tooltip, TooltipProvider, TooltipTrigger, TooltipContent                           | `@calumet/elise-ui/tooltip`    | [Tooltip](https://www.radix-ui.com/primitives/docs/components/tooltip)      |
+
+`PopoverContent` trae relleno. Con `padding="none"` lo quita, para lo que ya
+trae el suyo, como un `Command`, cuyas filas y buscador llegan así al borde del
+panel. `ComboboxContent`, `DatePicker` y `DateField` lo usan por dentro.
 
 #### Las tres zonas
 

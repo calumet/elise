@@ -64,7 +64,7 @@ export function DatePicker({ value, onChange, formatLabel }: DatePickerProps): R
         <PopoverTrigger asChild>
           <DateTrigger label={label} empty={!isValidDate} />
         </PopoverTrigger>
-        <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+        <PopoverContent className="w-auto overflow-hidden" padding="none" align="start">
           {/* Rótulo de mes, no desplegables: se navega con las flechas y el
               encabezado se queda como título. Quien necesite saltar años puede
               montar `Calendar` con `captionLayout="dropdown"`. */}
@@ -113,7 +113,7 @@ export function DateRangePicker({
         <PopoverTrigger asChild>
           <DateTrigger label={label} empty={!full} />
         </PopoverTrigger>
-        <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+        <PopoverContent className="w-auto overflow-hidden" padding="none" align="start">
           <Calendar
             mode="range"
             selected={range}
