@@ -67,9 +67,8 @@ sobra con el runtime automático de React 19 y añade dos:
 | `elise/form-method`        | `error`   | Todo `<form>` lleva `method`             |
 
 `elise/form-method` sale de [Lo que no se escribe](reglas-ui.md#4-lo-que-no-se-escribe).
-No se queja de un `<form>` con una función en `action`, porque React lo envía
-por POST y repite lo enviado antes de hidratar, ni de uno con props esparcidas,
-que no puede leer. Va en el plugin propio del paquete, `plugin.js`, que el
+Tampoco acepta `method=""`, que sale por GET igual. No se queja de un `<form>`
+con props esparcidas, que no puede leer. Va en el plugin propio del paquete, `plugin.js`, que el
 preset carga desde su ruta: no se instala aparte.
 
 `react/prop-types` no hace falta apagarla: Oxlint no la implementa.
@@ -118,15 +117,15 @@ De [Quién es dueño de cada medida](reglas-ui.md#2-quién-es-dueño-de-cada-med
 - el ancho de una pantalla es de `Container`, así que `max-w-*` no va en otro
 - `Card`, `Table` y `DataTable` no ponen borde, radio ni sombra: salen de `SURFACE`
 - la tipografía es de `Text` y los suyos, entre ellos `Link`, que es texto; en los demás no pasa
-- `Box`, `Section`, `PopoverContent` y `TabsContent` tienen la propiedad `padding`, así que no
-  llevan `p-*`
 
 De [Lo que el sistema ya resuelve](reglas-ui.md#3-lo-que-el-sistema-ya-resuelve):
 
 - nada de `opacity-*`: la superficie declara su par de texto, así que va `tone="muted"`
 - `Button` ya trae `shrink-0` y `whitespace-nowrap`, así que no lleva `flex-none`,
   `shrink-0` ni `whitespace-*`
-- `TabsList` reparte la fila con `fill`, así que no lleva `flex`, `grid`, `grid-*` ni `w-*`
+- `TabsList` reparte la fila con `fill`, así que no lleva `grid`, `grid-*` ni `w-*`
+- `Box`, `Section`, `PopoverContent` y `TabsContent` tienen la propiedad `padding`, así que no
+  llevan `p-*`
 
 De [Lo que no se escribe](reglas-ui.md#4-lo-que-no-se-escribe):
 

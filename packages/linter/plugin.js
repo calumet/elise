@@ -68,10 +68,11 @@ const CHECKED = new Set([
 /** Qué primitiva reemplaza al elemento, o `null` si sus clases no piden ninguna. */
 const primitiveFor = (tag, classes) => {
   const has = (re) => [...classes].some((c) => re.test(c));
+  // Va primero: `List` ya trae su columna y su `gap`, y pedir una pila le quitaría los marcadores.
+  if ((tag === "ul" || tag === "ol") && has(/^list-(disc|decimal)$/)) return "List";
   if (has(/^(inline-)?grid$|^grid-(cols|rows)-/)) return "Grid";
   if (has(/^(inline-)?flex$/)) return classes.has("flex-col") ? "BlockStack" : "InlineStack";
   if (has(/^(gap|gap-x|gap-y|space-x|space-y)-/)) return "BlockStack` or `InlineStack";
-  if ((tag === "ul" || tag === "ol") && has(/^list-(disc|decimal)$/)) return "List";
   if (has(TEXT_SIZE) || has(FONT_WEIGHT)) return HEADING.test(tag) ? "Heading" : "Text";
   return null;
 };
@@ -88,10 +89,10 @@ const formMethod = {
     return {
       JSXOpeningElement(node) {
         if (node.name.type !== "JSXIdentifier" || node.name.name !== "form") return;
-        if (attribute(node, "method") || hasSpread(node)) return;
-        // Con una función en `action`, React envía por POST y repite lo enviado antes de hidratar.
-        const action = attribute(node, "action");
-        if (action && action.value?.type === "JSXExpressionContainer") return;
+        if (hasSpread(node)) return;
+        // `method=""` también sale por GET.
+        const method = attribute(node, "method");
+        if (method && !(method.value?.type === "Literal" && method.value.value === "")) return;
         context.report({
           node,
           message:

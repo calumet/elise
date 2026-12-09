@@ -170,16 +170,19 @@ botón 4px más bajo, y la fila se lee torcida.
 Estas cosas están hechas dentro de los componentes. Rehacerlas por fuera
 produce el defecto que ya evitan.
 
-| Qué                                         | Quién lo hace                                    |
-| ------------------------------------------- | ------------------------------------------------ |
-| Enlazar rótulo, ayuda y error a un control  | `Field`, y los campos que traen su capa de campo |
-| Anillo de foco                              | Todos los componentes con `focus-visible`        |
-| `rel` al abrir en otra pestaña              | `Link` cuando recibe `target="_blank"`           |
-| Nombre accesible de una región              | `Section`, con `heading` o `accessibilityLabel`  |
-| Sacar del tabulador lo que está tapado      | `AppShellMain` y `Table` con `inert`             |
-| Respetar `prefers-reduced-motion`           | Los tokens de movimiento                         |
-| El tono secundario de cada superficie       | La superficie, que declara su par de texto       |
-| El glifo de un botón de icono suyo, a plomo | `Alert`, `Dialog`, `Sheet`, `Toast` y `AppShell` |
+| Qué                                          | Quién lo hace                                                   |
+| -------------------------------------------- | --------------------------------------------------------------- |
+| Enlazar rótulo, ayuda y error a un control   | `Field`, y los campos que traen su capa de campo                |
+| Anillo de foco                               | Todos los componentes con `focus-visible`                       |
+| `rel` al abrir en otra pestaña               | `Link` cuando recibe `target="_blank"`                          |
+| Nombre accesible de una región               | `Section`, con `heading` o `accessibilityLabel`                 |
+| Sacar del tabulador lo que está tapado       | `AppShellMain` y `Table` con `inert`                            |
+| Respetar `prefers-reduced-motion`            | Los tokens de movimiento                                        |
+| El tono secundario de cada superficie        | La superficie, que declara su par de texto                      |
+| El glifo de un botón de icono suyo, a plomo  | `Alert`, `Dialog`, `Sheet`, `Toast` y `AppShell`                |
+| Que un botón no se encoja ni parta su rótulo | `Button`, que trae `shrink-0` y `whitespace-nowrap`             |
+| Repartir las pestañas a lo ancho de la fila  | `TabsList` con `fill`                                           |
+| Quitar el relleno de un panel                | `padding` en `Box`, `Section`, `PopoverContent` y `TabsContent` |
 
 Un campo escrito a mano con un `<label>` suelto pierde el `aria-describedby`,
 así que el lector de pantalla no anuncia ni la ayuda ni el error.

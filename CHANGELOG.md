@@ -5,20 +5,23 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 
 ## `@calumet/elise-linter` 0.10.0
 
-### Añade
+### Rompe
 
 **`elise/form-method` en `react`, como error.** Todo `<form>` lleva `method`.
 Sin él, un envío anterior a la hidratación sale por GET con los campos en la
 URL. Al actualizar, un formulario sin `method` rompe el lint.
 
+**Contratos más estrictos.** `Button` no acepta `flex-none`, `shrink-0` ni
+`whitespace-*`, que ya trae. `TabsList` no acepta `grid`, `grid-*` ni `w-*`:
+va `fill`. `Box`, `Section`, `PopoverContent` y `TabsContent` no aceptan
+`p-*`: va su propiedad `padding`. Los mensajes remiten a `fill` y a
+`padding="none"`, que piden `elise-ui` 0.54.0 o posterior.
+
+### Añade
+
 **`elise/prefer-primitives` en `designSystem()`, como aviso.** Un `div`, `span`
 o lista con clases de maquetación o de texto pide `BlockStack`, `InlineStack`,
 `Grid`, `Text`, `Heading` o `List`.
-
-**Contratos más estrictos.** `Button` no acepta `flex-none`, `shrink-0` ni
-`whitespace-*`, que ya trae. `TabsList` no acepta `flex`, `grid`, `grid-*` ni
-`w-*`: va `fill`. `Box`, `Section`, `PopoverContent` y `TabsContent` no aceptan
-`p-*`: va su propiedad `padding`.
 
 ## `@calumet/elise-editor` 0.2.1
 

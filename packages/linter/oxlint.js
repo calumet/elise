@@ -168,7 +168,7 @@ const CONTRACTS = [
   {
     pattern: "^TabsList$",
     allow: ["layout", "spacing"],
-    deny: [...DENY, "flex", "inline-flex", "grid", "grid-*", "w-*"],
+    deny: [...DENY, "grid", "grid-*", "w-*"],
     message: {
       ...DENY_MESSAGE,
       layout:
@@ -182,7 +182,7 @@ const CONTRACTS = [
     message: {
       ...DENY_MESSAGE,
       spacing:
-        "{{component}} owns its padding: use its `padding` prop. See docs/reglas-ui.md#2-quién-es-dueño-de-cada-medida.",
+        "{{component}} owns its padding: use its `padding` prop. See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
     },
   },
 ];

@@ -3,14 +3,25 @@
 // `scripts/check-linter.mjs`.
 import { Box, Button, PopoverContent, Section, TabsContent, TabsList } from "@calumet/elise-ui";
 
-export function Casos({ enviar, abierto }: { enviar: () => void; abierto: boolean }) {
+export function Casos({
+  enviar,
+  abierto,
+  destino,
+}: {
+  enviar: () => void;
+  abierto: boolean;
+  destino: string;
+}) {
   const resto = { method: "post" };
   return (
     <>
       <form data-espera="elise(form-method)" onSubmit={enviar} />
       <form data-espera="elise(form-method)" action="/buscar" />
       <form method="post" onSubmit={enviar} />
-      <form action={enviar} />
+      <form data-espera="elise(form-method)" action={enviar} />
+      <form data-espera="elise(form-method)" action={destino} />
+      <form data-espera="elise(form-method)" method="" />
+      <form method="get" action={destino} />
       <form {...resto} />
 
       <div data-espera="elise(prefer-primitives)" className="flex flex-col gap-4" />
@@ -21,6 +32,7 @@ export function Casos({ enviar, abierto }: { enviar: () => void; abierto: boolea
         Título
       </h2>
       <ul data-espera="elise(prefer-primitives)" className="list-disc ps-5" />
+      <ul data-espera="elise(prefer-primitives)" className="list-disc space-y-1 ps-5" />
       <div className="relative" />
       <div className="contents" />
       <span className="sr-only" />
@@ -31,6 +43,7 @@ export function Casos({ enviar, abierto }: { enviar: () => void; abierto: boolea
       <TabsList data-espera="shadcn(no-restyle)" className="grid-cols-7" />
       <TabsList data-espera="shadcn(no-restyle)" className="w-full" />
       <TabsList className="mb-4" />
+      <TabsList className="flex-1" />
       <TabsContent data-espera="shadcn(no-restyle)" className="p-0" />
       <TabsContent className="mt-4" />
       <PopoverContent data-espera="shadcn(no-restyle)" className="px-2" />
