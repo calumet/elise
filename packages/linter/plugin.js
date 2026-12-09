@@ -55,6 +55,8 @@ const utilities = (strings) =>
 const TEXT_SIZE = /^text-(2xs|xs|sm|base|lg|xl|[2-9]xl)$/;
 const FONT_WEIGHT = /^font-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)$/;
 const HEADING = /^h[1-6]$/;
+/** Los pasos de `SpaceScale` en elise-ui. */
+const SCALE = /^(gap(-x|-y)?|space-[xy])-(0|1|2|3|4|5|6|8|10|12|16)$/;
 const CHECKED = new Set([
   "div",
   "span",
@@ -68,13 +70,17 @@ const CHECKED = new Set([
 /** Qué primitiva reemplaza al elemento, o `null` si sus clases no piden ninguna. */
 const primitiveFor = (tag, classes) => {
   const has = (re) => [...classes].some((c) => re.test(c));
+  // Un `gap` fuera de la escala de las pilas, como `gap-0.5`, no tiene primitiva que lo diga.
+  const offScale = has(/^(gap(-x|-y)?|space-[xy])-/) && !has(SCALE);
   // Va primero: `List` ya trae su columna y su `gap`, y pedir una pila le quitaría los marcadores.
   if ((tag === "ul" || tag === "ol") && has(/^list-(disc|decimal)$/)) return "List";
-  if (has(/^(inline-)?grid$|^grid-(cols|rows)-/)) return "Grid";
-  if (has(/^(inline-)?flex$/)) return classes.has("flex-col") ? "BlockStack" : "InlineStack";
-  if (has(/^space-y-/)) return "BlockStack";
-  if (has(/^space-x-/)) return "InlineStack";
-  if (has(/^gap(-x|-y)?-/)) return "BlockStack` or `InlineStack";
+  // `inline-flex` e `inline-grid` quedan fuera: las primitivas son de bloque.
+  const layout = !offScale && !has(/^inline-(flex|grid)$/);
+  if (layout && has(/^grid$|^grid-(cols|rows)-/)) return "Grid";
+  if (layout && classes.has("flex")) return classes.has("flex-col") ? "BlockStack" : "InlineStack";
+  if (layout && has(/^space-y-/)) return "BlockStack";
+  if (layout && has(/^space-x-/)) return "InlineStack";
+  if (layout && has(/^gap(-x|-y)?-/)) return "BlockStack` or `InlineStack";
   if (has(TEXT_SIZE) || has(FONT_WEIGHT)) return HEADING.test(tag) ? "Heading" : "Text";
   return null;
 };

@@ -67,10 +67,12 @@ sobra con el runtime automático de React 19 y añade dos:
 | `elise/form-method`        | `error`   | Todo `<form>` lleva `method`             |
 
 `elise/form-method` sale de [Lo que no se escribe](reglas-ui.md#4-lo-que-no-se-escribe).
-Tampoco acepta `method=""`, que sale por GET igual. Calla ante props esparcidas y ante una expresión
-en `method` o una que no sea cadena literal en `action`: React envía por POST una acción que es función y rechaza un `method` a
-su lado, y desde el código no se distingue de una URL en variable. Va en el plugin propio del paquete, `plugin.js`, que el
-preset carga desde su ruta: no se instala aparte.
+Tampoco acepta `method=""`, que sale por GET igual. Calla ante props
+esparcidas, ante una expresión en `method` y ante una en `action` que no sea
+cadena literal: React envía por POST una acción que es función y rechaza un
+`method` a su lado, y desde el código no se distingue de una URL en variable.
+Va en el plugin propio del paquete, `plugin.js`, que el preset carga desde su
+ruta: no se instala aparte.
 
 `react/prop-types` no hace falta apagarla: Oxlint no la implementa.
 
@@ -125,8 +127,8 @@ De [Lo que el sistema ya resuelve](reglas-ui.md#3-lo-que-el-sistema-ya-resuelve)
 - `Button` ya trae `shrink-0` y `whitespace-nowrap`, así que no lleva `flex-none`,
   `shrink-0` ni `whitespace-*`
 - `TabsList` reparte la fila con `fill`, así que no lleva `grid`, `grid-*` ni `w-*`
-- `Box`, `Section`, `PopoverContent` y `TabsContent` tienen la propiedad `padding`, así que no
-  llevan `p-*`
+- `Box`, `Section`, `PopoverContent` y `TabsContent` tienen la propiedad
+  `padding`, así que no llevan `p-*`
 
 De [Lo que no se escribe](reglas-ui.md#4-lo-que-no-se-escribe):
 
@@ -181,9 +183,11 @@ aunque `severity` sea `error`, mientras los proyectos saldan lo que ya tenían;
 con `severity: "off"` se apaga.
 
 Dos reglas escritas que esto **no** puede comprobar: el segundo juego de
-anchos de [Lo que no se escribe](reglas-ui.md#4-lo-que-no-se-escribe) cuando va en un `<div>` suelto, porque `no-restyle` solo mira
-componentes del catálogo; y el resto de [Qué componente para qué trabajo](reglas-ui.md#1-qué-componente-para-qué-trabajo), que es de qué componente elegir y no
-de qué clases lleva.
+anchos de [Lo que no se escribe](reglas-ui.md#4-lo-que-no-se-escribe) cuando
+va en un `<div>` suelto, porque `no-restyle` solo mira componentes del
+catálogo; y el resto de
+[Qué componente para qué trabajo](reglas-ui.md#1-qué-componente-para-qué-trabajo),
+que es de qué componente elegir y no de qué clases lleva.
 
 Para saldar lo que ya había, `severity`:
 

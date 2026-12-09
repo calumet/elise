@@ -183,7 +183,7 @@ const CONTRACTS = [
     message: {
       ...DENY_MESSAGE,
       spacing:
-        "{{component}} owns its padding: use its `padding` prop, and ask Elise for a side it lacks. See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
+        "{{component}} owns its padding: use its `padding` props, and ask Elise for one it lacks. See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
     },
   },
 ];
