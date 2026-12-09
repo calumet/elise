@@ -230,6 +230,9 @@ export type TableProps = React.HTMLAttributes<HTMLTableElement> & {
    * Se apoya en `inert`, que quita del paso al ratón, al tabulador y al lector
    * de pantalla de una vez. Deshabilitar los controles uno por uno haría lo
    * primero pero dejaría el foco entrando en una tabla que está cambiando.
+   *
+   * Los `filters` siguen activos: un buscador que consulta al escribir carga
+   * mientras se escribe, e `inert` le quitaría el foco a mitad de palabra.
    */
   loading?: boolean;
 
@@ -432,8 +435,7 @@ export const Table: React.ForwardRefExoticComponent<
       <div
         data-slot="table-filters"
         // Con controles de 32px la franja mide 44, como la de un listado de Shopify.
-        className={cn("border-b border-border py-1.5", inset(bare), loading && DIMMED)}
-        inert={loading || undefined}
+        className={cn("border-b border-border py-1.5", inset(bare))}
       >
         {filters}
       </div>
@@ -449,7 +451,10 @@ export const Table: React.ForwardRefExoticComponent<
     const zone = isEmpty ? (
       emptyZone
     ) : (
-      <div className={cn("relative overflow-hidden", zoneRadius(!!filterBar, !!paginationBar))}>
+      <div
+        aria-busy={loading || undefined}
+        className={cn("relative overflow-hidden", zoneRadius(!!filterBar, !!paginationBar))}
+      >
         <div className="w-full overflow-x-auto overflow-y-hidden" inert={loading || undefined}>
           {body}
         </div>
@@ -466,7 +471,6 @@ export const Table: React.ForwardRefExoticComponent<
         <div
           ref={container}
           data-slot={bare ? "table-bare" : "table-frame"}
-          aria-busy={loading || undefined}
           className={cn(bare ? "rounded-[inherit]" : SURFACE, "w-full", frameClassName)}
         >
           {filterBar}

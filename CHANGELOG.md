@@ -3,6 +3,15 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.53.1
+
+### Corrige
+
+**La barra de `filters` de `Table` ya no se vuelve inerte mientras carga.** Un
+buscador con `onValueCommit` lanza la consulta mientras se escribe, e `inert` le
+quitaba el foco: lo que se tecleaba después se perdía. Las filas y la paginación
+siguen inertes, y `aria-busy` pasa del marco a la zona de las filas.
+
 ## `@calumet/elise-ui` 0.53.0
 
 ### Añade
