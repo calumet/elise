@@ -44,7 +44,7 @@ const WIDTHS = arg("widths", "360,768,1280")
 /* Escalas del sistema. Si cambian en elise.css, cambian aca. */
 const RADII = [0, 2, 4, 5, 6, 8, 10, 12, 16];
 const ICONS = [12, 14, 16, 20, 24];
-const TYPOGRAPHY = [11, 12, 13, 14, 16, 20, 24, 30];
+const TYPOGRAPHY = [11, 12, 13, 14, 16, 20, 24, 30, 36, 48, 60];
 
 const CHECKS = [
   {
