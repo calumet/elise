@@ -163,7 +163,9 @@ const mountSections = async (page) => {
 const open = async (page, theme) => {
   const pageErrors = [];
   page.on("pageerror", (e) => pageErrors.push(String(e)));
-  await page.goto("/", { waitUntil: "networkidle", timeout: 60_000 });
+  /* La URL entera y no "/": contra `baseURL`, "/" resuelve a la raíz y tira la ruta de
+     `AUDIT_URL`, así que cualquier página se auditaba como la portada. */
+  await page.goto(process.env.AUDIT_URL ?? "/", { waitUntil: "networkidle", timeout: 60_000 });
   await freezeMotion(page);
   if (theme === "dark") await switchToDarkTheme(page);
   await mountSections(page);

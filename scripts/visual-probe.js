@@ -150,11 +150,12 @@
     /* Un panel flotante se apoya encima de la página a propósito, así que sus
        botones pisan lo que haya debajo sin que eso sea un defecto. Se comparan
        solo los controles que cuelgan del mismo antecesor posicionado, de modo
-       que dentro del panel el chequeo sigue midiendo lo de siempre. */
+       que dentro del panel el chequeo sigue midiendo lo de siempre. Una cabecera
+       `sticky` tapa lo que pasa por debajo al desplazarse, por la misma razón. */
     const layer = (el) => {
       for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) {
         const pos = getComputedStyle(n).position;
-        if (pos === "absolute" || pos === "fixed") return n;
+        if (pos === "absolute" || pos === "fixed" || pos === "sticky") return n;
       }
       return null;
     };
@@ -338,13 +339,64 @@
     /* Un fondo semitransparente se compone contra lo que tiene detras, subiendo
        hasta encontrar algo opaco. Tratarlo como si fuera sólido daba lecturas
        absurdas, 1.09:1 en texto perfectamente legible. */
+    /* Un telón es un hermano posicionado que pinta detrás del texto, como el
+       fondo de un hero con `absolute inset-0 -z-10`. Subiendo por los
+       antecesores no aparece nunca, así que se busca entre los hijos de cada
+       uno. Si pinta una imagen, un degradado o un medio, el texto no se mide. */
+    const MEDIA = "img, picture, video, canvas, svg";
+    /* Una capa posicionada pinta encima del contenido en flujo salvo con
+       `z-index` negativo: la sombra de un diálogo está delante, no detrás. */
+    const behindTheFlow = (cs) =>
+      (cs.position === "absolute" || cs.position === "fixed") && parseInt(cs.zIndex, 10) < 0;
+    const backdrop = (n, from, box) => {
+      for (const c of n.children) {
+        if (c === from || c.contains(from)) continue;
+        const cs = getComputedStyle(c);
+        if (!behindTheFlow(cs)) continue;
+        const r = c.getBoundingClientRect();
+        if (r.left > box.left || r.right < box.right || r.top > box.top || r.bottom < box.bottom)
+          continue;
+        if (cs.backgroundImage !== "none" || c.matches(MEDIA) || c.querySelector(MEDIA))
+          return "image";
+        const color = aRgba(cs.backgroundColor);
+        if (color[3] > 0) return color;
+      }
+      return undefined;
+    };
+    /* Un telón en otra rama del árbol, dentro del primer antecesor opaco: una
+       cabecera fija sobre el hero, que se mete por debajo con margen negativo.
+       Lo posicionado pinta encima del fondo de ese antecesor. */
+    let painters;
+    const paintedUnder = (n, el, box) => {
+      painters ??= [...document.querySelectorAll("body *")].filter((e) => {
+        const cs = getComputedStyle(e);
+        return behindTheFlow(cs) && (cs.backgroundImage !== "none" || e.matches(MEDIA));
+      });
+      return painters.some((e) => {
+        if (!n.contains(e) || e.contains(el)) return false;
+        const r = e.getBoundingClientRect();
+        return (
+          r.left <= box.left && r.right >= box.right && r.top <= box.top && r.bottom >= box.bottom
+        );
+      });
+    };
     const effectiveBackground = (el) => {
       const layers = [];
-      for (let n = el; n; n = n.parentElement) {
+      const box = el.getBoundingClientRect();
+      for (let n = el, from = null; n; from = n, n = n.parentElement) {
         const ns = getComputedStyle(n);
+        if (from) {
+          const behind = backdrop(n, from, box);
+          if (behind === "image") return null;
+          if (behind) {
+            layers.push(behind);
+            if (behind[3] === 1) break;
+          }
+        }
         const c = aRgba(ns.backgroundColor);
         if (ns.backgroundImage !== "none" && c[3] < 1) return null;
         if (c[3] === 0) continue;
+        if (c[3] === 1 && paintedUnder(n, el, box)) return null;
         layers.push(c);
         if (c[3] === 1) break;
       }

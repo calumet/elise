@@ -728,7 +728,7 @@ export const NavigationMenuContent: React.ForwardRefExoticComponent<
       {sequence ? (
         /* En el grupo la sangría dice de qué cuelga. Apilado y no en columnas:
            acá el panel es tan ancho como la fila que lo abre. */
-        <div className={cn("pb-2", STACKED, sequence === "group" && "ps-3")}>{children}</div>
+        <div className={cn("pb-2", STACKED, sequence === "group" && "ms-3")}>{children}</div>
       ) : (
         children
       )}
