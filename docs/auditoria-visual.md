@@ -15,11 +15,23 @@ pnpm build                                           # el showcase se audita con
 pnpm audit:visual                                    # dos temas, tres anchos, con paneles
 pnpm audit:visual --project=light-360                # una combinación de tema y ancho
 pnpm audit:visual --grep="sin paneles"               # solo la página, sin abrir paneles
-AUDIT_URL=http://localhost:3000 pnpm audit:visual    # contra otra URL
+AUDIT_URL=http://localhost:3000/planes pnpm audit:visual   # contra otra página
 ```
 
 Sin `AUDIT_URL`, Playwright levanta el showcase con `vite preview` en el puerto
-5173, o usa el que ya esté corriendo ahí. Sale con código 1 si hay hallazgos.
+5173, o usa el que ya esté corriendo ahí. Con `AUDIT_URL` audita esa página, ruta
+incluida. Sale con código 1 si hay hallazgos.
+
+Una aplicación sin tema oscuro se audita solo en claro, con
+`--project='light-*'`. La prueba en oscuro pone la clase `.dark` y pinta los
+fondos oscuros del tema bajo los colores propios de la aplicación, que solo
+existen en claro: lo que salga ahí no lo ve nadie.
+
+Una página que pide iniciar sesión se audita a través de la aplicación. Si su
+servidor de desarrollo tiene una ruta que inicia sesión y redirige, `AUDIT_URL`
+apunta a ella con la página de destino: la navegación sigue la redirección y lo
+que se mide es el destino, ya con la sesión. En coma-front es
+`/desarrollo/ingresar?destino=<ruta>`.
 
 Cada combinación de tema y ancho es un proyecto: `light-360`, `light-768`,
 `light-1280`, `dark-360`, `dark-768` y `dark-1280`. Lo que se rompe por
@@ -155,6 +167,17 @@ las que ya cayó esta herramienta:
   contraste el texto de un control inactivo. La sonda ya lo exime, y axe exime
   el rótulo pero no la descripción, así que antes de correr axe se marcan las
   descripciones que apunta el `aria-describedby` de un control deshabilitado.
+- **Texto sobre un telón.** Un hero pinta su degradado en un hermano con
+  `absolute inset-0 -z-10`, y una cabecera fija se mete encima con un margen
+  negativo. Subiendo por los antecesores del texto ese fondo no aparece, y la
+  sonda medía el título blanco contra el fondo de la página: 1.00:1. Ahora busca
+  el telón entre los hijos de cada antecesor y, en el primer antecesor opaco,
+  en todo lo que cuelga de él. Si pinta una imagen, un degradado o un medio, el
+  texto no se mide. Solo cuenta lo que tiene `z-index` negativo: una capa
+  posicionada sin él pinta delante del contenido, como la sombra de un diálogo,
+  que con la primera versión se tomaba por telón.
+- **Una cabecera `sticky`.** Al desplazarse, tapa los controles que pasan por
+  debajo, igual que un panel flotante. El solapamiento la trata como otra capa.
 - **Un panel flotante encima de la página.** Los botones de un diálogo o de un
   panel lateral pisan lo que haya debajo porque para eso están. El solapamiento
   compara solo controles que cuelgan del mismo antecesor posicionado, de modo
