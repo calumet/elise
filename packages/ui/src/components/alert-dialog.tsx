@@ -8,6 +8,7 @@ import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { useFocusReturn } from "@/lib/hooks/use-focus-return";
 
 import { buttonVariants, type ButtonProps } from "./button";
 import {
@@ -115,8 +116,9 @@ export const AlertDialogContent: React.ForwardRefExoticComponent<
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Content> & {
     size?: keyof typeof DIALOG_WIDTHS;
   }
->(({ className, style, size = "sm", ...props }, ref) => {
+>(({ className, style, size = "sm", onOpenAutoFocus, onCloseAutoFocus, ...props }, ref) => {
   const theme = useThemeScope();
+  const focusReturn = useFocusReturn(onOpenAutoFocus, onCloseAutoFocus);
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
@@ -126,6 +128,7 @@ export const AlertDialogContent: React.ForwardRefExoticComponent<
         ref={ref}
         className={cn(theme.classes, DIALOG_PANEL, DIALOG_WIDTHS[size], className)}
         {...props}
+        {...focusReturn}
       />
     </AlertDialogPortal>
   );

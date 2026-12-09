@@ -53,6 +53,12 @@ hereda el de alrededor. El nombre de una fila de tabla lleva `weight="medium"`.
 rótulo. Quien lo ponía con `flex-none` ya puede quitarlo; quien quiera que ceda
 le pone `shrink`.
 
+**El foco vuelve al menú al cerrar una confirmación.** Un `AlertDialog`,
+`Dialog` o `Sheet` abierto desde un ítem de menú dejaba el foco en el `<body>`
+al cerrarse con el ratón, porque el ítem ya no existía. Ahora va al último
+elemento enfocado que sigue en la página, el botón del menú, como en Headless UI
+y Base UI. Las refs con `onCloseAutoFocus` que hacían esto a mano ya sobran.
+
 `elise-toasts`, `elise-alerts`, `elise-tables` y `elise-themes` suben un parche
 para seguir a esta versión en JSR.
 

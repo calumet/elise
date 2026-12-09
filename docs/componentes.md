@@ -988,6 +988,16 @@ su tinte:
 trae el suyo, como un `Command`, cuyas filas y buscador llegan así al borde del
 panel. `ComboboxContent`, `DatePicker` y `DateField` lo usan por dentro.
 
+#### A dónde vuelve el foco
+
+Al cerrarse, `Dialog`, `AlertDialog` y `Sheet` devuelven el foco a su disparador
+o al elemento que lo tenía al abrirse. Si ya no está en la página, como el ítem
+de un menú que se cerró al abrir una confirmación, va al último elemento que
+tuvo el foco y sigue en la página, que en ese caso es el botón del menú. Es lo
+que hacen Headless UI y Base UI, y lo que pide la guía de WAI-ARIA para el
+diálogo modal. Una confirmación abierta desde un menú no necesita ref ni
+`onCloseAutoFocus`; si se pasa uno con `preventDefault`, manda el suyo.
+
 #### Las tres zonas
 
 `Dialog`, `AlertDialog` y `Sheet` reparten su contenido igual: cabecera y pie

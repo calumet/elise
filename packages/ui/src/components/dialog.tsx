@@ -9,6 +9,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { useFocusReturn } from "@/lib/hooks/use-focus-return";
 import { useElLabel } from "@/lib/i18n";
 
 import { useThemeScope } from "./theme-scope";
@@ -113,10 +114,21 @@ export const DialogContent: React.ForwardRefExoticComponent<
   }
 >(
   (
-    { className, style, children, showCloseButton = true, size = "md", align = "center", ...props },
+    {
+      className,
+      style,
+      children,
+      showCloseButton = true,
+      size = "md",
+      align = "center",
+      onOpenAutoFocus,
+      onCloseAutoFocus,
+      ...props
+    },
     ref,
   ) => {
     const theme = useThemeScope();
+    const focusReturn = useFocusReturn(onOpenAutoFocus, onCloseAutoFocus);
 
     const closeLabel = useElLabel("ui", "close", "Cerrar");
     return (
@@ -134,6 +146,7 @@ export const DialogContent: React.ForwardRefExoticComponent<
             className,
           )}
           {...props}
+          {...focusReturn}
         >
           {showCloseButton ? (
             <DialogClose className="absolute top-2 right-2 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-[background-color,border-color,box-shadow,color] duration-(--duration-fast) ease-out hover:bg-state-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none">
