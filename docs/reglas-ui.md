@@ -245,6 +245,18 @@ un `TabsList` o `p-0` en un `TabsContent`, se queda desfasada cuando el
 componente cambia y esconde el hueco a quien lo tiene que cerrar. Las dos
 tienen hoy su propiedad: `fill` y `padding="none"`.
 
+**Relleno lateral sobre relleno lateral.** El relleno separa el contenido de
+un borde que se ve: un fondo, un filete, una sombra o la caja de un control.
+Entre el contenido y ese borde, o el de la pantalla, va un solo relleno por
+lado. Una caja que no pinta nada y suma el suyo corre lo que lleva respecto del
+resto de la página: el contenido de un `Accordion` `flush` con `px-4` dentro
+de un `Container` arrancaba en 40px a 360 cuando el título arrancaba en 24.
+Correr algo a propósito es otra cosa y se escribe de otra forma: una sangría va
+con margen, y la de un árbol se declara con `data-level`. El rótulo de un
+grupo sí lleva el relleno de las filas de su lista, para que su texto arranque
+donde arranca el de ellas. La [auditoría visual](auditoria-visual.md) lo
+comprueba con los paneles abiertos.
+
 **Un `<form>` sin `method`.** Si se envía antes de que React hidrate, el
 navegador lo manda por GET y deja cada campo en la URL, la contraseña incluida.
 `method="post"` no cambia el envío por `onSubmit`, que llama a

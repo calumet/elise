@@ -62,6 +62,7 @@ por chequeo.
 | **Recorte**       | Un hijo opaco que pinta sobre la esquina redondeada de su contenedor              |
 | **Alineación**    | Filas de una misma lista cuyo texto no arranca en la misma x                      |
 | **Contraste**     | Pares texto/fondo por debajo de WCAG AA, componiendo capas semitransparentes      |
+| **Relleno**       | Una caja sin borde ni fondo que suma su relleno lateral al de su contenedor       |
 | **axe-core**      | Las reglas `color-contrast` y `nested-interactive` de axe, como segundo juez      |
 
 Las escalas viven al principio de `visual-audit.spec.mjs` y tienen que seguir a
@@ -88,6 +89,10 @@ encontro tarde:
   casillas del `OTPField`, el `SegmentedControl` arrastrando el ancho de toda
   su rejilla, el «filas por página» de la tabla, y el mínimo de 191px que un
   `<input>` le imponía a cualquier campo compuesto.
+- El **relleno** salió del contenido de un `Accordion` `flush`, que en una
+  página de coma-front arrancaba en 40px a 360 mientras el título arrancaba en 24. En su primera pasada encontró también el `CommandGroup` con `p-1` dentro
+  de un `CommandList` con `p-1`, el rótulo de su grupo 4px a la izquierda de
+  las opciones, y cuatro rellenos sueltos en el editor de temas y el showcase.
 - **axe-core** encontró en su primera pasada el quitar de las fichas del
   MultiSelect: un `span` con `role="button"` y `tabIndex={-1}` dentro del
   `button` disparador. La sonda no lo veía, porque busca `button`, enlaces y
@@ -137,6 +142,15 @@ las que ya cayó esta herramienta:
   propósito, y lo dice en `data-level`. La alineación se compara dentro de cada
   profundidad, así que una lista sin el atributo se mide igual que siempre y una
   con él sigue delatando la fila que se desvía de sus hermanas.
+- **Rellenos que no se tocan.** Una caja corrida con un margen negativo, como
+  el carril de un carrusel, ya no arranca en el borde del contenido de su
+  contenedor, así que su relleno no se suma a nada. El chequeo compara bordes y
+  no solo mira si hay dos rellenos en la cadena.
+- **Viñetas, sangrías y rótulos de grupo.** Una lista con viñetas usa su
+  relleno para la viñeta; una fila con `data-level` o `aria-level` se corre a
+  propósito; y el rótulo de un grupo lleva el relleno de las filas para alinear
+  su texto con el de ellas. Ese último se exime solo si hay un control vecino
+  que arranca en el mismo borde con el mismo relleno.
 - **La descripción de un control deshabilitado.** WCAG 1.4.3 exime del
   contraste el texto de un control inactivo. La sonda ya lo exime, y axe exime
   el rótulo pero no la descripción, así que antes de correr axe se marcan las
