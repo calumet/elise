@@ -126,14 +126,14 @@ export const SearchField: React.ForwardRefExoticComponent<
     const text = controlled ? value : internal;
     const own = React.useRef<HTMLInputElement | null>(null);
 
-    const committed = React.useRef(text.trim());
+    const committed = React.useRef(text);
     const typed = React.useRef(text);
     const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
     const commit = (next: string) => {
       clearTimeout(timer.current);
       const trimmed = next.trim();
-      if (trimmed === committed.current) return;
+      if (trimmed === committed.current.trim()) return;
       committed.current = trimmed;
       onValueCommit?.(trimmed);
     };
@@ -144,7 +144,7 @@ export const SearchField: React.ForwardRefExoticComponent<
       if (text === typed.current) return;
       typed.current = text;
       clearTimeout(timer.current);
-      committed.current = text.trim();
+      committed.current = text;
     }, [text]);
 
     React.useEffect(() => () => clearTimeout(timer.current), []);
