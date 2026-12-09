@@ -3,6 +3,14 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.54.2
+
+### Corrige
+
+**La sangría de las secciones en el menú «más» de `NavigationMenu` es un margen.**
+Era un `ps-3` que se sumaba al relleno del panel. Se dibuja igual; lo que cambia
+es que ahora lo que corre a propósito no pasa por relleno.
+
 ## `@calumet/elise-ui` 0.54.1
 
 ### Corrige
