@@ -9,5 +9,6 @@ export default defineConfig({
   },
   // Generados: los reescribe su herramienta y reformatearlos los desincroniza
   // en el siguiente install o build.
-  ignorePatterns: ["pnpm-lock.yaml", "dist/", "jsr/", "node_modules/"],
+  // Las skills de .claude/skills se copian sin modificar de emilkowalski/skills.
+  ignorePatterns: ["pnpm-lock.yaml", "dist/", "jsr/", "node_modules/", ".claude/"],
 });
