@@ -17,6 +17,8 @@ const FACULTADES = [
   "Facultades y otras",
 ];
 
+const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+
 const ComponentsSampler = () => {
   const [progress, setProgress] = useState(35);
   return (
@@ -30,11 +32,28 @@ const ComponentsSampler = () => {
           ))}
         </TabsList>
         {FACULTADES.map((facultad) => (
-          <TabsContent key={facultad} value={facultad} className="px-0">
+          <TabsContent key={facultad} value={facultad} padding="none">
             <p className="text-sm text-muted-foreground">Escuelas de {facultad.toLowerCase()}.</p>
           </TabsContent>
         ))}
       </Tabs>
+      <div className="flex max-w-sm flex-col gap-2">
+        <h3 className="text-lg font-semibold">Horario</h3>
+        <Tabs defaultValue="Lun">
+          <TabsList variant="capsule" fill aria-label="Día">
+            {DIAS.map((dia) => (
+              <TabsTrigger key={dia} value={dia}>
+                {dia}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {DIAS.map((dia) => (
+            <TabsContent key={dia} value={dia} padding="none">
+              <p className="text-sm text-muted-foreground">Clases del {dia.toLowerCase()}.</p>
+            </TabsContent>
+          ))}
+        </Tabs>
+      </div>
       <div className="flex flex-col gap-2">
         <h3 className="text-lg font-semibold">Profesores</h3>
         <Tabs defaultValue="todos">
