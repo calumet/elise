@@ -24,7 +24,8 @@ Se instalan solo si se usan.
 pnpm add -D oxlint-tailwindcss @shadcn/lint
 ```
 
-Con `base` o `react` a secas no hacen falta ninguno.
+Con `base` o `react` a secas no hacen falta ninguno. Las reglas `elise/*` van en
+`plugin.js`, dentro del paquete, y no se instalan aparte.
 
 ## Oxlint
 

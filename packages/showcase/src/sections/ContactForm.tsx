@@ -30,7 +30,7 @@ const ContactForm = () => {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="w-full max-w-lg space-y-4">
+    <form method="post" onSubmit={onSubmit} noValidate className="w-full max-w-lg space-y-4">
       <FormRow>
         <FormField form={form} name="name" label="Nombre" description="Tu nombre completo.">
           <Input placeholder="Ada Lovelace" />

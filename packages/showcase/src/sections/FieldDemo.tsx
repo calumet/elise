@@ -41,6 +41,7 @@ const FieldDemo = () => {
       </Text>
 
       <form
+        method="post"
         noValidate
         onSubmit={handleSubmit((datos) => setEnviado(JSON.stringify(datos)))}
         className="contents"

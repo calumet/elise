@@ -78,7 +78,7 @@ export const ImageDialog = ({ open, onOpenChange }: MediaDialogProps): React.JSX
   return (
     <Dialog open={open} onOpenChange={change}>
       <DialogContent onCloseAutoFocus={returnFocus}>
-        <form noValidate onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
+        <form method="post" noValidate onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
           <DialogHeader>
             <DialogTitle>{t.insertImage}</DialogTitle>
           </DialogHeader>
@@ -158,7 +158,7 @@ export const FileDialog = ({ open, onOpenChange }: MediaDialogProps): React.JSX.
   return (
     <Dialog open={open} onOpenChange={change}>
       <DialogContent size="sm" onCloseAutoFocus={returnFocus}>
-        <form noValidate onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
+        <form method="post" noValidate onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
           <DialogHeader>
             <DialogTitle>{t.insertFile}</DialogTitle>
           </DialogHeader>
@@ -247,7 +247,7 @@ export const VideoDialog = ({ open, onOpenChange }: MediaDialogProps): React.JSX
   return (
     <Dialog open={open} onOpenChange={change}>
       <DialogContent size="sm" onCloseAutoFocus={returnFocus}>
-        <form noValidate onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
+        <form method="post" noValidate onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
           <DialogHeader>
             <DialogTitle>{t.insertVideo}</DialogTitle>
           </DialogHeader>

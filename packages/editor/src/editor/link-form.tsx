@@ -104,7 +104,7 @@ export const LinkForm = ({ onClose }: LinkFormProps): React.JSX.Element => {
   };
 
   return (
-    <form noValidate onSubmit={submit}>
+    <form method="post" noValidate onSubmit={submit}>
       <BlockStack gap={3}>
         {searchLinks ? (
           <BlockStack gap={2}>
