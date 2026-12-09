@@ -159,8 +159,8 @@ const CONTRACTS = [
     message: {
       ...DENY_MESSAGE,
       layout:
-        "A Button already brings `shrink-0` and `whitespace-nowrap`, and its width beyond that " +
-        "belongs to `Container`. See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
+        "A screen's width belongs to `Container`, and a Button already brings `shrink-0` and " +
+        "`whitespace-nowrap`. See docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve.",
       spacing: "Use a {{component}} `size`: {{sizes|sm, md, lg, xl, icon, icon-sm}}.",
       default: "Use a {{component}} `variant` or `tone`.",
     },

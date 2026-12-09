@@ -52,7 +52,7 @@ const utilities = (strings) =>
       .map((c) => c.slice(c.lastIndexOf(":") + 1).replace(/^!/, "")),
   );
 
-const TEXT_SIZE = /^text-(xs|sm|base|lg|xl|[2-9]xl)$/;
+const TEXT_SIZE = /^text-(2xs|xs|sm|base|lg|xl|[2-9]xl)$/;
 const FONT_WEIGHT = /^font-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)$/;
 const HEADING = /^h[1-6]$/;
 const CHECKED = new Set([
@@ -72,7 +72,9 @@ const primitiveFor = (tag, classes) => {
   if ((tag === "ul" || tag === "ol") && has(/^list-(disc|decimal)$/)) return "List";
   if (has(/^(inline-)?grid$|^grid-(cols|rows)-/)) return "Grid";
   if (has(/^(inline-)?flex$/)) return classes.has("flex-col") ? "BlockStack" : "InlineStack";
-  if (has(/^(gap|gap-x|gap-y|space-x|space-y)-/)) return "BlockStack` or `InlineStack";
+  if (has(/^space-y-/)) return "BlockStack";
+  if (has(/^space-x-/)) return "InlineStack";
+  if (has(/^gap(-x|-y)?-/)) return "BlockStack` or `InlineStack";
   if (has(TEXT_SIZE) || has(FONT_WEIGHT)) return HEADING.test(tag) ? "Heading" : "Text";
   return null;
 };
@@ -86,9 +88,17 @@ const formMethod = {
     },
   },
   create(context) {
+    // El `Form` de elise-ui pinta un `<form>` y se envía igual.
+    const forms = new Set();
     return {
+      ImportDeclaration(node) {
+        if (node.source.value !== "@calumet/elise-ui/form") return;
+        for (const s of node.specifiers)
+          if (s.type === "ImportSpecifier" && s.imported.name === "Form") forms.add(s.local.name);
+      },
       JSXOpeningElement(node) {
-        if (node.name.type !== "JSXIdentifier" || node.name.name !== "form") return;
+        if (node.name.type !== "JSXIdentifier") return;
+        if (node.name.name !== "form" && !forms.has(node.name.name)) return;
         if (hasSpread(node)) return;
         // `method=""` también sale por GET.
         const method = attribute(node, "method");
@@ -102,7 +112,7 @@ const formMethod = {
         context.report({
           node,
           message:
-            'A `<form>` without `method` submits with GET before hydration, putting every field in the URL. Add `method="post"`. See docs/reglas-ui.md#4-lo-que-no-se-escribe.',
+            'A form without `method` submits with GET before hydration, putting every field in the URL. Add `method="post"`. See docs/reglas-ui.md#4-lo-que-no-se-escribe.',
         });
       },
     };
@@ -128,10 +138,11 @@ const preferPrimitives = {
         // Las primitivas aceptan `as`: un `<li>` hecho pila sigue siendo `<li>`.
         const tag = node.name.name;
         const native = { List: ["ul", "ol"], Text: ["p"] }[primitive] ?? ["div"];
+        const variant = tag === "ol" && primitive === "List" ? ' with `variant="numbered"`' : "";
         const as = primitive !== "Heading" && !native.includes(tag) ? ` with \`as="${tag}"\`` : "";
         context.report({
           node,
-          message: `Use \`${primitive}\`${as} from @calumet/elise-ui instead of a \`<${node.name.name}>\` with layout or text classes. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.`,
+          message: `Use \`${primitive}\`${as}${variant} from @calumet/elise-ui instead of a \`<${node.name.name}>\` with layout or text classes. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.`,
         });
       },
     };

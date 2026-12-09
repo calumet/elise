@@ -11,6 +11,7 @@ let salida;
 try {
   salida = execFileSync("pnpm", ["exec", "oxlint", "-c", CONFIG, "-f", "json", CASOS], {
     encoding: "utf8",
+    shell: process.platform === "win32",
   });
 } catch (error) {
   // Oxlint sale con 1 cuando hay errores, que aquí son los esperados.

@@ -2,6 +2,7 @@
 // saltar en esa línea; una línea sin él no puede dar ningún hallazgo. Lo comprueba
 // `scripts/check-linter.mjs`.
 import { Box, Button, PopoverContent, Section, TabsContent, TabsList } from "@calumet/elise-ui";
+import { Form } from "@calumet/elise-ui/form";
 
 export function Casos({
   enviar,
@@ -20,6 +21,8 @@ export function Casos({
       <form method="post" onSubmit={enviar} />
       <form data-espera="elise(form-method)" action={`/buscar/${destino}`} />
       <form action={enviar} />
+      <Form data-espera="elise(form-method)" onSubmit={enviar} />
+      <Form method="post" onSubmit={enviar} />
       <form data-espera="elise(form-method)" method="" />
       <form method="get" action={destino} />
       <form {...resto} />
