@@ -43,6 +43,13 @@ export type LinkProps = React.ComponentProps<"a"> & {
   underline?: "always" | "hover";
 
   /**
+   * El grueso del texto. Sin él hereda el de lo que lo rodea, que es lo que
+   * pide un enlace dentro de un párrafo. `medium` es el del nombre de una fila
+   * de tabla, que con `tone="neutral"` no tendría otra forma de destacar.
+   */
+  weight?: "normal" | "medium" | "semibold" | "bold";
+
+  /**
    * Cede el marcado al hijo. Es lo que permite envolver el enlace del router de
    * turno sin anidar dos `<a>`.
    */
@@ -55,6 +62,13 @@ const tones: Record<NonNullable<LinkProps["tone"]>, string> = {
   muted: "text-muted-foreground hover:text-foreground",
   critical:
     "text-destructive-subtle-foreground hover:text-destructive-hover active:text-destructive-active",
+};
+
+const weights: Record<NonNullable<LinkProps["weight"]>, string> = {
+  normal: "font-normal",
+  medium: "font-medium",
+  semibold: "font-semibold",
+  bold: "font-bold",
 };
 
 /**
@@ -75,7 +89,16 @@ export const Link: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<LinkProps> & React.RefAttributes<HTMLAnchorElement>
 > = React.forwardRef<HTMLAnchorElement, LinkProps>(
   (
-    { className, tone = "auto", underline = "always", asChild = false, target, rel, ...props },
+    {
+      className,
+      tone = "auto",
+      underline = "always",
+      weight,
+      asChild = false,
+      target,
+      rel,
+      ...props
+    },
     ref,
   ) => {
     const Component = asChild ? Slot : "a";
@@ -90,6 +113,7 @@ export const Link: React.ForwardRefExoticComponent<
           "inline cursor-pointer rounded-xs underline-offset-2 transition-[color] duration-(--duration-fast) ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
           underline === "always" ? "underline" : "hover:underline",
           tones[tone],
+          weight && weights[weight],
           className,
         )}
         {...props}

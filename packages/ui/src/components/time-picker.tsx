@@ -116,8 +116,8 @@ export const TimePicker: React.ForwardRefExoticComponent<
     },
     ref,
   ) => {
-    const openLabel = useElLabel("ui", "openTimeList", "Ver las horas");
-    const listLabel = useElLabel("ui", "timeList", "Horas");
+    const openLabel = useElLabel("openTimeList");
+    const listLabel = useElLabel("timeList");
 
     const [internal, setInternal] = React.useState(defaultValue);
     const [typed, setTyped] = React.useState<string | null>(null);

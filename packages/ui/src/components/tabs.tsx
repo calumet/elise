@@ -12,6 +12,20 @@ import { cn } from "@/lib/cn";
 /** Props de {@link TabsList}. */
 export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List> & {
   variant?: "underline" | "capsule";
+
+  /**
+   * Alinea el texto de la primera pestaña con el contenido de alrededor. Sin
+   * él la fila empieza en el borde de la primera pestaña, y su relleno deja el
+   * rótulo corrido respecto al título que tiene encima. La fila se desplaza
+   * hacia el inicio lo mismo que ese relleno, que cambia con la variante.
+   */
+  flush?: boolean;
+};
+
+/* El relleno de la pestaña de cada variante, que `flush` le devuelve a la fila. */
+const FLUSH: Record<NonNullable<TabsListProps["variant"]>, string> = {
+  underline: "-ms-5 max-w-[calc(100%+1.5rem)]",
+  capsule: "-ms-4 max-w-[calc(100%+1.25rem)]",
 };
 
 const VariantContext = React.createContext<NonNullable<TabsListProps["variant"]>>("underline");
@@ -33,6 +47,7 @@ function Tabs({
 function TabsList({
   className,
   variant = "underline",
+  flush = false,
   ...props
 }: TabsListProps): React.JSX.Element {
   return (
@@ -42,7 +57,10 @@ function TabsList({
         /* El recorte va acá y no en la lista: `overflow-x` arrastra a `overflow-y`
            y le cortaría el anillo de foco a las pestañas. El relleno le hace sitio
            dentro y el margen negativo lo devuelve. */
-        className="-m-1 max-w-[calc(100%+0.5rem)] overflow-x-auto p-1"
+        className={cn(
+          "-m-1 max-w-[calc(100%+0.5rem)] overflow-x-auto p-1",
+          flush && FLUSH[variant],
+        )}
       >
         <TabsPrimitive.List
           data-slot="tabs-list"

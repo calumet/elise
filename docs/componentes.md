@@ -63,11 +63,14 @@ Donde la fila o la lista ya dicen qué es pulsable, `underline="hover"` lo deja
 sin subrayar hasta apuntarlo. Va con el tono que toque: `muted` en un pie o una
 lista, que pasa al principal al apuntarlo; `neutral` para el nombre de una
 fila; el de siempre para un llamado suelto. Ver
-[Reglas de interfaz](reglas-ui.md#11-algo-que-se-pulsa).
+[Reglas de interfaz](reglas-ui.md#11-algo-que-se-pulsa). `weight` le da grueso propio,
+como el `medium` del nombre de una fila; sin él hereda el de alrededor.
 
 ```tsx
 <Link href="/escuelas/sistemas" tone="muted" underline="hover">Ingeniería de Sistemas</Link>
-<Link href={`/productos/${id}`} tone="neutral" underline="hover">{nombre}</Link>
+<Link href={`/productos/${id}`} tone="neutral" underline="hover" weight="medium">
+  {nombre}
+</Link>
 <Link href="/docs" underline="hover">Ver el catálogo <ArrowRight /></Link>
 ```
 
@@ -198,7 +201,8 @@ hay que combinar `text-*` con `leading-*` y `tracking-*` a mano.
 | Prop       | Tipo                                                                                             | Default     |
 | ---------- | ------------------------------------------------------------------------------------------------ | ----------- |
 | `as`       | `React.ElementType`                                                                              | `"p"`       |
-| `size`     | `"2xs" \| "xs" \| "sm" \| "base" \| "lg" \| "xl" \| "2xl" \| "3xl"`                              | `"base"`    |
+| `size`     | `"2xs"` a `"3xl"`, y `"4xl"`, `"5xl"` y `"6xl"` para portada                                     | `"base"`    |
+| `mdSize`   | Los mismos, desde el breakpoint `md`                                                             | —           |
 | `weight`   | `"normal" \| "medium" \| "semibold" \| "bold"`                                                   | `"normal"`  |
 | `tone`     | `"default" \| "muted" \| "primary" \| "success" \| "warning" \| "danger" \| "info" \| "inherit"` | `"default"` |
 | `family`   | `"sans" \| "mono"`                                                                               | `"sans"`    |
@@ -209,6 +213,16 @@ hay que combinar `text-*` con `leading-*` y `tracking-*` a mano.
 
 `as` y `size` son independientes a propósito, de modo que un `h2` puede verse
 pequeño sin dejar de ser un `h2` para el lector de pantalla.
+
+Un titular de portada no cabe con el mismo tamaño en móvil y en escritorio.
+`mdSize` lo cambia desde `md`, como `mdColumns` en `Grid`, y cada tamaño trae su
+espaciado entre letras, que del `4xl` en adelante se aprieta más:
+
+```tsx
+<Heading level={1} size="3xl" mdSize="6xl">
+  Escuela de Ingeniería de Sistemas
+</Heading>
+```
 
 `tone="inherit"` toma el color de lo que lo rodea. Es el que va dentro de un
 `Link` con `tone="neutral"`: con el tono por defecto, el texto fija su color y no
@@ -355,6 +369,11 @@ En una barra, `SelectTrigger` acepta además `variant="toolbar"`: queda
 transparente, más ceñido y con el borde marcado, porque ahí no es un campo que
 se rellene ni se valide, y con la caja de campo compite con los que sí lo son.
 
+Un campo ocupa el ancho de su contenedor, como pide un formulario. En una barra
+de filtros, `SelectTrigger` y `ComboboxTrigger` aceptan `width="auto"` para
+quedar al ancho de lo que llevan; un ancho fijo, si hace falta, va en su
+`className`, sin envolverlos en otra caja.
+
 #### Los seis campos compuestos
 
 `NumberField`, `SearchField`, `TagInput`, `Rating`, `TimePicker` y `DateField`
@@ -364,7 +383,10 @@ comparten la misma capa de campo que `Field`: `label`, `labelHidden`,
 - **`NumberField`.** `min`, `max`, `step`, prefijo y sufijo. Las flechas del
   teclado suben y bajan.
 - **`SearchField`.** Lupa al principio y aspa al final en cuanto hay algo
-  escrito. El `input` es de tipo `search`, así que Escape lo vacía.
+  escrito. El `input` es de tipo `search`, así que Escape lo vacía. Con
+  `onValueCommit` avisa de la búsqueda que toca hacer, sin espacios en los
+  extremos: 300ms después de la última tecla (`commitDelay`), o al instante con
+  Intro o al vaciarlo. No repite el texto que ya avisó.
 - **`TagInput`.** Intro o coma cierra una etiqueta; Retroceso con el campo vacío
   quita la última. Cada etiqueta es un `Chip`.
 - **`Rating`.** Se puntúa con las flechas. Con `readOnly` sale del tabulador.
@@ -718,6 +740,11 @@ sus opciones, y con desplazamiento las que quedan fuera no se ven. El teclado,
 </Tabs>
 ```
 
+Con `flush`, el texto de la primera pestaña se alinea con el contenido de
+alrededor, como el título que va encima de un listado. La fila se desplaza
+hacia el inicio lo mismo que el relleno de la pestaña, así que no hace falta
+compensarlo con un margen negativo a mano.
+
 `Accordion` es una tarjeta por defecto. Con `variant="flush"` pierde la tarjeta y
 cada sección es una barra a todo el ancho, separada por un filete, como la barra
 de sección que en móvil sustituye a la columna lateral. Sus hijos se apilan, así
@@ -740,6 +767,10 @@ que el rótulo puede llevar dos líneas:
 `Collapsible` sigue sin aspecto propio, para cuando el disparador es otra cosa,
 como un botón.
 | Pagination, PaginationContent, PaginationItem | `@calumet/elise-ui/pagination` | — |
+
+Con `href`, los pasos (`PaginationPrevious`, `PaginationNext`, `PaginationFirst` y
+`PaginationLast`) son enlaces, para la paginación en la que cada página tiene su
+dirección. Con `disabled` vuelven a ser un botón apagado.
 | UserMenu | `@calumet/elise-ui/user-menu` | [DropdownMenu](https://www.radix-ui.com/primitives/docs/components/dropdown-menu) |
 
 #### Lo que no es una sección, en el cajón de móvil
@@ -797,6 +828,19 @@ El relleno y el borde de lo que haya en medio se descuentan, y sus márgenes no:
 uno `auto` vale lo que sobra. Por eso el riel se centra con `flex` en el área.
 Con `max-md:contents` en los dos, el cajón de móvil sigue cayendo en su propia
 línea.
+
+#### Lo que cambia con el cajón abierto
+
+`drawerOpen` y `onDrawerOpenChange` dan el estado del cajón de móvil a la app,
+como el `open` y `onOpenChange` de Radix. Sirve para que la cabecera cambie con
+él, por ejemplo dejar de ir clara sobre una portada oscura mientras el cajón la
+tapa. Sin ellas, el cajón guarda su estado por dentro.
+
+```tsx
+<NavigationMenu drawerOpen={abierto} onDrawerOpenChange={setAbierto}>
+  …
+</NavigationMenu>
+```
 
 ### Feedback
 
@@ -950,6 +994,20 @@ su tinte:
 | Popover, PopoverTrigger, PopoverContent                                            | `@calumet/elise-ui/popover`    | [Popover](https://www.radix-ui.com/primitives/docs/components/popover)      |
 | HoverCard, HoverCardTrigger, HoverCardContent                                      | `@calumet/elise-ui/hover-card` | [HoverCard](https://www.radix-ui.com/primitives/docs/components/hover-card) |
 | Tooltip, TooltipProvider, TooltipTrigger, TooltipContent                           | `@calumet/elise-ui/tooltip`    | [Tooltip](https://www.radix-ui.com/primitives/docs/components/tooltip)      |
+
+`PopoverContent` trae relleno. Con `padding="none"` lo quita, para lo que ya
+trae el suyo, como un `Command`, cuyas filas y buscador llegan así al borde del
+panel. `ComboboxContent`, `DatePicker` y `DateField` lo usan por dentro.
+
+#### A dónde vuelve el foco
+
+Al cerrarse, `Dialog`, `AlertDialog` y `Sheet` devuelven el foco a su disparador
+o al elemento que lo tenía al abrirse. Si ya no está en la página, como el ítem
+de un menú que se cerró al abrir una confirmación, va al último elemento que
+tuvo el foco y sigue en la página, que en ese caso es el botón del menú. Es lo
+que hacen Headless UI y Base UI, y lo que pide la guía de WAI-ARIA para el
+diálogo modal. Una confirmación abierta desde un menú no necesita ref ni
+`onCloseAutoFocus`; si se pasa uno con `preventDefault`, manda el suyo.
 
 #### Las tres zonas
 
@@ -1347,30 +1405,44 @@ import {
 </AppShell>;
 ```
 
+### La barra de guardado va en la pantalla
+
+`AppShellSaveBar` se escribe junto al formulario, que es quien sabe si hay
+cambios, y la cabecera la pinta en el sitio del buscador mientras `dirty`. Es
+el `ContextualSaveBar` de Polaris dentro de `Frame`. Sin buscador en la
+cabecera, la barra va al final de la fila.
+
+```tsx
+<AppShellMain>
+  <form>…</form>
+  <AppShellSaveBar dirty={sucio} saving={guardando} onSave={guardar} onDiscard={descartar} />
+</AppShellMain>
+```
+
 ### Las partes
 
-| Parte                   | Qué es                                                       |
-| ----------------------- | ------------------------------------------------------------ |
-| `AppShell`              | El marco. Lleva el estado del cajón y el guardia de ancho    |
-| `AppShellHeader`        | La barra superior. Reparte sus tres bandas sola              |
-| `AppShellSaveBar`       | Toma el sitio del buscador mientras haya sin guardar         |
-| `AppShellHeaderBrand`   | Logo y nombre. Se va donde no cabe                           |
-| `AppShellHeaderSearch`  | El disparador de la búsqueda, con su atajo                   |
-| `AppShellHeaderActions` | La banda del final: acciones y, al cierre, la cuenta         |
-| `AppShellHeaderAction`  | Una acción de solo icono                                     |
-| `AppShellUserMenu`      | La cuenta. Es `UserMenu`, que también sirve fuera del shell  |
-| `AppShellHeaderNav`     | Los destinos de una app de pocos, en una segunda fila        |
-| `AppShellHeaderNavItem` | Un destino de esa fila                                       |
-| `AppShellNavToggle`     | Abre y cierra el cajón. Solo donde la barra está plegada     |
-| `AppShellNav`           | La navegación lateral                                        |
-| `AppShellNavSection`    | Grupo de entradas con su rótulo                              |
-| `AppShellNavGroup`      | Una entrada con hijas, plegable                              |
-| `AppShellNavItem`       | Una entrada                                                  |
-| `AppShellNavAction`     | Acción que aparece al apuntar una entrada                    |
-| `AppShellNavSubList`    | La lista de hijas, con su guía                               |
-| `AppShellNavSubItem`    | Una hija                                                     |
-| `AppShellNavFooter`     | Zona fija al pie de la navegación                            |
-| `AppShellMain`          | El área de contenido. Con `fill` cede el scroll y el relleno |
+| Parte                   | Qué es                                                        |
+| ----------------------- | ------------------------------------------------------------- |
+| `AppShell`              | El marco. Lleva el estado del cajón y el guardia de ancho     |
+| `AppShellHeader`        | La barra superior. Reparte sus tres bandas sola               |
+| `AppShellSaveBar`       | Va en la pantalla; la cabecera la pinta en lugar del buscador |
+| `AppShellHeaderBrand`   | Logo y nombre. Se va donde no cabe                            |
+| `AppShellHeaderSearch`  | El disparador de la búsqueda, con su atajo                    |
+| `AppShellHeaderActions` | La banda del final: acciones y, al cierre, la cuenta          |
+| `AppShellHeaderAction`  | Una acción de solo icono                                      |
+| `AppShellUserMenu`      | La cuenta. Es `UserMenu`, que también sirve fuera del shell   |
+| `AppShellHeaderNav`     | Los destinos de una app de pocos, en una segunda fila         |
+| `AppShellHeaderNavItem` | Un destino de esa fila                                        |
+| `AppShellNavToggle`     | Abre y cierra el cajón. Solo donde la barra está plegada      |
+| `AppShellNav`           | La navegación lateral                                         |
+| `AppShellNavSection`    | Grupo de entradas con su rótulo                               |
+| `AppShellNavGroup`      | Una entrada con hijas, plegable                               |
+| `AppShellNavItem`       | Una entrada                                                   |
+| `AppShellNavAction`     | Acción que aparece al apuntar una entrada                     |
+| `AppShellNavSubList`    | La lista de hijas, con su guía                                |
+| `AppShellNavSubItem`    | Una hija                                                      |
+| `AppShellNavFooter`     | Zona fija al pie de la navegación                             |
+| `AppShellMain`          | El área de contenido. Con `fill` cede el scroll y el relleno  |
 
 ### Cómo se comporta
 

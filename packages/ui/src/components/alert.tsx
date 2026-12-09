@@ -83,7 +83,7 @@ function Alert({
   children,
   ...props
 }: AlertProps): React.JSX.Element {
-  const dismissLabel = useElLabel("ui", "dismiss", "Descartar");
+  const dismissLabel = useElLabel("dismiss");
   const ToneIcon = toneIcons[tone];
   const showIcon = icon !== null;
   const role = tone === "danger" || tone === "warning" ? "alert" : "status";

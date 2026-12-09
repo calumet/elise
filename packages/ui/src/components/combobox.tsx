@@ -236,6 +236,14 @@ export type ComboboxTriggerProps = React.ComponentProps<"button"> & {
 
   /** Muestra una X que devuelve el combobox a "sin selección". */
   onClear?: () => void;
+
+  /**
+   * Por defecto `full`, el ancho de su contenedor, como todo campo de un
+   * formulario. `auto` lo deja al ancho de lo que lleva, para una barra de
+   * filtros donde va al lado de otros controles. Un ancho fijo, si hace falta,
+   * va en `className`.
+   */
+  width?: "full" | "auto";
 };
 
 /** El control que abre la lista, con el valor elegido adentro. */
@@ -243,18 +251,19 @@ function ComboboxTrigger({
   className,
   size = "md",
   onClear,
+  width = "full",
   children,
   disabled,
   ...props
 }: ComboboxTriggerProps): React.JSX.Element {
   const { open } = useCombobox("ComboboxTrigger");
-  const clearLabel = useElLabel("ui", "clear", "Limpiar seleccion");
+  const clearLabel = useElLabel("clear");
   const showClear = Boolean(onClear) && !disabled;
 
   return (
     /* El botón de limpiar va como hermano del disparador, porque un <button>
        dentro de otro <button> es HTML inválido. */
-    <div className="relative w-full min-w-0">
+    <div className={cn("relative", width === "auto" ? "w-max max-w-full" : "w-full min-w-0")}>
       <PopoverTrigger asChild>
         <button
           type="button"
@@ -312,7 +321,7 @@ function ComboboxValue({
   children,
   ...props
 }: ComboboxValueProps): React.JSX.Element {
-  const defaultPlaceholder = useElLabel("ui", "comboboxPlaceholder", "Seleccionar…");
+  const defaultPlaceholder = useElLabel("comboboxPlaceholder");
   const empty = children === undefined || children === null || children === "";
   return (
     <span
@@ -327,7 +336,7 @@ function ComboboxValue({
 }
 
 /** Props de {@link ComboboxContent}. */
-export type ComboboxContentProps = React.ComponentProps<typeof PopoverContent> & {
+export type ComboboxContentProps = Omit<React.ComponentProps<typeof PopoverContent>, "padding"> & {
   /** Desactiva el filtrado de cmdk, para listas que ya filtra el servidor. */
   shouldFilter?: boolean;
 };
@@ -344,8 +353,9 @@ function ComboboxContent({
     <PopoverContent
       align={align}
       data-slot="combobox-content"
+      padding="none"
       /* El panel copia el ancho del disparador vía la variable de Radix. */
-      className={cn("w-(--radix-popover-trigger-width) p-0", className)}
+      className={cn("w-(--radix-popover-trigger-width)", className)}
       {...props}
     >
       <Command shouldFilter={shouldFilter}>{children}</Command>
@@ -359,7 +369,7 @@ function ComboboxInput({
   placeholder,
   ...props
 }: React.ComponentProps<typeof CommandInput>): React.JSX.Element {
-  const defaultPlaceholder = useElLabel("ui", "comboboxSearch", "Buscar…");
+  const defaultPlaceholder = useElLabel("comboboxSearch");
   return (
     <CommandInput
       data-slot="combobox-input"
@@ -384,7 +394,7 @@ function ComboboxEmpty({
   children,
   ...props
 }: React.ComponentProps<typeof CommandEmpty>): React.JSX.Element {
-  const byDefault = useElLabel("ui", "comboboxEmpty", "Sin resultados");
+  const byDefault = useElLabel("comboboxEmpty");
   return (
     <CommandEmpty data-slot="combobox-empty" {...props}>
       {children ?? byDefault}
@@ -409,7 +419,7 @@ export type ComboboxLoadingProps = React.ComponentProps<"div"> & { label?: strin
 
 /** Fila de carga, para listas que se piden al servidor mientras se escribe. */
 function ComboboxLoading({ className, label, ...props }: ComboboxLoadingProps): React.JSX.Element {
-  const byDefault = useElLabel("ui", "loading", "Cargando");
+  const byDefault = useElLabel("loading");
   return (
     <div
       data-slot="combobox-loading"

@@ -68,6 +68,18 @@ type AppShellContextValue = {
 
 const AppShellContext = React.createContext<AppShellContextValue | null>(null);
 
+/* La barra de guardado la declara la pantalla y la pinta la cabecera. El
+   setter va en su propio contexto: si compartiera el del valor, quien registra
+   la barra se volvería a pintar con cada registro y no pararía nunca. */
+const SaveBarContext = React.createContext<AppShellSaveBarProps | null>(null);
+const SetSaveBarContext = React.createContext<((bar: AppShellSaveBarProps | null) => void) | null>(
+  null,
+);
+const HasSearchContext = React.createContext<{
+  hasSearch: boolean;
+  registerSearch: () => () => void;
+} | null>(null);
+
 const useAppShell = (part: string) => {
   const ctx = React.useContext(AppShellContext);
   if (!ctx) throw new Error(`<${part}> debe usarse dentro de <AppShell>`);
@@ -144,6 +156,17 @@ function AppShell({
     return () => setMountedNavs((n) => n - 1);
   }, []);
 
+  const [saveBar, setSaveBar] = React.useState<AppShellSaveBarProps | null>(null);
+  const [mountedSearches, setMountedSearches] = React.useState(0);
+  const registerSearch = React.useCallback(() => {
+    setMountedSearches((n) => n + 1);
+    return () => setMountedSearches((n) => n - 1);
+  }, []);
+  const search = React.useMemo(
+    () => ({ hasSearch: mountedSearches > 0, registerSearch }),
+    [mountedSearches, registerSearch],
+  );
+
   const ctx = React.useMemo(
     () => ({
       drawerOpen: isOpen,
@@ -157,23 +180,29 @@ function AppShell({
 
   return (
     <AppShellContext.Provider value={ctx}>
-      <div
-        data-slot="app-shell"
-        /* Rejilla, y cada parte dice en qué celda cae. Con una fila de contenido
+      <SetSaveBarContext.Provider value={setSaveBar}>
+        <SaveBarContext.Provider value={saveBar}>
+          <HasSearchContext.Provider value={search}>
+            <div
+              data-slot="app-shell"
+              /* Rejilla, y cada parte dice en qué celda cae. Con una fila de contenido
            como nodo, el marco tenía que reconocer a la cabecera para dejarla
            fuera de ella, y envuelta en un componente propio caía dentro.
 
            Por debajo del breakpoint la pista de la navegación mide cero, de modo
            que el cajón se monta encima del contenido en vez de correrlo. */
-        className={cn(
-          "group/shell grid h-svh grid-rows-[auto_minmax(0,1fr)] overflow-hidden bg-background text-foreground",
-          "grid-cols-[0_minmax(0,1fr)] md:grid-cols-[auto_minmax(0,1fr)]",
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </div>
+              className={cn(
+                "group/shell grid h-svh grid-rows-[auto_minmax(0,1fr)] overflow-hidden bg-background text-foreground",
+                "grid-cols-[0_minmax(0,1fr)] md:grid-cols-[auto_minmax(0,1fr)]",
+                className,
+              )}
+              {...props}
+            >
+              {children}
+            </div>
+          </HasSearchContext.Provider>
+        </SaveBarContext.Provider>
+      </SetSaveBarContext.Provider>
     </AppShellContext.Provider>
   );
 }
@@ -225,6 +254,8 @@ export type AppShellHeaderProps = React.ComponentProps<"header">;
  * ```
  */
 function AppShellHeader({ className, children, ...props }: AppShellHeaderProps): React.JSX.Element {
+  const saveBar = React.useContext(SaveBarContext);
+  const search = React.useContext(HasSearchContext);
   return (
     <header
       data-slot="app-shell-header"
@@ -257,6 +288,8 @@ function AppShellHeader({ className, children, ...props }: AppShellHeaderProps):
       {...props}
     >
       {children}
+      {/* Sin buscador, la barra no tiene sitio que tomar y va al final. */}
+      {saveBar && !search?.hasSearch ? <HeaderSaveBar {...saveBar} /> : null}
     </header>
   );
 }
@@ -267,25 +300,29 @@ export type AppShellSaveBarProps = SaveBarProps;
 /**
  * La barra de cambios sin guardar, en la fila de la cabecera.
  *
- * Es una banda de la cabecera, no la fila entera: ocupa el sitio del buscador y
- * deja a los lados el botón del cajón y las acciones, que siguen haciendo falta
- * mientras se edita. Con la fila entera la barra tapaba la cuenta y los avisos,
- * y en estrecho se comía el ancho completo.
+ * Se escribe en la pantalla, junto al formulario que sabe si hay cambios, y la
+ * pinta la cabecera, como el `ContextualSaveBar` de Polaris dentro de `Frame`.
+ * Mientras `dirty`, toma el sitio del buscador, y el botón del cajón y las
+ * acciones siguen a los lados, porque hacen falta mientras se edita.
  *
  * ```tsx
- * <AppShellHeader>
- *   <AppShellNavToggle />
- *   <AppShellHeaderBrand>…</AppShellHeaderBrand>
- *   {sucio ? (
- *     <AppShellSaveBar dirty={sucio} onSave={guardar} onDiscard={descartar} />
- *   ) : (
- *     <AppShellHeaderSearch>…</AppShellHeaderSearch>
- *   )}
- *   <AppShellHeaderActions>…</AppShellHeaderActions>
- * </AppShellHeader>
+ * <AppShellMain>
+ *   <form>…</form>
+ *   <AppShellSaveBar dirty={sucio} onSave={guardar} onDiscard={descartar} />
+ * </AppShellMain>
  * ```
  */
-function AppShellSaveBar({ className, ...props }: AppShellSaveBarProps): React.JSX.Element {
+function AppShellSaveBar(props: AppShellSaveBarProps): null {
+  const setSaveBar = React.useContext(SetSaveBarContext);
+  if (!setSaveBar) throw new Error("<AppShellSaveBar> debe usarse dentro de <AppShell>");
+  // Sin dependencias: las props son de la pantalla, y cada render trae las últimas.
+  React.useEffect(() => setSaveBar(props));
+  React.useEffect(() => () => setSaveBar(null), [setSaveBar]);
+  return null;
+}
+
+/* La banda que pinta la cabecera, con la caja y la colocación del buscador. */
+function HeaderSaveBar({ className, ...props }: AppShellSaveBarProps): React.JSX.Element {
   return (
     <SaveBarFrame
       data-slot="app-shell-save-bar"
@@ -350,6 +387,11 @@ function AppShellHeaderSearch({
   shortcut,
   ...props
 }: AppShellHeaderSearchProps): React.JSX.Element {
+  const saveBar = React.useContext(SaveBarContext);
+  const registerSearch = React.useContext(HasSearchContext)?.registerSearch;
+  React.useLayoutEffect(() => registerSearch?.(), [registerSearch]);
+
+  if (saveBar?.dirty) return <HeaderSaveBar {...saveBar} />;
   return (
     <button
       type="button"
@@ -477,8 +519,8 @@ function AppShellHeaderNav({
   children,
   ...props
 }: AppShellHeaderNavProps): React.JSX.Element {
-  const defaultLabel = useElLabel("ui", "navigation", "Navegación");
-  const moreLabel = useElLabel("ui", "more", "Más");
+  const defaultLabel = useElLabel("navigation");
+  const moreLabel = useElLabel("more");
   const items = React.Children.toArray(children).filter(
     React.isValidElement,
   ) as React.ReactElement<AppShellHeaderNavItemProps>[];
@@ -675,7 +717,7 @@ function AppShellNavToggle({
   ...props
 }: AppShellNavToggleProps): React.JSX.Element {
   const { drawerOpen, setDrawerOpen } = useAppShell("AppShellNavToggle");
-  const defaultLabel = useElLabel("ui", "toggleNavigation", "Alternar navegación");
+  const defaultLabel = useElLabel("toggleNavigation");
 
   return (
     <button
@@ -743,8 +785,8 @@ function AppShellNav({
   ...props
 }: AppShellNavProps): React.JSX.Element {
   const { drawerOpen, setDrawerOpen, isMobile, registerNav } = useAppShell("AppShellNav");
-  const close = useElLabel("ui", "closeNavigation", "Cerrar navegación");
-  const defaultLabel = useElLabel("ui", "navigation", "Navegación");
+  const close = useElLabel("closeNavigation");
+  const defaultLabel = useElLabel("navigation");
 
   /* Antes de pintar y no después: el botón del cajón se dibuja según esto, y con
      un efecto normal aparecería un cuadro más tarde. */

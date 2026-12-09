@@ -221,4 +221,4 @@ Con `data-stack="true"` las columnas se apilan por debajo de 40rem. `fromHtml` l
 
 ## Textos
 
-Todos los textos de la interfaz, rótulos accesibles y mensajes de error incluidos, salen del namespace `editor` de `@calumet/elise-i18n` con su valor por defecto en inglés. Las keys y esos valores están en `src/labels.ts`.
+Todos los textos de la interfaz, rótulos accesibles y mensajes de error incluidos, vienen en español y en inglés en `src/messages`, y el editor elige según el idioma activo. Una app los cambia en el namespace `editor` de `@calumet/elise-i18n`.

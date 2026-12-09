@@ -100,7 +100,7 @@ export const ToastClose: React.ForwardRefExoticComponent<
   React.ComponentRef<typeof ToastPrimitive.Close>,
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Close>
 >(({ className, ...props }, ref) => {
-  const closeLabel = useElLabel("ui", "close", "Cerrar");
+  const closeLabel = useElLabel("close");
   return (
     <ToastPrimitive.Close
       data-slot="toast-close"

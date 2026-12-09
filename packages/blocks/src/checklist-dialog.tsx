@@ -66,8 +66,8 @@ function ChecklistDialogBody({
   cancelLabel,
   ...picker
 }: Omit<ChecklistDialogProps, "open" | "onOpenChange">): React.JSX.Element {
-  const defaultApply = useElLabel("ui", "checklistDialogApply", "Aplicar");
-  const defaultCancel = useElLabel("ui", "checklistDialogCancel", "Cancelar");
+  const defaultApply = useElLabel("checklistDialogApply");
+  const defaultCancel = useElLabel("checklistDialogCancel");
   const [draft, setDraft] = React.useState(selected);
 
   return (

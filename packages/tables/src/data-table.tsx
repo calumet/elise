@@ -115,18 +115,14 @@ function DataTableContent<TData extends RowData>({
 
   const [sorting, setSorting] = React.useState<SortingState>([]);
 
-  const labelNoData = useElLabel("tables", "noData", "There is no data to display.");
-  const labelLoading = useElLabel("tables", "loading", "Loading data.");
-  const labelRowsPerPage = useElLabel("tables", "rowsPerPage", "Rows per page:");
-  const labelPageSizePlaceholder = useElLabel(
-    "tables",
-    "rowsPerPagePlaceholder",
-    "Select number of results",
-  );
-  const labelOf = useElLabel("tables", "of", "of");
-  const labelClearFilters = useElLabel("tables", "clearFilters", "Clear filters");
-  const labelExport = useElLabel("tables", "export", "Export");
-  const labelRefresh = useElLabel("tables", "refresh", "Refresh");
+  const labelNoData = useElLabel("noData");
+  const labelLoading = useElLabel("loading");
+  const labelRowsPerPage = useElLabel("rowsPerPage");
+  const labelPageSizePlaceholder = useElLabel("rowsPerPagePlaceholder");
+  const labelOf = useElLabel("of");
+  const labelClearFilters = useElLabel("clearFilters");
+  const labelExport = useElLabel("export");
+  const labelRefresh = useElLabel("refresh");
 
   const enhancedColumns: ColumnDef<TData>[] = useMemo(() => {
     return columns.map((column) => {
@@ -427,12 +423,7 @@ function SearchFilter<TData extends RowData>({
   column: Column<Features, TData, unknown>;
 }): React.JSX.Element {
   const columnHeader = headerOf(column);
-  const labelSearch = useElLabel(
-    "tables",
-    "searchByColumn",
-    `Search ${columnHeader.toLowerCase()}`,
-    { column: columnHeader.toLowerCase() },
-  );
+  const labelSearch = useElLabel("searchByColumn", { column: columnHeader.toLowerCase() });
 
   return (
     <div className="relative min-w-40 flex-1 sm:max-w-80">
@@ -467,12 +458,7 @@ function FilterChip<TData extends RowData>({
   const value = column.getFilterValue();
   const summary = summarize(filterVariant, value);
   const shared = { column, columnHeader };
-  const labelSearch = useElLabel(
-    "tables",
-    "searchByColumn",
-    `Search ${columnHeader.toLowerCase()}`,
-    { column: columnHeader.toLowerCase() },
-  );
+  const labelSearch = useElLabel("searchByColumn", { column: columnHeader.toLowerCase() });
   const range = isDateRangeTuple(value) ? value : undefined;
 
   return (
@@ -538,8 +524,8 @@ function RangeInputs<TData extends RowData>({
 }: FilterProps<TData>): React.JSX.Element {
   const id = useId();
   const columnFilterValue = column.getFilterValue();
-  const labelMin = useElLabel("tables", "min", "Min");
-  const labelMax = useElLabel("tables", "max", "Max");
+  const labelMin = useElLabel("min");
+  const labelMax = useElLabel("max");
 
   return (
     <div>
@@ -584,14 +570,9 @@ function SelectOptions<TData extends RowData>({
 }: FilterProps<TData> & { onClear: () => void }): React.JSX.Element {
   const columnFilterValue = column.getFilterValue();
 
-  const labelNoOptions = useElLabel("tables", "noOptions", "No options found.");
-  const labelClear = useElLabel("tables", "clear", "Clear");
-  const labelSearchInColumn = useElLabel(
-    "tables",
-    "searchInColumn",
-    `Search ${columnHeader.toLowerCase()}...`,
-    { column: columnHeader.toLowerCase() },
-  );
+  const labelNoOptions = useElLabel("noOptions");
+  const labelClear = useElLabel("clear");
+  const labelSearchInColumn = useElLabel("searchInColumn", { column: columnHeader.toLowerCase() });
 
   const facetedUniqueValues = column.getFacetedUniqueValues();
 

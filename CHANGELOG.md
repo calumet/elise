@@ -3,6 +3,123 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.53.0
+
+### Añade
+
+**Los textos en inglés vienen con el paquete.** Cada componente elige su texto
+por el idioma base del activo, en español o en inglés, como React Aria. Una app
+ya no copia los rótulos de Elise en su catálogo; si define una clave, la suya
+manda. Sin Provider sale el español, como antes.
+
+**`onValueCommit` y `commitDelay` en `SearchField`.** Avisan de la búsqueda que
+toca hacer, sin espacios en los extremos: 300ms después de la última tecla, o al
+instante con Intro o al vaciar el campo. No repiten el texto que ya avisaron, y
+un valor que llega de fuera, como al quitar los filtros, cuenta como la búsqueda
+vigente. Es lo que necesita una tabla que consulta al servidor, que hasta ahora
+montaba su formulario y solo buscaba con Intro o al vaciar del todo.
+
+```tsx
+<SearchField label="Buscar" value={escrito} onValueChange={setEscrito} onValueCommit={buscar} />
+```
+
+**`fold`.** Pliega un texto para buscar en él, sin tildes ni mayúsculas. Se
+exporta junto a `SearchField`; `ChecklistPicker` ya la usaba por dentro.
+
+**`href` en los pasos de `Pagination`.** `PaginationPrevious`, `PaginationNext`,
+`PaginationFirst` y `PaginationLast` pasan a ser enlaces cuando lo llevan, para
+la paginación en la que cada página tiene su dirección. Con `disabled` siguen
+siendo un botón apagado.
+
+**`flush` en `TabsList`.** Alinea el texto de la primera pestaña con el
+contenido de alrededor, desplazando la fila lo mismo que el relleno de la
+pestaña en cada variante. Quien lo compensaba con un margen negativo puede
+quitarlo.
+
+**`drawerOpen` y `onDrawerOpenChange` en `NavigationMenu`.** Dan el estado del
+cajón de móvil a la app, que hasta ahora tenía que leer el `data-state` interno
+para cambiar la cabecera con él.
+
+**`padding` en `PopoverContent`.** Con `"none"` quita el relleno del panel, para
+meter un `Command` sin anularlo con `p-0`. `ComboboxContent`, `DatePicker` y
+`DateField` pasan a usarlo.
+
+**`width` en `SelectTrigger` y `ComboboxTrigger`.** Con `"auto"` quedan al ancho
+de lo que llevan, para una barra de filtros. El ancho fijo de un
+`ComboboxTrigger` ya no necesita una caja alrededor.
+
+**`4xl`, `5xl` y `6xl` y `mdSize` en `Text` y `Heading`.** Los tamaños de
+portada entran en la escala con su interlineado y su espaciado entre letras, y
+`mdSize` cambia el tamaño desde `md`. Un titular que crece con el ancho ya no
+pisa las clases de `Heading`.
+
+**`4xl`, `5xl` y `6xl` y `mdSize` en `Text` y `Heading`.** Los tamaños de
+portada entran en la escala con su interlineado y su espaciado entre letras, y
+`mdSize` cambia el tamaño desde `md`. Un titular que crece con el ancho ya no
+pisa las clases de `Heading`.
+
+**`weight` en `Link`.** El grueso del texto, con los valores de `Text`. Sin él
+hereda el de alrededor. El nombre de una fila de tabla lleva `weight="medium"`.
+
+### Cambia
+
+**`AppShellSaveBar` va en la pantalla.** Se escribe junto al formulario y la
+cabecera la pinta en el sitio del buscador mientras `dirty`, como el
+`ContextualSaveBar` de Polaris. Antes iba dentro de `AppShellHeader`, y la app
+tenía que subir el estado del formulario hasta la cabecera. Quien la tenga ahí
+la mueve a la pantalla y deja el `AppShellHeaderSearch` sin condición.
+
+### Corrige
+
+**`Button` no encoge dentro de una fila flex.** Llevaba `whitespace-nowrap` y
+`overflow-hidden`, pero la fila lo comprimía igual y el recorte cortaba el
+rótulo. Quien lo ponía con `flex-none` ya puede quitarlo; quien quiera que ceda
+le pone `shrink`.
+
+**`FileField` sin voseo.** El rótulo al arrastrar decía «Soltá para subirlo»;
+ahora dice «Suelta para subirlo», como el resto de los textos.
+
+**El foco vuelve al menú al cerrar una confirmación.** Un `AlertDialog`,
+`Dialog` o `Sheet` abierto desde un ítem de menú dejaba el foco en el `<body>`
+al cerrarse con el ratón, porque el ítem ya no existía. Ahora va al último
+elemento enfocado que sigue en la página, el botón del menú, como en Headless UI
+y Base UI. Las refs con `onCloseAutoFocus` que hacían esto a mano ya sobran.
+
+`elise-themes` sube un parche para seguir a esta versión en JSR.
+
+## `@calumet/elise-tables` 0.10.0
+
+### Cambia
+
+**Los textos salen en español por defecto, y en inglés con un idioma `en`.**
+Antes salían en inglés sin catálogo. Una app en inglés sin `I18nProvider` ve
+ahora el español; con el Provider en `en-US`, el inglés de siempre.
+
+## `@calumet/elise-alerts` 0.4.0 y `@calumet/elise-toasts` 0.5.0
+
+### Añade
+
+**Los textos en inglés vienen con el paquete**, elegidos por el idioma activo.
+
+## `@calumet/elise-editor` 0.2.0
+
+### Cambia
+
+**Los textos salen en español por defecto, y en inglés con un idioma `en`.**
+Una app en español ya no traduce el namespace `editor` en su catálogo. Una en
+inglés sin `I18nProvider` ve ahora el español.
+
+## `@calumet/elise-blocks` 0.7.0
+
+### Añade
+
+**Los textos en inglés vienen con el paquete**, elegidos por el idioma activo.
+
+### Cambia
+
+**`ChecklistPicker` usa la `fold` de `elise-ui`.** El peer de `elise-ui` pasa a
+`>=0.53.0`.
+
 ## `@calumet/elise-ui` 0.52.0
 
 ### Cambia

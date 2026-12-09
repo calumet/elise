@@ -64,7 +64,7 @@ function Pagination({
   children,
   ...props
 }: PaginationProps): React.JSX.Element {
-  const label = useElLabel("ui", "pagination", "Paginación");
+  const label = useElLabel("pagination");
   return (
     <nav
       aria-label={label}
@@ -139,7 +139,14 @@ function PaginationLink({ className, isActive, ...props }: PaginationLinkProps):
 }
 
 /** Props de los pasos de la franja: anterior, siguiente, primera y última. */
-export type PaginationButtonProps = React.ComponentProps<"button">;
+export type PaginationButtonProps = React.ComponentProps<"button"> & {
+  /**
+   * Hace del paso un enlace, para la paginación en la que cada página tiene su
+   * dirección. Con `disabled` se ignora: un enlace no se puede apagar, y el
+   * paso que no lleva a ninguna parte vuelve a ser un botón apagado.
+   */
+  href?: string;
+};
 
 /**
  * Un paso: anterior, siguiente, primera, última. Van siempre rellenos, porque
@@ -148,15 +155,24 @@ export type PaginationButtonProps = React.ComponentProps<"button">;
 const PaginationStep: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<PaginationButtonProps> & React.RefAttributes<HTMLButtonElement>
 > = React.forwardRef<HTMLButtonElement, PaginationButtonProps>(
-  ({ className, type = "button", ...props }, ref) => (
-    <button ref={ref} type={type} className={cn(BOX, "bg-fill-tertiary", className)} {...props} />
-  ),
+  ({ className, type = "button", href, ...props }, ref) =>
+    href !== undefined && !props.disabled ? (
+      <a
+        href={href}
+        aria-label={props["aria-label"]}
+        className={cn(BOX, "bg-fill-tertiary", className)}
+      >
+        {props.children}
+      </a>
+    ) : (
+      <button ref={ref} type={type} className={cn(BOX, "bg-fill-tertiary", className)} {...props} />
+    ),
 );
 PaginationStep.displayName = "PaginationStep";
 
 /** Ir a la página anterior. */
 function PaginationPrevious({ className, ...props }: PaginationButtonProps): React.JSX.Element {
-  const ariaLabel = useElLabel("ui", "previousPage", "Ir a la página anterior");
+  const ariaLabel = useElLabel("previousPage");
   return (
     <PaginationStep aria-label={ariaLabel} className={className} {...props}>
       <ChevronLeft className="size-icon-md" aria-hidden />
@@ -166,7 +182,7 @@ function PaginationPrevious({ className, ...props }: PaginationButtonProps): Rea
 
 /** Ir a la página siguiente. */
 function PaginationNext({ className, ...props }: PaginationButtonProps): React.JSX.Element {
-  const ariaLabel = useElLabel("ui", "nextPage", "Ir a la página siguiente");
+  const ariaLabel = useElLabel("nextPage");
   return (
     <PaginationStep aria-label={ariaLabel} className={className} {...props}>
       <ChevronRight className="size-icon-md" aria-hidden />
@@ -176,7 +192,7 @@ function PaginationNext({ className, ...props }: PaginationButtonProps): React.J
 
 /** Ir a la primera página. */
 function PaginationFirst({ className, ...props }: PaginationButtonProps): React.JSX.Element {
-  const ariaLabel = useElLabel("ui", "firstPage", "Ir a la primera página");
+  const ariaLabel = useElLabel("firstPage");
   return (
     <PaginationStep aria-label={ariaLabel} className={className} {...props}>
       <ChevronsLeft className="size-icon-md" aria-hidden />
@@ -186,7 +202,7 @@ function PaginationFirst({ className, ...props }: PaginationButtonProps): React.
 
 /** Ir a la última página. */
 function PaginationLast({ className, ...props }: PaginationButtonProps): React.JSX.Element {
-  const ariaLabel = useElLabel("ui", "lastPage", "Ir a la última página");
+  const ariaLabel = useElLabel("lastPage");
   return (
     <PaginationStep aria-label={ariaLabel} className={className} {...props}>
       <ChevronsRight className="size-icon-md" aria-hidden />

@@ -9,6 +9,7 @@ import * as SheetPrimitive from "@radix-ui/react-dialog";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { useFocusReturn } from "@/lib/hooks/use-focus-return";
 import { useElLabel } from "@/lib/i18n";
 
 import {
@@ -70,13 +71,16 @@ function SheetContent({
   style,
   children,
   side = "right",
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: "top" | "right" | "bottom" | "left";
 }): React.JSX.Element {
   const theme = useThemeScope();
+  const focusReturn = useFocusReturn(onOpenAutoFocus, onCloseAutoFocus);
 
-  const closeLabel = useElLabel("ui", "close", "Cerrar");
+  const closeLabel = useElLabel("close");
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -100,6 +104,7 @@ function SheetContent({
           className,
         )}
         {...props}
+        {...focusReturn}
       >
         {children}
         <SheetPrimitive.Close className="absolute top-2.5 right-2.5 inline-flex size-7 cursor-pointer items-center justify-center rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:pointer-events-none">

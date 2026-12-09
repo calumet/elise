@@ -35,6 +35,14 @@ export type SelectTriggerProps = React.ComponentPropsWithoutRef<typeof SelectPri
   size?: FieldSize;
   /** Por defecto `field`. `toolbar` lo deja transparente y más ceñido, para una cabecera. */
   variant?: keyof typeof TRIGGER_VARIANTS;
+
+  /**
+   * Por defecto `full`, el ancho de su contenedor, como todo campo de un
+   * formulario. `auto` lo deja al ancho de lo que lleva, para una barra de
+   * filtros donde va al lado de otros controles. Un ancho fijo, si hace falta,
+   * va en `className`.
+   */
+  width?: "full" | "auto";
 };
 
 /** El control que abre la lista. */
@@ -42,7 +50,7 @@ export const SelectTrigger: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<SelectTriggerProps> &
     React.RefAttributes<React.ComponentRef<typeof SelectPrimitive.Trigger>>
 > = React.forwardRef<React.ComponentRef<typeof SelectPrimitive.Trigger>, SelectTriggerProps>(
-  ({ className, children, size = "md", variant = "field", ...props }, ref) => (
+  ({ className, children, size = "md", variant = "field", width = "full", ...props }, ref) => (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       ref={ref}
@@ -53,6 +61,7 @@ export const SelectTrigger: React.ForwardRefExoticComponent<
         FIELD_BOX,
         FIELD_SIZES[size],
         TRIGGER_VARIANTS[variant],
+        width === "auto" && "w-auto",
         "items-center justify-between gap-2 text-start data-placeholder:text-muted-foreground [&>span]:min-w-0 [&>span]:truncate",
         INVALID_FIELD,
         className,

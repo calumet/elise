@@ -84,10 +84,10 @@ export const ColorPicker: React.ForwardRefExoticComponent<
     },
     ref,
   ) => {
-    const areaLabel = useElLabel("ui", "colorArea", "Saturación y brillo");
-    const toneLabel = useElLabel("ui", "colorHue", "Tono");
-    const alphaLabel = useElLabel("ui", "colorAlpha", "Opacidad");
-    const hexLabel = useElLabel("ui", "colorHex", "Valor hexadecimal");
+    const areaLabel = useElLabel("colorArea");
+    const toneLabel = useElLabel("colorHue");
+    const alphaLabel = useElLabel("colorAlpha");
+    const hexLabel = useElLabel("colorHex");
 
     const [color, setColor] = React.useState<Color>(
       () => parse(value ?? defaultValue) ?? { hsv: { h: 220, s: 80, v: 87 }, alpha: 1 },

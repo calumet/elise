@@ -11,6 +11,7 @@ import { useState } from "react";
 const FormControlsExtraDemo = () => {
   const [cantidad, setCantidad] = useState("12");
   const [busqueda, setBusqueda] = useState("");
+  const [consulta, setConsulta] = useState("");
   const [vista, setVista] = useState("tabla");
   const [etiquetas, setEtiquetas] = useState(["frontend", "diseño"]);
   const [puntos, setPuntos] = useState(4);
@@ -38,6 +39,14 @@ const FormControlsExtraDemo = () => {
           value={busqueda}
           onValueChange={setBusqueda}
           description="El aspa aparece en cuanto hay algo escrito."
+        />
+        <SearchField
+          label="Buscar en el servidor"
+          placeholder="Escribe y borra una parte"
+          onValueCommit={setConsulta}
+          description={
+            consulta ? `Consulta: «${consulta}»` : "Busca tras 300ms, con Intro o al vaciar."
+          }
         />
         <TimePicker
           label="Hora del recordatorio"

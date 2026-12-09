@@ -90,9 +90,9 @@ export function ChecklistTable({
   pageSize = 10,
   locale,
 }: ChecklistTableProps): React.JSX.Element {
-  const defaultRemove = useElLabel("ui", "checklistTableRemove", "Retirar");
-  const rangeTemplate = useElLabel("ui", "checklistTableRange", "{from}-{to} de {total}");
-  const includedTemplate = useElLabel("ui", "checklistIncludedIn", "Incluido en «{label}»");
+  const defaultRemove = useElLabel("checklistTableRemove");
+  const rangeTemplate = useElLabel("checklistTableRange");
+  const includedTemplate = useElLabel("checklistIncludedIn");
   const titleId = `${React.useId()}-title`;
   const [page, setPage] = React.useState(0);
 

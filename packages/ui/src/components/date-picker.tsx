@@ -53,7 +53,7 @@ type DatePickerProps = {
 /** Elige una fecha, con el calendario dentro de un popover. */
 export function DatePicker({ value, onChange, formatLabel }: DatePickerProps): React.JSX.Element {
   const [open, setOpen] = React.useState(false);
-  const placeholder = useElLabel("ui", "selectDate", "Seleccionar fecha");
+  const placeholder = useElLabel("selectDate");
 
   const isValidDate = value && !isNaN(value.getTime());
   const label = formatLabel ? formatLabel(value) : isValidDate ? toISOText(value!) : placeholder;
@@ -64,7 +64,7 @@ export function DatePicker({ value, onChange, formatLabel }: DatePickerProps): R
         <PopoverTrigger asChild>
           <DateTrigger label={label} empty={!isValidDate} />
         </PopoverTrigger>
-        <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+        <PopoverContent className="w-auto overflow-hidden" padding="none" align="start">
           {/* Rótulo de mes, no desplegables: se navega con las flechas y el
               encabezado se queda como título. Quien necesite saltar años puede
               montar `Calendar` con `captionLayout="dropdown"`. */}
@@ -96,7 +96,7 @@ export function DateRangePicker({
   onChange,
   formatLabel,
 }: DateRangePickerProps): React.JSX.Element {
-  const placeholder = useElLabel("ui", "selectDate", "Seleccionar fecha");
+  const placeholder = useElLabel("selectDate");
   const range: DateRangeValue = value ?? { from: undefined, to: undefined };
   const full = Boolean(range?.from && range?.to);
   /* El mismo formato que `DateField`, con doble guion entre las dos fechas:
@@ -113,7 +113,7 @@ export function DateRangePicker({
         <PopoverTrigger asChild>
           <DateTrigger label={label} empty={!full} />
         </PopoverTrigger>
-        <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+        <PopoverContent className="w-auto overflow-hidden" padding="none" align="start">
           <Calendar
             mode="range"
             selected={range}

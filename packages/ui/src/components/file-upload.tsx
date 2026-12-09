@@ -170,8 +170,8 @@ function FileUpload({
     onFiles,
   });
 
-  const defaultLabel = useElLabel("ui", "fileUpload", "Arrastra archivos o haz clic para elegir");
-  const buttonLabel = useElLabel("ui", "fileUploadBrowse", "Elegir archivos");
+  const defaultLabel = useElLabel("fileUpload");
+  const buttonLabel = useElLabel("fileUploadBrowse");
 
   return (
     <div
@@ -244,7 +244,7 @@ function FileUploadItem({
   onRemove,
   ...props
 }: FileUploadItemProps): React.JSX.Element {
-  const removeLabel = useElLabel("ui", "remove", "Quitar");
+  const removeLabel = useElLabel("remove");
   return (
     <li
       data-slot="file-upload-item"
@@ -340,14 +340,10 @@ function ImageUpload({
     onFiles: report,
   });
 
-  const defaultLabel = useElLabel(
-    "ui",
-    "imageUpload",
-    "Arrastra una imagen o haz clic para elegirla",
-  );
-  const replaceLabel = useElLabel("ui", "imageUploadReplace", "Reemplazar");
-  const removeLabel = useElLabel("ui", "imageUploadRemove", "Quitar");
-  const dropLabel = useElLabel("ui", "imageUploadDrop", "Suelta para reemplazarla");
+  const defaultLabel = useElLabel("imageUpload");
+  const replaceLabel = useElLabel("imageUploadReplace");
+  const removeLabel = useElLabel("imageUploadRemove");
+  const dropLabel = useElLabel("imageUploadDrop");
 
   const localUrl = useObjectUrl(value instanceof File ? value : undefined);
   const url = value instanceof File ? localUrl : value?.url;

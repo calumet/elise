@@ -69,31 +69,11 @@ const useAnnouncements = (
   items: UniqueIdentifier[],
   labels: React.RefObject<Map<UniqueIdentifier, string>>,
 ) => {
-  const instructions = useElLabel(
-    "ui",
-    "sortableInstructions",
-    "Para mover un elemento, pulsa espacio, usa las flechas arriba y abajo, y vuelve a pulsar espacio para soltarlo. Escape cancela.",
-  );
-  const pickedUp = useElLabel(
-    "ui",
-    "sortablePickedUp",
-    "{label} levantado. Está en la posición {position} de {total}.",
-  );
-  const moved = useElLabel(
-    "ui",
-    "sortableMoved",
-    "{label} pasa a la posición {position} de {total}.",
-  );
-  const dropped = useElLabel(
-    "ui",
-    "sortableDropped",
-    "{label} soltado en la posición {position} de {total}.",
-  );
-  const canceled = useElLabel(
-    "ui",
-    "sortableCanceled",
-    "Movimiento cancelado. {label} vuelve a la posición {position} de {total}.",
-  );
+  const instructions = useElLabel("sortableInstructions");
+  const pickedUp = useElLabel("sortablePickedUp");
+  const moved = useElLabel("sortableMoved");
+  const dropped = useElLabel("sortableDropped");
+  const canceled = useElLabel("sortableCanceled");
 
   const describe = (template: string, id: UniqueIdentifier, at: UniqueIdentifier) =>
     fill(template, {
@@ -268,7 +248,7 @@ export function SortableHandle({
   if (!list || !item) throw new Error("<SortableHandle> debe usarse dentro de <SortableItem>");
 
   const { id, attributes, listeners, setActivatorNodeRef, isDragging } = item;
-  const template = useElLabel("ui", "sortableHandle", "Mover {label}");
+  const template = useElLabel("sortableHandle");
 
   React.useEffect(() => {
     list.labels.current.set(id, label);

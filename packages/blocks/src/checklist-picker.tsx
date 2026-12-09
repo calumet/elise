@@ -9,7 +9,7 @@
 import { Box } from "@calumet/elise-ui/box";
 import { Checkbox } from "@calumet/elise-ui/checkbox";
 import { DIALOG_BODY } from "@calumet/elise-ui/dialog";
-import { SearchField } from "@calumet/elise-ui/search-field";
+import { SearchField, fold } from "@calumet/elise-ui/search-field";
 import { BlockStack } from "@calumet/elise-ui/stack";
 import { Tabs, TabsList, TabsTrigger } from "@calumet/elise-ui/tabs";
 import { Text } from "@calumet/elise-ui/text";
@@ -89,9 +89,6 @@ export const includedLabels = (
   return result;
 };
 
-const fold = (text: string, locale?: string): string =>
-  text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase(locale);
-
 const matches = (text: string, term: string, locale?: string): boolean =>
   fold(text, locale).includes(term);
 
@@ -112,19 +109,15 @@ export function ChecklistPicker({
   locale,
 }: ChecklistPickerProps): React.JSX.Element {
   const groupId = React.useId();
-  const searchLabel = useElLabel("ui", "checklistPickerSearch", "Buscar");
-  const allLabel = useElLabel("ui", "checklistPickerAll", "Todas");
-  const filtersLabel = useElLabel("ui", "checklistPickerFilters", "Filtrar");
-  const emptyLabel = useElLabel("ui", "checklistPickerEmpty", "No hay opciones para elegir.");
-  const noResultsTemplate = useElLabel(
-    "ui",
-    "checklistPickerNoResults",
-    "Nada coincide con «{query}».",
-  );
+  const searchLabel = useElLabel("checklistPickerSearch");
+  const allLabel = useElLabel("checklistPickerAll");
+  const filtersLabel = useElLabel("checklistPickerFilters");
+  const emptyLabel = useElLabel("checklistPickerEmpty");
+  const noResultsTemplate = useElLabel("checklistPickerNoResults");
 
-  const includedTemplate = useElLabel("ui", "checklistIncludedIn", "Incluido en «{label}»");
+  const includedTemplate = useElLabel("checklistIncludedIn");
   const included = React.useMemo(() => includedLabels(options, selected), [options, selected]);
-  const countTemplate = useElLabel("ui", "checklistPickerCount", "{count} de {max} marcadas");
+  const countTemplate = useElLabel("checklistPickerCount");
   const full = max !== undefined && selected.size >= max;
 
   const [query, setQuery] = React.useState("");

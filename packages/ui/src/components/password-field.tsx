@@ -22,7 +22,7 @@ export const PasswordField: React.ForwardRefExoticComponent<
 > = React.forwardRef<HTMLInputElement, PasswordFieldProps>(
   ({ className, toggleAriaLabel, ...props }, ref) => {
     const [visible, setVisible] = React.useState(false);
-    const defaultToggleLabel = useElLabel("ui", "togglePassword", "Mostrar u ocultar contraseña");
+    const defaultToggleLabel = useElLabel("togglePassword");
     return (
       <div data-slot="password-field" className="relative">
         <input

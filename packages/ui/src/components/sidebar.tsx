@@ -170,12 +170,8 @@ function Sidebar({
   collapsible?: "offcanvas" | "icon" | "none";
 }): React.JSX.Element {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
-  const sidebarLabel = useElLabel("ui", "sidebar", "Barra lateral");
-  const sidebarDescription = useElLabel(
-    "ui",
-    "sidebarDescription",
-    "Muestra la barra lateral móvil.",
-  );
+  const sidebarLabel = useElLabel("sidebar");
+  const sidebarDescription = useElLabel("sidebarDescription");
 
   if (collapsible === "none") {
     return (
@@ -269,7 +265,7 @@ function SidebarTrigger({
   ...props
 }: React.ComponentProps<typeof Button>): React.JSX.Element {
   const { toggleSidebar } = useSidebar();
-  const toggleLabel = useElLabel("ui", "toggleSidebar", "Alternar barra lateral");
+  const toggleLabel = useElLabel("toggleSidebar");
 
   return (
     <Button
@@ -293,7 +289,7 @@ function SidebarTrigger({
 /** La franja del borde que también pliega la barra, para agarrarla sin apuntar al botón. */
 function SidebarRail({ className, ...props }: React.ComponentProps<"button">): React.JSX.Element {
   const { toggleSidebar } = useSidebar();
-  const toggleLabel = useElLabel("ui", "toggleSidebar", "Alternar barra lateral");
+  const toggleLabel = useElLabel("toggleSidebar");
 
   return (
     <button

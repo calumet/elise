@@ -86,7 +86,7 @@ export function useFieldIds({ id: idProp, description, error, required }: FieldI
 
 /** El asterisco de obligatorio, con su lectura para lectores de pantalla. */
 export function FieldRequiredMark(): React.JSX.Element {
-  const requiredLabel = useElLabel("ui", "required", "obligatorio");
+  const requiredLabel = useElLabel("required");
 
   return (
     <>

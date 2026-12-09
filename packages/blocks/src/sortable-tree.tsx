@@ -227,30 +227,18 @@ const treeKeyboardCoordinates =
   };
 
 const useTreeTexts = () => ({
-  instructions: useElLabel(
-    "ui",
-    "sortableTreeInstructions",
-    "Para mover un elemento, pulsa espacio. Las flechas arriba y abajo cambian su posición, y las flechas izquierda y derecha, su nivel. Vuelve a pulsar espacio para soltarlo. Escape cancela.",
-  ),
-  pickedUp: useElLabel("ui", "sortableTreePickedUp", "{label} levantado, en el nivel {level}."),
-  moved: useElLabel("ui", "sortableTreeMoved", "{label} va {placement}."),
-  dropped: useElLabel("ui", "sortableTreeDropped", "{label} soltado {placement}."),
-  before: useElLabel("ui", "sortableTreeBefore", "antes de {target}"),
-  inside: useElLabel("ui", "sortableTreeInside", "dentro de {target}"),
-  after: useElLabel("ui", "sortableTreeAfter", "después de {target}"),
-  blocked: useElLabel("ui", "sortableTreeBlocked", "No se puede soltar aquí"),
-  rejected: useElLabel(
-    "ui",
-    "sortableTreeRejected",
-    "{label} no se puede soltar ahí y vuelve a su sitio.",
-  ),
-  canceled: useElLabel(
-    "ui",
-    "sortableTreeCanceled",
-    "Movimiento cancelado. {label} vuelve a su sitio.",
-  ),
-  toggle: useElLabel("ui", "sortableTreeToggle", "Lo que hay dentro de {label}"),
-  handle: useElLabel("ui", "sortableHandle", "Mover {label}"),
+  instructions: useElLabel("sortableTreeInstructions"),
+  pickedUp: useElLabel("sortableTreePickedUp"),
+  moved: useElLabel("sortableTreeMoved"),
+  dropped: useElLabel("sortableTreeDropped"),
+  before: useElLabel("sortableTreeBefore"),
+  inside: useElLabel("sortableTreeInside"),
+  after: useElLabel("sortableTreeAfter"),
+  blocked: useElLabel("sortableTreeBlocked"),
+  rejected: useElLabel("sortableTreeRejected"),
+  canceled: useElLabel("sortableTreeCanceled"),
+  toggle: useElLabel("sortableTreeToggle"),
+  handle: useElLabel("sortableHandle"),
 });
 
 type TreeTexts = ReturnType<typeof useTreeTexts>;

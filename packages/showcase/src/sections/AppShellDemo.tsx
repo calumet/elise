@@ -101,27 +101,10 @@ const AppShellDemo = ({ pantallaCompleta = false }: { pantallaCompleta?: boolean
             </Text>
           </AppShellHeaderBrand>
 
-          {/* La barra toma el sitio del buscador y deja a los lados el botón
-                del cajón y las acciones, que siguen haciendo falta mientras se
-                edita. */}
-          {sucio ? (
-            <AppShellSaveBar
-              dirty
-              saving={guardando}
-              onSave={() => {
-                setGuardando(true);
-                window.setTimeout(() => {
-                  setGuardando(false);
-                  setSucio(false);
-                }, 900);
-              }}
-              onDiscard={() => setSucio(false)}
-            />
-          ) : (
-            <AppShellHeaderSearch shortcut={["Ctrl", "K"]} onClick={() => setBuscando(true)}>
-              Buscar
-            </AppShellHeaderSearch>
-          )}
+          {/* Mientras la pantalla tenga cambios, la barra de guardado toma este sitio. */}
+          <AppShellHeaderSearch shortcut={["Ctrl", "K"]} onClick={() => setBuscando(true)}>
+            Buscar
+          </AppShellHeaderSearch>
 
           {/* Las acciones van antes del menú de la cuenta, que es el ancla de
               la esquina: al revés bailaría de sitio en cada pantalla. */}
@@ -304,6 +287,19 @@ const AppShellDemo = ({ pantallaCompleta = false }: { pantallaCompleta?: boolean
           </AppShellMain>
         ) : (
           <AppShellMain>
+            {/* La pantalla declara la barra; la cabecera la pinta. */}
+            <AppShellSaveBar
+              dirty={sucio}
+              saving={guardando}
+              onSave={() => {
+                setGuardando(true);
+                window.setTimeout(() => {
+                  setGuardando(false);
+                  setSucio(false);
+                }, 900);
+              }}
+              onDiscard={() => setSucio(false)}
+            />
             <Text size="xl" weight="bold">
               {ruta}
             </Text>

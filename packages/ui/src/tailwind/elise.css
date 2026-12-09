@@ -56,6 +56,20 @@
   --text-3xl--line-height: 2.25rem;
   --text-3xl--letter-spacing: -0.026em;
 
+  /* Los tamaños de portada. A esta escala el aire entre letras se nota más, y
+     el interlineado baja a 1 porque son titulares de una o dos líneas. */
+  --text-4xl: 2.25rem; /* 36px */
+  --text-4xl--line-height: 2.5rem;
+  --text-4xl--letter-spacing: -0.035em;
+
+  --text-5xl: 3rem; /* 48px */
+  --text-5xl--line-height: 1;
+  --text-5xl--letter-spacing: -0.05em;
+
+  --text-6xl: 3.75rem; /* 60px */
+  --text-6xl--line-height: 1;
+  --text-6xl--letter-spacing: -0.05em;
+
   /* Pesos desplazados 50 puntos por encima de los redondos. A 12–14px, que es
      donde vive casi todo el chrome, 400 se lee lavado y 600 se lee duro; el
      medio punto corrige el peso óptico sin cambiar de grado.

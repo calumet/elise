@@ -13,8 +13,15 @@ import {
 } from "@calumet/elise-ui/empty-state";
 import { Image } from "@calumet/elise-ui/image";
 import { Link } from "@calumet/elise-ui/link";
-import { SearchField } from "@calumet/elise-ui/search-field";
+import { SearchField, fold } from "@calumet/elise-ui/search-field";
 import { Section } from "@calumet/elise-ui/section";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@calumet/elise-ui/select";
 import {
   Table,
   TableBody,
@@ -59,12 +66,17 @@ const PRODUCTOS = [
 
 const PantallaListado = () => {
   const [busqueda, setBusqueda] = useState("");
+  const [estado, setEstado] = useState("todos");
   const [vacio, setVacio] = useState(false);
 
-  const filtrado = busqueda.trim().length > 0;
+  const filtrado = busqueda.trim().length > 0 || estado !== "todos";
   const filas = vacio
     ? []
-    : PRODUCTOS.filter((p) => p.nombre.toLowerCase().includes(busqueda.trim().toLowerCase()));
+    : PRODUCTOS.filter(
+        (p) =>
+          fold(p.nombre).includes(fold(busqueda.trim())) &&
+          (estado === "todos" || p.estado === estado),
+      );
 
   return (
     <Container size="lg" gutter={false} className="flex flex-col gap-5">
@@ -115,14 +127,26 @@ const PantallaListado = () => {
             hasNextPage
             paginationLabel={`1-${filas.length} de ${filas.length}`}
             filters={
-              <SearchField
-                label="Buscar productos"
-                labelHidden
-                value={busqueda}
-                onValueChange={setBusqueda}
-                placeholder="Buscar productos"
-                className="max-w-72"
-              />
+              <div className="flex flex-wrap items-end gap-2">
+                <SearchField
+                  label="Buscar productos"
+                  labelHidden
+                  value={busqueda}
+                  onValueChange={setBusqueda}
+                  placeholder="Buscar productos"
+                  className="max-w-72 flex-1 basis-48"
+                />
+                <Select value={estado} onValueChange={setEstado}>
+                  <SelectTrigger width="auto" aria-label="Estado">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="todos">Todos los estados</SelectItem>
+                    <SelectItem value="Publicado">Publicado</SelectItem>
+                    <SelectItem value="Borrador">Borrador</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             }
             empty={filtrado && filas.length === 0}
           >
@@ -160,7 +184,7 @@ const PantallaListado = () => {
                         href="#pantallas"
                         tone="neutral"
                         underline="hover"
-                        className="font-medium"
+                        weight="medium"
                       >
                         {producto.nombre}
                       </Link>

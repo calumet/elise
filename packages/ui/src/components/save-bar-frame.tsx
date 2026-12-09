@@ -97,16 +97,12 @@ export function SaveBarFrame({
 }: SaveBarFrameProps): React.JSX.Element | null {
   const [confirming, setConfirming] = React.useState(false);
 
-  const renderLabel = useElLabel("ui", "saveBarMessage", "Cambios sin guardar");
-  const dismissLabel = useElLabel("ui", "saveBarDiscard", "Descartar");
-  const saveLabel = useElLabel("ui", "saveBarSave", "Guardar");
-  const confirmTitle = useElLabel("ui", "saveBarConfirmTitle", "¿Descartar los cambios?");
-  const confirmText = useElLabel(
-    "ui",
-    "saveBarConfirmDescription",
-    "Lo que editaste se pierde y no se puede recuperar.",
-  );
-  const followLabel = useElLabel("ui", "saveBarKeepEditing", "Seguir editando");
+  const renderLabel = useElLabel("saveBarMessage");
+  const dismissLabel = useElLabel("saveBarDiscard");
+  const saveLabel = useElLabel("saveBarSave");
+  const confirmTitle = useElLabel("saveBarConfirmTitle");
+  const confirmText = useElLabel("saveBarConfirmDescription");
+  const followLabel = useElLabel("saveBarKeepEditing");
 
   React.useEffect(() => {
     if (!dirty || !retain) return;
