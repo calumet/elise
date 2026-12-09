@@ -120,7 +120,7 @@ export function FileField({
   const replaceLabel = useElLabel("ui", "fileFieldReplace", "Reemplazar");
   const removeLabel = useElLabel("ui", "fileFieldRemove", "Quitar");
   const defaultEmptyLabel = useElLabel("ui", "fileFieldEmpty", "Todavía no hay nada");
-  const dropLabel = useElLabel("ui", "fileFieldDrop", "Soltá para subirlo");
+  const dropLabel = useElLabel("ui", "fileFieldDrop", "Suelta para subirlo");
   const cancelLabel = useElLabel("ui", "fileFieldCancel", "Cancelar la subida");
 
   const uploading = typeof progress === "number";

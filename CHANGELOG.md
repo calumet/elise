@@ -53,6 +53,8 @@ hereda el de alrededor. El nombre de una fila de tabla lleva `weight="medium"`.
 rótulo. Quien lo ponía con `flex-none` ya puede quitarlo; quien quiera que ceda
 le pone `shrink`.
 
+**`FileField` sin voseo.** El rótulo al arrastrar decía «Soltá para subirlo»; ahora dice «Suelta para subirlo», como el resto de los textos.
+
 **El foco vuelve al menú al cerrar una confirmación.** Un `AlertDialog`,
 `Dialog` o `Sheet` abierto desde un ítem de menú dejaba el foco en el `<body>`
 al cerrarse con el ratón, porque el ítem ya no existía. Ahora va al último
