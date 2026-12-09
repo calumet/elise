@@ -81,6 +81,12 @@ const CHECKS = [
     title: "Contraste por debajo de WCAG AA",
     because: "El tema declara cumplir 4.5:1; conviene comprobarlo y no confiar.",
   },
+  {
+    id: "padding",
+    title: "Relleno lateral sobre relleno lateral",
+    because:
+      "Una caja que no pinta borde ni fondo suma su relleno al del contenedor y corre el contenido.",
+  },
 ];
 
 const AXE = {
