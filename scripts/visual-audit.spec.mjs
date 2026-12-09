@@ -1,0 +1,306 @@
+/**
+ * Auditoría visual del showcase, o de otra página con `AUDIT_URL`.
+ *
+ * Comprueba sobre el DOM ya renderizado las cosas que un typecheck no ve y una
+ * captura no delata a simple vista. Cada chequeo existe porque el defecto que
+ * busca se coló de verdad. Lo que mide vive en `visual-probe.js`, que corre
+ * dentro de la página; axe-core suma sus reglas de contraste y anidamiento.
+ *
+ *   pnpm audit:visual                               # dos temas, tres anchos, con paneles
+ *   pnpm audit:visual --project=light-360           # una combinación
+ *   pnpm audit:visual --grep="sin paneles"          # sin abrir los paneles
+ *   AUDIT_URL=http://… pnpm audit:visual            # contra otra URL
+ */
+
+import { join } from "node:path";
+
+import AxeBuilder from "@axe-core/playwright";
+import { test } from "@playwright/test";
+
+/* Escalas del sistema. Si cambian en elise.css, cambian aca. */
+const RADII = [0, 2, 4, 5, 6, 8, 10, 12, 16];
+const ICONS = [12, 14, 16, 20, 24];
+const TYPOGRAPHY = [11, 12, 13, 14, 16, 20, 24, 30, 36, 48, 60];
+
+const CHECKS = [
+  {
+    id: "radii",
+    title: "Radios fuera de la escala",
+    because: "Un radio suelto delata un valor escrito a mano en vez de un token.",
+  },
+  {
+    id: "icons",
+    title: "Iconos fuera de la escala",
+    because: "Un icono a 14.08px cae en medio pixel y se ve borroso sin que se entienda por que.",
+  },
+  {
+    id: "typography",
+    title: "Tamanos de texto fuera de la escala",
+    because: "Un tamano fuera de escala pierde el interlineado y el tracking emparejados.",
+  },
+  {
+    id: "fractional",
+    title: "Controles en pixeles fraccionarios",
+    because:
+      "Con una base de espaciado mal elegida, h-10 mide 35.2px y todo queda fuera de rejilla.",
+  },
+  {
+    id: "nesting",
+    title: "Elementos interactivos anidados",
+    because: "Un <button> dentro de otro es HTML invalido y rompe el foco por teclado.",
+  },
+  {
+    id: "overlap",
+    title: "Controles superpuestos",
+    because: "Dos iconos en la misma esquina se pisan y solo se nota mirando de cerca.",
+  },
+  {
+    id: "siblings",
+    title: "Hermanos de una fila que se pisan",
+    because:
+      "Dos piezas de la misma fila ocupando el mismo sitio: una se quedo sin ancho y la otra se le monta encima.",
+  },
+  {
+    id: "overflow",
+    title: "Contenido que se sale de su contenedor",
+    because:
+      "Una caja que se quedo en cero sigue pintando lo de dentro, encima de lo que tenga al lado.",
+  },
+  {
+    id: "clip",
+    title: "Fondos que desbordan esquinas redondeadas",
+    because: "Un hijo opaco sin recorte pinta un rectangulo sobre la curva del contenedor.",
+  },
+  {
+    id: "alignment",
+    title: "Filas desalineadas dentro de una lista",
+    because: "Una fila sin indicador se corre el ancho del icono respecto de las demas.",
+  },
+  {
+    id: "contrast",
+    title: "Contraste por debajo de WCAG AA",
+    because: "El tema declara cumplir 4.5:1; conviene comprobarlo y no confiar.",
+  },
+];
+
+const AXE = {
+  id: "axe",
+  title: "Reglas de axe-core: contraste y anidamiento",
+  because: "Un segundo juez, el de WCAG, sobre los mismos dos defectos que mide la sonda.",
+};
+const AXE_RULES = ["color-contrast", "nested-interactive"];
+
+/* Un panel abierto, en cualquiera de los paquetes: Radix marca su contenido con
+   `data-state="open"`. */
+const OPEN_PANEL = '[data-slot$="-content"][data-state="open"]';
+
+/* Lo que flota encima de la página y se cierra con Escape. Lo que se abre en
+   línea, como un acordeón o una pestaña, no se cierra con Escape y se deja
+   abierto, igual que antes. */
+const FLOATING = '[data-radix-popper-content-wrapper], [role="dialog"], [role="alertdialog"]';
+
+/* ------------------------------------------------------------------ *
+ * Preparación de la página
+ * ------------------------------------------------------------------ */
+
+const twoFrames = (page) =>
+  page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+
+/* Un color a mitad de transición se lee como un valor que nadie escribió (Chrome
+   lo reporta como `oklab(...)`) y produce fallos fantasma. Se congelan las
+   transiciones antes de medir, y así cada panel queda abierto en el mismo frame. */
+const freezeMotion = (page) =>
+  page.addStyleTag({
+    content: `*, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }`,
+  });
+
+/* El cambio se hace por el control de la app. El ThemeProvider es dueño de ese
+   atributo y lo reescribe en su siguiente render, con lo cual forzar la clase en
+   <html> deja la página a medio camino entre los dos temas. */
+const switchToDarkTheme = async (page) => {
+  const toggle = page.getByRole("button", { name: /^dark$/i }).first();
+  if (await toggle.count()) {
+    await toggle.click();
+  } else {
+    await page.evaluate(() => document.documentElement.classList.add("dark"));
+  }
+  await page.waitForFunction(
+    () =>
+      document.documentElement.classList.contains("dark") ||
+      document.documentElement.dataset.theme === "dark",
+    { timeout: 5000 },
+  );
+};
+
+/* Las secciones son React.lazy: se recorre la página para montarlas y se espera
+   a que no quede ningún respaldo de Suspense. */
+const mountSections = async (page) => {
+  await page.evaluate(async () => {
+    const frame = () => new Promise((r) => requestAnimationFrame(r));
+    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
+      window.scrollTo(0, y);
+      await frame();
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForFunction(
+    () => !document.querySelector('[class~="min-h-[220px]"][class~="animate-pulse"]'),
+  );
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => document.fonts.ready);
+  await twoFrames(page);
+};
+
+const open = async (page, theme) => {
+  const pageErrors = [];
+  page.on("pageerror", (e) => pageErrors.push(String(e)));
+  await page.goto("/", { waitUntil: "networkidle", timeout: 60_000 });
+  await freezeMotion(page);
+  if (theme === "dark") await switchToDarkTheme(page);
+  await mountSections(page);
+  await page.addScriptTag({ path: join(import.meta.dirname, "visual-probe.js") });
+  await page.evaluate(
+    ([r, i, t]) => {
+      window.__RADII = r;
+      window.__ICONS = i;
+      window.__TYPOGRAPHY = t;
+    },
+    [RADII, ICONS, TYPOGRAPHY],
+  );
+  return pageErrors;
+};
+
+/* ------------------------------------------------------------------ *
+ * Medición
+ * ------------------------------------------------------------------ */
+
+const probe = (page) => page.evaluate(() => window.__visualProbe());
+
+/* WCAG 1.4.3 exime del contraste el texto de un control inactivo, y la sonda
+   también. axe exime el rótulo de un control deshabilitado pero no su
+   descripción, así que se marcan las que apunta su `aria-describedby`. */
+const markInactiveText = (page) =>
+  page.evaluate(() => {
+    for (const el of document.querySelectorAll("[data-audit-inactive]")) {
+      el.removeAttribute("data-audit-inactive");
+    }
+    const controls = document.querySelectorAll(
+      ':disabled, [aria-disabled="true"], [data-disabled]',
+    );
+    for (const control of controls) {
+      for (const id of (control.getAttribute("aria-describedby") ?? "").split(/\s+/)) {
+        if (id) document.getElementById(id)?.setAttribute("data-audit-inactive", "");
+      }
+    }
+  });
+
+const axe = async (page, include) => {
+  await markInactiveText(page);
+  let builder = new AxeBuilder({ page }).withRules(AXE_RULES).exclude("[data-audit-inactive]");
+  if (include) builder = builder.include(include);
+  const { violations } = await builder.analyze();
+  return violations.flatMap((v) =>
+    v.nodes.map((n) => ({
+      check: "axe",
+      path: n.target.join(" "),
+      detail: `${v.id}: ${n.failureSummary?.split("\n").slice(1).join(" ").trim() ?? v.help}`,
+    })),
+  );
+};
+
+/* Lo que delata que un disparador abrió o cerró su panel. Un disparador sin
+   ninguno de los dos atributos se mide tras dos frames, que con el movimiento
+   congelado bastan para que React pinte. */
+const stateOf = (trigger) =>
+  trigger.evaluate((el) => `${el.getAttribute("aria-expanded")}|${el.dataset.state}`);
+
+const settle = async (page, trigger, before) => {
+  if (before !== "null|undefined") {
+    await page
+      .waitForFunction(
+        ([el, prev]) => `${el.getAttribute("aria-expanded")}|${el.dataset.state}` !== prev,
+        [await trigger.elementHandle(), before],
+        { timeout: 1000 },
+      )
+      .catch(() => {});
+  }
+  await twoFrames(page);
+};
+
+/* ------------------------------------------------------------------ *
+ * Informe
+ * ------------------------------------------------------------------ */
+
+/* Se queda con la primera vez que aparece cada fallo, sin repetirlo por cada
+   panel abierto encima. */
+const report = (findings, pageErrors) => {
+  const unique = [];
+  const seen = new Set();
+  for (const f of findings) {
+    const key = `${f.check}|${f.path}|${f.detail}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(f);
+  }
+  const lines = [];
+  for (const c of [...CHECKS, AXE]) {
+    const own = unique.filter((f) => f.check === c.id);
+    if (own.length === 0) continue;
+    lines.push(`FALLA ${c.title}  (${own.length})`, `      ${c.because}`);
+    for (const f of own.slice(0, 8)) lines.push(`      · ${f.path}: ${f.detail}  [${f.context}]`);
+    if (own.length > 8) lines.push(`      · … y ${own.length - 8} más`);
+  }
+  if (pageErrors.length) {
+    lines.push(`FALLA Errores de JavaScript  (${pageErrors.length})`);
+    for (const e of pageErrors.slice(0, 5)) lines.push(`      · ${e}`);
+  }
+  if (lines.length) throw new Error(`\n${lines.join("\n")}\n`);
+};
+
+/* ------------------------------------------------------------------ *
+ * Pruebas
+ * ------------------------------------------------------------------ */
+
+test("página sin paneles", async ({ page }, info) => {
+  const { theme, width } = info.project.metadata;
+  const pageErrors = await open(page, theme);
+  const context = `${theme} @${width}px`;
+  const findings = [...(await probe(page)), ...(await axe(page))].map((f) => ({
+    ...f,
+    context,
+  }));
+  report(findings, pageErrors);
+});
+
+/* Los paneles flotantes solo existen abiertos, y es ahí donde vive la mitad de
+   los defectos de alineación y recorte. Con un panel abierto se mide la página
+   entera, porque abrirlo también mueve lo que tiene alrededor. */
+test("paneles abiertos", async ({ page }, info) => {
+  const { theme, width } = info.project.metadata;
+  const pageErrors = await open(page, theme);
+  const findings = [];
+  const triggers = await page.locator('[data-slot$="-trigger"]:visible').all();
+  for (const [n, trigger] of triggers.entries()) {
+    const context = `${theme} @${width}px, panel ${n + 1}`;
+    try {
+      await trigger.scrollIntoViewIfNeeded({ timeout: 2000 });
+      const before = await stateOf(trigger);
+      await trigger.click({ timeout: 2000 });
+      await settle(page, trigger, before);
+      const panel = (await page.locator(OPEN_PANEL).count()) ? OPEN_PANEL : null;
+      for (const f of await probe(page)) findings.push({ ...f, context });
+      if (panel) for (const f of await axe(page, panel)) findings.push({ ...f, context });
+      const floating = page.locator(FLOATING);
+      const layers = await floating.count();
+      await page.keyboard.press("Escape");
+      if (layers) await floating.first().waitFor({ state: "detached", timeout: 2000 });
+      await twoFrames(page);
+    } catch {
+      /* un disparador que no abre no es asunto de esta auditoría */
+    }
+  }
+  report(findings, pageErrors);
+});

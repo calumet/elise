@@ -87,10 +87,6 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
 
-      - name: Levantar el showcase
-        run: |
-          pnpm --filter showcase preview --port 5173 &
-          timeout 60 bash -c 'until curl -sf http://localhost:5173 >/dev/null; do sleep 1; done'
-
+      # Playwright levanta el showcase construido y reparte temas y anchos entre sus workers.
       - name: Auditar
-        run: node scripts/visual-audit.mjs -- --theme=both --open
+        run: pnpm audit:visual
