@@ -42,14 +42,19 @@ const literals = (node, out = []) => {
   return out;
 };
 
-/** Las utilidades sin variante: `md:flex` cuenta como `flex`. */
+/** Las utilidades sin variante: `md:flex` cuenta como `flex`, y `*:flex`, que es de los hijos, no. */
 const utilities = (strings) =>
   new Set(
     strings
       .join(" ")
       .split(/\s+/)
-      .filter(Boolean)
-      .map((c) => c.slice(c.lastIndexOf(":") + 1).replace(/^!/, "")),
+      .filter((c) => c && !/(^|:)(\*|\[&)/.test(c))
+      .map((c) =>
+        c
+          .slice(c.lastIndexOf(":") + 1)
+          .replace(/^!|!$/g, "")
+          .replace(/^(text-[a-z0-9]+)\/\S+$/, "$1"),
+      ),
   );
 
 const TEXT_SIZE = /^text-(2xs|xs|sm|base|lg|xl|[2-9]xl)$/;
@@ -71,7 +76,7 @@ const CHECKED = new Set([
 const primitiveFor = (tag, classes) => {
   const has = (re) => [...classes].some((c) => re.test(c));
   // Un `gap` fuera de la escala de las pilas, como `gap-0.5`, no tiene primitiva que lo diga.
-  const offScale = has(/^(gap(-x|-y)?|space-[xy])-/) && !has(SCALE);
+  const offScale = [...classes].some((c) => /^(gap(-x|-y)?|space-[xy])-/.test(c) && !SCALE.test(c));
   // Va primero: `List` ya trae su columna y su `gap`, y pedir una pila le quitaría los marcadores.
   if ((tag === "ul" || tag === "ol") && has(/^list-(disc|decimal)$/)) return "List";
   // `inline-flex` e `inline-grid` quedan fuera: las primitivas son de bloque.
@@ -98,7 +103,7 @@ const formMethod = {
     const forms = new Set();
     return {
       ImportDeclaration(node) {
-        if (node.source.value !== "@calumet/elise-ui/form") return;
+        if (!/^@calumet\/elise-ui(\/form)?$/.test(node.source.value)) return;
         for (const s of node.specifiers)
           if (s.type === "ImportSpecifier" && s.imported.name === "Form") forms.add(s.local.name);
       },
@@ -144,7 +149,12 @@ const preferPrimitives = {
         // Las primitivas aceptan `as`: un `<li>` hecho pila sigue siendo `<li>`.
         const tag = node.name.name;
         const native = { List: ["ul", "ol"], Text: ["p"] }[primitive] ?? ["div"];
-        const variant = tag === "ol" && primitive === "List" ? ' with `variant="numbered"`' : "";
+        const variant =
+          tag === "ol" && primitive === "List"
+            ? ' with `variant="numbered"`'
+            : primitive === "Heading" && tag !== "h2"
+              ? ` with \`level={${tag[1]}}\``
+              : "";
         const as = primitive !== "Heading" && !native.includes(tag) ? ` with \`as="${tag}"\`` : "";
         context.report({
           node,

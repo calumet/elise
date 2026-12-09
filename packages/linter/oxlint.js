@@ -168,7 +168,7 @@ const CONTRACTS = [
   {
     pattern: "^TabsList$",
     allow: ["layout", "spacing"],
-    deny: [...DENY, "grid", "grid-*", "w-*"],
+    deny: [...DENY, "flex", "inline-flex", "grid", "grid-*", "w-*", "*:flex-*"],
     message: {
       ...DENY_MESSAGE,
       layout:

@@ -126,7 +126,8 @@ De [Lo que el sistema ya resuelve](reglas-ui.md#3-lo-que-el-sistema-ya-resuelve)
 - nada de `opacity-*`: la superficie declara su par de texto, así que va `tone="muted"`
 - `Button` ya trae `shrink-0` y `whitespace-nowrap`, así que no lleva `flex-none`,
   `shrink-0` ni `whitespace-*`
-- `TabsList` reparte la fila con `fill`, así que no lleva `grid`, `grid-*` ni `w-*`
+- `TabsList` reparte la fila con `fill`, así que no lleva `flex`, `grid`, `grid-*`,
+  `w-*` ni `*:flex-*`
 - `Box`, `Section`, `PopoverContent` y `TabsContent` tienen la propiedad
   `padding`, así que no llevan `p-*`
 

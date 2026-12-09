@@ -1,7 +1,15 @@
 // Casos de las reglas propias y de los contratos. `data-espera` nombra la regla que tiene que
 // saltar en esa línea; una línea sin él no puede dar ningún hallazgo. Lo comprueba
 // `scripts/check-linter.mjs`.
-import { Box, Button, PopoverContent, Section, TabsContent, TabsList } from "@calumet/elise-ui";
+import {
+  Box,
+  Button,
+  PopoverContent,
+  Section,
+  TabsContent,
+  TabsList,
+  Form as FormRaiz,
+} from "@calumet/elise-ui";
 import { Form } from "@calumet/elise-ui/form";
 
 export function Casos({
@@ -22,6 +30,7 @@ export function Casos({
       <form data-espera="elise(form-method)" action={`/buscar/${destino}`} />
       <form action={enviar} />
       <Form data-espera="elise(form-method)" onSubmit={enviar} />
+      <FormRaiz data-espera="elise(form-method)" onSubmit={enviar} />
       <Form method="post" onSubmit={enviar} />
       <form data-espera="elise(form-method)" method="" />
       <form method="get" action={destino} />
@@ -48,7 +57,8 @@ export function Casos({
       <TabsList data-espera="shadcn(no-restyle)" className="grid-cols-7" />
       <TabsList data-espera="shadcn(no-restyle)" className="w-full" />
       <TabsList className="mb-4" />
-      <TabsList className="flex-1" />
+      <TabsList data-espera="shadcn(no-restyle)" className="flex *:flex-1" />
+      <TabsList className="hidden md:block" />
       <TabsContent data-espera="shadcn(no-restyle)" className="p-0" />
       <TabsContent className="mt-4" />
       <PopoverContent data-espera="shadcn(no-restyle)" className="px-2" />
