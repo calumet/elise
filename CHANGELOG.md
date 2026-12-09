@@ -26,6 +26,11 @@ exporta junto a `SearchField`; `ChecklistPicker` ya la usaba por dentro.
 la paginación en la que cada página tiene su dirección. Con `disabled` siguen
 siendo un botón apagado.
 
+**`flush` en `TabsList`.** Alinea el texto de la primera pestaña con el
+contenido de alrededor, desplazando la fila lo mismo que el relleno de la
+pestaña en cada variante. Quien lo compensaba con un margen negativo puede
+quitarlo.
+
 **`weight` en `Link`.** El grueso del texto, con los valores de `Text`. Sin él
 hereda el de alrededor. El nombre de una fila de tabla lleva `weight="medium"`.
 

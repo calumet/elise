@@ -724,6 +724,11 @@ sus opciones, y con desplazamiento las que quedan fuera no se ven. El teclado,
 </Tabs>
 ```
 
+Con `flush`, el texto de la primera pestaña se alinea con el contenido de
+alrededor, como el título que va encima de un listado. La fila se desplaza
+hacia el inicio lo mismo que el relleno de la pestaña, así que no hace falta
+compensarlo con un margen negativo a mano.
+
 `Accordion` es una tarjeta por defecto. Con `variant="flush"` pierde la tarjeta y
 cada sección es una barra a todo el ancho, separada por un filete, como la barra
 de sección que en móvil sustituye a la columna lateral. Sus hijos se apilan, así
