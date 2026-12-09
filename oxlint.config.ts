@@ -17,6 +17,8 @@ export default defineConfig(
       "**/.next/**",
       // Fallan a propósito; los comprueba `check:linter`.
       "packages/linter/casos/**",
+      // Copiadas sin modificar de emilkowalski/skills.
+      ".claude/**",
     ],
     overrides: [
       {
