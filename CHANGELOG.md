@@ -7,6 +7,11 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 
 ### Añade
 
+**Los textos en inglés vienen con el paquete.** Cada componente elige su texto
+por el idioma base del activo, en español o en inglés, como React Aria. Una app
+ya no copia los rótulos de Elise en su catálogo; si define una clave, la suya
+manda. Sin Provider sale el español, como antes.
+
 **`onValueCommit` y `commitDelay` en `SearchField`.** Avisan de la búsqueda que
 toca hacer, sin espacios en los extremos: 300ms después de la última tecla, o al
 instante con Intro o al vaciar el campo. No repiten el texto que ya avisaron, y
@@ -80,10 +85,35 @@ al cerrarse con el ratón, porque el ítem ya no existía. Ahora va al último
 elemento enfocado que sigue en la página, el botón del menú, como en Headless UI
 y Base UI. Las refs con `onCloseAutoFocus` que hacían esto a mano ya sobran.
 
-`elise-toasts`, `elise-alerts`, `elise-tables` y `elise-themes` suben un parche
-para seguir a esta versión en JSR.
+`elise-themes` sube un parche para seguir a esta versión en JSR.
 
-## `@calumet/elise-blocks` 0.6.1
+## `@calumet/elise-tables` 0.10.0
+
+### Cambia
+
+**Los textos salen en español por defecto, y en inglés con un idioma `en`.**
+Antes salían en inglés sin catálogo. Una app en inglés sin `I18nProvider` ve
+ahora el español; con el Provider en `en-US`, el inglés de siempre.
+
+## `@calumet/elise-alerts` 0.4.0 y `@calumet/elise-toasts` 0.5.0
+
+### Añade
+
+**Los textos en inglés vienen con el paquete**, elegidos por el idioma activo.
+
+## `@calumet/elise-editor` 0.2.0
+
+### Cambia
+
+**Los textos salen en español por defecto, y en inglés con un idioma `en`.**
+Una app en español ya no traduce el namespace `editor` en su catálogo. Una en
+inglés sin `I18nProvider` ve ahora el español.
+
+## `@calumet/elise-blocks` 0.7.0
+
+### Añade
+
+**Los textos en inglés vienen con el paquete**, elegidos por el idioma activo.
 
 ### Cambia
 
