@@ -43,8 +43,26 @@ meter un `Command` sin anularlo con `p-0`. `ComboboxContent`, `DatePicker` y
 de lo que llevan, para una barra de filtros. El ancho fijo de un
 `ComboboxTrigger` ya no necesita una caja alrededor.
 
+**`4xl`, `5xl` y `6xl` y `mdSize` en `Text` y `Heading`.** Los tamaños de
+portada entran en la escala con su interlineado y su espaciado entre letras, y
+`mdSize` cambia el tamaño desde `md`. Un titular que crece con el ancho ya no
+pisa las clases de `Heading`.
+
+**`4xl`, `5xl` y `6xl` y `mdSize` en `Text` y `Heading`.** Los tamaños de
+portada entran en la escala con su interlineado y su espaciado entre letras, y
+`mdSize` cambia el tamaño desde `md`. Un titular que crece con el ancho ya no
+pisa las clases de `Heading`.
+
 **`weight` en `Link`.** El grueso del texto, con los valores de `Text`. Sin él
 hereda el de alrededor. El nombre de una fila de tabla lleva `weight="medium"`.
+
+### Cambia
+
+**`AppShellSaveBar` va en la pantalla.** Se escribe junto al formulario y la
+cabecera la pinta en el sitio del buscador mientras `dirty`, como el
+`ContextualSaveBar` de Polaris. Antes iba dentro de `AppShellHeader`, y la app
+tenía que subir el estado del formulario hasta la cabecera. Quien la tenga ahí
+la mueve a la pantalla y deja el `AppShellHeaderSearch` sin condición.
 
 ### Corrige
 
@@ -53,7 +71,8 @@ hereda el de alrededor. El nombre de una fila de tabla lleva `weight="medium"`.
 rótulo. Quien lo ponía con `flex-none` ya puede quitarlo; quien quiera que ceda
 le pone `shrink`.
 
-**`FileField` sin voseo.** El rótulo al arrastrar decía «Soltá para subirlo»; ahora dice «Suelta para subirlo», como el resto de los textos.
+**`FileField` sin voseo.** El rótulo al arrastrar decía «Soltá para subirlo»;
+ahora dice «Suelta para subirlo», como el resto de los textos.
 
 **El foco vuelve al menú al cerrar una confirmación.** Un `AlertDialog`,
 `Dialog` o `Sheet` abierto desde un ítem de menú dejaba el foco en el `<body>`

@@ -178,7 +178,8 @@ pantallas por debajo del primer campo, así que quien cambia algo arriba pierde
 de vista el único control que lo aplica y nada le dice que sigue sin guardarse.
 Ahí entra `SaveBar`, que aparece mientras haya cambios y se lleva el guardar y
 el descartar a una capa que flota abajo, sin mover lo que se está editando.
-Dentro del marco va `AppShellSaveBar`, en la cabecera. El botón del pie se
+Dentro del marco va `AppShellSaveBar`: se escribe en la pantalla y la cabecera
+la pinta en el sitio del buscador. El botón del pie se
 queda: la barra avisa, no lo sustituye.
 
 **Lo que destruye va al final y aparte.** Restablecer o borrar la cuenta en la

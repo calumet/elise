@@ -201,7 +201,8 @@ hay que combinar `text-*` con `leading-*` y `tracking-*` a mano.
 | Prop       | Tipo                                                                                             | Default     |
 | ---------- | ------------------------------------------------------------------------------------------------ | ----------- |
 | `as`       | `React.ElementType`                                                                              | `"p"`       |
-| `size`     | `"2xs" \| "xs" \| "sm" \| "base" \| "lg" \| "xl" \| "2xl" \| "3xl"`                              | `"base"`    |
+| `size`     | `"2xs"` a `"3xl"`, y `"4xl"`, `"5xl"` y `"6xl"` para portada                                     | `"base"`    |
+| `mdSize`   | Los mismos, desde el breakpoint `md`                                                             | —           |
 | `weight`   | `"normal" \| "medium" \| "semibold" \| "bold"`                                                   | `"normal"`  |
 | `tone`     | `"default" \| "muted" \| "primary" \| "success" \| "warning" \| "danger" \| "info" \| "inherit"` | `"default"` |
 | `family`   | `"sans" \| "mono"`                                                                               | `"sans"`    |
@@ -212,6 +213,16 @@ hay que combinar `text-*` con `leading-*` y `tracking-*` a mano.
 
 `as` y `size` son independientes a propósito, de modo que un `h2` puede verse
 pequeño sin dejar de ser un `h2` para el lector de pantalla.
+
+Un titular de portada no cabe con el mismo tamaño en móvil y en escritorio.
+`mdSize` lo cambia desde `md`, como `mdColumns` en `Grid`, y cada tamaño trae su
+espaciado entre letras, que del `4xl` en adelante se aprieta más:
+
+```tsx
+<Heading level={1} size="3xl" mdSize="6xl">
+  Escuela de Ingeniería de Sistemas
+</Heading>
+```
 
 `tone="inherit"` toma el color de lo que lo rodea. Es el que va dentro de un
 `Link` con `tone="neutral"`: con el tono por defecto, el texto fija su color y no
@@ -1394,30 +1405,44 @@ import {
 </AppShell>;
 ```
 
+### La barra de guardado va en la pantalla
+
+`AppShellSaveBar` se escribe junto al formulario, que es quien sabe si hay
+cambios, y la cabecera la pinta en el sitio del buscador mientras `dirty`. Es
+el `ContextualSaveBar` de Polaris dentro de `Frame`. Sin buscador en la
+cabecera, la barra va al final de la fila.
+
+```tsx
+<AppShellMain>
+  <form>…</form>
+  <AppShellSaveBar dirty={sucio} saving={guardando} onSave={guardar} onDiscard={descartar} />
+</AppShellMain>
+```
+
 ### Las partes
 
-| Parte                   | Qué es                                                       |
-| ----------------------- | ------------------------------------------------------------ |
-| `AppShell`              | El marco. Lleva el estado del cajón y el guardia de ancho    |
-| `AppShellHeader`        | La barra superior. Reparte sus tres bandas sola              |
-| `AppShellSaveBar`       | Toma el sitio del buscador mientras haya sin guardar         |
-| `AppShellHeaderBrand`   | Logo y nombre. Se va donde no cabe                           |
-| `AppShellHeaderSearch`  | El disparador de la búsqueda, con su atajo                   |
-| `AppShellHeaderActions` | La banda del final: acciones y, al cierre, la cuenta         |
-| `AppShellHeaderAction`  | Una acción de solo icono                                     |
-| `AppShellUserMenu`      | La cuenta. Es `UserMenu`, que también sirve fuera del shell  |
-| `AppShellHeaderNav`     | Los destinos de una app de pocos, en una segunda fila        |
-| `AppShellHeaderNavItem` | Un destino de esa fila                                       |
-| `AppShellNavToggle`     | Abre y cierra el cajón. Solo donde la barra está plegada     |
-| `AppShellNav`           | La navegación lateral                                        |
-| `AppShellNavSection`    | Grupo de entradas con su rótulo                              |
-| `AppShellNavGroup`      | Una entrada con hijas, plegable                              |
-| `AppShellNavItem`       | Una entrada                                                  |
-| `AppShellNavAction`     | Acción que aparece al apuntar una entrada                    |
-| `AppShellNavSubList`    | La lista de hijas, con su guía                               |
-| `AppShellNavSubItem`    | Una hija                                                     |
-| `AppShellNavFooter`     | Zona fija al pie de la navegación                            |
-| `AppShellMain`          | El área de contenido. Con `fill` cede el scroll y el relleno |
+| Parte                   | Qué es                                                        |
+| ----------------------- | ------------------------------------------------------------- |
+| `AppShell`              | El marco. Lleva el estado del cajón y el guardia de ancho     |
+| `AppShellHeader`        | La barra superior. Reparte sus tres bandas sola               |
+| `AppShellSaveBar`       | Va en la pantalla; la cabecera la pinta en lugar del buscador |
+| `AppShellHeaderBrand`   | Logo y nombre. Se va donde no cabe                            |
+| `AppShellHeaderSearch`  | El disparador de la búsqueda, con su atajo                    |
+| `AppShellHeaderActions` | La banda del final: acciones y, al cierre, la cuenta          |
+| `AppShellHeaderAction`  | Una acción de solo icono                                      |
+| `AppShellUserMenu`      | La cuenta. Es `UserMenu`, que también sirve fuera del shell   |
+| `AppShellHeaderNav`     | Los destinos de una app de pocos, en una segunda fila         |
+| `AppShellHeaderNavItem` | Un destino de esa fila                                        |
+| `AppShellNavToggle`     | Abre y cierra el cajón. Solo donde la barra está plegada      |
+| `AppShellNav`           | La navegación lateral                                         |
+| `AppShellNavSection`    | Grupo de entradas con su rótulo                               |
+| `AppShellNavGroup`      | Una entrada con hijas, plegable                               |
+| `AppShellNavItem`       | Una entrada                                                   |
+| `AppShellNavAction`     | Acción que aparece al apuntar una entrada                     |
+| `AppShellNavSubList`    | La lista de hijas, con su guía                                |
+| `AppShellNavSubItem`    | Una hija                                                      |
+| `AppShellNavFooter`     | Zona fija al pie de la navegación                             |
+| `AppShellMain`          | El área de contenido. Con `fill` cede el scroll y el relleno  |
 
 ### Cómo se comporta
 

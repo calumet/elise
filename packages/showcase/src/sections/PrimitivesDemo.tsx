@@ -46,6 +46,19 @@ const PrimitivesDemo = () => (
 
     <BlockStack gap={3}>
       <Text size="sm" weight="semibold">
+        Titular de portada, que crece desde md
+      </Text>
+      <Heading level={2} size="3xl" mdSize="6xl" data-testid="titular-portada">
+        Escuela de Ingeniería de Sistemas
+      </Heading>
+      <Text size="xs" tone="muted">
+        `size="3xl" mdSize="6xl"`: 30px en móvil y 60px desde md, con el espaciado entre letras que
+        trae cada tamaño.
+      </Text>
+    </BlockStack>
+
+    <BlockStack gap={3}>
+      <Text size="sm" weight="semibold">
         Heading, con la etiqueta y el tamaño atados a level
       </Text>
       <BlockStack gap={2}>

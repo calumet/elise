@@ -13,12 +13,28 @@ import * as React from "react";
 
 import { cn } from "@/lib/cn";
 
+/** Los tamaños de la escala tipográfica. Del `4xl` en adelante son de portada. */
+export type TextSize =
+  | "2xs"
+  | "xs"
+  | "sm"
+  | "base"
+  | "lg"
+  | "xl"
+  | "2xl"
+  | "3xl"
+  | "4xl"
+  | "5xl"
+  | "6xl";
+
 /** Props de {@link Text}. */
 export type TextProps = React.ComponentProps<"p"> & {
   /** Etiqueta HTML a renderizar. El tamaño es independiente de la semántica. */
   as?: React.ElementType;
 
-  size?: "2xs" | "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl";
+  size?: TextSize;
+  /** El tamaño desde el breakpoint `md`, para un titular que crece con el ancho. */
+  mdSize?: TextSize;
   weight?: "normal" | "medium" | "semibold" | "bold";
   tone?: "default" | "muted" | "primary" | "success" | "warning" | "danger" | "info" | "inherit";
   align?: "start" | "center" | "end";
@@ -42,7 +58,7 @@ export type TextProps = React.ComponentProps<"p"> & {
 
 /* Los mapas son estáticos a propósito. Tailwind escanea el código fuente en
    build y nunca genera una clase construida por interpolación. */
-const sizeClasses: Record<NonNullable<TextProps["size"]>, string> = {
+const sizeClasses: Record<TextSize, string> = {
   "2xs": "text-2xs",
   xs: "text-xs",
   sm: "text-sm",
@@ -51,6 +67,23 @@ const sizeClasses: Record<NonNullable<TextProps["size"]>, string> = {
   xl: "text-xl",
   "2xl": "text-2xl",
   "3xl": "text-3xl",
+  "4xl": "text-4xl",
+  "5xl": "text-5xl",
+  "6xl": "text-6xl",
+};
+
+const mdSizeClasses: Record<TextSize, string> = {
+  "2xs": "md:text-2xs",
+  xs: "md:text-xs",
+  sm: "md:text-sm",
+  base: "md:text-base",
+  lg: "md:text-lg",
+  xl: "md:text-xl",
+  "2xl": "md:text-2xl",
+  "3xl": "md:text-3xl",
+  "4xl": "md:text-4xl",
+  "5xl": "md:text-5xl",
+  "6xl": "md:text-6xl",
 };
 
 const familyClasses: Record<NonNullable<TextProps["family"]>, string> = {
@@ -100,6 +133,7 @@ function Text({
   className,
   as: Comp = "p",
   size = "base",
+  mdSize,
   weight = "normal",
   tone = "default",
   family = "sans",
@@ -114,6 +148,7 @@ function Text({
       data-slot="text"
       className={cn(
         sizeClasses[size],
+        mdSize && mdSizeClasses[mdSize],
         weightClasses[weight],
         toneClasses[tone],
         familyClasses[family],
