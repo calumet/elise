@@ -519,8 +519,8 @@ function AppShellHeaderNav({
   children,
   ...props
 }: AppShellHeaderNavProps): React.JSX.Element {
-  const defaultLabel = useElLabel("ui", "navigation", "Navegación");
-  const moreLabel = useElLabel("ui", "more", "Más");
+  const defaultLabel = useElLabel("navigation");
+  const moreLabel = useElLabel("more");
   const items = React.Children.toArray(children).filter(
     React.isValidElement,
   ) as React.ReactElement<AppShellHeaderNavItemProps>[];
@@ -717,7 +717,7 @@ function AppShellNavToggle({
   ...props
 }: AppShellNavToggleProps): React.JSX.Element {
   const { drawerOpen, setDrawerOpen } = useAppShell("AppShellNavToggle");
-  const defaultLabel = useElLabel("ui", "toggleNavigation", "Alternar navegación");
+  const defaultLabel = useElLabel("toggleNavigation");
 
   return (
     <button
@@ -785,8 +785,8 @@ function AppShellNav({
   ...props
 }: AppShellNavProps): React.JSX.Element {
   const { drawerOpen, setDrawerOpen, isMobile, registerNav } = useAppShell("AppShellNav");
-  const close = useElLabel("ui", "closeNavigation", "Cerrar navegación");
-  const defaultLabel = useElLabel("ui", "navigation", "Navegación");
+  const close = useElLabel("closeNavigation");
+  const defaultLabel = useElLabel("navigation");
 
   /* Antes de pintar y no después: el botón del cajón se dibuja según esto, y con
      un efecto normal aparecería un cuadro más tarde. */

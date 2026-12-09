@@ -175,8 +175,8 @@ export function DateField({
   const [open, setOpen] = React.useState(false);
   const field = React.useRef<HTMLInputElement>(null);
 
-  const openCalendar = useElLabel("ui", "openCalendar", "Abrir calendario");
-  const format = useElLabel("ui", "dateFormat", "AAAA-MM-DD");
+  const openCalendar = useElLabel("openCalendar");
+  const format = useElLabel("dateFormat");
 
   const type = React.useCallback(
     (next: string) => {

@@ -42,9 +42,9 @@ export const AlertHost: React.FC = () => {
   const [queue, setQueue] = React.useState<AlertEvent[]>([]);
   const current = queue[0];
 
-  const labelCancel = useElLabel("alerts", "cancel", "Cancelar");
-  const labelConfirm = useElLabel("alerts", "confirm", "Confirmar");
-  const labelOk = useElLabel("alerts", "ok", "Aceptar");
+  const labelCancel = useElLabel("cancel");
+  const labelConfirm = useElLabel("confirm");
+  const labelOk = useElLabel("ok");
 
   React.useEffect(() => {
     const offAlert = onAlert((alert) => setQueue((curr) => [...curr, alert]));

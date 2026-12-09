@@ -109,19 +109,15 @@ export function ChecklistPicker({
   locale,
 }: ChecklistPickerProps): React.JSX.Element {
   const groupId = React.useId();
-  const searchLabel = useElLabel("ui", "checklistPickerSearch", "Buscar");
-  const allLabel = useElLabel("ui", "checklistPickerAll", "Todas");
-  const filtersLabel = useElLabel("ui", "checklistPickerFilters", "Filtrar");
-  const emptyLabel = useElLabel("ui", "checklistPickerEmpty", "No hay opciones para elegir.");
-  const noResultsTemplate = useElLabel(
-    "ui",
-    "checklistPickerNoResults",
-    "Nada coincide con «{query}».",
-  );
+  const searchLabel = useElLabel("checklistPickerSearch");
+  const allLabel = useElLabel("checklistPickerAll");
+  const filtersLabel = useElLabel("checklistPickerFilters");
+  const emptyLabel = useElLabel("checklistPickerEmpty");
+  const noResultsTemplate = useElLabel("checklistPickerNoResults");
 
-  const includedTemplate = useElLabel("ui", "checklistIncludedIn", "Incluido en «{label}»");
+  const includedTemplate = useElLabel("checklistIncludedIn");
   const included = React.useMemo(() => includedLabels(options, selected), [options, selected]);
-  const countTemplate = useElLabel("ui", "checklistPickerCount", "{count} de {max} marcadas");
+  const countTemplate = useElLabel("checklistPickerCount");
   const full = max !== undefined && selected.size >= max;
 
   const [query, setQuery] = React.useState("");

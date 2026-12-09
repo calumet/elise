@@ -116,12 +116,12 @@ export function FileField({
   const entry = React.useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = React.useState(false);
 
-  const uploadLabel = useElLabel("ui", "fileFieldUpload", "Subir");
-  const replaceLabel = useElLabel("ui", "fileFieldReplace", "Reemplazar");
-  const removeLabel = useElLabel("ui", "fileFieldRemove", "Quitar");
-  const defaultEmptyLabel = useElLabel("ui", "fileFieldEmpty", "Todavía no hay nada");
-  const dropLabel = useElLabel("ui", "fileFieldDrop", "Suelta para subirlo");
-  const cancelLabel = useElLabel("ui", "fileFieldCancel", "Cancelar la subida");
+  const uploadLabel = useElLabel("fileFieldUpload");
+  const replaceLabel = useElLabel("fileFieldReplace");
+  const removeLabel = useElLabel("fileFieldRemove");
+  const defaultEmptyLabel = useElLabel("fileFieldEmpty");
+  const dropLabel = useElLabel("fileFieldDrop");
+  const cancelLabel = useElLabel("fileFieldCancel");
 
   const uploading = typeof progress === "number";
 

@@ -257,7 +257,7 @@ function ComboboxTrigger({
   ...props
 }: ComboboxTriggerProps): React.JSX.Element {
   const { open } = useCombobox("ComboboxTrigger");
-  const clearLabel = useElLabel("ui", "clear", "Limpiar seleccion");
+  const clearLabel = useElLabel("clear");
   const showClear = Boolean(onClear) && !disabled;
 
   return (
@@ -321,7 +321,7 @@ function ComboboxValue({
   children,
   ...props
 }: ComboboxValueProps): React.JSX.Element {
-  const defaultPlaceholder = useElLabel("ui", "comboboxPlaceholder", "Seleccionar…");
+  const defaultPlaceholder = useElLabel("comboboxPlaceholder");
   const empty = children === undefined || children === null || children === "";
   return (
     <span
@@ -369,7 +369,7 @@ function ComboboxInput({
   placeholder,
   ...props
 }: React.ComponentProps<typeof CommandInput>): React.JSX.Element {
-  const defaultPlaceholder = useElLabel("ui", "comboboxSearch", "Buscar…");
+  const defaultPlaceholder = useElLabel("comboboxSearch");
   return (
     <CommandInput
       data-slot="combobox-input"
@@ -394,7 +394,7 @@ function ComboboxEmpty({
   children,
   ...props
 }: React.ComponentProps<typeof CommandEmpty>): React.JSX.Element {
-  const byDefault = useElLabel("ui", "comboboxEmpty", "Sin resultados");
+  const byDefault = useElLabel("comboboxEmpty");
   return (
     <CommandEmpty data-slot="combobox-empty" {...props}>
       {children ?? byDefault}
@@ -419,7 +419,7 @@ export type ComboboxLoadingProps = React.ComponentProps<"div"> & { label?: strin
 
 /** Fila de carga, para listas que se piden al servidor mientras se escribe. */
 function ComboboxLoading({ className, label, ...props }: ComboboxLoadingProps): React.JSX.Element {
-  const byDefault = useElLabel("ui", "loading", "Cargando");
+  const byDefault = useElLabel("loading");
   return (
     <div
       data-slot="combobox-loading"

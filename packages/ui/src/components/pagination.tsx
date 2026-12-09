@@ -64,7 +64,7 @@ function Pagination({
   children,
   ...props
 }: PaginationProps): React.JSX.Element {
-  const label = useElLabel("ui", "pagination", "Paginación");
+  const label = useElLabel("pagination");
   return (
     <nav
       aria-label={label}
@@ -172,7 +172,7 @@ PaginationStep.displayName = "PaginationStep";
 
 /** Ir a la página anterior. */
 function PaginationPrevious({ className, ...props }: PaginationButtonProps): React.JSX.Element {
-  const ariaLabel = useElLabel("ui", "previousPage", "Ir a la página anterior");
+  const ariaLabel = useElLabel("previousPage");
   return (
     <PaginationStep aria-label={ariaLabel} className={className} {...props}>
       <ChevronLeft className="size-icon-md" aria-hidden />
@@ -182,7 +182,7 @@ function PaginationPrevious({ className, ...props }: PaginationButtonProps): Rea
 
 /** Ir a la página siguiente. */
 function PaginationNext({ className, ...props }: PaginationButtonProps): React.JSX.Element {
-  const ariaLabel = useElLabel("ui", "nextPage", "Ir a la página siguiente");
+  const ariaLabel = useElLabel("nextPage");
   return (
     <PaginationStep aria-label={ariaLabel} className={className} {...props}>
       <ChevronRight className="size-icon-md" aria-hidden />
@@ -192,7 +192,7 @@ function PaginationNext({ className, ...props }: PaginationButtonProps): React.J
 
 /** Ir a la primera página. */
 function PaginationFirst({ className, ...props }: PaginationButtonProps): React.JSX.Element {
-  const ariaLabel = useElLabel("ui", "firstPage", "Ir a la primera página");
+  const ariaLabel = useElLabel("firstPage");
   return (
     <PaginationStep aria-label={ariaLabel} className={className} {...props}>
       <ChevronsLeft className="size-icon-md" aria-hidden />
@@ -202,7 +202,7 @@ function PaginationFirst({ className, ...props }: PaginationButtonProps): React.
 
 /** Ir a la última página. */
 function PaginationLast({ className, ...props }: PaginationButtonProps): React.JSX.Element {
-  const ariaLabel = useElLabel("ui", "lastPage", "Ir a la última página");
+  const ariaLabel = useElLabel("lastPage");
   return (
     <PaginationStep aria-label={ariaLabel} className={className} {...props}>
       <ChevronsRight className="size-icon-md" aria-hidden />

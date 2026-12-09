@@ -84,7 +84,7 @@ export const Rating: React.ForwardRefExoticComponent<
     ref,
   ) => {
     const generated = React.useId();
-    const template = useElLabel("ui", "ratingValue", "{value} de {max}");
+    const template = useElLabel("ratingValue");
     const renderLabel = (n: number) =>
       template.replace("{value}", String(n)).replace("{max}", String(max));
 

@@ -187,7 +187,7 @@ function CarouselPrevious({
   ...props
 }: React.ComponentProps<typeof Button>): React.JSX.Element {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel();
-  const label = useElLabel("ui", "previousSlide", "Diapositiva anterior");
+  const label = useElLabel("previousSlide");
 
   return (
     <Button
@@ -219,7 +219,7 @@ function CarouselNext({
   ...props
 }: React.ComponentProps<typeof Button>): React.JSX.Element {
   const { orientation, scrollNext, canScrollNext } = useCarousel();
-  const label = useElLabel("ui", "nextSlide", "Diapositiva siguiente");
+  const label = useElLabel("nextSlide");
 
   return (
     <Button

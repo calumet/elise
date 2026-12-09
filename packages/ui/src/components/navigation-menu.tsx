@@ -170,7 +170,7 @@ NavigationMenuToggle.displayName = "NavigationMenuToggle";
 
 const ExpandButton = React.forwardRef<HTMLButtonElement, React.ComponentProps<"button">>(
   ({ className, ...props }, ref) => {
-    const label = useElLabel("ui", "navigation", "Navegación");
+    const label = useElLabel("navigation");
 
     return (
       <CollapsibleTrigger asChild>
@@ -338,7 +338,7 @@ export const NavigationMenuList: React.ForwardRefExoticComponent<
   React.ComponentRef<typeof NavigationMenuPrimitive.List>,
   NavigationMenuListProps
 >(({ className, children, overflowLabel, ...props }, ref) => {
-  const more = useElLabel("ui", "more", "Más");
+  const more = useElLabel("more");
   const groupLabel = overflowLabel ?? more;
   const { setExpanded } = useNavigation("NavigationMenuList");
 

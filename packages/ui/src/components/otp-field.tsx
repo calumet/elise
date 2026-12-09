@@ -42,8 +42,8 @@ export const OTPField: React.ForwardRefExoticComponent<
   ) => {
     const [internalValue, setInternalValue] = React.useState(defaultValue ?? "");
     const inputsRef = React.useRef<Array<HTMLInputElement | null>>([]);
-    const groupLabel = useElLabel("ui", "otpGroup", "Código de verificación");
-    const digitLabel = useElLabel("ui", "otpDigit", "Dígito");
+    const groupLabel = useElLabel("otpGroup");
+    const digitLabel = useElLabel("otpDigit");
 
     const isControlled = valueProp !== undefined;
     const value = (isControlled ? valueProp : internalValue)?.slice(0, length) ?? "";

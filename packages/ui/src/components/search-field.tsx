@@ -119,7 +119,7 @@ export const SearchField: React.ForwardRefExoticComponent<
     },
     ref,
   ) => {
-    const clearLabel = useElLabel("ui", "clearSearch", "Vaciar la búsqueda");
+    const clearLabel = useElLabel("clearSearch");
 
     const [internal, setInternal] = React.useState(defaultValue);
     const controlled = value !== undefined;

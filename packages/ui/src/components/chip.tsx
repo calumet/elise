@@ -97,7 +97,7 @@ function RemoveButton({
   name?: string;
   onRemove: () => void;
 }): React.JSX.Element {
-  const remove = useElLabel("ui", "remove", "Quitar");
+  const remove = useElLabel("remove");
   const label = name ? `${remove}: ${name}` : remove;
   const inert = mode === "presentation";
   const Tag = mode === "button" ? "button" : "span";

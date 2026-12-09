@@ -94,8 +94,8 @@ function StepperItem({
   ...props
 }: StepperItemProps): React.JSX.Element {
   const { orientation } = React.useContext(StepperContext);
-  const completed = useElLabel("ui", "stepComplete", "Completado");
-  const current = useElLabel("ui", "stepCurrent", "Paso actual");
+  const completed = useElLabel("stepComplete");
+  const current = useElLabel("stepCurrent");
   const horizontal = orientation === "horizontal";
 
   return (

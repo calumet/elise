@@ -65,7 +65,7 @@ export const AvatarGroup: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<AvatarGroupProps> & React.RefAttributes<HTMLDivElement>
 > = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
   ({ className, children, max = 4, size = "md", ...props }, ref) => {
-    const template = useElLabel("ui", "avatarGroupMore", "y {count} más");
+    const template = useElLabel("avatarGroupMore");
 
     const all = React.Children.toArray(children).filter(React.isValidElement) as WithClass[];
     const visible = all.slice(0, max);

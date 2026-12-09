@@ -37,7 +37,7 @@ const sizeClasses: Record<NonNullable<SpinnerProps["size"]>, string> = {
  * sigue en curso.
  */
 function Spinner({ className, size = "md", label, ...props }: SpinnerProps): React.JSX.Element {
-  const fallback = useElLabel("ui", "loading", "Cargando");
+  const fallback = useElLabel("loading");
   const text = label ?? fallback;
   return (
     <span data-slot="spinner" role="status" className={cn("inline-flex", className)} {...props}>

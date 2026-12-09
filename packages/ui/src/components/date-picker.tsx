@@ -53,7 +53,7 @@ type DatePickerProps = {
 /** Elige una fecha, con el calendario dentro de un popover. */
 export function DatePicker({ value, onChange, formatLabel }: DatePickerProps): React.JSX.Element {
   const [open, setOpen] = React.useState(false);
-  const placeholder = useElLabel("ui", "selectDate", "Seleccionar fecha");
+  const placeholder = useElLabel("selectDate");
 
   const isValidDate = value && !isNaN(value.getTime());
   const label = formatLabel ? formatLabel(value) : isValidDate ? toISOText(value!) : placeholder;
@@ -96,7 +96,7 @@ export function DateRangePicker({
   onChange,
   formatLabel,
 }: DateRangePickerProps): React.JSX.Element {
-  const placeholder = useElLabel("ui", "selectDate", "Seleccionar fecha");
+  const placeholder = useElLabel("selectDate");
   const range: DateRangeValue = value ?? { from: undefined, to: undefined };
   const full = Boolean(range?.from && range?.to);
   /* El mismo formato que `DateField`, con doble guion entre las dos fechas:

@@ -80,7 +80,7 @@ function SheetContent({
   const theme = useThemeScope();
   const focusReturn = useFocusReturn(onOpenAutoFocus, onCloseAutoFocus);
 
-  const closeLabel = useElLabel("ui", "close", "Cerrar");
+  const closeLabel = useElLabel("close");
   return (
     <SheetPortal>
       <SheetOverlay />

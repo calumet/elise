@@ -130,7 +130,7 @@ export const DialogContent: React.ForwardRefExoticComponent<
     const theme = useThemeScope();
     const focusReturn = useFocusReturn(onOpenAutoFocus, onCloseAutoFocus);
 
-    const closeLabel = useElLabel("ui", "close", "Cerrar");
+    const closeLabel = useElLabel("close");
     return (
       <DialogPortal>
         <DialogOverlay />

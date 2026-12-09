@@ -110,8 +110,8 @@ export const NumberField: React.ForwardRefExoticComponent<
     },
     ref,
   ) => {
-    const lessLabel = useElLabel("ui", "decrement", "Restar");
-    const moreLabel = useElLabel("ui", "increment", "Sumar");
+    const lessLabel = useElLabel("decrement");
+    const moreLabel = useElLabel("increment");
 
     const [internal, setInternal] = React.useState(defaultValue);
     const controlled = value !== undefined;

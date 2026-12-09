@@ -122,11 +122,11 @@ export function ValueField({
 }: ValueFieldProps): React.JSX.Element {
   const [open, setOpen] = React.useState(false);
 
-  const defaultAddLabel = useElLabel("ui", "valueFieldAdd", "Agregar");
-  const editLabel = useElLabel("ui", "valueFieldEdit", "Editar");
-  const cancelLabel = useElLabel("ui", "valueFieldCancel", "Cancelar");
-  const doneLabel = useElLabel("ui", "valueFieldDone", "Listo");
-  const defaultClearLabel = useElLabel("ui", "valueFieldClear", "Vaciar");
+  const defaultAddLabel = useElLabel("valueFieldAdd");
+  const editLabel = useElLabel("valueFieldEdit");
+  const cancelLabel = useElLabel("valueFieldCancel");
+  const doneLabel = useElLabel("valueFieldDone");
+  const defaultClearLabel = useElLabel("valueFieldClear");
 
   const entries = lines ? Object.entries(lines) : [];
   const full = entries.length > 0;
