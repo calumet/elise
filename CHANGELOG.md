@@ -22,8 +22,9 @@ fijo de 20px, que no depende de la densidad, así que la caja no crece. Cubre
 `ColorPicker`, los campos compuestos (`SearchField`, `NumberField` y
 `TimePicker`) y el campo de `Command`, que es también donde se escribe en
 `Combobox` y en `CommandDialog`. Los disparadores de `Select`, `Combobox` y
-`DatePicker` suben con ellos, porque miden lo mismo que un campo. Con ratón no
-cambia nada.
+`DatePicker` suben con ellos, porque miden lo mismo que un campo, salvo
+`SelectTrigger` en `variant="toolbar"`, que conserva la letra de los botones de
+la barra. El tracking también pasa al de 16px. Con ratón no cambia nada.
 
 `elise-alerts` 0.4.4, `elise-blocks` 0.7.5, `elise-forms` 0.3.10,
 `elise-themes` 0.1.27 y `elise-toasts` 0.5.4 se republican para que JSR los

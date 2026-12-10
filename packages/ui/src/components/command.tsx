@@ -114,7 +114,8 @@ function CommandInput({
         data-slot="command-input"
         className={cn(
           "flex h-full w-0 min-w-0 flex-1 bg-transparent outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
-          variant === "row" && "text-base pointer-coarse:text-lg/(--text-base--line-height)",
+          variant === "row" &&
+            "text-base pointer-coarse:text-lg/(--text-base--line-height) pointer-coarse:tracking-(--text-lg--letter-spacing)",
           className,
         )}
         {...props}
