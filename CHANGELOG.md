@@ -3,6 +3,16 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.55.0
+
+### Agrega
+
+**`EmptyState` con `gutter={false}`.** Su relleno lateral de 24px separa el
+texto del borde de la tarjeta que lo contiene. Suelto en una página, ese
+relleno se sumaba al del `Container`: a 360px el estado vacío arrancaba en 48px
+y el resto de la página en 24px. Con `gutter={false}` no lleva relleno lateral,
+igual que `Container`. Por defecto sigue en `true`, así que nada cambia.
+
 ## `@calumet/elise-ui` 0.54.2
 
 ### Corrige
