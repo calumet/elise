@@ -9,7 +9,8 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 
 **El texto alternativo de una imagen sin fuente parte las palabras largas.** En
 modo edición se muestra centrado en el recuadro de la imagen, y un nombre de
-archivo o una dirección sin espacios lo desbordaba por los dos lados. Lleva
+archivo o una dirección sin espacios lo desbordaba por los dos lados: a 360px,
+una dirección de 100 caracteres medía 693px dentro de un recuadro de 300. Lleva
 `overflow-wrap: anywhere`, como el título de `EmptyState` en la 0.59.1 de
 `elise-ui`.
 
