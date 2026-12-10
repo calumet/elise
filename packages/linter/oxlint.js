@@ -177,7 +177,17 @@ const CONTRACTS = [
     },
   },
   {
-    pattern: "^(BlockStack|InlineStack|Grid)$",
+    pattern: "^BlockStack$",
+    allow: ["layout"],
+    deny: DENY,
+    message: {
+      ...DENY_MESSAGE,
+      spacing:
+        "BlockStack owns its spacing: the gap goes in `gap`, and in `smGap`, `mdGap` or `lgGap` when it changes with the width; padding goes in a `Box` around it. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.",
+    },
+  },
+  {
+    pattern: "^(InlineStack|Grid)$",
     allow: ["layout"],
     deny: DENY,
     message: {

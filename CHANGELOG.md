@@ -46,8 +46,8 @@ pide la pila y que el hueco suba al paso siguiente de la escala, como dice
 
 **`no-restyle` lleva a las props de hueco.** Un `md:gap-6` sobre `BlockStack`,
 `InlineStack` o `Grid` decía «use margin here or gap on the parent». Ahora
-nombra `gap`, `gapX`, `gapY`, `smGap`, `mdGap` y `lgGap`, y un relleno sobre
-ellas pide un `Box` alrededor.
+nombra las props de hueco de cada una (`gapX` y `gapY` solo en `InlineStack` y
+`Grid`), y un relleno sobre ellas pide un `Box` alrededor.
 
 Los mensajes nuevos remiten a `gapX`, `gapY` y a los huecos por ancho, que
 piden `elise-ui` 0.57.0 o posterior.

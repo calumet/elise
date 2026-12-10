@@ -179,14 +179,17 @@ const preferPrimitives = {
         const offScale =
           primitive === "List"
             ? []
-            : tokens
-                .map((c) => c.slice(c.lastIndexOf(":") + 1).replace(/^!|!$/g, ""))
-                .filter(
-                  (c) =>
-                    /^(gap(-x|-y)?|space-[xy])-/.test(c) && !/-reverse$/.test(c) && !SCALE.test(c),
+            : tokens.filter((c) => {
+                // Se cita con su variante: `md:gap-1.5` lleva a `mdGap`.
+                const base = c.slice(c.lastIndexOf(":") + 1).replace(/^!|!$/g, "");
+                return (
+                  /^(gap(-x|-y)?|space-[xy])-/.test(base) &&
+                  !/-reverse$/.test(base) &&
+                  !SCALE.test(base)
                 );
+              });
         const round = offScale.length
-          ? `, rounding ${offScale.map((c) => `\`${c}\``).join(" ")} up to the next step of the scale (16 at most)`
+          ? `, rounding ${offScale.map((c) => `\`${c}\``).join(" ")} to the next step of the scale, or to 16 above it`
           : "";
         // Las primitivas aceptan `as`: un `<li>` hecho pila sigue siendo `<li>`.
         const tag = node.name.name;

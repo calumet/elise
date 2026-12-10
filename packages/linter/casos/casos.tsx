@@ -4,6 +4,7 @@
 import {
   BlockStack,
   Box,
+  InlineStack,
   Button,
   PopoverContent,
   Section,
@@ -74,6 +75,11 @@ export function Casos({
         data-mensaje="Use `InlineStack` from @calumet/elise-ui instead of a `<div>` with layout or text classes."
         className="flex gap-2!"
       />
+      <div
+        data-espera="elise(prefer-primitives)"
+        data-mensaje="rounding `md:gap-1.5` to the next step"
+        className="flex gap-2 md:gap-1.5"
+      />
       <ul
         data-espera="elise(prefer-primitives)"
         data-mensaje="Use `List` from @calumet/elise-ui instead of a `<ul>` with layout or text classes."
@@ -89,12 +95,12 @@ export function Casos({
       <div className="relative" />
       <div
         data-espera="elise(prefer-primitives)"
-        data-mensaje="rounding `gap-0.5` up to the next step of the scale"
+        data-mensaje="rounding `gap-0.5` to the next step of the scale"
         className="flex min-w-0 flex-col gap-0.5"
       />
       <div
         data-espera="elise(prefer-primitives)"
-        data-mensaje="layout or text classes, rounding `gap-20` up to the next step of the scale (16 at most)."
+        data-mensaje="layout or text classes, rounding `gap-20` to the next step of the scale, or to 16 above it."
         className="flex gap-20"
       />
       <div
@@ -118,13 +124,18 @@ export function Casos({
 
       <BlockStack
         data-espera="shadcn(no-restyle)"
-        data-mensaje="the gap goes in `gap`, `gapX` and `gapY`"
+        data-mensaje="BlockStack owns its spacing: the gap goes in `gap`, and in `smGap`"
         className="md:gap-6"
       />
       <BlockStack
         data-espera="shadcn(no-restyle)"
         data-mensaje="padding goes in a `Box` around it"
         className="p-4"
+      />
+      <InlineStack
+        data-espera="shadcn(no-restyle)"
+        data-mensaje="the gap goes in `gap`, `gapX` and `gapY`"
+        className="gap-x-4"
       />
       <BlockStack className="md:flex-row" />
       <Button data-espera="shadcn(no-restyle)" className="flex-none" />

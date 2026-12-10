@@ -140,7 +140,9 @@ la primitiva y no con otro elemento:
 
 - **La dirección** va como clase sobre la pila, que se elige por cómo empieza:
   `<BlockStack gap={3} className="md:flex-row">`. El contrato de las pilas
-  admite las clases de maquetación, así que no hay prop de dirección.
+  admite las clases de maquetación, así que no hay prop de dirección. Un
+  `InlineStack` que pasa a columna sigue centrando a sus hijos; si deben
+  ocupar el ancho, lleva `align="stretch"`.
 - **El hueco** sale de la escala. Si filas y columnas se separan distinto,
   `gapX` y `gapY` en `Grid` y en `InlineStack`. Si cambia con el ancho, `smGap`,
   `mdGap` y `lgGap` para los dos ejes, o `smGapX`, `mdGapX`, `lgGapX`,
