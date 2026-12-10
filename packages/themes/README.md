@@ -21,6 +21,8 @@ import { applyTheme, themeToCss, type EliseTheme } from "@calumet/elise-themes";
 const tema: EliseTheme = { "--primary": "oklch(0.55 0.19 262)", "--radius": "0.75rem" };
 ```
 
+Un tema que cambia `--primary` a mano cambia también `--accent` y `--accent-foreground`, o el tinte de la marca se queda con el azul de la hoja. El editor de temas los escribe juntos.
+
 En el navegador se escribe sobre un elemento, que por defecto es el `<html>`:
 
 ```ts
@@ -138,7 +140,7 @@ const PROPIOS: CustomToken[] = [
     name: "--surface",
     label: "Superficie",
     kind: "color",
-    value: "color-mix(in oklab, var(--accent) 40%, transparent)",
+    value: "var(--accent)",
     note: "La banda sobre la que se apoyan las tarjetas.",
   },
 ];
@@ -156,9 +158,9 @@ const PROPIOS: CustomToken[] = [
 
 ### Cuando sigue a otra
 
-El ejemplo de arriba no es un color suelto: es el acento al 40%. Un valor que lleva `var(--x)` dentro se reconoce como atado, y el editor dice a quién sigue en vez de ofrecer un selector, porque elegir un color ahí rompería el vínculo. Se resuelve en el navegador, así que cambiar el acento la repinta sin que nadie vuelva a tocarla.
+El ejemplo de arriba no es un color suelto: es el tinte de la marca. Un valor que lleva `var(--x)` dentro se reconoce como atado, y el editor dice a quién sigue en vez de ofrecer un selector, porque elegir un color ahí rompería el vínculo. Se resuelve en el navegador, así que cambiar la marca la repinta sin que nadie vuelva a tocarla.
 
-Si la variable es una función pura de otras y no tiene por qué editarse, mejor no declararla: el `color-mix` vive en el CSS de la app y ya está.
+Si la variable es una función pura de otras y no tiene por qué editarse, mejor no declararla: la fórmula vive en el CSS de la app y ya está.
 
 ### Una decisión propia
 

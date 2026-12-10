@@ -46,7 +46,7 @@ const LoginCard = () => {
       <p className="text-sm text-muted-foreground">
         Esto es solo una demo visual. Integra tu lógica de auth favorita aquí.
       </p>
-      {status && <p className="text-sm text-success">{status}</p>}
+      {status && <p className="text-sm text-success-subtle-foreground">{status}</p>}
     </div>
   );
 };

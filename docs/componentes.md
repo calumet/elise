@@ -119,16 +119,16 @@ import { Box } from "@calumet/elise-ui/box";
 </Box>;
 ```
 
-| Prop                                | Tipo                                                                                                       | Default    |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------- |
-| `padding` / `paddingX` / `paddingY` | escala de espaciado                                                                                        | —          |
-| `background`                        | `"none" \| "card" \| "popover" \| "muted" \| "secondary" \| "accent" \| "sidebar" \| "inverse" \| "scrim"` | `"none"`   |
-| `scrimSide`                         | `"bottom" \| "top" \| "start" \| "end"`                                                                    | `"bottom"` |
-| `border`                            | `boolean \| "strong"`                                                                                      | —          |
-| `borderSide`                        | `"all" \| "top" \| "bottom" \| "start" \| "end"`                                                           | `"all"`    |
-| `radius`                            | `"none" \| "sm" \| "md" \| "lg" \| "xl" \| "full"`                                                         | —          |
-| `shadow`                            | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"`                                                           | —          |
-| `overflowHidden`                    | `boolean`                                                                                                  | —          |
+| Prop                                | Tipo                                                                                                | Default    |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------- | ---------- |
+| `padding` / `paddingX` / `paddingY` | escala de espaciado                                                                                 | —          |
+| `background`                        | `"none" \| "card" \| "popover" \| "muted" \| "primary-subtle" \| "sidebar" \| "inverse" \| "scrim"` | `"none"`   |
+| `scrimSide`                         | `"bottom" \| "top" \| "start" \| "end"`                                                             | `"bottom"` |
+| `border`                            | `boolean \| "strong"`                                                                               | —          |
+| `borderSide`                        | `"all" \| "top" \| "bottom" \| "start" \| "end"`                                                    | `"all"`    |
+| `radius`                            | `"none" \| "sm" \| "md" \| "lg" \| "xl" \| "full"`                                                  | —          |
+| `shadow`                            | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"`                                                    | —          |
+| `overflowHidden`                    | `boolean`                                                                                           | —          |
 
 `background` setea también el color de texto que le corresponde (`card` trae
 `text-card-foreground`), así que los pares nunca se desemparejan.
@@ -969,7 +969,7 @@ porque un indicador detenido no comunica que algo sigue en curso.
 import { Spinner } from "@calumet/elise-ui/spinner";
 
 <Spinner />
-<Spinner size="lg" className="text-primary" />
+<Spinner size="lg" className="text-primary-subtle-foreground" />
 
 <Button disabled>
   <Spinner size="sm" />
@@ -1023,12 +1023,11 @@ término buscado en vez de decir solo "Sin resultados".
 
 `size` va en `sm`, `md` y `lg`. `lg` es para cuando la pantalla entera está
 vacía: el título sube a `text-xl` y el icono a 24px. `EmptyStateMedia` con
-`tone="accent"` se pinta con el acento del tema, que con un color de marca es
-su tinte:
+`tone="brand"` se pinta con el tinte de la marca (`primary-subtle`):
 
 ```tsx
 <EmptyState size="lg">
-  <EmptyStateMedia tone="accent">
+  <EmptyStateMedia tone="brand">
     <BellOff />
   </EmptyStateMedia>
   <EmptyStateTitle>No tienes notificaciones</EmptyStateTitle>

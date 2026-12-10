@@ -50,7 +50,7 @@
 }
 [data-slot="columns"][data-background="featured"] {
   background-color: var(--accent);
-  color: var(--accent-foreground);
+  color: var(--foreground);
 }
 [data-slot="column"] {
   min-width: 0;

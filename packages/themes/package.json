@@ -1,6 +1,6 @@
 {
   "name": "@calumet/elise-themes",
-  "version": "0.1.27",
+  "version": "0.2.0",
   "private": false,
   "description": "Los tokens de tema de Elise como objeto, para aplicarlos en el DOM o serializarlos en el servidor.",
   "repository": {
@@ -45,7 +45,7 @@
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
-    "@calumet/elise-ui": ">=0.39.0 <1.0.0",
+    "@calumet/elise-ui": ">=0.59.0 <1.0.0",
     "react": "^19.0.0",
     "typescript": ">=5.0.0"
   },

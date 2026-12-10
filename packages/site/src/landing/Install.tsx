@@ -42,12 +42,17 @@ export function Install() {
           </Panel>
           <Panel title={t("panel.css")}>
             <span className="text-muted-foreground">@import</span>{" "}
-            <span className="text-primary">&quot;@calumet/elise-ui/tailwind/fonts.css&quot;</span>;
-            {"\n"}
+            <span className="text-primary-subtle-foreground">
+              &quot;@calumet/elise-ui/tailwind/fonts.css&quot;
+            </span>
+            ;{"\n"}
             <span className="text-muted-foreground">@import</span>{" "}
-            <span className="text-primary">&quot;tailwindcss&quot;</span>;{"\n"}
+            <span className="text-primary-subtle-foreground">&quot;tailwindcss&quot;</span>;{"\n"}
             <span className="text-muted-foreground">@import</span>{" "}
-            <span className="text-primary">&quot;@calumet/elise-ui/tailwind/elise.css&quot;</span>;
+            <span className="text-primary-subtle-foreground">
+              &quot;@calumet/elise-ui/tailwind/elise.css&quot;
+            </span>
+            ;
           </Panel>
         </div>
       </div>

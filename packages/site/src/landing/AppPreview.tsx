@@ -349,7 +349,9 @@ export function AppPreview() {
       <div className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
         {NOTES.map((note) => (
           <div key={note.pkg} className="border-l-2 border-border-strong pl-3">
-            <div className="font-mono text-xs font-medium text-primary">{note.pkg}</div>
+            <div className="font-mono text-xs font-medium text-primary-subtle-foreground">
+              {note.pkg}
+            </div>
             <p className="mt-1.5 text-sm text-pretty text-muted-foreground">
               <RichText>{t(note.key)}</RichText>
             </p>

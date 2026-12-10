@@ -89,7 +89,7 @@ const FeedbackDemo = () => {
         <InlineStack gap={4}>
           <Spinner size="sm" />
           <Spinner />
-          <Spinner size="lg" className="text-primary" />
+          <Spinner size="lg" className="text-primary-subtle-foreground" />
           <Button disabled>
             <Spinner size="sm" />
             Guardando
@@ -120,7 +120,7 @@ const FeedbackDemo = () => {
         </Box>
         <Box background="card" border radius="xl">
           <EmptyState size="lg">
-            <EmptyStateMedia tone="accent">
+            <EmptyStateMedia tone="brand">
               <BellOff />
             </EmptyStateMedia>
             <EmptyStateTitle>No tienes notificaciones</EmptyStateTitle>

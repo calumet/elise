@@ -80,7 +80,7 @@ export function Decisions() {
 
       <div className="mt-8 grid gap-4 lg:grid-cols-12">
         {/* oxlint-disable-next-line shadcn/no-restyle -- `Card` no tiene tono */}
-        <Card className="gap-3.5 bg-secondary p-5 lg:col-span-5">
+        <Card className="gap-3.5 bg-muted p-5 lg:col-span-5">
           <Title>{t("theme.title")}</Title>
           <div className="grid gap-2.5 sm:grid-cols-2">
             <Sample
@@ -120,20 +120,20 @@ export function Decisions() {
           {/* Un árbol de archivos es un dibujo, no un componente: no hay nada en
               Elise que lo represente y forzarlo sería peor. */}
           <div className="flex flex-col gap-1.5 rounded-lg border border-dashed border-border-strong bg-muted p-3 font-mono text-xs">
-            <span className="text-secondary-foreground">components/ui/</span>
+            <span className="text-foreground">components/ui/</span>
             {["button.tsx", "dialog.tsx", "data-table.tsx"].map((file) => (
               <span key={file} className="flex items-center gap-2 text-muted-foreground">
                 <span aria-hidden className="size-1 rounded-xs bg-track" />
                 {file}
               </span>
             ))}
-            <span className="flex items-center justify-between gap-2 text-destructive">
+            <span className="flex items-center justify-between gap-2 text-destructive-subtle-foreground">
               {t("copy.rest")} <span>{t("copy.yours")}</span>
             </span>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Code>&quot;@calumet/elise-ui&quot;: &quot;^2.0.0&quot;</Code>
-            <span className="text-xs text-success">{t("copy.ours")}</span>
+            <span className="text-xs text-success-subtle-foreground">{t("copy.ours")}</span>
           </div>
         </Card>
 
@@ -155,7 +155,8 @@ export function Decisions() {
             </Field>
             <div className="dark rounded-lg bg-background p-3 font-mono text-xs/6 text-foreground">
               <div>
-                <span className="text-primary">const</span> form = useZodForm(schema)
+                <span className="text-primary-subtle-foreground">const</span> form =
+                useZodForm(schema)
               </div>
               <div className="text-muted-foreground">{t("form.comment1")}</div>
               <div className="text-muted-foreground">{t("form.comment2")}</div>
@@ -214,7 +215,7 @@ export function Decisions() {
                   aria-hidden
                   className={`size-1.5 rounded-full ${pkg.live ? "bg-success" : "bg-track"}`}
                 />
-                <span className="flex-1 text-secondary-foreground">{pkg.name}</span>
+                <span className="flex-1 text-foreground">{pkg.name}</span>
                 <span className="text-muted-foreground tabular-nums">{pkg.version}</span>
               </div>
             ))}

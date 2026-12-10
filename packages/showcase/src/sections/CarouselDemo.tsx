@@ -26,11 +26,11 @@ const banners: { title: string; detail: string; photo: string; side?: "start" }[
 ];
 
 const items = [
-  { title: "Slide 1", color: "bg-primary/10" },
-  { title: "Slide 2", color: "bg-secondary/40" },
+  { title: "Slide 1", color: "bg-primary-subtle" },
+  { title: "Slide 2", color: "bg-muted" },
   { title: "Slide 3", color: "bg-muted" },
-  { title: "Slide 4", color: "bg-accent" },
-  { title: "Slide 5", color: "bg-primary/10" },
+  { title: "Slide 4", color: "bg-card" },
+  { title: "Slide 5", color: "bg-primary-subtle" },
 ];
 
 export default function CarouselDemo() {

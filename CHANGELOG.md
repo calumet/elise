@@ -3,6 +3,80 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.59.0 y `@calumet/elise-themes` 0.2.0
+
+### Añade
+
+**`bg-primary-subtle`, `text-primary-subtle-foreground` y
+`Box background="primary-subtle"`.** El tinte de la marca, para una superficie
+como la cabecera o el pie de un portal, o para una pieza. Pintan el color de
+`accent` con el nombre de su otro papel: `accent` es lo elegido y
+`primary-subtle` la marca en lo que no está elegido. No son variables nuevas,
+así que un tema que cambia `--accent` cambia también el tinte.
+
+**Pintar con color** en las reglas de interfaz: el papel de cada token, la
+diferencia entre pieza y superficie, y tres reglas
+([1.8](docs/reglas-ui.md#18-pintar-con-color)).
+
+### Rompe
+
+**Se quitan `--secondary` y `--secondary-foreground`.** `--secondary` repetía el
+valor de `--canvas` y ningún componente lo necesitaba. El texto que iba en
+`text-secondary-foreground` pasa a `text-foreground`, o a
+`text-muted-foreground` si es secundario.
+
+**Se quitan `background="secondary"` y `background="accent"` de `Box` y de
+`Clickable`.** El plano lo pinta `AppShell`; una pantalla no lo pinta. Lo que
+iba en `accent` porque era de marca pasa a `background="primary-subtle"`.
+
+**`EmptyStateMedia` cambia `tone="accent"` por `tone="brand"`,** como el tono de
+marca de `Badge`. El color es el mismo.
+
+### Corrige
+
+**Las líneas de marca llegan a 3:1 en oscuro.** El subrayado de la pestaña
+activa de `Tabs`, el borde del paso actual y la unión de los pasos hechos de
+`Stepper`, el borde de `Badge` con `variant="outline"`, el borde de `FileUpload`
+y `FileField` al apuntar o arrastrar, y la opción elegida del editor de temas
+pasan de `primary` a `primary-subtle-foreground`. `primary` como trazo quedaba
+en 2:1 sobre el fondo oscuro. `FileUpload` deja además de pintar `accent` al
+apuntarlo: usa el velo de hover.
+
+**El texto de estado deja de usar el relleno sólido.** `Text` con
+`tone="success"`, `"warning"`, `"danger"` o `"info"`, la opción `danger` de
+`DropdownMenu`, y los mensajes y el contraste del editor de temas pasan a
+`-subtle-foreground`. Cada sólido como texto queda bajo 4.5:1 en uno de los dos
+temas.
+
+**La fila seleccionada de `Table` usa `accent`,** lo elegido, en vez de
+`secondary`.
+
+El peer de `elise-ui` en `elise-themes` sube a `>=0.59.0`: su hoja ya no trae
+`--secondary`, que la fila seleccionada de `Table` usaba hasta la 0.58.
+
+`elise-alerts` 0.4.5, `elise-forms` 0.3.11, `elise-tables` 0.10.6 y
+`elise-toasts` 0.5.5 se republican para que JSR los publique contra `elise-ui`
+0.59.0. No cambian.
+
+## `@calumet/elise-editor` 0.3.0
+
+### Cambia
+
+**El texto del bloque «Destacado» pasa al color normal.** Las columnas
+destacadas, que usa la plantilla «Llamado a la acción», siguen en el tinte de la
+marca, pero su texto deja `accent-foreground` por `foreground`. El contorno del
+bloque elegido y la barra para redimensionar el código pasan a
+`primary-subtle-foreground`, que llega a 3:1 en oscuro. El peer de `elise-ui`
+sube a `>=0.59.0`, que es la que trae `bg-primary-subtle`.
+
+## `@calumet/elise-blocks` 0.7.6
+
+### Corrige
+
+**`SortableTree` deja `primary` como trazo.** El aviso pasa a
+`destructive-subtle-foreground` y el borde del elemento arrastrado a
+`primary-subtle-foreground`.
+
 ## `@calumet/elise-ui` 0.58.0
 
 ### Añade

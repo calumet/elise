@@ -154,7 +154,7 @@ export function FileField({
 
   const thumbnail = () => {
     if (dragging) {
-      return <Upload aria-hidden="true" className="size-icon-lg text-accent-foreground" />;
+      return <Upload aria-hidden="true" className="size-icon-lg text-primary-subtle-foreground" />;
     }
     if (previewUrl && !previewFailed) {
       return (
@@ -205,7 +205,7 @@ export function FileField({
           }}
           className={cn(
             "flex items-center gap-2.5 rounded-md border p-2 transition-[background-color,border-color] duration-(--duration-fast) ease-out",
-            dragging ? "border-primary bg-accent" : "border-border bg-card",
+            dragging ? "border-primary-subtle-foreground bg-accent" : "border-border bg-card",
             error ? "border-destructive" : null,
             disabled ? "opacity-55" : null,
           )}

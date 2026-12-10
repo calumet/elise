@@ -19,7 +19,7 @@ import { blockEntry, isColumns, isMovable } from "./structure";
 import { FormatRow } from "./toolbar";
 
 const BLOCK =
-  "relative rounded-md outline-offset-8 hover:z-sticky data-dragging:pointer-events-none data-dragging:z-popover data-dragging:bg-card data-dragging:shadow-lg data-dragging:outline-1 data-dragging:outline-border data-dragging:outline-solid data-settling:z-popover data-selected:z-overlay data-selected:outline-2 data-selected:outline-primary data-selected:outline-solid [&:hover:not(:has([data-slot=block]:hover))>[data-slot=block-handle]]:opacity-100 [&[data-selected]>[data-slot=block-handle]]:opacity-100";
+  "relative rounded-md outline-offset-8 hover:z-sticky data-dragging:pointer-events-none data-dragging:z-popover data-dragging:bg-card data-dragging:shadow-lg data-dragging:outline-1 data-dragging:outline-border data-dragging:outline-solid data-settling:z-popover data-selected:z-overlay data-selected:outline-2 data-selected:outline-primary-subtle-foregrounddata-selected:outline-solid [&:hover:not(:has([data-slot=block]:hover))>[data-slot=block-handle]]:opacity-100 [&[data-selected]>[data-slot=block-handle]]:opacity-100";
 const HANDLE =
   "absolute top-0 flex -translate-x-full flex-col opacity-0 transition-opacity duration-(--duration-fast) ease-out max-sm:hidden";
 const CHIP =

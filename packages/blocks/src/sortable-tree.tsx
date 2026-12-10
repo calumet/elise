@@ -485,7 +485,9 @@ export function SortableTree<T extends SortableTreeNode>({
             <span className="size-icon-lg shrink-0" />
             <span className="min-w-0 flex-1 truncate">{renderItem(active as T)}</span>
             {projected?.allowed === false ? (
-              <span className="shrink-0 text-xs text-destructive">{texts.blocked}</span>
+              <span className="shrink-0 text-xs text-destructive-subtle-foreground">
+                {texts.blocked}
+              </span>
             ) : null}
             {descendants(active) > 0 ? (
               <span className="rounded-full bg-accent px-1.5 text-xs text-accent-foreground">
@@ -561,7 +563,7 @@ function SortableTreeRow({
         style={{ transform: CSS.Translate.toString(transform), transition }}
         className={cn(
           "rounded-md border border-transparent py-1 ps-1 pe-2 text-sm text-foreground transition-[background-color] duration-(--duration-fast) ease-out hover:bg-state-hover",
-          isDragging && "border-dashed border-primary bg-accent",
+          isDragging && "border-dashed border-primary-subtle-foreground bg-accent",
           blocked && "border-destructive bg-destructive-subtle",
         )}
       >

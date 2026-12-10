@@ -46,7 +46,7 @@ export function Footer() {
             <a
               key={link.key}
               href={link.href}
-              className="text-secondary-foreground transition-colors duration-(--duration-fast) ease-out hover:text-foreground"
+              className="text-muted-foreground transition-colors duration-(--duration-fast) ease-out hover:text-foreground"
             >
               {t(link.key)}
             </a>

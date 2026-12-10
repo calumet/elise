@@ -227,7 +227,9 @@ export const ThemeEditor = ({
             }}
           />
         </div>
-        {failed ? <span className="text-xs text-destructive">{badFile}</span> : null}
+        {failed ? (
+          <span className="text-xs text-destructive-subtle-foreground">{badFile}</span>
+        ) : null}
       </div>
     </div>
   );

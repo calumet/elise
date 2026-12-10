@@ -107,7 +107,6 @@ const OFF_LIMITS = /^--z-/;
 /** Lo que la variable no dice de sí misma. El resto se entiende por su grupo. */
 const NOTES: Partial<Record<EliseVar, string>> = {
   "--canvas": "The plane between the navigation bar and the cards resting on it.",
-  "--secondary": "The surface cards sit on inside an app shell.",
   "--muted": "One step below the page, for quiet blocks.",
   "--fill-tertiary": "The quietest filled control, under buttons and chips.",
   "--track": "The groove a slider or a progress bar runs in.",

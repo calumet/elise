@@ -54,32 +54,39 @@ Los temas se implementan vía CSS custom properties definidas en `@calumet/elise
 
 ### Colores semánticos
 
-| Token CSS                  | Utilidad Tailwind             | Propósito                                     |
-| -------------------------- | ----------------------------- | --------------------------------------------- |
-| `--background`             | `bg-background`               | Fondo principal de la página                  |
-| `--foreground`             | `text-foreground`             | Texto principal                               |
-| `--canvas`                 | `bg-canvas`                   | Lienzo del marco, bajo las tarjetas           |
-| `--card`                   | `bg-card`                     | Fondo de tarjetas y superficies elevadas      |
-| `--card-foreground`        | `text-card-foreground`        | Texto sobre superficies card                  |
-| `--popover`                | `bg-popover`                  | Fondo de menús flotantes, dropdowns, popovers |
-| `--popover-foreground`     | `text-popover-foreground`     | Texto sobre superficies popover               |
-| `--primary`                | `bg-primary`, `text-primary`  | Color primario (azul)                         |
-| `--primary-foreground`     | `text-primary-foreground`     | Texto sobre fondo primario                    |
-| `--secondary`              | `bg-secondary`                | Fondos secundarios                            |
-| `--secondary-foreground`   | `text-secondary-foreground`   | Texto sobre fondo secundario                  |
-| `--muted`                  | `bg-muted`                    | Fondos sutiles, hovers                        |
-| `--muted-foreground`       | `text-muted-foreground`       | Texto secundario/gris                         |
-| `--accent`                 | `bg-accent`                   | Color de acento                               |
-| `--accent-foreground`      | `text-accent-foreground`      | Texto sobre fondo de acento                   |
-| `--destructive`            | `bg-destructive`              | Acciones destructivas/errores                 |
-| `--destructive-foreground` | `text-destructive-foreground` | Texto sobre fondo destructive                 |
-| `--border`                 | `border-border`               | Divisores y bordes estándar                   |
-| `--border-strong`          | `border-border-strong`        | Contorno de controles (botones outline)       |
-| `--input`                  | `border-input`                | Bordes de campos de entrada                   |
-| `--ring`                   | `ring-ring`                   | Anillo de focus                               |
-| `--success`                | `bg-success`, `text-success`  | Éxito                                         |
-| `--warning`                | `bg-warning`, `text-warning`  | Advertencia                                   |
-| `--info`                   | `bg-info`, `text-info`        | Información                                   |
+| Token CSS              | Utilidad Tailwind         | Propósito                                                       |
+| ---------------------- | ------------------------- | --------------------------------------------------------------- |
+| `--background`         | `bg-background`           | El plano de la página                                           |
+| `--foreground`         | `text-foreground`         | Texto principal                                                 |
+| `--canvas`             | `bg-canvas`               | Lienzo del marco, bajo las tarjetas                             |
+| `--card`               | `bg-card`                 | Superficie apoyada: tarjetas y paneles                          |
+| `--card-foreground`    | `text-card-foreground`    | Texto sobre card                                                |
+| `--popover`            | `bg-popover`              | Superficie flotante: menús y popovers                           |
+| `--popover-foreground` | `text-popover-foreground` | Texto sobre popover                                             |
+| `--primary`            | `bg-primary`              | La acción principal y el relleno de marca, como el logo         |
+| `--primary-foreground` | `text-primary-foreground` | Texto sobre primary                                             |
+| `--muted`              | `bg-muted`                | Bloque de apoyo: encabezado de tabla, contenedor de un selector |
+| `--muted-foreground`   | `text-muted-foreground`   | Texto secundario                                                |
+| `--accent`             | `bg-accent`               | Lo elegido: el ítem seleccionado, la fila marcada               |
+| `--accent-foreground`  | `text-accent-foreground`  | Texto sobre accent                                              |
+
+`bg-primary-subtle` y `text-primary-subtle-foreground` pintan el mismo color que
+`accent` con el nombre de otro papel: el tinte de la marca, para lo que no está
+elegido. No son variables propias, así que un tema que cambia `--accent` cambia
+también el tinte.
+| `--link` | `text-link` | Texto que es un enlace |
+| `--destructive` | `bg-destructive` | Relleno de una acción destructiva |
+| `--destructive-foreground` | `text-destructive-foreground` | Texto sobre destructive |
+| `--border-subtle` | `border-border-subtle` | Línea entre cosas de la misma familia, como filas |
+| `--border` | `border-border` | Divisores y bordes estándar |
+| `--border-strong` | `border-border-strong` | Contorno de controles (botones outline) |
+| `--input` | `border-input` | Bordes de campos de entrada |
+| `--ring` | `ring-ring` | Anillo de focus |
+| `--state-hover` | `bg-state-hover` | Velo al apuntar, sobre cualquier superficie |
+| `--track` | `bg-track` | Carril de un interruptor o un deslizador |
+| `--success` | `bg-success` | Relleno de éxito |
+| `--warning` | `bg-warning` | Relleno de advertencia |
+| `--info` | `bg-info` | Relleno de información |
 
 > `--border`, `--border-strong` e `--input` son tres valores distintos a propósito,
 > porque los divisores son más claros que el contorno de un control y un campo de
@@ -88,8 +95,8 @@ Los temas se implementan vía CSS custom properties definidas en `@calumet/elise
 ### Superficies con escala propia
 
 `--muted-foreground` está calibrado contra las superficies de la raíz: encima de
-`--background`, `--card`, `--popover`, `--secondary` y `--muted` se lee entre 4.8
-y 6.7 en los dos temas. Dos superficies caen fuera de esa escala y llevan la
+`--background`, `--card`, `--popover`, `--canvas`, `--muted` y `--accent` se lee
+entre 4.6 y 6.7 en los dos temas. Dos superficies caen fuera de esa escala y llevan la
 suya, así que el texto secundario no se resuelve con opacidades a ojo.
 
 | Token CSS                     | Utilidad Tailwind                | Descripción                                  |
@@ -122,7 +129,8 @@ resuelven contra ellas y no contra la página:
 
 Cada una reapunta las escalas que la raíz calibra contra superficies claras: el
 par de texto, la tinta de estado con la que se pinta un icono de éxito o de
-error, las líneas y, en la franja, el acento de lo elegido. Un `Separator` dentro de la franja sale como
+error, las líneas y, en la franja, el acento, que es también el tinte de la
+marca. Un `Separator` dentro de la franja sale como
 pelo y no como raya blanca, y en el riel sale con `--sidebar-border`, que es la
 línea que ya tenía.
 
@@ -379,13 +387,13 @@ Los tokens se usan directamente como utilidades de Tailwind. Cada token de color
 <!-- Fondos -->
 <div class="bg-background">...</div>
 <div class="bg-card">...</div>
-<div class="bg-primary">...</div>
+<div class="bg-primary-subtle">...</div>
 <div class="bg-muted">...</div>
 
 <!-- Texto -->
 <p class="text-foreground">Texto principal</p>
 <p class="text-muted-foreground">Texto secundario</p>
-<p class="text-primary">Texto en color primario</p>
+<a class="text-link">Un enlace</a>
 
 <!-- Bordes -->
 <div class="border border-border">...</div>
@@ -437,8 +445,6 @@ apenas perceptible se lee como elegido.
 | popover-foreground            | `oklch(0.21 0.012 265)`  |
 | primary                       | `oklch(0.252 0.156 265)` |
 | primary-foreground            | `oklch(1 0 0)`           |
-| secondary                     | `oklch(0.958 0.002 265)` |
-| secondary-foreground          | `oklch(0.37 0.02 265)`   |
 | muted                         | `oklch(0.976 0.004 265)` |
 | muted-foreground              | `oklch(0.525 0.016 265)` |
 | accent                        | `oklch(0.95 0.024 265)`  |
@@ -477,8 +483,6 @@ se pierde sobre el fondo oscuro, y su `-foreground` sigue siendo blanco.
 | popover-foreground            | `oklch(0.962 0.003 265)` |
 | primary                       | `oklch(0.42 0.156 265)`  |
 | primary-foreground            | `oklch(1 0 0)`           |
-| secondary                     | `oklch(0.206 0.011 265)` |
-| secondary-foreground          | `oklch(0.93 0.005 265)`  |
 | muted                         | `oklch(0.262 0.012 265)` |
 | muted-foreground              | `oklch(0.685 0.014 265)` |
 | accent                        | `oklch(0.3 0.085 265)`   |
@@ -527,6 +531,8 @@ En tu CSS principal (después de importar `elise.css`), redefine los tokens que 
   --primary: oklch(0.65 0.18 150);
   --primary-foreground: oklch(1 0 0);
   --ring: oklch(0.65 0.18 150);
+  --accent: oklch(0.3 0.085 150);
+  --accent-foreground: oklch(0.88 0.06 150);
 }
 ```
 
@@ -541,6 +547,7 @@ Puedes aplicar tokens diferentes a secciones específicas de la página:
   --primary: oklch(0.7 0.15 30);
   --primary-foreground: oklch(1 0 0);
   --accent: oklch(0.92 0.04 30);
+  --accent-foreground: oklch(0.3 0.14 30);
 }
 ```
 
@@ -605,6 +612,10 @@ las variables escritas en el elemento, vengan por `style` o por
   <Popover>…</Popover>
 </ThemeScope>
 ```
+
+El ejemplo cambia solo `--primary`. Para que el tinte de la marca la siga, el
+tema lleva también `--accent` y `--accent-foreground`, que es lo que escribe el
+editor de temas.
 
 ```tsx
 const caja = React.useRef<HTMLDivElement>(null);
@@ -689,11 +700,17 @@ const miTema: EliseTheme = {
   ...lightTheme,
   "--primary": "oklch(0.55 0.20 150)",
   "--ring": "oklch(0.55 0.20 150)",
+  "--accent": "oklch(0.95 0.024 150)",
+  "--accent-foreground": "oklch(0.3 0.14 150)",
 };
 
 applyTheme(miTema); // sobre el <html>
 applyTheme(miTema, document.getElementById("mi-seccion")!); // o sobre una sección
 ```
+
+Como en `ThemeScope`, un tema escrito a mano que cambia `--primary` cambia
+también `--accent` y `--accent-foreground`, o el tinte se queda con el azul de
+la hoja.
 
 `applyTheme` escribe las custom properties directamente en el elemento, así que
 el cambio entra sin re-render y sirve para tener varios temas en la misma página.

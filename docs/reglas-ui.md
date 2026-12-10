@@ -167,6 +167,63 @@ Un elemento HTML sin clases de maquetación ni de texto sigue siendo HTML: un
 `<div className="relative">` o un `<span>` dentro de un párrafo no piden
 primitiva.
 
+### 1.8. Pintar con color
+
+Cada token de color nombra un papel, no un tono. Antes de usar uno, la
+pregunta es: si mañana la marca pasa a ser naranja, ¿esto debería volverse
+naranja?
+
+| Trabajo                                     | Token                                        |
+| ------------------------------------------- | -------------------------------------------- |
+| El plano de la página o del marco           | `background`, `canvas`                       |
+| Una superficie apoyada o flotante           | `card`, `popover`                            |
+| Un bloque de apoyo dentro de una superficie | `muted`                                      |
+| El tinte de la marca, en superficie o pieza | `primary-subtle` (`Box background`)          |
+| La acción principal, o el relleno de marca  | `primary`                                    |
+| Lo elegido: ítem activo, fila seleccionada  | `accent`                                     |
+| Un texto, un icono o una línea con la marca | `primary-subtle-foreground` (`Text tone`)    |
+| Un enlace                                   | `link`                                       |
+| Un estado                                   | `success`, `warning`, `destructive` y `info` |
+
+Pieza y superficie se distinguen por lo que llevan dentro, no por los píxeles:
+
+- **Una pieza** se lee como una sola cosa y no aloja otro contenido: un botón
+  con su rótulo, un badge, un icono, el logo, un punto, una línea, una pestaña.
+- **Una superficie** aloja otro contenido: bloques de texto, campos u otros
+  componentes. Una cabecera, un pie, una banda, una tarjeta, un panel o una
+  sección lo son, aunque midan poco.
+
+Tres reglas:
+
+- **La marca en una superficie solo con `primary-subtle`.** `primary` y los
+  estados sólidos van en piezas. `accent` va solo en lo elegido, mida lo que
+  mida: una fila seleccionada lo lleva entera. En una cabecera o un rótulo que
+  no están elegidos dice lo que no son, y con otra marca la pantalla entera
+  parece seleccionada. `primary-subtle` y `accent` son el mismo color con dos
+  nombres, así que dentro de una superficie tintada lo elegido se marca con una
+  línea o con el peso, no con el fondo. `primary` es relleno, como el del logo o
+  un botón: un texto, un icono o una línea con la marca, como el subrayado de
+  una pestaña, van en `primary-subtle-foreground`, porque `primary` como trazo
+  no llega a 3:1 en oscuro. La única superficie en sólido de marca es la que
+  declara todos sus pares, como el menú lateral con «In colour»: encima de ella
+  el botón va en `variant="inverted"`, y no lleva `primary-subtle`, porque ya
+  es de marca.
+- **Cada fondo con el texto que el sistema calibró para él.** Un relleno sólido
+  lleva su `-foreground`: `bg-primary` con `text-primary-foreground`. Una
+  superficie (`background`, `canvas`, `card`, `popover`, `muted`,
+  `primary-subtle` y la fila en `accent`) lleva el texto corrido en
+  `foreground` y el secundario en `muted-foreground`; `Box` ya los pone. El
+  `-foreground` de un tinte (`primary-subtle-foreground`,
+  `accent-foreground`) es para una pieza con la marca encima, como el icono de
+  un estado vacío o un badge. Un estado como texto o icono va en
+  `-subtle-foreground`: el sólido es un relleno y no llega a 4.5:1 como texto.
+- **Una pantalla no pone opacidad sobre un token.** `bg-primary/10` cambia con
+  lo que haya debajo y no tiene contraste calculado. Si falta un tono, se pide
+  al sistema.
+
+El linter no comprueba estas reglas; se revisan a mano. Los valores de cada
+token están en [Temas](temas.md#valores-por-defecto).
+
 ## 2. Quién es dueño de cada medida
 
 Ninguna pantalla declara sus propios valores. Cuando un componente necesita una

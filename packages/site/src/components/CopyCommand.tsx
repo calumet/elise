@@ -35,7 +35,11 @@ export function CopyCommand({ className }: { className?: string }) {
       className={className}
     >
       <code>{INSTALL_CMD}</code>
-      {copied ? <Check className="text-success" /> : <Copy className="text-muted-foreground" />}
+      {copied ? (
+        <Check className="text-success-subtle-foreground" />
+      ) : (
+        <Copy className="text-muted-foreground" />
+      )}
       <span className="sr-only" aria-live="polite">
         {copied ? t("copied") : ""}
       </span>

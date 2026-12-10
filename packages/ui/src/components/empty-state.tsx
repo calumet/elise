@@ -61,13 +61,13 @@ function EmptyState({
 
 /** Props de {@link EmptyStateMedia}. */
 export type EmptyStateMediaProps = React.ComponentProps<"div"> & {
-  /** `accent` lo tiñe con el acento del tema, que con un color de marca es su tinte. */
-  tone?: "muted" | "accent";
+  /** `brand` lo tiñe con el tinte de la marca. */
+  tone?: "muted" | "brand";
 };
 
 const mediaToneClasses: Record<NonNullable<EmptyStateMediaProps["tone"]>, string> = {
   muted: "bg-muted text-muted-foreground",
-  accent: "bg-accent text-accent-foreground",
+  brand: "bg-primary-subtle text-primary-subtle-foreground",
 };
 
 /** El icono o la ilustración del estado vacío. */

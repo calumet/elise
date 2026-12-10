@@ -27,8 +27,7 @@ export type BoxProps = React.ComponentProps<"div"> & {
     | "card"
     | "popover"
     | "muted"
-    | "secondary"
-    | "accent"
+    | "primary-subtle"
     | "sidebar"
     | "inverse"
     | "scrim";
@@ -95,8 +94,7 @@ const backgroundClasses: Record<NonNullable<BoxProps["background"]>, string> = {
   card: "bg-card text-card-foreground",
   popover: "bg-popover text-popover-foreground",
   muted: "bg-muted",
-  secondary: "bg-secondary text-secondary-foreground",
-  accent: "bg-accent text-accent-foreground",
+  "primary-subtle": "bg-primary-subtle text-foreground",
   sidebar: SIDEBAR_SURFACE,
   inverse: INVERSE_SURFACE,
   scrim: SCRIM_SURFACE,

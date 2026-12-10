@@ -12,13 +12,13 @@ import { Text } from "@calumet/elise-ui/text";
 import { ThemeScope } from "@calumet/elise-ui/theme-scope";
 import * as React from "react";
 
-/* Un token que no es de Elise y que sigue al acento, como el del portal de grupos. */
+/* Un token que no es de Elise y que sigue al tinte de la marca. */
 const PROPIOS: CustomToken[] = [
   {
     name: "--surface",
     label: "Superficie",
     kind: "color",
-    value: "color-mix(in oklab, var(--accent) 40%, transparent)",
+    value: "var(--accent)",
     note: "La banda sobre la que se apoyan las tarjetas de esta app.",
   },
 ];

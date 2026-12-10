@@ -25,8 +25,6 @@ export type EliseVar =
   | "--popover-foreground"
   | "--primary"
   | "--primary-foreground"
-  | "--secondary"
-  | "--secondary-foreground"
   | "--muted"
   | "--muted-foreground"
   | "--fill-tertiary"
@@ -143,8 +141,6 @@ export const lightTheme: Record<EliseVar, string> = {
   "--popover-foreground": "oklch(0.21 0.012 265)",
   "--primary": "oklch(0.252 0.156 265)",
   "--primary-foreground": "oklch(1 0 0)",
-  "--secondary": "oklch(0.958 0.002 265)",
-  "--secondary-foreground": "oklch(0.37 0.02 265)",
   "--muted": "oklch(0.976 0.004 265)",
   "--muted-foreground": "oklch(0.525 0.016 265)",
   "--fill-tertiary": "oklch(0.94 0.004 265)",
@@ -245,7 +241,7 @@ export const lightTheme: Record<EliseVar, string> = {
   "--spacing": "0.25rem",
 };
 
-/** El tema oscuro, con las 87 variables que redefine ya aplicadas sobre el claro. */
+/** El tema oscuro, con las 85 variables que redefine ya aplicadas sobre el claro. */
 export const darkTheme: Record<EliseVar, string> = {
   "--background": "oklch(0.172 0.008 265)",
   "--foreground": "oklch(0.962 0.003 265)",
@@ -269,8 +265,6 @@ export const darkTheme: Record<EliseVar, string> = {
   "--popover-foreground": "oklch(0.962 0.003 265)",
   "--primary": "oklch(0.42 0.156 265)",
   "--primary-foreground": "oklch(1 0 0)",
-  "--secondary": "oklch(0.206 0.011 265)",
-  "--secondary-foreground": "oklch(0.93 0.005 265)",
   "--muted": "oklch(0.262 0.012 265)",
   "--muted-foreground": "oklch(0.685 0.014 265)",
   "--fill-tertiary": "oklch(0.29 0.013 265)",
@@ -389,8 +383,6 @@ export const tokenKinds: Record<EliseVar, TokenKind> = {
   "--popover-foreground": "color",
   "--primary": "color",
   "--primary-foreground": "color",
-  "--secondary": "color",
-  "--secondary-foreground": "color",
   "--muted": "color",
   "--muted-foreground": "color",
   "--fill-tertiary": "color",

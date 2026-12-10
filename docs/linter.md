@@ -195,7 +195,9 @@ anchos de [Lo que no se escribe](reglas-ui.md#4-lo-que-no-se-escribe) cuando
 va en un `<div>` suelto, porque `no-restyle` solo mira componentes del
 catálogo; y el resto de
 [Qué componente para qué trabajo](reglas-ui.md#1-qué-componente-para-qué-trabajo),
-que es de qué componente elegir y no de qué clases lleva.
+que es de qué componente elegir y no de qué clases lleva, salvo
+[Pintar con color](reglas-ui.md#18-pintar-con-color), que sí habla de clases
+pero tampoco se comprueba.
 
 Para saldar lo que ya había, `severity`:
 
