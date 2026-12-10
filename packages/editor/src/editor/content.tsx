@@ -97,7 +97,7 @@ export const EditorContentArea = ({
   );
   const longForm = schema.blocks.length > 2;
   const hint = placeholder ?? (longForm ? t.placeholderDocument : t.placeholderMessage);
-  const base = `${contentClassName(schema)} outline-none`;
+  const base = `${contentClassName(schema, true)} outline-none`;
   const page = schema.blocks.includes("columns");
   const previewing = usePreviewing();
   const device = useDevice();

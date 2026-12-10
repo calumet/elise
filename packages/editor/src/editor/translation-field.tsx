@@ -10,7 +10,7 @@ import { buildPlugins } from "./plugins";
 import { FormatRow } from "./toolbar";
 
 const FIELD =
-  "w-full rounded-md border border-input bg-card px-3 py-2 text-base text-foreground transition-[background-color,border-color,box-shadow,color] duration-(--duration-fast) ease-out hover:border-muted-foreground data-empty:border-dashed data-empty:bg-muted focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background data-empty:focus-within:border-solid data-empty:focus-within:bg-card";
+  "w-full rounded-md border border-input bg-card px-3 py-2 text-base pointer-coarse:text-lg/(--text-base--line-height) text-foreground transition-[background-color,border-color,box-shadow,color] duration-(--duration-fast) ease-out hover:border-muted-foreground data-empty:border-dashed data-empty:bg-muted focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background data-empty:focus-within:border-solid data-empty:focus-within:bg-card";
 
 const toInlines = (value: Translation | undefined): EditorInline[] =>
   value === undefined ? [{ text: "" }] : typeof value === "string" ? [{ text: value }] : value;

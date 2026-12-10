@@ -73,7 +73,8 @@ const PrimitivesDemo = () => (
         ))}
       </InlineStack>
       <Text size="xs" tone="muted">
-        A la derecha, `tabular`: el 1 ocupa lo mismo que el 0 y las horas quedan en columna.
+        A la derecha, <Code>tabular</Code>: el 1 ocupa lo mismo que el 0 y las horas quedan en
+        columna.
       </Text>
     </BlockStack>
 
