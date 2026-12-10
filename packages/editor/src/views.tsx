@@ -154,7 +154,7 @@ const Figure = ({
           >
             <ImageOff aria-hidden="true" className="size-icon-lg text-muted-foreground" />
             <Hint text={(t) => t.emptyImage} />
-            {alt ? <span className="text-sm break-words text-foreground">{alt}</span> : null}
+            {alt ? <span className="text-sm wrap-anywhere text-foreground">{alt}</span> : null}
           </div>
         ) : null}
         {caption ? (
