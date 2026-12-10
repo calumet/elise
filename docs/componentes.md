@@ -232,6 +232,10 @@ hay que combinar `text-*` con `leading-*` y `tracking-*` a mano.
 | `truncate`                     | `boolean`                                                                                        | —           |
 | `lines`                        | `2 \| 3 \| 4`                                                                                    | —           |
 | `balance`                      | `boolean`                                                                                        | —           |
+| `tabular`                      | `boolean`                                                                                        | —           |
+
+`tabular` da a todas las cifras el mismo ancho, para que una columna de horas o
+de importes quede alineada: `<Text tabular>10:00</Text>`.
 
 `as` y `size` son independientes a propósito, de modo que un `h2` puede verse
 pequeño sin dejar de ser un `h2` para el lector de pantalla.
@@ -387,6 +391,11 @@ El alto y el texto son los mismos en los cuatro controles; el relleno a los
 costados no, porque la caja de un botón la marca el rótulo y la de un campo el
 valor que se escribe dentro. La escala vive en `FIELD_SIZES`, dentro de
 `input`, y de ahí la toman los otros.
+
+Con puntero táctil el texto de los campos y de los disparadores sube a 16px,
+con el mismo interlineado y el mismo alto. Safari en iOS amplía la página al
+enfocar un campo de menos de 16px. `Button` conserva su texto, porque un botón
+no se enfoca para escribir.
 
 En una barra, `SelectTrigger` acepta además `variant="toolbar"`: queda
 transparente, más ceñido y con el borde marcado, porque ahí no es un campo que
