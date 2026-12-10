@@ -178,6 +178,11 @@ las que ya cayó esta herramienta:
   que con la primera versión se tomaba por telón.
 - **Una cabecera `sticky`.** Al desplazarse, tapa los controles que pasan por
   debajo, igual que un panel flotante. El solapamiento la trata como otra capa.
+- **Un control que el desplazamiento deja fuera de la vista.** En un panel de
+  administración desplaza el área principal y no la página. Al abrir una lista
+  abajo, el área se corre y los botones de arriba salen por su borde superior,
+  donde quedan recortados bajo la cabecera. El solapamiento compara solo la
+  parte de cada control que dejan ver los contenedores que recortan.
 - **Un panel flotante encima de la página.** Los botones de un diálogo o de un
   panel lateral pisan lo que haya debajo porque para eso están. El solapamiento
   compara solo controles que cuelgan del mismo antecesor posicionado, de modo

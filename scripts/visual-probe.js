@@ -136,6 +136,10 @@
 
   const checkOverlap = (annotate) => {
     const overlap = (a, b) =>
+      a.left < a.right &&
+      a.top < a.bottom &&
+      b.left < b.right &&
+      b.top < b.bottom &&
       a.left < b.right - 0.5 &&
       b.left < a.right - 0.5 &&
       a.top < b.bottom - 0.5 &&
@@ -159,6 +163,24 @@
       }
       return null;
     };
+    /* Lo que queda fuera de un contenedor que desplaza no se ve. En un panel de
+       administración desplaza el área principal y no la página, y un control que
+       sale por arriba de ella cae bajo la cabecera sin pisarla. Se compara solo
+       la parte que el recorte deja ver. */
+    const shown = (el) => {
+      const r = el.getBoundingClientRect();
+      let { left, top, right, bottom } = r;
+      for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) {
+        const cs = getComputedStyle(n);
+        if (cs.overflowX === "visible" && cs.overflowY === "visible") continue;
+        const c = n.getBoundingClientRect();
+        left = Math.max(left, c.left);
+        top = Math.max(top, c.top);
+        right = Math.min(right, c.right);
+        bottom = Math.min(bottom, c.bottom);
+      }
+      return { left, top, right, bottom };
+    };
     const byLayer = new Map();
     for (const el of [...document.querySelectorAll("button, [role='button']")]
       .filter(visible)
@@ -173,7 +195,7 @@
           const a = controls[i];
           const b = controls[j];
           if (a.contains(b) || b.contains(a)) continue;
-          if (overlap(a.getBoundingClientRect(), b.getBoundingClientRect())) {
+          if (overlap(shown(a), shown(b))) {
             annotate("overlap", b, `se pisa con ${path(a)}`);
           }
         }
