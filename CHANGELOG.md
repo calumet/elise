@@ -3,6 +3,14 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-audit` 0.1.1
+
+### Corrige
+
+**Una página que no carga falla la auditoría.** Con un 404 o un 500, la página
+de error no tenía nada que medir y la auditoría salía en verde. Ahora falla con
+el estado que respondió, después de seguir las redirecciones.
+
 ## `@calumet/elise-audit` 0.1.0
 
 ### Agrega
