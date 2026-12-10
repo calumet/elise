@@ -58,17 +58,17 @@ const TERM: Record<Layout, string> = {
     "pt-4 pb-2 @min-[490px]:py-4 @min-[490px]:pe-4 [&:not(:first-child)]:border-border-subtle",
   "flush-tight":
     "pt-2 pb-1 @min-[490px]:py-2 @min-[490px]:pe-2 [&:not(:first-child)]:border-border-subtle",
-  "card-loose": "bg-accent px-4 pt-4 pb-1 @min-[490px]:py-4 [&:not(:first-child)]:border-border",
-  "card-tight": "bg-accent px-3 pt-2 pb-0.5 @min-[490px]:py-2 [&:not(:first-child)]:border-border",
+  "card-loose": "bg-muted px-4 pt-4 pb-1 @min-[490px]:py-4 [&:not(:first-child)]:border-border",
+  "card-tight": "bg-muted px-3 pt-2 pb-0.5 @min-[490px]:py-2 [&:not(:first-child)]:border-border",
 };
 
 const DESCRIPTION: Record<Layout, string> = {
   "flush-loose": "pb-4 @min-[490px]:py-4 @min-[490px]:[&:not(:nth-child(2))]:border-border-subtle",
   "flush-tight": "pb-2 @min-[490px]:py-2 @min-[490px]:[&:not(:nth-child(2))]:border-border-subtle",
   "card-loose":
-    "bg-accent px-4 pb-4 @min-[490px]:bg-transparent @min-[490px]:py-4 @min-[490px]:[&:not(:nth-child(2))]:border-border",
+    "bg-muted px-4 pb-4 @min-[490px]:bg-transparent @min-[490px]:py-4 @min-[490px]:[&:not(:nth-child(2))]:border-border",
   "card-tight":
-    "bg-accent px-3 pb-2 @min-[490px]:bg-transparent @min-[490px]:py-2 @min-[490px]:[&:not(:nth-child(2))]:border-border",
+    "bg-muted px-3 pb-2 @min-[490px]:bg-transparent @min-[490px]:py-2 @min-[490px]:[&:not(:nth-child(2))]:border-border",
 };
 
 /**
