@@ -1019,7 +1019,9 @@ Suelto en una página que ya trae el suyo, va con `gutter={false}`, como
 ```
 
 Para el caso "no hay resultados" de una búsqueda, el título debería nombrar el
-término buscado en vez de decir solo "Sin resultados".
+término buscado en vez de decir solo "Sin resultados". El título y la
+descripción parten en cualquier punto una palabra que no cabe, así que un
+término largo sin espacios no ensancha la página.
 
 `size` va en `sm`, `md` y `lg`. `lg` es para cuando la pantalla entera está
 vacía: el título sube a `text-xl` y el icono a 24px. `EmptyStateMedia` con

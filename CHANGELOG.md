@@ -3,6 +3,16 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.59.1
+
+### Corrige
+
+**`EmptyStateTitle` y `EmptyStateDescription` parten las palabras largas.** Un
+término de búsqueda de 56 letras sin espacios ensanchaba la página a 510px en
+una pantalla de 360. Los dos llevan `overflow-wrap: anywhere`: con
+`break-word` el título, centrado en la columna, seguía midiendo lo que la
+palabra, porque esa regla no cuenta los cortes al calcular el ancho mínimo.
+
 ## `@calumet/elise-linter` 0.11.0
 
 ### Añade
