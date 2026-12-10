@@ -47,6 +47,13 @@ export type GapAxes = {
   gapX?: SpaceScale;
   /** El hueco entre filas. */
   gapY?: SpaceScale;
+  /** El hueco de un eje desde ese ancho. Pisa a `smGap`, `mdGap` o `lgGap` en ese eje. */
+  smGapX?: SpaceScale;
+  smGapY?: SpaceScale;
+  mdGapX?: SpaceScale;
+  mdGapY?: SpaceScale;
+  lgGapX?: SpaceScale;
+  lgGapY?: SpaceScale;
 };
 
 /** El hueco entre hijos, por escalón de la escala de espaciado. */
@@ -65,7 +72,7 @@ export const gapClasses: Record<SpaceScale, string> = {
 };
 
 /** El hueco desde `sm`, por escalón. */
-export const smGapClasses: Record<SpaceScale, string> = {
+const smGapClasses: Record<SpaceScale, string> = {
   0: "sm:gap-0",
   1: "sm:gap-1",
   2: "sm:gap-2",
@@ -80,7 +87,7 @@ export const smGapClasses: Record<SpaceScale, string> = {
 };
 
 /** El hueco desde `md`, por escalón. */
-export const mdGapClasses: Record<SpaceScale, string> = {
+const mdGapClasses: Record<SpaceScale, string> = {
   0: "md:gap-0",
   1: "md:gap-1",
   2: "md:gap-2",
@@ -95,7 +102,7 @@ export const mdGapClasses: Record<SpaceScale, string> = {
 };
 
 /** El hueco desde `lg`, por escalón. */
-export const lgGapClasses: Record<SpaceScale, string> = {
+const lgGapClasses: Record<SpaceScale, string> = {
   0: "lg:gap-0",
   1: "lg:gap-1",
   2: "lg:gap-2",
@@ -109,23 +116,95 @@ export const lgGapClasses: Record<SpaceScale, string> = {
   16: "lg:gap-16",
 };
 
-/** Las clases del hueco: el de base, el de cada eje y el de cada ancho, en ese orden. */
-export const gapClassesFor = ({
-  gap,
-  gapX,
-  gapY,
-  smGap,
-  mdGap,
-  lgGap,
-}: GapAxes & GapBreakpoints & { gap: SpaceScale }): string =>
-  cn(
-    gapClasses[gap],
-    gapX !== undefined && gapXClasses[gapX],
-    gapY !== undefined && gapYClasses[gapY],
-    smGap !== undefined && smGapClasses[smGap],
-    mdGap !== undefined && mdGapClasses[mdGap],
-    lgGap !== undefined && lgGapClasses[lgGap],
-  );
+/** El hueco entre columnas desde `sm`, por escalón. */
+const smGapXClasses: Record<SpaceScale, string> = {
+  0: "sm:gap-x-0",
+  1: "sm:gap-x-1",
+  2: "sm:gap-x-2",
+  3: "sm:gap-x-3",
+  4: "sm:gap-x-4",
+  5: "sm:gap-x-5",
+  6: "sm:gap-x-6",
+  8: "sm:gap-x-8",
+  10: "sm:gap-x-10",
+  12: "sm:gap-x-12",
+  16: "sm:gap-x-16",
+};
+
+/** El hueco entre filas desde `sm`, por escalón. */
+const smGapYClasses: Record<SpaceScale, string> = {
+  0: "sm:gap-y-0",
+  1: "sm:gap-y-1",
+  2: "sm:gap-y-2",
+  3: "sm:gap-y-3",
+  4: "sm:gap-y-4",
+  5: "sm:gap-y-5",
+  6: "sm:gap-y-6",
+  8: "sm:gap-y-8",
+  10: "sm:gap-y-10",
+  12: "sm:gap-y-12",
+  16: "sm:gap-y-16",
+};
+
+/** El hueco entre columnas desde `md`, por escalón. */
+const mdGapXClasses: Record<SpaceScale, string> = {
+  0: "md:gap-x-0",
+  1: "md:gap-x-1",
+  2: "md:gap-x-2",
+  3: "md:gap-x-3",
+  4: "md:gap-x-4",
+  5: "md:gap-x-5",
+  6: "md:gap-x-6",
+  8: "md:gap-x-8",
+  10: "md:gap-x-10",
+  12: "md:gap-x-12",
+  16: "md:gap-x-16",
+};
+
+/** El hueco entre filas desde `md`, por escalón. */
+const mdGapYClasses: Record<SpaceScale, string> = {
+  0: "md:gap-y-0",
+  1: "md:gap-y-1",
+  2: "md:gap-y-2",
+  3: "md:gap-y-3",
+  4: "md:gap-y-4",
+  5: "md:gap-y-5",
+  6: "md:gap-y-6",
+  8: "md:gap-y-8",
+  10: "md:gap-y-10",
+  12: "md:gap-y-12",
+  16: "md:gap-y-16",
+};
+
+/** El hueco entre columnas desde `lg`, por escalón. */
+const lgGapXClasses: Record<SpaceScale, string> = {
+  0: "lg:gap-x-0",
+  1: "lg:gap-x-1",
+  2: "lg:gap-x-2",
+  3: "lg:gap-x-3",
+  4: "lg:gap-x-4",
+  5: "lg:gap-x-5",
+  6: "lg:gap-x-6",
+  8: "lg:gap-x-8",
+  10: "lg:gap-x-10",
+  12: "lg:gap-x-12",
+  16: "lg:gap-x-16",
+};
+
+/** El hueco entre filas desde `lg`, por escalón. */
+const lgGapYClasses: Record<SpaceScale, string> = {
+  0: "lg:gap-y-0",
+  1: "lg:gap-y-1",
+  2: "lg:gap-y-2",
+  3: "lg:gap-y-3",
+  4: "lg:gap-y-4",
+  5: "lg:gap-y-5",
+  6: "lg:gap-y-6",
+  8: "lg:gap-y-8",
+  10: "lg:gap-y-10",
+  12: "lg:gap-y-12",
+  16: "lg:gap-y-16",
+};
 
 /** El hueco entre columnas, por escalón. */
 export const gapXClasses: Record<SpaceScale, string> = {
@@ -156,6 +235,27 @@ export const gapYClasses: Record<SpaceScale, string> = {
   12: "gap-y-12",
   16: "gap-y-16",
 };
+
+/* Por ancho y, dentro de cada ancho, el eje después de los dos: así `mdGapX` pisa a `mdGap`,
+   y `mdGap` a `gapX`. */
+const GAP_ORDER = [
+  ["gap", gapClasses],
+  ["gapX", gapXClasses],
+  ["gapY", gapYClasses],
+  ["smGap", smGapClasses],
+  ["smGapX", smGapXClasses],
+  ["smGapY", smGapYClasses],
+  ["mdGap", mdGapClasses],
+  ["mdGapX", mdGapXClasses],
+  ["mdGapY", mdGapYClasses],
+  ["lgGap", lgGapClasses],
+  ["lgGapX", lgGapXClasses],
+  ["lgGapY", lgGapYClasses],
+] as const;
+
+/** Las clases del hueco que piden las props, del ancho más chico al más grande. */
+export const gapClassesFor = (props: GapAxes & GapBreakpoints & { gap: SpaceScale }): string =>
+  cn(GAP_ORDER.map(([prop, classes]) => props[prop] !== undefined && classes[props[prop]]));
 
 const alignClasses: Record<NonNullable<StackBase["align"]>, string> = {
   start: "items-start",
@@ -216,6 +316,12 @@ function InlineStack({
   smGap,
   mdGap,
   lgGap,
+  smGapX,
+  smGapY,
+  mdGapX,
+  mdGapY,
+  lgGapX,
+  lgGapY,
   align = "center",
   justify,
   wrap = true,
@@ -227,7 +333,20 @@ function InlineStack({
       className={cn(
         "flex flex-row",
         wrap ? "flex-wrap" : "flex-nowrap",
-        gapClassesFor({ gap, gapX, gapY, smGap, mdGap, lgGap }),
+        gapClassesFor({
+          gap,
+          gapX,
+          gapY,
+          smGap,
+          mdGap,
+          lgGap,
+          smGapX,
+          smGapY,
+          mdGapX,
+          mdGapY,
+          lgGapX,
+          lgGapY,
+        }),
         alignClasses[align],
         justify && justifyClasses[justify],
         className,

@@ -143,7 +143,8 @@ elemento:
   admite las clases de maquetación, así que no hay prop de dirección.
 - **El hueco** sale de la escala. Si filas y columnas se separan distinto,
   `gapX` y `gapY` en `Grid` y en `InlineStack`. Si cambia con el ancho, `smGap`,
-  `mdGap` y `lgGap`, que valen para los dos ejes. Un hueco fuera de la escala
+  `mdGap` y `lgGap` para los dos ejes, o `mdGapX`, `mdGapY` y sus pares de
+  `sm` y `lg` para uno. Un hueco fuera de la escala
   sube al paso siguiente.
 - **El tamaño de un texto** que cambia con el ancho va con `smSize`, `mdSize` y
   `lgSize` de `Text` y de `Heading`.

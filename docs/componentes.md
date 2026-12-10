@@ -104,6 +104,7 @@ import { BlockStack, InlineStack } from "@calumet/elise-ui/stack";
 | `gap`                       | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 8 \| 10 \| 12 \| 16`            | `0`                       |
 | `gapX` / `gapY`             | escala de espaciado (solo InlineStack)                              | —                         |
 | `smGap` / `mdGap` / `lgGap` | escala de espaciado, desde ese ancho                                | —                         |
+| `smGapX` … `lgGapY`         | escala de espaciado, un eje desde ese ancho (solo InlineStack)      | —                         |
 | `align`                     | `"start" \| "center" \| "end" \| "stretch" \| "baseline"`           | `"center"` en InlineStack |
 | `justify`                   | `"start" \| "center" \| "end" \| "between" \| "around" \| "evenly"` | —                         |
 | `wrap`                      | `boolean` (solo InlineStack)                                        | `true`                    |
@@ -175,10 +176,14 @@ filas.
 
 `smGap`, `mdGap` y `lgGap` cambian el hueco desde ese ancho, como `smColumns`
 las columnas, y valen también en `BlockStack`. Sobrescriben hacia arriba a
-`gap` en los dos ejes, y también a `gapX` y `gapY`:
+`gap` en los dos ejes, y también a `gapX` y `gapY`. Para un solo eje desde un
+ancho están `smGapX`, `mdGapX`, `lgGapX`, `smGapY`, `mdGapY` y `lgGapY`, en
+`Grid` e `InlineStack`, que pisan al hueco de ese ancho en su eje. Una lista que
+en móvil separa las filas con un filete y en escritorio es una rejilla de
+tarjetas:
 
 ```tsx
-<Grid columns={1} mdColumns={4} gap={0} mdGap={6}>
+<Grid columns={1} mdColumns={4} gap={0} mdGapX={5} mdGapY={8}>
   {tarjetas}
 </Grid>
 ```

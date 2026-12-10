@@ -14,7 +14,9 @@ Cada uno pisa a `gap` en su eje, como `paddingX` y `paddingY` en `Box`.
 
 **`smGap`, `mdGap` y `lgGap` en `Grid`, `BlockStack` e `InlineStack`.** El
 hueco desde ese ancho, como `smColumns` en `Grid`. Vale para los dos ejes y
-sobrescribe hacia arriba a `gap`, `gapX` y `gapY`.
+sobrescribe hacia arriba a `gap`, `gapX` y `gapY`. Para un solo eje desde un
+ancho, `smGapX`, `mdGapX`, `lgGapX`, `smGapY`, `mdGapY` y `lgGapY` en `Grid`
+e `InlineStack`.
 
 **`smSize` y `lgSize` en `Text`,** junto a `mdSize`. `Heading` los recibe por
 ser un `Text`.
