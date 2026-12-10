@@ -135,6 +135,22 @@ La primitiva toma el espaciado y el tamaño de la escala de la
 elige su propio `gap-*` y su `text-*`, y dos pantallas vecinas terminan con
 medidas distintas para lo mismo.
 
+Lo que cambia con el ancho se escribe sobre la primitiva y no con otro
+elemento:
+
+- **La dirección** va como clase sobre la pila, que se elige por cómo empieza:
+  `<BlockStack gap={3} className="md:flex-row">`. El contrato de las pilas
+  admite las clases de maquetación, así que no hay prop de dirección.
+- **El hueco** es uno por primitiva, de la escala, y no cambia con el ancho. Si
+  filas y columnas se separan distinto, `gapX` y `gapY` en `Grid` y en
+  `InlineStack`. Un hueco fuera de la escala sube al paso siguiente.
+- **La familia de titular** es solo de `Heading`. Un texto que no es un
+  encabezado va en `Text`.
+
+Una maquetación que ninguna primitiva expresa ni con clases, como una columna
+de ancho propio junto a otra que llena el resto, va en una clase con nombre en
+la hoja de estilos de la aplicación, no en un elemento HTML con clases sueltas.
+
 Un elemento HTML sin clases de maquetación ni de texto sigue siendo HTML: un
 `<div className="relative">` o un `<span>` dentro de un párrafo no piden
 primitiva.

@@ -151,8 +151,21 @@ const preferPrimitives = {
         if (node.name.type !== "JSXIdentifier" || !CHECKED.has(node.name.name)) return;
         const className = attribute(node, "className");
         if (!className) return;
-        const primitive = primitiveFor(node.name.name, utilities(literals(className.value)));
+        const strings = literals(className.value);
+        let primitive = primitiveFor(node.name.name, utilities(strings));
         if (!primitive) return;
+        // La dirección por ancho no tiene prop: va como clase sobre la pila, que se elige por la base.
+        const tokens = strings.join(" ").split(/\s+/);
+        const direction = tokens.filter(
+          (c) => !/^(\*|\[&)/.test(c) && /:!?flex-(row|col)(-reverse)?!?$/.test(c),
+        );
+        if (direction.length && primitive.endsWith("Stack"))
+          primitive = tokens.some((c) => /^!?flex-col(-reverse)?!?$/.test(c))
+            ? "BlockStack"
+            : "InlineStack";
+        const keep = direction.length
+          ? `, and keep ${direction.map((c) => `\`${c}\``).join(" ")} on it as a class`
+          : "";
         // Las primitivas aceptan `as`: un `<li>` hecho pila sigue siendo `<li>`.
         const tag = node.name.name;
         const native = { List: ["ul", "ol"], Text: ["p"] }[primitive] ?? ["div"];
@@ -165,7 +178,7 @@ const preferPrimitives = {
         const as = primitive !== "Heading" && !native.includes(tag) ? ` with \`as="${tag}"\`` : "";
         context.report({
           node,
-          message: `Use \`${primitive}\`${as}${variant} from @calumet/elise-ui instead of a \`<${node.name.name}>\` with layout or text classes. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.`,
+          message: `Use \`${primitive}\`${as}${variant} from @calumet/elise-ui instead of a \`<${node.name.name}>\` with layout or text classes${keep}. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.`,
         });
       },
     };

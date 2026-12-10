@@ -3,6 +3,30 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.57.0
+
+### Añade
+
+**`gapX` y `gapY` en `Grid` e `InlineStack`.** Una rejilla que separa filas
+y columnas a distancias distintas no tenía cómo decirlo: `gap` pone el mismo
+hueco en los dos ejes, y `gap-x-*` sobre la primitiva lo rechaza el contrato.
+Cada uno pisa a `gap` en su eje, como `paddingX` y `paddingY` en `Box`.
+
+`elise-alerts` 0.4.3, `elise-blocks` 0.7.4, `elise-editor` 0.2.5,
+`elise-forms` 0.3.9, `elise-tables` 0.10.4, `elise-themes` 0.1.26 y
+`elise-toasts` 0.5.3 se republican para que JSR los publique contra `elise-ui`
+0.57.0. No cambian.
+
+## `@calumet/elise-linter` 0.10.1
+
+### Corrige
+
+**`elise/prefer-primitives` y la dirección por ancho.** Con
+`flex gap-2 max-md:flex-col` pedía `BlockStack`, que empieza en columna, y no
+decía qué hacer con la clase de dirección. Ahora elige la pila por la dirección
+de base y pide conservar la clase sobre ella: «Use `InlineStack` [...], and
+keep `max-md:flex-col` on it as a class».
+
 ## `@calumet/elise-ui` 0.56.0
 
 ### Quita

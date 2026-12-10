@@ -99,12 +99,13 @@ import { BlockStack, InlineStack } from "@calumet/elise-ui/stack";
 </BlockStack>;
 ```
 
-| Prop      | Tipo                                                                | Default                   |
-| --------- | ------------------------------------------------------------------- | ------------------------- |
-| `gap`     | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 8 \| 10 \| 12 \| 16`            | `0`                       |
-| `align`   | `"start" \| "center" \| "end" \| "stretch" \| "baseline"`           | `"center"` en InlineStack |
-| `justify` | `"start" \| "center" \| "end" \| "between" \| "around" \| "evenly"` | —                         |
-| `wrap`    | `boolean` (solo InlineStack)                                        | `true`                    |
+| Prop            | Tipo                                                                | Default                   |
+| --------------- | ------------------------------------------------------------------- | ------------------------- |
+| `gap`           | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 8 \| 10 \| 12 \| 16`            | `0`                       |
+| `gapX` / `gapY` | escala de espaciado (solo InlineStack)                              | —                         |
+| `align`         | `"start" \| "center" \| "end" \| "stretch" \| "baseline"`           | `"center"` en InlineStack |
+| `justify`       | `"start" \| "center" \| "end" \| "between" \| "around" \| "evenly"` | —                         |
+| `wrap`          | `boolean` (solo InlineStack)                                        | `true`                    |
 
 #### Box
 
@@ -165,6 +166,11 @@ hacia arriba, al estilo mobile-first.
   ))}
 </Grid>
 ```
+
+`gap` separa filas y columnas por igual. Cuando se separan distinto, `gapX`
+pisa el hueco entre columnas y `gapY` el hueco entre filas, como `paddingX` y
+`paddingY` en `Box`. `InlineStack` los admite también, porque con `wrap` forma
+filas.
 
 #### Bleed
 

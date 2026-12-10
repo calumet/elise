@@ -179,7 +179,9 @@ Use `BlockStack` from @calumet/elise-ui instead of a `<div>` with layout or text
 ```
 
 Lee las cadenas literales de `className`, también dentro de `cn(...)` y de un
-ternario, y quita la variante: `md:flex` cuenta como `flex`. Va en aviso
+ternario, y quita la variante: `md:flex` cuenta como `flex`. Si la dirección
+cambia con el ancho, como `flex-col md:flex-row`, elige la pila por la dirección
+de base y pide conservar la clase de dirección sobre ella. Va en aviso
 aunque `severity` sea `error`, mientras los proyectos saldan lo que ya tenían;
 con `severity: "off"` se apaga.
 

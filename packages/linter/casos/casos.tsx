@@ -38,6 +38,8 @@ export function Casos({
 
       <div data-espera="elise(prefer-primitives)" className="flex flex-col gap-4" />
       <div data-espera="elise(prefer-primitives)" className="items-center md:flex" />
+      <div data-espera="elise(prefer-primitives)" className="flex flex-col gap-4 md:flex-row" />
+      <div data-espera="elise(prefer-primitives)" className="flex gap-2 max-md:flex-col" />
       <div data-espera="elise(prefer-primitives)" className={abierto ? "grid grid-cols-2" : ""} />
       <span data-espera="elise(prefer-primitives)" className="text-sm font-medium" />
       <h2 data-espera="elise(prefer-primitives)" className="text-xl font-semibold">
