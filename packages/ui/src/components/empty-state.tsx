@@ -17,12 +17,17 @@ import { cn } from "@/lib/cn";
 export type EmptyStateProps = React.ComponentProps<"div"> & {
   /** `lg` es para cuando toda la pantalla está vacía: el título y el icono crecen. */
   size?: "sm" | "md" | "lg";
+  /**
+   * Relleno lateral. Ponelo en `false` si el padre ya lo trae: suelto en una
+   * página con `Container`, su relleno se suma al de la página.
+   */
+  gutter?: boolean;
 };
 
 const sizeClasses: Record<NonNullable<EmptyStateProps["size"]>, string> = {
-  sm: "gap-3 px-6 py-8",
-  md: "gap-4 px-6 py-14",
-  lg: "gap-4 px-6 py-16",
+  sm: "gap-3 py-8",
+  md: "gap-4 py-14",
+  lg: "gap-4 py-16",
 };
 
 /**
@@ -33,7 +38,12 @@ const sizeClasses: Record<NonNullable<EmptyStateProps["size"]>, string> = {
  * Para "no hay resultados" de una búsqueda, el título debería nombrar el
  * término buscado, no decir solo "Sin resultados".
  */
-function EmptyState({ className, size = "md", ...props }: EmptyStateProps): React.JSX.Element {
+function EmptyState({
+  className,
+  size = "md",
+  gutter = true,
+  ...props
+}: EmptyStateProps): React.JSX.Element {
   return (
     <div
       data-slot="empty-state"
@@ -41,6 +51,7 @@ function EmptyState({ className, size = "md", ...props }: EmptyStateProps): Reac
       className={cn(
         "group/empty-state flex flex-col items-center justify-center text-center",
         sizeClasses[size],
+        gutter && "px-6",
         className,
       )}
       {...props}

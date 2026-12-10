@@ -974,6 +974,18 @@ import { FolderOpen } from "@calumet/elise-icons";
 </EmptyState>;
 ```
 
+Su relleno lateral separa el texto del borde de la tarjeta que lo contiene.
+Suelto en una página que ya trae el suyo, va con `gutter={false}`, como
+`Container`:
+
+```tsx
+<Container size="md">
+  <EmptyState size="lg" gutter={false}>
+    …
+  </EmptyState>
+</Container>
+```
+
 Para el caso "no hay resultados" de una búsqueda, el título debería nombrar el
 término buscado en vez de decir solo "Sin resultados".
 
