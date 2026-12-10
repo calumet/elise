@@ -19,10 +19,10 @@
  * El filete va entre pares y no debajo de cada línea. Con una raya por línea, el
  * término y su valor se leerían como dos filas distintas en vez de como una.
  *
- * `variant="card"` la mete en una caja con la columna de términos sombreada, para
- * los datos clave de una ficha. Apilada, el valor toma también la sombra y se
+ * `variant="card"` la mete en una caja, la misma de `Card`, con fondo en la columna de términos, para
+ * los datos clave de una ficha. Apilada, el valor toma también ese fondo y se
  * acerca a su término, para que el par se lea como un solo bloque. Ancha, la
- * columna de términos toma el ancho del más largo, hasta el 40 %, para que
+ * columna de términos toma el ancho del más largo, hasta el 40%, para que
  * ninguno baje a dos líneas y deje un hueco bajo su valor.
  *
  * @module
@@ -31,12 +31,13 @@
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { SURFACE } from "@/lib/surface";
 
 /** Props de {@link DescriptionList}. */
 export type DescriptionListProps = React.ComponentProps<"dl"> & {
   /** `tight` aprieta el aire vertical a la mitad. */
   gap?: "loose" | "tight";
-  /** `flush` va sobre la página; `card` va en una caja con los términos sombreados. */
+  /** `flush` va sobre la página; `card` va en la caja de `Card`, con fondo en los términos. */
   variant?: "flush" | "card";
 };
 
@@ -92,10 +93,10 @@ const DESCRIPTION: Record<Layout, string> = {
  * El filete va entre pares y no debajo de cada línea. Con una raya por línea, el
  * término y su valor se leerían como dos filas distintas en vez de como una.
  *
- * `variant="card"` la mete en una caja con la columna de términos sombreada, para
- * los datos clave de una ficha. Apilada, el valor toma también la sombra y se
+ * `variant="card"` la mete en una caja, la misma de `Card`, con fondo en la columna de términos, para
+ * los datos clave de una ficha. Apilada, el valor toma también ese fondo y se
  * acerca a su término, para que el par se lea como un solo bloque. Ancha, la
- * columna de términos toma el ancho del más largo, hasta el 40 %, para que
+ * columna de términos toma el ancho del más largo, hasta el 40%, para que
  * ninguno baje a dos líneas y deje un hueco bajo su valor.
  */
 export const DescriptionList: React.ForwardRefExoticComponent<
@@ -112,7 +113,7 @@ export const DescriptionList: React.ForwardRefExoticComponent<
           className={cn(
             "m-0 grid grid-cols-1 p-0 break-words @min-[490px]:grid-cols-[minmax(0,25%)_minmax(0,1fr)]",
             variant === "card" &&
-              "overflow-hidden rounded-md border border-border bg-card @min-[490px]:grid-cols-[fit-content(40%)_minmax(0,1fr)]",
+              `${SURFACE} overflow-hidden @min-[490px]:grid-cols-[fit-content(40%)_minmax(0,1fr)]`,
             className,
           )}
           {...props}

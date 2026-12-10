@@ -12,9 +12,9 @@ columna de horas o de importes quede alineada. `Heading` la recibe por ser un
 `Text`. Es una prop, como `balance`, para que el aspecto del texto se diga
 siempre con props y no con clases.
 
-**`variant="card"` en `DescriptionList`.** Mete la lista en una caja con la
-columna de términos sombreada, para los datos clave de una ficha. Apilada, el
-valor toma también la sombra y se acerca a su término, así que cada par se lee
+**`variant="card"` en `DescriptionList`.** Mete la lista en la caja de `Card`, con
+fondo en la columna de términos, para los datos clave de una ficha. Apilada, el
+valor toma también ese fondo y se acerca a su término, así que cada par se lee
 como un solo bloque. El valor por defecto, `flush`, es la lista de siempre.
 
 ### Corrige
