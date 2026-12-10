@@ -14,14 +14,18 @@ import {
 } from "@calumet/elise-ui";
 import { Form } from "@calumet/elise-ui/form";
 
+const LUPA = "size-5 text-primary";
+
 export function Casos({
   enviar,
   abierto,
   destino,
+  seleccionada,
 }: {
   enviar: () => void;
   abierto: boolean;
   destino: string;
+  seleccionada: boolean;
 }) {
   const resto = { method: "post" };
   return (
@@ -151,6 +155,37 @@ export function Casos({
       <PopoverContent data-espera="shadcn(no-restyle)" className="px-2" />
       <Box data-espera="shadcn(no-restyle)" className="p-4" />
       <Section className="gap-2" />
+
+      <span data-espera="elise(color-roles)" className="bg-background/85" />
+      <span data-espera="elise(color-roles)" className="hover:bg-inverse-foreground/70" />
+      <span data-espera="elise(color-roles)" className="border-border-strong/50" />
+      <em className="bg-primary-subtle text-sm/6 text-foreground" />
+      <span
+        data-espera="elise(color-roles)"
+        data-mensaje="go in `text-primary-subtle-foreground`"
+        className="text-primary"
+      />
+      <span data-espera="elise(color-roles)" className="data-[state=active]:border-primary" />
+      <span data-espera="elise(color-roles)" className={`rounded-md ${destino} ring-primary`} />
+      <span data-espera="elise(color-roles)" className={LUPA} />
+      <span className="border-primary bg-primary text-primary-foreground" />
+      <span className="data-[state=on]:border-primary data-[state=on]:bg-primary" />
+      <span className="bg-primary-foreground text-primary" />
+      <span className="border-primary-subtle-foreground text-primary-subtle-foreground" />
+      <span
+        data-espera="elise(color-roles)"
+        data-mensaje="Use `text-warning-subtle-foreground`"
+        className="text-warning"
+      />
+      <span className="border-warning text-warning-subtle-foreground" />
+      <span data-espera="elise(color-roles)" className="bg-accent" />
+      <span data-espera="elise(color-roles)" className="hover:bg-accent" />
+      <span data-espera="elise(color-roles)" className={abierto ? "bg-card" : "bg-accent"} />
+      <span className="aria-selected:bg-accent data-[state=active]:bg-accent" />
+      <span className={seleccionada ? "bg-accent" : "bg-card"} />
+      <span className={cn("px-2", seleccionada && "bg-accent")} />
     </>
   );
 }
+
+const cn = (...clases: (string | false)[]) => clases.filter(Boolean).join(" ");

@@ -11,36 +11,45 @@ const attribute = (node, name) =>
 
 const hasSpread = (node) => node.attributes.some((a) => a.type === "JSXSpreadAttribute");
 
-/** Las cadenas literales de una expresión de clases: `"…"`, `` `…` ``, `cn("…", x && "…")`. */
-const literals = (node, out = []) => {
+/**
+ * Las cadenas de una expresión de clases, cada una con la condición que la elige:
+ * `"…"`, `` `…` ``, `cn("…", x && "…")`, y una constante del módulo por su nombre.
+ */
+const pieces = (node, consts = new Map(), test = null, out = []) => {
   if (!node) return out;
   switch (node.type) {
     case "Literal":
-      if (typeof node.value === "string") out.push(node.value);
+      if (typeof node.value === "string") out.push({ text: node.value, test });
       break;
     case "TemplateLiteral":
-      for (const q of node.quasis) out.push(q.value.cooked ?? "");
+      for (const q of node.quasis) out.push({ text: q.value.cooked ?? "", test });
+      for (const e of node.expressions) pieces(e, consts, test, out);
+      break;
+    case "Identifier":
+      if (consts.has(node.name)) pieces(consts.get(node.name), new Map(), test, out);
       break;
     case "JSXExpressionContainer":
-      literals(node.expression, out);
+      pieces(node.expression, consts, test, out);
       break;
     case "CallExpression":
-      for (const a of node.arguments) literals(a, out);
+      for (const a of node.arguments) pieces(a, consts, test, out);
       break;
     case "ConditionalExpression":
-      literals(node.consequent, out);
-      literals(node.alternate, out);
+      pieces(node.consequent, consts, node.test, out);
+      pieces(node.alternate, consts, node.test, out);
       break;
     case "LogicalExpression":
-      literals(node.left, out);
-      literals(node.right, out);
+      pieces(node.left, consts, test, out);
+      pieces(node.right, consts, node.operator === "&&" ? node.left : test, out);
       break;
     case "ArrayExpression":
-      for (const e of node.elements) literals(e, out);
+      for (const e of node.elements) pieces(e, consts, test, out);
       break;
   }
   return out;
 };
+
+const literals = (node) => pieces(node).map((p) => p.text);
 
 /** Las clases del propio elemento: `*:` y `[&...]:` son de los hijos. */
 const own = (strings) =>
@@ -216,9 +225,90 @@ const preferPrimitives = {
   },
 };
 
+const TOKEN =
+  "(?:background|foreground|canvas|card|popover|primary|muted|accent|link|destructive|success|warning|info|border|input|ring|track|inverse|sidebar|fill-tertiary|state-hover|state-active)(?:-[a-z-]+)?";
+const PAINT =
+  "(?:bg|text|border(?:-[xytblrse])?|ring|outline|divide(?:-[xy])?|decoration|fill|stroke|from|via|to|shadow|caret|placeholder)";
+const TOKEN_OPACITY = new RegExp(`^${PAINT}-${TOKEN}/`);
+const PRIMARY_STROKE =
+  /^(text|border(-[xytblrse])?|ring|outline|divide(-[xy])?|decoration)-primary$/;
+const STATE_TEXT = /^text-(success|warning|destructive|info)$/;
+const CHOSEN_VARIANT =
+  /(data-\[state=(active|on|checked|selected)\]|aria-(selected|current|checked|pressed)|aria-\[(selected|current|checked|pressed)|data-(selected|active|highlighted|current)|data-\[(selected|active|highlighted|current))/;
+const CHOSEN_TEST = /select|activ|current|checked|pressed|chosen|elegid|seleccion|actual|marcad/i;
+
+/** La variante y la utilidad de una clase: `md:hover:bg-x` da `md:hover:` y `bg-x`. */
+const split = (c) => {
+  const at = c.lastIndexOf(":") + 1;
+  return { variant: c.slice(0, at), base: c.slice(at).replace(/^!|!$/g, "") };
+};
+
+const colorRoles = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "Cada token de color en su papel: sin opacidad, `primary` como relleno, el estado como texto en `-subtle-foreground` y `accent` solo en lo elegido.",
+    },
+  },
+  create(context) {
+    const consts = new Map();
+    const source = context.sourceCode ?? context.getSourceCode();
+    return {
+      Program(node) {
+        for (const s of node.body) {
+          const d = s.type === "ExportNamedDeclaration" ? s.declaration : s;
+          if (d?.type !== "VariableDeclaration" || d.kind !== "const") continue;
+          for (const v of d.declarations)
+            if (v.id.type === "Identifier" && v.init) consts.set(v.id.name, v.init);
+        }
+      },
+      JSXAttribute(node) {
+        if (node.name.name !== "className" || !node.value) return;
+        const found = pieces(node.value, consts);
+        const all = found.flatMap((p) => p.text.split(/\s+/).filter(Boolean)).map(split);
+        const has = (variant, base) => all.some((c) => c.variant === variant && c.base === base);
+        const report = (message) =>
+          context.report({
+            node,
+            message: `${message} See docs/reglas-ui.md#18-pintar-con-color.`,
+          });
+        for (const { text, test } of found) {
+          for (const c of text.split(/\s+/).filter(Boolean)) {
+            const { variant, base } = split(c);
+            if (TOKEN_OPACITY.test(base)) {
+              report(
+                `\`${c}\` puts opacity on a token, which changes with whatever is underneath and has no computed contrast. Use the token as it is, or ask Elise for the tone.`,
+              );
+            } else if (PRIMARY_STROKE.test(base)) {
+              const ownFill = base.startsWith("text-")
+                ? has(variant, "bg-primary-foreground")
+                : has(variant, "bg-primary");
+              if (!ownFill)
+                report(
+                  `\`${c}\` uses \`primary\` as a stroke, which falls below 3:1 in dark. \`primary\` is a fill: brand text, icons and lines go in \`${base.replace(/primary$/, "primary-subtle-foreground")}\`.`,
+                );
+            } else if (STATE_TEXT.test(base)) {
+              report(
+                `\`${c}\` uses a state's fill as text, which falls below 4.5:1. Use \`${base}-subtle-foreground\`.`,
+              );
+            } else if (base === "bg-accent" && !CHOSEN_VARIANT.test(variant)) {
+              if (test && CHOSEN_TEST.test(source.getText(test))) continue;
+              report(
+                `\`${c}\` paints \`accent\`, which means chosen, on something that is not. For the brand tint use \`bg-primary-subtle\`; for hover, \`bg-state-hover\`. If it is chosen, put it under its state, like \`data-[state=active]:\` or \`aria-selected:\`.`,
+              );
+            }
+          }
+        }
+      },
+    };
+  },
+};
+
 export default {
   meta: { name: "elise" },
   rules: {
+    "color-roles": colorRoles,
     "form-method": formMethod,
     "prefer-primitives": preferPrimitives,
   },
