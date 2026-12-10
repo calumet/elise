@@ -3,6 +3,16 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-editor` 0.3.1
+
+### Corrige
+
+**El texto alternativo de una imagen sin fuente parte las palabras largas.** En
+modo edición se muestra centrado en el recuadro de la imagen, y un nombre de
+archivo o una dirección sin espacios lo desbordaba por los dos lados. Lleva
+`overflow-wrap: anywhere`, como el título de `EmptyState` en la 0.59.1 de
+`elise-ui`.
+
 ## `@calumet/elise-ui` 0.59.1
 
 ### Corrige

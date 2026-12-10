@@ -1,6 +1,6 @@
 {
   "name": "@calumet/elise-editor",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": false,
   "description": "Editor de texto enriquecido y de bloques para Elise, sobre Plate.",
   "repository": {
