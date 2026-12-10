@@ -32,7 +32,8 @@ Fuera de Elise no hay showcase que levantar, así que sin URL no arranca.
 
 Sin `AUDIT_URL`, Playwright levanta el showcase con `vite preview` en el puerto
 5173, o usa el que ya esté corriendo ahí. Con `AUDIT_URL` audita esa página, ruta
-incluida. Sale con código 1 si hay hallazgos.
+incluida. Sale con código 1 si hay hallazgos, y también si la página, tras sus
+redirecciones, no responde con un estado 2xx.
 
 Una aplicación sin tema oscuro se audita solo en claro, con
 `--project='light-*'`. La prueba en oscuro pone la clase `.dark` y pinta los

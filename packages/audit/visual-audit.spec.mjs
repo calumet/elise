@@ -171,7 +171,10 @@ const open = async (page, theme) => {
   page.on("pageerror", (e) => pageErrors.push(String(e)));
   /* La URL entera y no "/": contra `baseURL`, "/" resuelve a la raíz y tira la ruta de
      `AUDIT_URL`, así que cualquier página se auditaba como la portada. */
-  await page.goto(process.env.AUDIT_URL ?? "/", { waitUntil: "networkidle", timeout: 60_000 });
+  const url = process.env.AUDIT_URL ?? "/";
+  const response = await page.goto(url, { waitUntil: "networkidle", timeout: 60_000 });
+  /* Una página de error vacía no tiene nada que fallar, y pasaba la auditoría. */
+  if (response && !response.ok()) throw new Error(`${url} respondió ${response.status()}`);
   await freezeMotion(page);
   if (theme === "dark") await switchToDarkTheme(page);
   await mountSections(page);
