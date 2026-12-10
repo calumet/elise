@@ -138,6 +138,44 @@ const formMethod = {
   },
 };
 
+const quote = (classes) => classes.map((c) => `\`${c}\``).join(" ");
+
+/**
+ * La dirección por ancho no tiene prop: va como clase sobre la pila, que se elige por la base.
+ * Solo un `flex` sin variante y sin `flex-col` empieza en fila; lo demás apila. Una base
+ * invertida también se conserva, porque la pila no tiene prop para invertir.
+ */
+const directionFor = (primitive, tokens) => {
+  if (!primitive.endsWith("Stack")) return { primitive, keep: "" };
+  const byWidth = tokens.filter((c) => /:!?flex-(row|col)(-reverse)?!?$/.test(c));
+  const reverse = tokens.filter((c) => /^!?flex-(row|col)-reverse!?$/.test(c));
+  const row =
+    tokens.some((c) => /^!?flex!?$/.test(c)) &&
+    !tokens.some((c) => /^!?flex-col(-reverse)?!?$/.test(c));
+  const stack = byWidth.length > 0 ? (row ? "InlineStack" : "BlockStack") : primitive;
+  const kept = [...reverse, ...byWidth];
+  return {
+    primitive: stack,
+    keep: kept.length ? `, and keep ${quote(kept)} on it as a class` : "",
+  };
+};
+
+/**
+ * Un hueco fuera de la escala sube al paso siguiente, y por encima del último se queda en él. Se
+ * cita con su variante: `md:gap-1.5` lleva a `mdGap`. `List` trae su hueco fijo, y
+ * `space-x-reverse` o el `!` final no son un paso.
+ */
+const roundingFor = (primitive, tokens) => {
+  if (primitive === "List") return "";
+  const offScale = tokens.filter((c) => {
+    const base = c.slice(c.lastIndexOf(":") + 1).replace(/^!|!$/g, "");
+    return /^(gap(-x|-y)?|space-[xy])-/.test(base) && !/-reverse$/.test(base) && !SCALE.test(base);
+  });
+  return offScale.length
+    ? `, rounding ${quote(offScale)} to the next step of the scale, or to 16 above it`
+    : "";
+};
+
 const preferPrimitives = {
   meta: {
     type: "suggestion",
@@ -156,41 +194,9 @@ const preferPrimitives = {
         let primitive = primitiveFor(node.name.name, utilities(strings));
         if (!primitive) return;
         const tokens = own(strings);
-        // La dirección por ancho no tiene prop: va como clase sobre la pila, que se elige por la
-        // base. Solo un `flex` sin variante y sin `flex-col` empieza en fila; lo demás apila.
-        const direction = tokens.filter((c) => /:!?flex-(row|col)(-reverse)?!?$/.test(c));
-        const stack = direction.length > 0 && primitive.endsWith("Stack");
-        if (stack)
-          primitive =
-            tokens.some((c) => /^!?flex!?$/.test(c)) &&
-            !tokens.some((c) => /^!?flex-col(-reverse)?!?$/.test(c))
-              ? "InlineStack"
-              : "BlockStack";
-        // Una base invertida también se conserva: la pila no tiene prop para invertir.
-        const reverse = primitive.endsWith("Stack")
-          ? tokens.filter((c) => /^!?flex-(row|col)-reverse!?$/.test(c))
-          : [];
-        const keep =
-          stack || reverse.length
-            ? `, and keep ${[...reverse, ...direction].map((c) => `\`${c}\``).join(" ")} on it as a class`
-            : "";
-        // Un hueco fuera de la escala sube al paso siguiente, y por encima del último se queda en él.
-        // `List` trae su hueco fijo, y `space-x-reverse` o el `!` final no son un paso.
-        const offScale =
-          primitive === "List"
-            ? []
-            : tokens.filter((c) => {
-                // Se cita con su variante: `md:gap-1.5` lleva a `mdGap`.
-                const base = c.slice(c.lastIndexOf(":") + 1).replace(/^!|!$/g, "");
-                return (
-                  /^(gap(-x|-y)?|space-[xy])-/.test(base) &&
-                  !/-reverse$/.test(base) &&
-                  !SCALE.test(base)
-                );
-              });
-        const round = offScale.length
-          ? `, rounding ${offScale.map((c) => `\`${c}\``).join(" ")} to the next step of the scale, or to 16 above it`
-          : "";
+        const direction = directionFor(primitive, tokens);
+        primitive = direction.primitive;
+        const round = roundingFor(primitive, tokens);
         // Las primitivas aceptan `as`: un `<li>` hecho pila sigue siendo `<li>`.
         const tag = node.name.name;
         const native = { List: ["ul", "ol"], Text: ["p"] }[primitive] ?? ["div"];
@@ -203,7 +209,7 @@ const preferPrimitives = {
         const as = primitive !== "Heading" && !native.includes(tag) ? ` with \`as="${tag}"\`` : "";
         context.report({
           node,
-          message: `Use \`${primitive}\`${as}${variant} from @calumet/elise-ui instead of a \`<${node.name.name}>\` with layout or text classes${keep}${round}. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.`,
+          message: `Use \`${primitive}\`${as}${variant} from @calumet/elise-ui instead of a \`<${node.name.name}>\` with layout or text classes${direction.keep}${round}. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.`,
         });
       },
     };
