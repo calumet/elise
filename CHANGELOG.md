@@ -16,8 +16,8 @@ aplicación no salta. La enciende `designSystem()`, y con ella `elise()`.
 
 ### Rompe
 
-**Va en error, también con `severity: "warn"`.** Un proyecto con esos usos deja
-de pasar el lint al subir y los corrige: cada mensaje dice qué clase poner.
+**Va en error por defecto.** Un proyecto con esos usos deja de pasar el lint al
+subir y los corrige: cada mensaje dice qué clase poner.
 Algunos piden `bg-primary-subtle` y `primary-subtle-foreground`, que llegan con
 `elise-ui` 0.59.0.
 

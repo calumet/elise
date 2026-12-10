@@ -216,9 +216,8 @@ sobre cualquier elemento y solo con los tokens de Elise:
 Lee `className` como `prefer-primitives`, y además resuelve una constante del
 módulo por su nombre. Un color propio de la aplicación, escrito con sus propias
 clases o con sus variables, no lo toca. Lo que no se ve en las clases, como si
-algo es pieza o superficie, se revisa a mano. Va en error aunque `severity` sea
-`warn`: un color fuera de su papel se corrige, no se acumula. Solo
-`severity: "off"` la apaga.
+algo es pieza o superficie, se revisa a mano. Va con `severity`, como las de
+`shadcn/`: en error por defecto.
 
 Para saldar lo que ya había, `severity`:
 
