@@ -14,10 +14,13 @@ export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List> & {
   variant?: "underline" | "capsule";
 
   /**
-   * Alinea el texto de la primera pestaña con el contenido de alrededor. Sin
-   * él la fila empieza en el borde de la primera pestaña, y su relleno deja el
-   * rótulo corrido respecto al título que tiene encima. La fila se desplaza
-   * hacia el inicio lo mismo que ese relleno, que cambia con la variante.
+   * Desplaza la fila hacia el inicio lo mismo que el relleno de la pestaña,
+   * para alinear el texto de la primera con el contenido de alrededor.
+   *
+   * @deprecated El subrayado de la activa y la línea de base cubren ese
+   * relleno, así que con `flush` arrancan antes que la columna y la auditoría
+   * visual lo marca. Sin `flush`, la fila arranca en el borde del contenido y
+   * el texto entra con el relleno de la pestaña.
    */
   flush?: boolean;
 

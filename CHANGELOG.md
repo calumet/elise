@@ -3,6 +3,16 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.55.1
+
+### Marca como obsoleto
+
+**`flush` en `TabsList`.** Desplaza la fila para alinear el texto de la primera
+pestaña con el título, pero el subrayado de la activa y la línea de base cubren
+el relleno de la pestaña y arrancan 16px antes que la columna. La auditoría
+visual lo marca desde `elise-audit` 0.1.0. Sigue funcionando igual; el editor lo
+muestra tachado. Sin `flush`, la fila arranca en el borde del contenido.
+
 ## `@calumet/elise-audit` 0.1.1
 
 ### Corrige
