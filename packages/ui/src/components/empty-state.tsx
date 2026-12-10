@@ -90,13 +90,17 @@ function EmptyStateMedia({
   );
 }
 
-/** Qué falta, en una línea. */
+/**
+ * Qué falta, en una frase. Va con `anywhere` y no con `break-word` porque, en la
+ * columna centrada, solo `anywhere` reduce el ancho mínimo de una palabra larga,
+ * como el término de una búsqueda sin espacios.
+ */
 function EmptyStateTitle({ className, ...props }: React.ComponentProps<"p">): React.JSX.Element {
   return (
     <p
       data-slot="empty-state-title"
       className={cn(
-        "text-lg font-semibold text-balance text-foreground group-data-[size=lg]/empty-state:text-xl",
+        "text-lg font-semibold text-balance wrap-anywhere text-foreground group-data-[size=lg]/empty-state:text-xl",
         className,
       )}
       {...props}
@@ -112,7 +116,7 @@ function EmptyStateDescription({
   return (
     <p
       data-slot="empty-state-description"
-      className={cn("max-w-sm text-sm text-balance text-muted-foreground", className)}
+      className={cn("max-w-sm text-sm text-balance wrap-anywhere text-muted-foreground", className)}
       {...props}
     />
   );
