@@ -3,6 +3,24 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-linter` 0.11.0
+
+### Añade
+
+**`elise/color-roles`.** Comprueba la parte de
+[Pintar con color](docs/reglas-ui.md#18-pintar-con-color) que se ve en las
+clases: la opacidad sobre un token, `primary` como texto o línea, el sólido de
+un estado como texto y `bg-accent` fuera de lo elegido. Cada mensaje dice qué
+clase poner. Mira solo los tokens de Elise, así que un color propio de la
+aplicación no salta. La enciende `designSystem()`, y con ella `elise()`.
+
+### Rompe
+
+**Va en error, también con `severity: "warn"`.** Un proyecto con esos usos deja
+de pasar el lint al subir y los corrige: cada mensaje dice qué clase poner.
+Algunos piden `bg-primary-subtle` y `primary-subtle-foreground`, que llegan con
+`elise-ui` 0.59.0.
+
 ## `@calumet/elise-ui` 0.59.0 y `@calumet/elise-themes` 0.2.0
 
 ### Añade

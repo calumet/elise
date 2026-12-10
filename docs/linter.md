@@ -195,9 +195,30 @@ anchos de [Lo que no se escribe](reglas-ui.md#4-lo-que-no-se-escribe) cuando
 va en un `<div>` suelto, porque `no-restyle` solo mira componentes del
 catálogo; y el resto de
 [Qué componente para qué trabajo](reglas-ui.md#1-qué-componente-para-qué-trabajo),
-que es de qué componente elegir y no de qué clases lleva, salvo
-[Pintar con color](reglas-ui.md#18-pintar-con-color), que sí habla de clases
-pero tampoco se comprueba.
+que es de qué componente elegir y no de qué clases lleva.
+
+`elise/color-roles` comprueba la parte de
+[Pintar con color](reglas-ui.md#18-pintar-con-color) que se ve en las clases,
+sobre cualquier elemento y solo con los tokens de Elise:
+
+- opacidad sobre un token, como `bg-background/85` o `ring-primary/12`
+- `primary` como trazo: `text-`, `border-`, `ring-`, `outline-`, `divide-` o
+  `decoration-primary` pide `-primary-subtle-foreground`. Un borde sobre su
+  propio relleno (`border-primary bg-primary`) y el texto de `variant="inverted"`
+  (`bg-primary-foreground text-primary`) pasan.
+- el sólido de un estado como texto: `text-warning` pide
+  `text-warning-subtle-foreground`. Como borde pasa, porque llega a 3:1.
+- `bg-accent` fuera de lo elegido. Pasa bajo una variante de estado
+  (`data-[state=active]:`, `aria-selected:`, `data-selected:`…) o en una rama
+  cuya condición nombra la selección (`seleccionada ? "bg-accent" : …`,
+  `isActive && "bg-accent"`).
+
+Lee `className` como `prefer-primitives`, y además resuelve una constante del
+módulo por su nombre. Un color propio de la aplicación, escrito con sus propias
+clases o con sus variables, no lo toca. Lo que no se ve en las clases, como si
+algo es pieza o superficie, se revisa a mano. Va en error aunque `severity` sea
+`warn`: un color fuera de su papel se corrige, no se acumula. Solo
+`severity: "off"` la apaga.
 
 Para saldar lo que ya había, `severity`:
 

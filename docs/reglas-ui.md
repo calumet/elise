@@ -221,8 +221,11 @@ Tres reglas:
   lo que haya debajo y no tiene contraste calculado. Si falta un tono, se pide
   al sistema.
 
-El linter no comprueba estas reglas; se revisan a mano. Los valores de cada
-token están en [Temas](temas.md#valores-por-defecto).
+`elise/color-roles` comprueba lo que se ve en las clases: la opacidad, `primary`
+y los estados como trazo, y `accent` fuera de lo elegido
+([Linter](linter.md#uso-del-design-system)). Si algo es pieza o superficie se
+revisa a mano. Los valores de cada token están en
+[Temas](temas.md#valores-por-defecto).
 
 ## 2. Quién es dueño de cada medida
 

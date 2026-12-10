@@ -42,6 +42,7 @@ export default defineConfig(
           "shadcn/require-static-classes": "off",
           "shadcn/no-arbitrary-values": "off",
           "elise/prefer-primitives": "off",
+          "elise/color-roles": "off",
         },
       },
       {

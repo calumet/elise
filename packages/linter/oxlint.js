@@ -237,6 +237,7 @@ export const designSystem = ({ severity = "error", contracts = [], rules, settin
         allow: ["tracking-*", "leading-*", "backdrop-blur-*", "min-h-*", "text-[clamp(*"],
       },
     ],
+    "elise/color-roles": severity === "off" ? "off" : "error",
     // `no-unknown-classes` la da `tailwind()`.
     // En aviso mientras los proyectos saldan lo que ya tenían.
     "elise/prefer-primitives": severity === "off" ? "off" : "warn",
