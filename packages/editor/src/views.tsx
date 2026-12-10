@@ -37,8 +37,12 @@ const TextBlock = ({ attributes, children }: ViewProps): React.JSX.Element => (
   </div>
 );
 
-export const contentClassName = (schema: EditorSchema): string =>
-  `min-w-0 text-foreground break-words ${schema.blocks.length > 2 ? RHYTHM.document : RHYTHM.message}`;
+/**
+ * Al editar, el ritmo de mensaje sube a 16px con puntero táctil: Safari en iOS
+ * amplía la página al enfocar un campo de menos. El de documento ya mide 16px.
+ */
+export const contentClassName = (schema: EditorSchema, editing = false): string =>
+  `min-w-0 text-foreground break-words ${schema.blocks.length > 2 ? RHYTHM.document : `${RHYTHM.message}${editing ? " pointer-coarse:text-lg pointer-coarse:tracking-(--text-lg--letter-spacing)" : ""}`}`;
 
 export const LIST_CLASSES = {
   disc: "list-disc ps-6 [li>&]:mt-1",

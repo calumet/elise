@@ -18,12 +18,16 @@ export type FieldSize = "sm" | "md" | "lg" | "xl";
  * campo y un disparador puestos en la misma fila tienen que medir lo mismo. Los
  * altos coinciden con los de `Button`, que lleva más relleno a los costados
  * porque su caja la marca el rótulo y no el valor que se escribe dentro.
+ *
+ * Con puntero táctil la letra sube a 16px con el interlineado fijo de 20px, que
+ * no depende de la densidad: Safari en iOS amplía la página al enfocar un campo
+ * de menos de 16px.
  */
 export const FIELD_SIZES: Record<FieldSize, string> = {
-  sm: "h-8 px-3 py-1 text-sm",
-  md: "h-9 px-3 py-2 text-base",
-  lg: "h-10 px-4 py-2 text-base",
-  xl: "h-touch px-4 py-2.5 text-base",
+  sm: "h-8 px-3 py-1 text-sm pointer-coarse:text-lg/(--text-base--line-height) pointer-coarse:tracking-(--text-lg--letter-spacing)",
+  md: "h-9 px-3 py-2 text-base pointer-coarse:text-lg/(--text-base--line-height) pointer-coarse:tracking-(--text-lg--letter-spacing)",
+  lg: "h-10 px-4 py-2 text-base pointer-coarse:text-lg/(--text-base--line-height) pointer-coarse:tracking-(--text-lg--letter-spacing)",
+  xl: "h-touch px-4 py-2.5 text-base pointer-coarse:text-lg/(--text-base--line-height) pointer-coarse:tracking-(--text-lg--letter-spacing)",
 };
 
 /** Props de {@link Input}. */
@@ -60,7 +64,7 @@ export const INVALID_FIELD =
  * pantalla.
  */
 export const FIELD_BOX =
-  "flex h-9 w-full rounded-md border border-input hover:border-muted-foreground bg-card px-3 py-2 text-base text-foreground transition-[background-color,border-color,box-shadow,color] duration-(--duration-fast) ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50";
+  "flex h-9 w-full rounded-md border border-input hover:border-muted-foreground bg-card px-3 py-2 text-base pointer-coarse:text-lg/(--text-base--line-height) pointer-coarse:tracking-(--text-lg--letter-spacing) text-foreground transition-[background-color,border-color,box-shadow,color] duration-(--duration-fast) ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50";
 
 /**
  * La misma caja, pero para campos que llevan piezas dentro: un icono, un
@@ -76,7 +80,7 @@ export const FIELD_BOX =
  * y con él se apagaba el campo entero, valor incluido.
  */
 export const FIELD_BOX_COMPOSITE =
-  "flex h-9 w-full items-center gap-1.5 rounded-md border border-input bg-card ps-3 pe-1 text-base text-foreground transition-[background-color,border-color,box-shadow,color] duration-(--duration-fast) ease-out hover:border-muted-foreground focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50";
+  "flex h-9 w-full items-center gap-1.5 rounded-md border border-input bg-card ps-3 pe-1 text-base pointer-coarse:text-lg/(--text-base--line-height) pointer-coarse:tracking-(--text-lg--letter-spacing) text-foreground transition-[background-color,border-color,box-shadow,color] duration-(--duration-fast) ease-out hover:border-muted-foreground focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50";
 
 /**
  * El `<input>` que va dentro de una caja compuesta: sin caja propia.

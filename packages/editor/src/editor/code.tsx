@@ -91,7 +91,7 @@ const CodeView = ({
     return code.split("\n").map((line) => tokenize(line, state));
   }, [code]);
   return (
-    <div className="relative min-h-full py-4 font-mono text-sm leading-6">
+    <div className="relative min-h-full py-4 font-mono text-sm leading-6 pointer-coarse:text-lg">
       <div
         aria-hidden="true"
         className="absolute inset-y-0 start-0 w-12 border-e border-border bg-muted"

@@ -3,6 +3,59 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.58.0
+
+### Añade
+
+**`tabular` en `Text`.** Da a todas las cifras el mismo ancho, para que una
+columna de horas o de importes quede alineada. `Heading` la recibe por ser un
+`Text`. Es una prop, como `balance`, para que el aspecto del texto se diga
+siempre con props y no con clases.
+
+**`variant="card"` en `DescriptionList`.** Mete la lista en la caja de `Card`, con
+fondo en la columna de términos, para los datos clave de una ficha. Apilada, el
+valor toma también ese fondo y se acerca a su término, así que cada par se lee
+como un solo bloque. El valor por defecto, `flush`, es la lista de siempre.
+
+### Corrige
+
+**Los campos miden 16px con puntero táctil.** Safari en iOS amplía la página al
+enfocar un campo de menos de 16px, y los de Elise medían 14px, o 13px en
+`size="sm"`. Con `pointer: coarse` la letra sube a 16px con un interlineado fijo
+de 20px, que no depende de la densidad, así que la caja no crece. `Textarea`,
+que tiene varias líneas, toma el interlineado propio de esa letra, 24px, porque
+no tiene un alto de una línea que guardar. Cubre `Input`, `Textarea`, `PasswordField`,
+`DateField`, `TagInput`, `ColorPicker`, los campos compuestos (`SearchField`,
+`NumberField` y `TimePicker`) y el campo de `Command`, que es también donde se
+escribe en `Combobox` y en `CommandDialog`. También los desplegables de mes y año de `Calendar`
+con `captionLayout="dropdown"`. Los disparadores de `Select`,
+`Combobox` y `DatePicker` suben con ellos, porque miden lo mismo que un campo,
+salvo `SelectTrigger` en `variant="toolbar"`, que conserva la letra de los
+botones de la barra. El tracking también pasa al de 16px. Con ratón no cambia
+nada.
+
+`elise-alerts` 0.4.4, `elise-blocks` 0.7.5, `elise-forms` 0.3.10,
+`elise-themes` 0.1.27 y `elise-toasts` 0.5.4 se republican para que JSR los
+publique contra `elise-ui` 0.58.0. No cambian.
+
+## `@calumet/elise-tables` 0.10.5
+
+### Corrige
+
+**El buscador de la franja de filtros de `DataTable` mide 16px con puntero
+táctil,** como los campos de `elise-ui` 0.58.0.
+
+## `@calumet/elise-editor` 0.2.6
+
+### Corrige
+
+**Los campos de texto enriquecido miden 16px con puntero táctil.** Al editar,
+`Editor` con un esquema de mensaje, `TranslationField` y el bloque de código
+suben a 16px, como los campos de `elise-ui` 0.58.0. El editor con esquema de
+mensaje toma el interlineado de esa letra, 24px, porque tiene varias líneas. En
+el bloque de código suben juntos el campo y el texto resaltado que va debajo. Lo
+que se muestra sin editar no cambia.
+
 ## `@calumet/elise-ui` 0.57.0
 
 ### Añade
@@ -70,6 +123,17 @@ arranca en el borde del contenido.
 `elise-forms` 0.3.8, `elise-tables` 0.10.3, `elise-themes` 0.1.25 y
 `elise-toasts` 0.5.2 se republican para que JSR los publique contra `elise-ui`
 0.56.0. No cambian.
+
+## `@calumet/elise-audit` 0.1.2
+
+### Corrige
+
+**«paneles abiertos» vuelve a caber en su tiempo.** Con cada panel abierto la
+sonda medía la página entera, así que cada chequeo nuevo se pagaba una vez por
+disparador: en la vitrina la prueba pasó de 1,5 a 2,8 minutos, al borde de su
+límite de 3. Ahora mide los paneles que flotan y la sección del disparador, que
+es lo que abrir el panel pudo cambiar; el resto lo mide «página sin paneles».
+En local, a 1280px, baja de 78 a 48 segundos con los mismos hallazgos.
 
 ## `@calumet/elise-audit` 0.1.1
 

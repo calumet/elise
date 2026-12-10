@@ -59,6 +59,27 @@ const PrimitivesDemo = () => (
 
     <BlockStack gap={3}>
       <Text size="sm" weight="semibold">
+        Cifras del mismo ancho
+      </Text>
+      <InlineStack gap={8} align="start">
+        {[false, true].map((tabular) => (
+          <BlockStack key={String(tabular)} gap={1}>
+            {["6:00", "10:00", "11:11", "12:00"].map((hora) => (
+              <Text key={hora} align="end" tabular={tabular}>
+                {hora}
+              </Text>
+            ))}
+          </BlockStack>
+        ))}
+      </InlineStack>
+      <Text size="xs" tone="muted">
+        A la derecha, <Code>tabular</Code>: el 1 ocupa lo mismo que el 0 y las horas quedan en
+        columna.
+      </Text>
+    </BlockStack>
+
+    <BlockStack gap={3}>
+      <Text size="sm" weight="semibold">
         Heading, con la etiqueta y el tamaño atados a level
       </Text>
       <BlockStack gap={2}>

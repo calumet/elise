@@ -58,6 +58,9 @@ export type TextProps = React.ComponentProps<"p"> & {
 
   /** Evita que la última línea quede huérfana. Útil en títulos. */
   balance?: boolean;
+
+  /** Cifras del mismo ancho, para que horas, importes o conteos se alineen en columna. */
+  tabular?: boolean;
 };
 
 /* Los mapas son estáticos a propósito. Tailwind escanea el código fuente en
@@ -177,6 +180,7 @@ function Text({
   truncate,
   lines,
   balance,
+  tabular,
   ...props
 }: TextProps): React.JSX.Element {
   return (
@@ -193,6 +197,7 @@ function Text({
         align && alignClasses[align],
         lines ? lineClasses[lines] : truncate && "truncate",
         balance && "text-balance",
+        tabular && "tabular-nums",
         className,
       )}
       {...props}

@@ -1,6 +1,6 @@
 {
   "name": "@calumet/elise-audit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Auditoría visual de Elise para cualquier página: geometría, escalas, contraste y axe-core.",
   "license": "MIT",
   "repository": {

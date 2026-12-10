@@ -77,7 +77,7 @@ export type CommandInputProps = Omit<
   /** Lo que va al final de la fila, como un botón. */
   end?: React.ReactNode;
 
-  /** `row` es la fila de arriba de un panel; `field` es una caja de campo, para cuando los resultados caen debajo; `bare` no pinta nada y hereda la letra, para una caja que dibuja la app. */
+  /** `row` es la fila de arriba de un panel; `field` es una caja de campo, para cuando los resultados caen debajo; `bare` no pinta nada y hereda la letra, para una caja que dibuja la app: la app tiene que poner en esa caja los 16px con puntero táctil. */
   variant?: "row" | "field" | "bare";
 
   /** Alto con `variant="field"`. */
@@ -114,7 +114,8 @@ function CommandInput({
         data-slot="command-input"
         className={cn(
           "flex h-full w-0 min-w-0 flex-1 bg-transparent outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
-          variant === "row" && "text-base",
+          variant === "row" &&
+            "text-base pointer-coarse:text-lg/(--text-base--line-height) pointer-coarse:tracking-(--text-lg--letter-spacing)",
           className,
         )}
         {...props}

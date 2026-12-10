@@ -232,6 +232,10 @@ hay que combinar `text-*` con `leading-*` y `tracking-*` a mano.
 | `truncate`                     | `boolean`                                                                                        | —           |
 | `lines`                        | `2 \| 3 \| 4`                                                                                    | —           |
 | `balance`                      | `boolean`                                                                                        | —           |
+| `tabular`                      | `boolean`                                                                                        | —           |
+
+`tabular` da a todas las cifras el mismo ancho, para que una columna de horas o
+de importes quede alineada: `<Text tabular>10:00</Text>`.
 
 `as` y `size` son independientes a propósito, de modo que un `h2` puede verse
 pequeño sin dejar de ser un `h2` para el lector de pantalla.
@@ -387,6 +391,12 @@ El alto y el texto son los mismos en los cuatro controles; el relleno a los
 costados no, porque la caja de un botón la marca el rótulo y la de un campo el
 valor que se escribe dentro. La escala vive en `FIELD_SIZES`, dentro de
 `input`, y de ahí la toman los otros.
+
+Con puntero táctil el texto de los campos y de los disparadores sube a 16px,
+con un interlineado fijo de 20px y el mismo alto. Safari en iOS amplía la
+página al enfocar un campo de menos de 16px. `Button` conserva su texto, porque
+un botón no se enfoca para escribir, y por lo mismo `SelectTrigger` en
+`variant="toolbar"` conserva el de los botones de su barra.
 
 En una barra, `SelectTrigger` acepta además `variant="toolbar"`: queda
 transparente, más ceñido y con el borde marcado, porque ahí no es un campo que
@@ -1171,13 +1181,15 @@ Un carrusel de tarjetas o de logos sobre fondo liso deja los controles en
 | Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem, ToolbarLink  | `@calumet/elise-ui/toolbar`      | [Toolbar](https://www.radix-ui.com/primitives/docs/components/toolbar)           |
 | Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator | `@calumet/elise-ui/command`      | [cmdk](https://cmdk.paco.me/)                                                    |
 
-`CommandInput` es por defecto la fila de arriba de un panel, con su raya
-debajo. Cuando el campo está fuera del panel y los resultados caen debajo, como
-el buscador grande de una portada, `variant="field"` lo convierte en una caja
-de campo, con `size` de la misma escala que `Input`. Con `variant="bare"` no
-pinta caja, relleno ni tamaño de letra: la caja es de la app, como el buscador
-de una portada con su propio diseño, y el campo hereda su letra. `end` pone algo
-al final de la fila o de la caja, como un botón de cancelar o de buscar.
+`CommandInput` es por defecto la fila de arriba de un panel, con su raya debajo.
+Cuando el campo está fuera del panel y los resultados caen debajo, como el
+buscador grande de una portada, `variant="field"` lo convierte en una caja de
+campo, con `size` de la misma escala que `Input`. Con `variant="bare"` no pinta
+caja, relleno ni tamaño de letra: la caja es de la app, como el buscador de una
+portada con su propio diseño, y el campo hereda su letra. La app tiene que poner
+en esa caja los 16px con puntero táctil, para que iOS no amplíe la página. `end`
+pone algo al final de la fila o de la caja, como un botón de cancelar o de
+buscar.
 
 ```tsx
 <Command shouldFilter={false}>
@@ -1201,7 +1213,7 @@ al final de la fila o de la caja, como un botón de cancelar o de buscar.
 | ------------------------------------------------------------------------- | ------------------------------------- | ----- |
 | Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableEmpty | `@calumet/elise-ui/table`             | —     |
 | Stat, StatLabel, StatValue, StatChange                                    | `@calumet/elise-ui/stat`              | —     |
-| DescriptionList, DescriptionListItem                                      | `@calumet/elise-ui/description-list`  | —     |
+| DescriptionList, DescriptionListTerm, DescriptionListDescription          | `@calumet/elise-ui/description-list`  | —     |
 | Timeline, TimelineItem                                                    | `@calumet/elise-ui/timeline`          | —     |
 | Tree, TreeItem                                                            | `@calumet/elise-ui/tree`              | —     |
 | SortableList, SortableItem, SortableHandle                                | `@calumet/elise-ui/sortable`          | —     |
@@ -1212,6 +1224,14 @@ relación entre el rótulo y su valor está en el marcado y un lector de pantall
 puede recorrerla por términos. Estrecha se apila y ancha se parte en dos
 columnas; mide su propio hueco y no la ventana, ya que la misma lista puede ir a
 lo ancho de una página o dentro de una tarjeta.
+
+`variant="card"` mete la lista en la caja de `Card`, con fondo en la columna de
+términos, para los datos clave de una ficha, como el código, los créditos y el
+nivel de una asignatura. Apilada, el valor toma también ese fondo y se acerca a
+su término, para que cada par se lea como un solo bloque. En la caja, la columna
+de términos toma el ancho del término más largo, hasta el 40%: con un cuarto
+fijo, un término como «Horas por semana» bajaba a dos líneas y dejaba un hueco
+bajo su valor.
 
 `Tree` lleva el patrón de árbol de ARIA entero, y esa es la razón de que exista
 como componente en vez de resolverse con listas anidadas y un `Collapsible` por
