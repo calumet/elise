@@ -298,7 +298,7 @@ export const ColorPicker: React.ForwardRefExoticComponent<
           onBlur={() => setTyped(null)}
           spellCheck={false}
           autoComplete="off"
-          className={cn(FIELD_BOX, "font-mono text-sm pointer-coarse:text-lg/5")}
+          className={cn(FIELD_BOX, "font-mono text-sm")}
         />
 
         {name ? <input type="hidden" name={name} value={empty ? "" : hex} /> : null}

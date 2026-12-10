@@ -437,7 +437,7 @@ function SearchFilter<TData extends RowData>({
         placeholder={labelSearch}
         value={(column.getFilterValue() ?? "") as string}
         onChange={(e) => column.setFilterValue(e.target.value)}
-        className="h-8 w-full rounded-md bg-transparent ps-8 pe-2 text-sm text-foreground transition-[background-color] duration-(--duration-fast) ease-out placeholder:text-muted-foreground hover:bg-state-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none pointer-coarse:text-lg/5"
+        className="h-8 w-full rounded-md bg-transparent ps-8 pe-2 text-sm text-foreground transition-[background-color] duration-(--duration-fast) ease-out placeholder:text-muted-foreground hover:bg-state-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none pointer-coarse:text-lg/(--text-base--line-height)"
       />
     </div>
   );

@@ -9,25 +9,28 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 
 **`tabular` en `Text`.** Da a todas las cifras el mismo ancho, para que una
 columna de horas o de importes quede alineada. `Heading` la recibe por ser un
-`Text`. Antes la única salida era `tabular-nums` en el `className`, que el
-contrato de `Text` rechaza.
+`Text`. Es una prop, como `balance`, para que el aspecto del texto se diga
+siempre con props y no con clases.
 
 ### Corrige
 
 **Los campos miden 16px con puntero táctil.** Safari en iOS amplía la página al
 enfocar un campo de menos de 16px, y los de Elise medían 14px, o 13px en
-`size="sm"`. Con `pointer: coarse` la letra sube a 16px con el mismo
-interlineado, así que la caja no crece. Cubre `Input`, `Textarea`,
-`PasswordField`, `DateField`, `TagInput`, `ColorPicker`, los campos compuestos
-(`SearchField`, `NumberField`, `TimePicker` y el campo de `Command`) y los disparadores de `Select` y `Combobox`, que miden lo mismo
-que un campo. Con ratón no cambia nada.
+`size="sm"`. Con `pointer: coarse` la letra sube a 16px con un interlineado
+fijo de 20px, que no depende de la densidad, así que la caja no crece. Cubre
+`Input`, `Textarea`, `PasswordField`, `DateField`, `TagInput`,
+`ColorPicker`, los campos compuestos (`SearchField`, `NumberField` y
+`TimePicker`) y el campo de `Command`, que es también donde se escribe en
+`Combobox` y en `CommandDialog`. Los disparadores de `Select` y `Combobox`
+suben con ellos, porque miden lo mismo que un campo. Con ratón no cambia nada.
 
 `elise-tables` 0.10.5 aplica lo mismo al buscador de la franja de filtros de
-`DataTable`.
+`DataTable`, y `elise-editor` 0.2.6 al bloque de código, donde suben juntos
+el campo y el texto resaltado que va debajo.
 
-`elise-alerts` 0.4.4, `elise-blocks` 0.7.5, `elise-editor` 0.2.6,
-`elise-forms` 0.3.10, `elise-themes` 0.1.27 y `elise-toasts` 0.5.4 se
-republican para que JSR los publique contra `elise-ui` 0.58.0. No cambian.
+`elise-alerts` 0.4.4, `elise-blocks` 0.7.5, `elise-forms` 0.3.10,
+`elise-themes` 0.1.27 y `elise-toasts` 0.5.4 se republican para que JSR los
+publique contra `elise-ui` 0.58.0. No cambian.
 
 ## `@calumet/elise-ui` 0.57.0
 

@@ -63,11 +63,7 @@ const PrimitivesDemo = () => (
       </Text>
       <InlineStack gap={8} align="start">
         {[false, true].map((tabular) => (
-          <BlockStack
-            key={String(tabular)}
-            gap={1}
-            data-testid={tabular ? "cifras-tabulares" : undefined}
-          >
+          <BlockStack key={String(tabular)} gap={1}>
             {["6:00", "10:00", "11:11", "12:00"].map((hora) => (
               <Text key={hora} align="end" tabular={tabular}>
                 {hora}

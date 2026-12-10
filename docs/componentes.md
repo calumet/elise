@@ -393,9 +393,9 @@ valor que se escribe dentro. La escala vive en `FIELD_SIZES`, dentro de
 `input`, y de ahí la toman los otros.
 
 Con puntero táctil el texto de los campos y de los disparadores sube a 16px,
-con el mismo interlineado y el mismo alto. Safari en iOS amplía la página al
-enfocar un campo de menos de 16px. `Button` conserva su texto, porque un botón
-no se enfoca para escribir.
+con un interlineado fijo de 20px y el mismo alto. Safari en iOS amplía la
+página al enfocar un campo de menos de 16px. `Button` conserva su texto, porque
+un botón no se enfoca para escribir.
 
 En una barra, `SelectTrigger` acepta además `variant="toolbar"`: queda
 transparente, más ceñido y con el borde marcado, porque ahí no es un campo que
