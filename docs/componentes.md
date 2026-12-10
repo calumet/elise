@@ -238,8 +238,8 @@ pequeño sin dejar de ser un `h2` para el lector de pantalla.
 
 Un titular de portada no cabe con el mismo tamaño en móvil y en escritorio.
 `smSize`, `mdSize` y `lgSize` lo cambian desde ese ancho, como `smColumns` en
-`Grid`, y cada tamaño trae su
-espaciado entre letras, que del `4xl` en adelante se aprieta más:
+`Grid`, y cada tamaño trae su espaciado entre letras, que del `4xl` en adelante
+se aprieta más:
 
 ```tsx
 <Heading level={1} size="3xl" mdSize="6xl">

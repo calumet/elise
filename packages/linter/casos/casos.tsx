@@ -48,7 +48,9 @@ export function Casos({
       <ul data-espera="elise(prefer-primitives)" className="list-disc ps-5" />
       <ul data-espera="elise(prefer-primitives)" className="list-disc space-y-1 ps-5" />
       <div className="relative" />
-      <div className="flex min-w-0 flex-col gap-0.5" />
+      <div data-espera="elise(prefer-primitives)" className="flex min-w-0 flex-col gap-0.5" />
+      <div data-espera="elise(prefer-primitives)" className="flex md:*:flex-col" />
+      <span data-espera="elise(prefer-primitives)" className="text-sm md:flex-row" />
       <span className="inline-flex items-center gap-1" />
       <div className="contents" />
       <span className="sr-only" />

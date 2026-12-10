@@ -36,6 +36,11 @@ decía qué hacer con la clase de dirección. Ahora elige la pila por la direcci
 de base y pide conservar la clase sobre ella: «Use `InlineStack` [...], and
 keep `max-md:flex-col` on it as a class».
 
+**`elise/prefer-primitives` ya no deja pasar un hueco fuera de la escala.**
+`flex flex-col gap-0.5` no pedía nada, porque ninguna primitiva lo decía. Ahora
+pide la pila y que el hueco suba al paso siguiente de la escala, como dice
+[Maquetar y escribir texto](docs/reglas-ui.md#17-maquetar-y-escribir-texto).
+
 ## `@calumet/elise-ui` 0.56.0
 
 ### Quita

@@ -74,8 +74,6 @@ const CHECKED = new Set([
 
 /** La pila o la rejilla que piden las clases de maquetación, o `null`. */
 const layoutFor = (classes, has) => {
-  // Un `gap` fuera de la escala de las pilas, como `gap-0.5`, no tiene primitiva que lo diga.
-  if ([...classes].some((c) => /^(gap(-x|-y)?|space-[xy])-/.test(c) && !SCALE.test(c))) return null;
   // `inline-flex` e `inline-grid` quedan fuera: las primitivas son de bloque.
   if (has(/^inline-(flex|grid)$/)) return null;
   if (has(/^grid$|^grid-(cols|rows)-/)) return "Grid";
@@ -157,14 +155,22 @@ const preferPrimitives = {
         // La dirección por ancho no tiene prop: va como clase sobre la pila, que se elige por la base.
         const tokens = strings.join(" ").split(/\s+/);
         const direction = tokens.filter(
-          (c) => !/^(\*|\[&)/.test(c) && /:!?flex-(row|col)(-reverse)?!?$/.test(c),
+          (c) => !/(^|:)(\*|\[&)/.test(c) && /:!?flex-(row|col)(-reverse)?!?$/.test(c),
         );
-        if (direction.length && primitive.endsWith("Stack"))
+        const stack = direction.length > 0 && primitive.endsWith("Stack");
+        if (stack)
           primitive = tokens.some((c) => /^!?flex-col(-reverse)?!?$/.test(c))
             ? "BlockStack"
             : "InlineStack";
-        const keep = direction.length
+        const keep = stack
           ? `, and keep ${direction.map((c) => `\`${c}\``).join(" ")} on it as a class`
+          : "";
+        // Un hueco fuera de la escala sube al paso siguiente.
+        const offScale = tokens
+          .map((c) => c.slice(c.lastIndexOf(":") + 1))
+          .filter((c) => /^(gap(-x|-y)?|space-[xy])-/.test(c) && !SCALE.test(c));
+        const round = offScale.length
+          ? `, rounding ${offScale.map((c) => `\`${c}\``).join(" ")} up to the next step of the scale`
           : "";
         // Las primitivas aceptan `as`: un `<li>` hecho pila sigue siendo `<li>`.
         const tag = node.name.name;
@@ -178,7 +184,7 @@ const preferPrimitives = {
         const as = primitive !== "Heading" && !native.includes(tag) ? ` with \`as="${tag}"\`` : "";
         context.report({
           node,
-          message: `Use \`${primitive}\`${as}${variant} from @calumet/elise-ui instead of a \`<${node.name.name}>\` with layout or text classes${keep}. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.`,
+          message: `Use \`${primitive}\`${as}${variant} from @calumet/elise-ui instead of a \`<${node.name.name}>\` with layout or text classes${keep}${round}. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.`,
         });
       },
     };

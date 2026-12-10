@@ -207,7 +207,7 @@ const lgGapYClasses: Record<SpaceScale, string> = {
 };
 
 /** El hueco entre columnas, por escalón. */
-export const gapXClasses: Record<SpaceScale, string> = {
+const gapXClasses: Record<SpaceScale, string> = {
   0: "gap-x-0",
   1: "gap-x-1",
   2: "gap-x-2",
@@ -222,7 +222,7 @@ export const gapXClasses: Record<SpaceScale, string> = {
 };
 
 /** El hueco entre filas, por escalón. */
-export const gapYClasses: Record<SpaceScale, string> = {
+const gapYClasses: Record<SpaceScale, string> = {
   0: "gap-y-0",
   1: "gap-y-1",
   2: "gap-y-2",

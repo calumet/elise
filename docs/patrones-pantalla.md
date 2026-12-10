@@ -18,20 +18,20 @@ Las cuatro comparten el mismo esqueleto.
 ```tsx
 <AppShellMain>
   <Container size="lg" className="flex flex-col gap-5">
-    <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-      <div className="flex min-w-0 flex-col gap-0.5">
+    <InlineStack as="header" align="start" justify="between" gapX={4} gapY={2}>
+      <BlockStack gap={1} className="min-w-0">
         <Text as="h1" size="xl" weight="semibold">
           Pedidos
         </Text>
         <Text as="p" size="sm" tone="muted">
           Los últimos treinta días
         </Text>
-      </div>
+      </BlockStack>
       <ButtonGroup>
         <Button variant="outline">Exportar</Button>
         <Button>Crear pedido</Button>
       </ButtonGroup>
-    </header>
+    </InlineStack>
 
     {/* las secciones de la pantalla */}
   </Container>
