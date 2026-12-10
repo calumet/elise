@@ -21,15 +21,18 @@ como un solo bloque. El valor por defecto, `flush`, es la lista de siempre.
 
 **Los campos miden 16px con puntero táctil.** Safari en iOS amplía la página al
 enfocar un campo de menos de 16px, y los de Elise medían 14px, o 13px en
-`size="sm"`. Con `pointer: coarse` la letra sube a 16px con un interlineado
-fijo de 20px, que no depende de la densidad, así que la caja no crece. Cubre
-`Input`, `Textarea`, `PasswordField`, `DateField`, `TagInput`,
-`ColorPicker`, los campos compuestos (`SearchField`, `NumberField` y
-`TimePicker`) y el campo de `Command`, que es también donde se escribe en
-`Combobox` y en `CommandDialog`. Los disparadores de `Select`, `Combobox` y
-`DatePicker` suben con ellos, porque miden lo mismo que un campo, salvo
-`SelectTrigger` en `variant="toolbar"`, que conserva la letra de los botones de
-la barra. El tracking también pasa al de 16px. Con ratón no cambia nada.
+`size="sm"`. Con `pointer: coarse` la letra sube a 16px con un interlineado fijo
+de 20px, que no depende de la densidad, así que la caja no crece. `Textarea`,
+que tiene varias líneas, toma el interlineado propio de esa letra, 24px, porque
+no tiene un alto de una línea que guardar. Cubre `Input`, `Textarea`, `PasswordField`,
+`DateField`, `TagInput`, `ColorPicker`, los campos compuestos (`SearchField`,
+`NumberField` y `TimePicker`) y el campo de `Command`, que es también donde se
+escribe en `Combobox` y en `CommandDialog`. También los desplegables de mes y año de `Calendar`
+con `captionLayout="dropdown"`. Los disparadores de `Select`,
+`Combobox` y `DatePicker` suben con ellos, porque miden lo mismo que un campo,
+salvo `SelectTrigger` en `variant="toolbar"`, que conserva la letra de los
+botones de la barra. El tracking también pasa al de 16px. Con ratón no cambia
+nada.
 
 `elise-alerts` 0.4.4, `elise-blocks` 0.7.5, `elise-forms` 0.3.10,
 `elise-themes` 0.1.27 y `elise-toasts` 0.5.4 se republican para que JSR los
@@ -48,9 +51,10 @@ táctil,** como los campos de `elise-ui` 0.58.0.
 
 **Los campos de texto enriquecido miden 16px con puntero táctil.** Al editar,
 `Editor` con un esquema de mensaje, `TranslationField` y el bloque de código
-suben a 16px, como los campos de `elise-ui` 0.58.0. En el bloque de código
-suben juntos el campo y el texto resaltado que va debajo. Lo que se muestra sin
-editar no cambia.
+suben a 16px, como los campos de `elise-ui` 0.58.0. El editor con esquema de
+mensaje toma el interlineado de esa letra, 24px, porque tiene varias líneas. En
+el bloque de código suben juntos el campo y el texto resaltado que va debajo. Lo
+que se muestra sin editar no cambia.
 
 ## `@calumet/elise-ui` 0.57.0
 

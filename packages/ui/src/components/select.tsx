@@ -61,8 +61,8 @@ export const SelectTrigger: React.ForwardRefExoticComponent<
         FIELD_BOX,
         FIELD_SIZES[size],
         TRIGGER_VARIANTS[variant],
-        // En una barra conserva la letra de los botones de al lado: un disparador no se
-        // enfoca para escribir, así que no provoca la ampliación de iOS.
+        // En una barra conserva la letra de los botones de al lado, con los que se
+        // alinea; fuera de ella sube con los campos, porque mide lo mismo que uno.
         variant === "toolbar" &&
           (size === "sm"
             ? "pointer-coarse:text-sm pointer-coarse:tracking-(--text-sm--letter-spacing)"

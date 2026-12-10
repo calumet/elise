@@ -19,11 +19,12 @@
  * El filete va entre pares y no debajo de cada línea. Con una raya por línea, el
  * término y su valor se leerían como dos filas distintas en vez de como una.
  *
- * `variant="card"` la mete en una caja, la misma de `Card`, con fondo en la columna de términos, para
- * los datos clave de una ficha. Apilada, el valor toma también ese fondo y se
- * acerca a su término, para que el par se lea como un solo bloque. Ancha, la
- * columna de términos toma el ancho del más largo, hasta el 40%, para que
- * ninguno baje a dos líneas y deje un hueco bajo su valor.
+ * `variant="card"` la mete en una caja, la misma de `Card`, con fondo en la
+ * columna de términos, para los datos clave de una ficha. Apilada, el valor
+ * toma también ese fondo y se acerca a su término, para que el par se lea como
+ * un solo bloque. Ancha, la columna de términos toma el ancho del más largo,
+ * hasta el 40%, para que ninguno baje a dos líneas y deje un hueco bajo su
+ * valor.
  *
  * @module
  */
@@ -37,7 +38,10 @@ import { SURFACE } from "@/lib/surface";
 export type DescriptionListProps = React.ComponentProps<"dl"> & {
   /** `tight` aprieta el aire vertical a la mitad. */
   gap?: "loose" | "tight";
-  /** `flush` va sobre la página; `card` va en la caja de `Card`, con fondo en los términos. */
+  /**
+   * `flush` va sobre la página; `card` va en la caja de `Card`, con fondo en
+   * los términos.
+   */
   variant?: "flush" | "card";
 };
 
@@ -93,11 +97,12 @@ const DESCRIPTION: Record<Layout, string> = {
  * El filete va entre pares y no debajo de cada línea. Con una raya por línea, el
  * término y su valor se leerían como dos filas distintas en vez de como una.
  *
- * `variant="card"` la mete en una caja, la misma de `Card`, con fondo en la columna de términos, para
- * los datos clave de una ficha. Apilada, el valor toma también ese fondo y se
- * acerca a su término, para que el par se lea como un solo bloque. Ancha, la
- * columna de términos toma el ancho del más largo, hasta el 40%, para que
- * ninguno baje a dos líneas y deje un hueco bajo su valor.
+ * `variant="card"` la mete en una caja, la misma de `Card`, con fondo en la
+ * columna de términos, para los datos clave de una ficha. Apilada, el valor
+ * toma también ese fondo y se acerca a su término, para que el par se lea como
+ * un solo bloque. Ancha, la columna de términos toma el ancho del más largo,
+ * hasta el 40%, para que ninguno baje a dos líneas y deje un hueco bajo su
+ * valor.
  */
 export const DescriptionList: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<DescriptionListProps> & React.RefAttributes<HTMLDListElement>

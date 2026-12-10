@@ -77,7 +77,7 @@ export type CommandInputProps = Omit<
   /** Lo que va al final de la fila, como un botón. */
   end?: React.ReactNode;
 
-  /** `row` es la fila de arriba de un panel; `field` es una caja de campo, para cuando los resultados caen debajo; `bare` no pinta nada y hereda la letra, para una caja que dibuja la app: esa caja pone también los 16px con puntero táctil. */
+  /** `row` es la fila de arriba de un panel; `field` es una caja de campo, para cuando los resultados caen debajo; `bare` no pinta nada y hereda la letra, para una caja que dibuja la app: la app tiene que poner en esa caja los 16px con puntero táctil. */
   variant?: "row" | "field" | "bare";
 
   /** Alto con `variant="field"`. */
