@@ -13,6 +13,11 @@ relleno se sumaba al del `Container`: a 360px el estado vacío arrancaba en 48px
 y el resto de la página en 24px. Con `gutter={false}` no lleva relleno lateral,
 igual que `Container`. Por defecto sigue en `true`, así que nada cambia.
 
+`elise-alerts` 0.4.1, `elise-blocks` 0.7.2, `elise-editor` 0.2.3,
+`elise-forms` 0.3.7, `elise-tables` 0.10.2, `elise-themes` 0.1.24 y
+`elise-toasts` 0.5.1 se republican para que JSR los publique contra `elise-ui`
+0.55.0. No cambian.
+
 ## `@calumet/elise-ui` 0.54.2
 
 ### Corrige
