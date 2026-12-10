@@ -1225,8 +1225,10 @@ lo ancho de una página o dentro de una tarjeta.
 `variant="card"` mete la lista en una caja con la columna de términos sombreada,
 para los datos clave de una ficha, como el código, los créditos y el nivel de
 una asignatura. Apilada, el valor toma también la sombra y se acerca a su
-término, para que cada par se lea como un solo bloque. La columna de términos
-mide lo mismo que sin caja, un cuarto del ancho.
+término, para que cada par se lea como un solo bloque. En la caja, la columna
+de términos toma el ancho del término más largo, hasta el 40 %: con un cuarto
+fijo, un término como «Horas por semana» bajaba a dos líneas y dejaba un hueco
+bajo su valor.
 
 `Tree` lleva el patrón de árbol de ARIA entero, y esa es la razón de que exista
 como componente en vez de resolverse con listas anidadas y un `Collapsible` por

@@ -21,7 +21,9 @@
  *
  * `variant="card"` la mete en una caja con la columna de términos sombreada, para
  * los datos clave de una ficha. Apilada, el valor toma también la sombra y se
- * acerca a su término, para que el par se lea como un solo bloque.
+ * acerca a su término, para que el par se lea como un solo bloque. Ancha, la
+ * columna de términos toma el ancho del más largo, hasta el 40 %, para que
+ * ninguno baje a dos líneas y deje un hueco bajo su valor.
  *
  * @module
  */
@@ -92,7 +94,9 @@ const DESCRIPTION: Record<Layout, string> = {
  *
  * `variant="card"` la mete en una caja con la columna de términos sombreada, para
  * los datos clave de una ficha. Apilada, el valor toma también la sombra y se
- * acerca a su término, para que el par se lea como un solo bloque.
+ * acerca a su término, para que el par se lea como un solo bloque. Ancha, la
+ * columna de términos toma el ancho del más largo, hasta el 40 %, para que
+ * ninguno baje a dos líneas y deje un hueco bajo su valor.
  */
 export const DescriptionList: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<DescriptionListProps> & React.RefAttributes<HTMLDListElement>
@@ -107,7 +111,8 @@ export const DescriptionList: React.ForwardRefExoticComponent<
           ref={ref}
           className={cn(
             "m-0 grid grid-cols-1 p-0 break-words @min-[490px]:grid-cols-[minmax(0,25%)_minmax(0,1fr)]",
-            variant === "card" && "overflow-hidden rounded-md border border-border bg-card",
+            variant === "card" &&
+              "overflow-hidden rounded-md border border-border bg-card @min-[490px]:grid-cols-[fit-content(40%)_minmax(0,1fr)]",
             className,
           )}
           {...props}
