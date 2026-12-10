@@ -1,6 +1,6 @@
 {
   "name": "@calumet/elise-editor",
-  "version": "0.2.6",
+  "version": "0.3.0",
   "private": false,
   "description": "Editor de texto enriquecido y de bloques para Elise, sobre Plate.",
   "repository": {
@@ -63,7 +63,7 @@
   "peerDependencies": {
     "@calumet/elise-blocks": ">=0.2.0 <1.0.0",
     "@calumet/elise-i18n": ">=0.4.0 <1.0.0",
-    "@calumet/elise-ui": ">=0.45.0 <1.0.0",
+    "@calumet/elise-ui": ">=0.59.0 <1.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "typescript": ">=5.0.0"

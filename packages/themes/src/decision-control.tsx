@@ -266,7 +266,7 @@ const Choice = ({
               onClick={() => onChange(set(decision, value, option.id))}
               className={`flex cursor-pointer flex-col gap-2 rounded-lg border bg-card p-2 text-left transition-[box-shadow,border-color] duration-(--duration-fast) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${
                 selected
-                  ? "border-primary ring-2 ring-primary"
+                  ? "border-primary-subtle-foreground ring-2 ring-primary-subtle-foreground"
                   : "border-border hover:border-border-strong"
               }`}
             >

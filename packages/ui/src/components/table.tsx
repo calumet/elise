@@ -818,7 +818,7 @@ export const TableRow: React.ForwardRefExoticComponent<
            del borde, así que ese píxel no aparecía ya claro sino oscureciéndose
            y aclarándose durante 150ms. */
         className={cn(
-          "border-border-subtle transition-[background-color] duration-(--duration-fast) ease-out hover:bg-state-hover data-[state=selected]:bg-secondary",
+          "border-border-subtle transition-[background-color] duration-(--duration-fast) ease-out hover:bg-state-hover data-[state=selected]:bg-accent",
           clickDelegate && "cursor-pointer",
           className,
         )}

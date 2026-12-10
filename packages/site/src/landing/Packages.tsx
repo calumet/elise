@@ -35,7 +35,7 @@ export function Packages() {
         {PACKAGES.map((name) => (
           <Card key={name} className="relative gap-0 overflow-hidden p-5">
             <Dither kind="patch" cell={7} className="absolute top-0 right-0 size-23" />
-            <span className="relative font-mono text-xs font-medium text-primary">
+            <span className="relative font-mono text-xs font-medium text-primary-subtle-foreground">
               elise-{name}
             </span>
             <h3 className="relative mt-2.5 text-lg font-semibold">{t(`${name}.title`)}</h3>

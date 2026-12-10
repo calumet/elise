@@ -138,11 +138,11 @@ const weightClasses: Record<NonNullable<TextProps["weight"]>, string> = {
 const toneClasses: Record<NonNullable<TextProps["tone"]>, string> = {
   default: "text-foreground",
   muted: "text-muted-foreground",
-  primary: "text-accent-foreground",
-  success: "text-success",
-  warning: "text-warning",
-  danger: "text-destructive",
-  info: "text-info",
+  primary: "text-primary-subtle-foreground",
+  success: "text-success-subtle-foreground",
+  warning: "text-warning-subtle-foreground",
+  danger: "text-destructive-subtle-foreground",
+  info: "text-info-subtle-foreground",
   inherit: "text-inherit",
 };
 

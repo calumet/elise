@@ -74,12 +74,12 @@ export type StepperItemProps = React.ComponentProps<"li"> & {
 
 const indicatorByState: Record<StepStatus, string> = {
   complete: "border-primary bg-primary text-primary-foreground shadow-bevel",
-  current: "border-primary bg-background text-accent-foreground",
+  current: "border-primary-subtle-foreground bg-background text-primary-subtle-foreground",
   upcoming: "border-border-strong bg-background text-muted-foreground",
 };
 
 const lineByState: Record<StepStatus, string> = {
-  complete: "bg-primary",
+  complete: "bg-primary-subtle-foreground",
   current: "bg-border-strong",
   upcoming: "bg-border-strong",
 };

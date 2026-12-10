@@ -57,7 +57,7 @@ const ContactForm = () => {
           />
         )}
       </FormField>
-      {success && <p className="text-sm text-success">{success}</p>}
+      {success && <p className="text-sm text-success-subtle-foreground">{success}</p>}
       <Button type="submit" disabled={form.formState.isSubmitting}>
         Enviar
       </Button>

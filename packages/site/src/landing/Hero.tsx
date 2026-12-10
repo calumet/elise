@@ -19,7 +19,7 @@ export function Hero() {
 
   return (
     <>
-      <section id="top" className="relative isolate overflow-hidden bg-accent">
+      <section id="top" className="relative isolate overflow-hidden bg-primary-subtle">
         <Dither kind="flow" className="absolute inset-0 size-full" />
         <div className="relative flex min-h-[min(870px,90svh)] flex-col items-center px-6 pt-36 pb-20 text-center sm:pt-44">
           {/* 1.29 es exactamente el alto de la caja de fondo dividido por el
@@ -36,7 +36,7 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="mt-7 max-w-155 text-[clamp(1rem,1.6vw,1.1875rem)] leading-relaxed text-pretty text-secondary-foreground">
+          <p className="mt-7 max-w-155 text-[clamp(1rem,1.6vw,1.1875rem)] leading-relaxed text-pretty text-muted-foreground">
             {t("lede")}
           </p>
 

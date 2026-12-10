@@ -252,7 +252,7 @@ const Divider = ({ controls }: { controls: string }): React.JSX.Element => {
     >
       <span
         aria-hidden="true"
-        className="absolute -inset-x-px inset-y-0 bg-primary opacity-0 transition-opacity duration-(--duration-fast) ease-out group-hover:opacity-100 group-focus-visible:opacity-100 group-data-dragging:opacity-100"
+        className="absolute -inset-x-px inset-y-0 bg-primary-subtle-foreground opacity-0 transition-opacity duration-(--duration-fast) ease-out group-hover:opacity-100 group-focus-visible:opacity-100 group-data-dragging:opacity-100"
       />
     </div>
   );

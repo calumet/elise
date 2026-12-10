@@ -76,7 +76,11 @@ const Legibility = ({ name, theme }: { name: EliseVar; theme: EliseTheme }) => {
 
   const ratio = contrast(ink, under);
   const tone =
-    ratio >= 7 ? "text-success" : ratio >= 4.5 ? "text-muted-foreground" : "text-warning";
+    ratio >= 7
+      ? "text-success-subtle-foreground"
+      : ratio >= 4.5
+        ? "text-muted-foreground"
+        : "text-warning-subtle-foreground";
   const words = ratio >= 7 ? good : ratio >= 4.5 ? fair : poor;
 
   return (

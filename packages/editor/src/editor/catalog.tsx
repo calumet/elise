@@ -73,7 +73,7 @@ const TEMPLATE_PREVIEWS: Record<TemplateId, () => React.JSX.Element> = {
     </span>
   ),
   "call-to-action": () => (
-    <span className="flex flex-1 flex-col items-start gap-1 rounded-xs bg-accent p-1">
+    <span className="flex flex-1 flex-col items-start gap-1 rounded-xs bg-primary-subtle p-1">
       <span className={HEAD} />
       <span className="h-2 w-5 rounded-xs bg-primary" />
     </span>

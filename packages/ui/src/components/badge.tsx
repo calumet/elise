@@ -44,9 +44,9 @@ const toneClasses: Record<
     outline: "border-border-strong text-foreground",
   },
   brand: {
-    subtle: "bg-accent text-accent-foreground",
+    subtle: "bg-primary-subtle text-primary-subtle-foreground",
     solid: "bg-primary text-primary-foreground",
-    outline: "border-primary text-accent-foreground",
+    outline: "border-primary-subtle-foreground text-primary-subtle-foreground",
   },
   success: {
     subtle: "bg-success-subtle text-success-subtle-foreground",

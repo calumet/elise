@@ -222,12 +222,6 @@
      rellenos sólidos llevan texto blanco y cumplen AA con él. */
   --primary: oklch(0.252 0.156 265);
   --primary-foreground: oklch(1 0 0);
-  /* Superficie de trabajo: el lienzo sobre el que se apoyan las tarjetas. Cae
-     entre la barra de navegación (0.94) y la tarjeta (1.0), y esa es toda su
-     razón de ser: tres planos en orden. Antes estaba en 0.968, tan cerca del
-     blanco que el marco de aplicación se leía como una sola superficie plana. */
-  --secondary: oklch(0.958 0.002 265);
-  --secondary-foreground: oklch(0.37 0.02 265);
   /* Superficie de «lo que no es contenido»: encabezado de tabla, fila apuntada,
      botón apuntado. Los tres comparten un solo valor a propósito: son el mismo
      gesto, así que separarlos solo introduciría escalones que nadie sabría
@@ -235,8 +229,8 @@
      tarjeta encima el contorno se leía más pesado al costado del encabezado que
      al del cuerpo. */
   --muted: oklch(0.976 0.004 265);
-  /* El techo AA lo marca --secondary (0.539), que es el fondo más oscuro donde
-     se lee este color; sobre --muted queda margen de sobra. */
+  /* El techo AA lo marcan los fondos más oscuros donde se lee este color: la
+     fila elegida (--accent) y el relleno terciario. Sobre --muted queda margen. */
   --muted-foreground: oklch(0.525 0.016 265);
   /* Relleno terciario: un gris plano, sin borde ni bisel, para controles que
      acompañan a otra cosa en vez de pedir la acción por su cuenta, como los
@@ -451,11 +445,6 @@
      oscuro. A esa luminosidad el texto encima pasa a ser oscuro para AA. */
   --primary: oklch(0.42 0.156 265);
   --primary-foreground: oklch(1 0 0);
-  /* El mismo orden que en claro, invertido: barra (0.196) por debajo del lienzo
-     y este por debajo de la tarjeta (0.216). En oscuro los tres pasos son más
-     cortos, porque a esta luminosidad la vista separa antes. */
-  --secondary: oklch(0.206 0.011 265);
-  --secondary-foreground: oklch(0.93 0.005 265);
   --muted: oklch(0.262 0.012 265);
   --muted-foreground: oklch(0.685 0.014 265);
   /* Los tres salen de trasladar aquí los saltos del tema claro: 0.07, 0.145 y
@@ -589,8 +578,8 @@
   --color-link-hover: var(--link-hover);
   --color-link-active: var(--link-active);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-primary-subtle: var(--accent);
+  --color-primary-subtle-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-fill-tertiary: var(--fill-tertiary);

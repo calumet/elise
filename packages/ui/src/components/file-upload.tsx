@@ -181,8 +181,8 @@ function FileUpload({
       {...dropProps}
       className={cn(
         "flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border-strong bg-card px-6 py-8 text-center transition-[background-color,border-color] duration-(--duration-fast) ease-out",
-        !disabled && "hover:border-primary hover:bg-accent/40",
-        "data-dragging:border-primary data-dragging:bg-accent",
+        !disabled && "hover:border-primary-subtle-foreground hover:bg-state-hover",
+        "data-dragging:border-primary-subtle-foreground data-dragging:bg-accent",
         "data-invalid:border-destructive data-invalid:bg-destructive-subtle",
         disabled && "cursor-not-allowed opacity-60",
         className,
@@ -387,7 +387,7 @@ function ImageUpload({
       style={ratioStyle}
       className={cn(
         "relative overflow-hidden rounded-xl border border-border bg-muted",
-        "data-dragging:border-primary",
+        "data-dragging:border-primary-subtle-foreground",
         "data-invalid:border-destructive",
         disabled && "cursor-not-allowed opacity-60",
         className,

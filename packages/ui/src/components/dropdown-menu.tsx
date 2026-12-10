@@ -31,7 +31,7 @@ const ITEM_TONES = {
   neutral:
     "text-foreground data-highlighted:bg-state-hover data-highlighted:text-foreground [&_svg:not([class*='text-'])]:text-muted-foreground",
   danger:
-    "text-destructive data-highlighted:bg-destructive-subtle data-highlighted:text-destructive-subtle-foreground [&_svg:not([class*='text-'])]:text-destructive",
+    "text-destructive-subtle-foreground data-highlighted:bg-destructive-subtle data-highlighted:text-destructive-subtle-foreground [&_svg:not([class*='text-'])]:text-destructive-subtle-foreground",
 };
 
 /** El tono de una opción. Por defecto `neutral`. */

@@ -109,8 +109,8 @@ const PrimitivesDemo = () => (
         <Box padding={4} background="muted" radius="xl">
           <Text size="sm">muted</Text>
         </Box>
-        <Box padding={4} background="accent" radius="xl">
-          <Text size="sm">accent</Text>
+        <Box padding={4} background="primary-subtle" radius="xl">
+          <Text size="sm">primary-subtle</Text>
         </Box>
         <Box padding={4} border="strong" radius="xl">
           <Text size="sm">border-strong</Text>
