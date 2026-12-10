@@ -16,6 +16,7 @@ Plataforma frontend de Calumet: design system (Radix UI primitives + [Tailwind C
 | [`@calumet/elise-i18n`](packages/i18n)     | Internacionalización: `I18nProvider`, hooks y formateo `Intl` (dates, numbers)    |
 | [`@calumet/elise-icons`](packages/icons)   | Re-export de [Lucide Icons](https://lucide.dev/icons/)                            |
 | [`@calumet/elise-linter`](packages/linter) | Configuración compartida de Oxlint y Oxfmt                                        |
+| [`@calumet/elise-audit`](packages/audit)   | Auditoría visual de cualquier página con Playwright, solo en GitHub Packages      |
 | [`showcase`](packages/showcase)            | App demo interactiva con ejemplos de todos los componentes                        |
 
 ## Requisitos

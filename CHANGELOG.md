@@ -3,6 +3,20 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-audit` 0.1.0
+
+### Agrega
+
+**La auditoría visual como paquete.** `elise-audit --url=<página>` corre la
+sonda y las pruebas de `pnpm audit:visual` sobre una página de otro
+repositorio, sin clonar Elise. `elise-audit install` descarga el Chromium. Solo
+se publica en GitHub Packages.
+
+**Chequeo de pestañas que sobresalen de su columna.** Con `flush`, el texto de
+la primera pestaña queda alineado con el título, pero el subrayado de la activa
+y la línea de base arrancan 16px antes. La auditoría lo marca, y la
+documentación de `TabsList` deja de recomendar `flush` bajo un título.
+
 ## `@calumet/elise-ui` 0.55.0
 
 ### Agrega

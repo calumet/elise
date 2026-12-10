@@ -527,6 +527,31 @@
     }
   };
 
+  /* --- pestañas corridas respecto de su columna --- */
+
+  /* El subrayado de la pestaña activa y la línea de base cubren el relleno de
+     cada pestaña. Si la fila arranca antes que el contenido de su contenedor,
+     el texto puede quedar alineado con el título y la línea sobresalir igual:
+     medir dónde empieza el texto no lo ve. */
+  const checkTabs = (annotate) => {
+    for (const list of document.querySelectorAll('[data-slot="tabs-list"]')) {
+      const column = list.closest('[data-slot="tabs-list-scroll"]')?.parentElement;
+      if (!column || !visible(list)) continue;
+      const cs = getComputedStyle(column);
+      const start =
+        column.getBoundingClientRect().left +
+        (parseFloat(cs.borderLeftWidth) || 0) +
+        (parseFloat(cs.paddingLeft) || 0);
+      const left = list.getBoundingClientRect().left;
+      if (left < start - 1)
+        annotate(
+          "tabs",
+          list,
+          `la fila arranca en ${left.toFixed(1)}px y su columna en ${start.toFixed(1)}px`,
+        );
+    }
+  };
+
   window.__visualProbe = () => {
     const failures = [];
     const annotate = (check, el, detail) => failures.push({ check, path: path(el), detail });
@@ -544,6 +569,7 @@
     checkAlignment(annotate);
     checkContrast(all, annotate);
     checkPadding(all, annotate);
+    checkTabs(annotate);
 
     return failures;
   };

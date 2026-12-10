@@ -18,6 +18,18 @@ pnpm audit:visual --grep="sin paneles"               # solo la página, sin abri
 AUDIT_URL=http://localhost:3000/planes pnpm audit:visual   # contra otra página
 ```
 
+Desde otro repositorio se usa el paquete `@calumet/elise-audit`, que trae la
+sonda, las pruebas y Playwright, sin clonar Elise:
+
+```bash
+pnpm add -D @calumet/elise-audit
+pnpm exec elise-audit install                        # el Chromium, una vez
+pnpm exec elise-audit --url=http://localhost:3000/planes --project='light-*'
+```
+
+`--url` hace de `AUDIT_URL`, y el resto de argumentos va a Playwright Test.
+Fuera de Elise no hay showcase que levantar, así que sin URL no arranca.
+
 Sin `AUDIT_URL`, Playwright levanta el showcase con `vite preview` en el puerto
 5173, o usa el que ya esté corriendo ahí. Con `AUDIT_URL` audita esa página, ruta
 incluida. Sale con código 1 si hay hallazgos.
@@ -53,9 +65,10 @@ en línea, como un acordeón, no se cierra con Escape y se deja abierto.
 Si el entorno ya trae un Chromium, `CHROMIUM_PATH` evita que Playwright
 descargue el suyo.
 
-Son dos archivos de pruebas y una sonda. `scripts/visual-audit.config.mjs`
-declara los proyectos y el servidor. `scripts/visual-audit.spec.mjs` abre la
-página, recorre los paneles e imprime el informe. `scripts/visual-probe.js` es lo
+Son dos archivos de pruebas y una sonda, en `packages/audit`.
+`visual-audit.config.mjs` declara los proyectos y el servidor.
+`visual-audit.spec.mjs` abre la página, recorre los paneles e imprime el
+informe. `visual-probe.js` es lo
 que mide: se inyecta en la página y corre dentro del navegador, con una función
 por chequeo.
 
@@ -75,6 +88,7 @@ por chequeo.
 | **Alineación**    | Filas de una misma lista cuyo texto no arranca en la misma x                      |
 | **Contraste**     | Pares texto/fondo por debajo de WCAG AA, componiendo capas semitransparentes      |
 | **Relleno**       | Una caja sin borde ni fondo que suma su relleno lateral al de su contenedor       |
+| **Pestañas**      | Una fila de pestañas que arranca antes que el contenido de su contenedor          |
 | **axe-core**      | Las reglas `color-contrast` y `nested-interactive` de axe, como segundo juez      |
 
 Las escalas viven al principio de `visual-audit.spec.mjs` y tienen que seguir a
@@ -105,6 +119,11 @@ encontro tarde:
   página de coma-front arrancaba en 40px a 360 mientras el título arrancaba en 24. En su primera pasada encontró también el `CommandGroup` con `p-1` dentro
   de un `CommandList` con `p-1`, el rótulo de su grupo 4px a la izquierda de
   las opciones, y cuatro rellenos sueltos en el editor de temas y el showcase.
+- Las **pestañas** salieron del listado de profesores de coma-front. Con
+  `flush`, el texto de la primera pestaña quedaba alineado con el título, pero
+  el subrayado de la activa y la línea de base cubren el relleno de la pestaña
+  y arrancaban 16px antes. Se midió dónde empieza el texto, que no es lo que
+  dibuja la línea, y se dio por alineado.
 - **axe-core** encontró en su primera pasada el quitar de las fichas del
   MultiSelect: un `span` con `role="button"` y `tabIndex={-1}` dentro del
   `button` disparador. La sonda no lo veía, porque busca `button`, enlaces y

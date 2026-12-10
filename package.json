@@ -14,7 +14,7 @@
     "lint:fix": "oxlint . --fix",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
-    "audit:visual": "playwright test -c scripts/visual-audit.config.mjs",
+    "audit:visual": "playwright test -c packages/audit/visual-audit.config.mjs",
     "clean": "pnpm -r clean",
     "publish:packages": "pnpm --filter \"@calumet/elise-*\" publish --no-git-checks",
     "check:versions": "node scripts/check-versions.mjs",
