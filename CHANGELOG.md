@@ -3,6 +3,22 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.56.0
+
+### Quita
+
+**`flush` en `TabsList`.** Desplazaba la fila para alinear el texto de la
+primera pestaña con el título, pero el subrayado de la activa y la línea de base
+cubren el relleno de la pestaña y arrancaban 16px antes que la columna. La
+auditoría visual lo marca desde `elise-audit` 0.1.0, y ningún consumidor lo
+usaba. Quien lo pase obtiene un error de tipos; basta con quitarlo, y la fila
+arranca en el borde del contenido.
+
+`elise-alerts` 0.4.2, `elise-blocks` 0.7.3, `elise-editor` 0.2.4,
+`elise-forms` 0.3.8, `elise-tables` 0.10.3, `elise-themes` 0.1.25 y
+`elise-toasts` 0.5.2 se republican para que JSR los publique contra `elise-ui`
+0.56.0. No cambian.
+
 ## `@calumet/elise-audit` 0.1.1
 
 ### Corrige
