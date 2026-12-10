@@ -62,6 +62,15 @@ son ninguna de las cuatro, porque el usuario no viene a recorrerlas sino a
 trabajar dentro. Ahí no hay `Container` que tope el ancho, las franjas van de
 canto a canto y lo que se desplaza es cada panel.
 
+### Una página que se lee
+
+Un texto, una lista de enlaces o un formulario de una página pública va en
+`<Container size="reading" align="start">`: 768px, dos tercios de `lg`, pegado
+al borde izquierdo, donde arranca el título. Centrada, la lectura empieza en un
+sitio distinto en cada página según su ancho. Lo que la acompaña va en el tercio
+de la derecha; un índice de la sección, a la izquierda. Una página de datos,
+como una tabla o un calendario, usa el ancho entero.
+
 ## 2. Inicio
 
 El usuario viene a enterarse del estado general y a seguir a otra pantalla.
