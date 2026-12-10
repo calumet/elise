@@ -1210,7 +1210,7 @@ al final de la fila o de la caja, como un botón de cancelar o de buscar.
 | ------------------------------------------------------------------------- | ------------------------------------- | ----- |
 | Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableEmpty | `@calumet/elise-ui/table`             | —     |
 | Stat, StatLabel, StatValue, StatChange                                    | `@calumet/elise-ui/stat`              | —     |
-| DescriptionList, DescriptionListItem                                      | `@calumet/elise-ui/description-list`  | —     |
+| DescriptionList, DescriptionListTerm, DescriptionListDescription          | `@calumet/elise-ui/description-list`  | —     |
 | Timeline, TimelineItem                                                    | `@calumet/elise-ui/timeline`          | —     |
 | Tree, TreeItem                                                            | `@calumet/elise-ui/tree`              | —     |
 | SortableList, SortableItem, SortableHandle                                | `@calumet/elise-ui/sortable`          | —     |
@@ -1221,6 +1221,12 @@ relación entre el rótulo y su valor está en el marcado y un lector de pantall
 puede recorrerla por términos. Estrecha se apila y ancha se parte en dos
 columnas; mide su propio hueco y no la ventana, ya que la misma lista puede ir a
 lo ancho de una página o dentro de una tarjeta.
+
+`variant="card"` mete la lista en una caja con la columna de términos sombreada,
+para los datos clave de una ficha, como el código, los créditos y el nivel de
+una asignatura. Apilada, el valor toma también la sombra y se acerca a su
+término, para que cada par se lea como un solo bloque. La columna de términos
+mide lo mismo que sin caja, un cuarto del ancho.
 
 `Tree` lleva el patrón de árbol de ARIA entero, y esa es la razón de que exista
 como componente en vez de resolverse con listas anidadas y un `Collapsible` por

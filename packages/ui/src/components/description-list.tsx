@@ -19,6 +19,10 @@
  * El filete va entre pares y no debajo de cada línea. Con una raya por línea, el
  * término y su valor se leerían como dos filas distintas en vez de como una.
  *
+ * `variant="card"` la mete en una caja con la columna de términos sombreada, para
+ * los datos clave de una ficha. Apilada, el valor toma también la sombra y se
+ * acerca a su término, para que el par se lea como un solo bloque.
+ *
  * @module
  */
 
@@ -30,9 +34,40 @@ import { cn } from "@/lib/cn";
 export type DescriptionListProps = React.ComponentProps<"dl"> & {
   /** `tight` aprieta el aire vertical a la mitad. */
   gap?: "loose" | "tight";
+  /** `flush` va sobre la página; `card` va en una caja con los términos sombreados. */
+  variant?: "flush" | "card";
 };
 
-const InsideTightList: React.Context<boolean> = React.createContext(false);
+type Layout =
+  `${NonNullable<DescriptionListProps["variant"]>}-${NonNullable<DescriptionListProps["gap"]>}`;
+
+const LAYOUTS: Record<
+  NonNullable<DescriptionListProps["variant"]>,
+  Record<NonNullable<DescriptionListProps["gap"]>, Layout>
+> = {
+  flush: { loose: "flush-loose", tight: "flush-tight" },
+  card: { loose: "card-loose", tight: "card-tight" },
+};
+
+const ListLayout: React.Context<Layout> = React.createContext<Layout>("flush-loose");
+
+const TERM: Record<Layout, string> = {
+  "flush-loose":
+    "pt-4 pb-2 @min-[490px]:py-4 @min-[490px]:pe-4 [&:not(:first-child)]:border-border-subtle",
+  "flush-tight":
+    "pt-2 pb-1 @min-[490px]:py-2 @min-[490px]:pe-2 [&:not(:first-child)]:border-border-subtle",
+  "card-loose": "bg-accent px-4 pt-4 pb-1 @min-[490px]:py-4 [&:not(:first-child)]:border-border",
+  "card-tight": "bg-accent px-3 pt-2 pb-0.5 @min-[490px]:py-2 [&:not(:first-child)]:border-border",
+};
+
+const DESCRIPTION: Record<Layout, string> = {
+  "flush-loose": "pb-4 @min-[490px]:py-4 @min-[490px]:[&:not(:nth-child(2))]:border-border-subtle",
+  "flush-tight": "pb-2 @min-[490px]:py-2 @min-[490px]:[&:not(:nth-child(2))]:border-border-subtle",
+  "card-loose":
+    "bg-accent px-4 pb-4 @min-[490px]:bg-transparent @min-[490px]:py-4 @min-[490px]:[&:not(:nth-child(2))]:border-border",
+  "card-tight":
+    "bg-accent px-3 pb-2 @min-[490px]:bg-transparent @min-[490px]:py-2 @min-[490px]:[&:not(:nth-child(2))]:border-border",
+};
 
 /**
  * Lista de pares: un término y lo que vale.
@@ -54,25 +89,31 @@ const InsideTightList: React.Context<boolean> = React.createContext(false);
  *
  * El filete va entre pares y no debajo de cada línea. Con una raya por línea, el
  * término y su valor se leerían como dos filas distintas en vez de como una.
+ *
+ * `variant="card"` la mete en una caja con la columna de términos sombreada, para
+ * los datos clave de una ficha. Apilada, el valor toma también la sombra y se
+ * acerca a su término, para que el par se lea como un solo bloque.
  */
 export const DescriptionList: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<DescriptionListProps> & React.RefAttributes<HTMLDListElement>
 > = React.forwardRef<HTMLDListElement, DescriptionListProps>(
-  ({ className, gap = "loose", ...props }, ref) => (
-    <InsideTightList.Provider value={gap === "tight"}>
+  ({ className, gap = "loose", variant = "flush", ...props }, ref) => (
+    <ListLayout.Provider value={LAYOUTS[variant][gap]}>
       <div className="@container w-full">
         <dl
           data-slot="description-list"
           data-gap={gap}
+          data-variant={variant}
           ref={ref}
           className={cn(
             "m-0 grid grid-cols-1 p-0 break-words @min-[490px]:grid-cols-[minmax(0,25%)_minmax(0,1fr)]",
+            variant === "card" && "overflow-hidden rounded-md border border-border bg-card",
             className,
           )}
           {...props}
         />
       </div>
-    </InsideTightList.Provider>
+    </ListLayout.Provider>
   ),
 );
 DescriptionList.displayName = "DescriptionList";
@@ -87,17 +128,15 @@ DescriptionList.displayName = "DescriptionList";
 export const DescriptionListTerm: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<React.ComponentProps<"dt">> & React.RefAttributes<HTMLElement>
 > = React.forwardRef<HTMLElement, React.ComponentProps<"dt">>(({ className, ...props }, ref) => {
-  const tight = React.useContext(InsideTightList);
+  const layout = React.useContext(ListLayout);
   return (
     <dt
       data-slot="description-list-term"
       ref={ref}
       className={cn(
         "font-semibold text-foreground",
-        "[&:not(:first-child)]:border-t [&:not(:first-child)]:border-border-subtle",
-        tight
-          ? "pt-2 pb-1 @min-[490px]:py-2 @min-[490px]:pe-2"
-          : "pt-4 pb-2 @min-[490px]:py-4 @min-[490px]:pe-4",
+        "[&:not(:first-child)]:border-t",
+        TERM[layout],
         className,
       )}
       {...props}
@@ -110,15 +149,15 @@ DescriptionListTerm.displayName = "DescriptionListTerm";
 export const DescriptionListDescription: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<React.ComponentProps<"dd">> & React.RefAttributes<HTMLElement>
 > = React.forwardRef<HTMLElement, React.ComponentProps<"dd">>(({ className, ...props }, ref) => {
-  const tight = React.useContext(InsideTightList);
+  const layout = React.useContext(ListLayout);
   return (
     <dd
       data-slot="description-list-description"
       ref={ref}
       className={cn(
         "m-0 text-foreground",
-        "@min-[490px]:[&:not(:nth-child(2))]:border-t @min-[490px]:[&:not(:nth-child(2))]:border-border-subtle",
-        tight ? "pb-2 @min-[490px]:py-2" : "pb-4 @min-[490px]:py-4",
+        "@min-[490px]:[&:not(:nth-child(2))]:border-t",
+        DESCRIPTION[layout],
         className,
       )}
       {...props}
