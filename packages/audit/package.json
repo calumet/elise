@@ -1,0 +1,32 @@
+{
+  "name": "@calumet/elise-audit",
+  "version": "0.1.0",
+  "description": "Auditoría visual de Elise para cualquier página: geometría, escalas, contraste y axe-core.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/calumet/elise.git",
+    "directory": "packages/audit"
+  },
+  "type": "module",
+  "bin": {
+    "elise-audit": "./bin.mjs"
+  },
+  "files": [
+    "bin.mjs",
+    "visual-audit.config.mjs",
+    "visual-audit.spec.mjs",
+    "visual-probe.js",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

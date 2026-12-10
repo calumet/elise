@@ -57,7 +57,7 @@ const ComponentsSampler = () => {
       <div className="flex flex-col gap-2">
         <h3 className="text-lg font-semibold">Profesores</h3>
         <Tabs defaultValue="todos">
-          <TabsList flush aria-label="Vínculo">
+          <TabsList aria-label="Vínculo">
             <TabsTrigger value="todos">Todos</TabsTrigger>
             <TabsTrigger value="planta">Planta</TabsTrigger>
             <TabsTrigger value="catedra">Cátedra</TabsTrigger>

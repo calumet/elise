@@ -9,7 +9,7 @@
  *   pnpm audit:visual                               # dos temas, tres anchos, con paneles
  *   pnpm audit:visual --project=light-360           # una combinación
  *   pnpm audit:visual --grep="sin paneles"          # sin abrir los paneles
- *   AUDIT_URL=http://… pnpm audit:visual            # contra otra URL
+ *   elise-audit --url=http://…                      # contra otra página, desde otro repositorio
  */
 
 import { join } from "node:path";
@@ -86,6 +86,12 @@ const CHECKS = [
     title: "Relleno lateral sobre relleno lateral",
     because:
       "Una caja que no pinta borde ni fondo suma su relleno al del contenedor y corre el contenido.",
+  },
+  {
+    id: "tabs",
+    title: "Pestañas que sobresalen de su columna",
+    because:
+      "Con el texto alineado al título, el subrayado y la línea de base cubren el relleno de la pestaña y arrancan antes.",
   },
 ];
 

@@ -7,8 +7,12 @@
  * breakpoint y el ancho cómodo.
  *
  * Sin `AUDIT_URL`, levanta el showcase ya construido con `vite preview`, o usa
- * el que ya esté corriendo en el puerto 5173.
+ * el que ya esté corriendo en el puerto 5173. Eso solo existe dentro de Elise;
+ * desde otro repositorio, `elise-audit` exige la URL.
  */
+
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 import { defineConfig } from "@playwright/test";
 
@@ -19,6 +23,8 @@ const WIDTHS = [360, 768, 1280];
 export default defineConfig({
   testDir: ".",
   testMatch: "visual-audit.spec.mjs",
+  /* Instalado como dependencia, la carpeta del paquete vive en node_modules. */
+  outputDir: join(tmpdir(), "elise-audit"),
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   timeout: 180_000,

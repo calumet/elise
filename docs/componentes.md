@@ -740,10 +740,11 @@ sus opciones, y con desplazamiento las que quedan fuera no se ven. El teclado,
 </Tabs>
 ```
 
-Con `flush`, el texto de la primera pestaña se alinea con el contenido de
-alrededor, como el título que va encima de un listado. La fila se desplaza
-hacia el inicio lo mismo que el relleno de la pestaña, así que no hace falta
-compensarlo con un margen negativo a mano.
+Sin `flush`, la fila arranca en el borde del contenido: el subrayado y la línea
+de base quedan bajo el título que va encima de un listado, y el texto entra con
+el relleno de la pestaña. Con `flush`, la fila se desplaza hacia el inicio lo
+mismo que ese relleno: el texto se alinea con el título, pero el subrayado y la
+línea de base sobresalen de la columna, y la auditoría visual lo marca.
 
 Con `fill`, la fila ocupa todo el ancho y las pestañas se lo reparten por
 igual, como los siete días de un horario en un teléfono. `TabsContent` trae

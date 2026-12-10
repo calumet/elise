@@ -22,7 +22,7 @@ export default defineConfig(
     ],
     overrides: [
       {
-        files: ["scripts/visual-probe.js"],
+        files: ["packages/audit/visual-probe.js"],
         env: { browser: true },
       },
       {
