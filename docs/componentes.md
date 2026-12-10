@@ -1241,7 +1241,7 @@ columna propia: en la vista de lista esa celda es la que encabeza la fila.
         <SortableItem asChild key={banner.id} id={banner.id}>
           <TableRow>
             <TableCell>
-              <InlineStack as="span" gap={2}>
+              <InlineStack as="span" gap={2} wrap={false}>
                 <SortableHandle label={banner.titulo} />
                 {banner.titulo}
               </InlineStack>

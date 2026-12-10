@@ -59,6 +59,26 @@ export function Casos({
         data-mensaje="and keep `flex-col-reverse` `md:flex-row` on it as a class."
         className="flex flex-col-reverse md:flex-row"
       />
+      <div
+        data-espera="elise(prefer-primitives)"
+        data-mensaje="Use `BlockStack` from @calumet/elise-ui instead of a `<div>` with layout or text classes, and keep `flex-col-reverse` on it as a class."
+        className="flex flex-col-reverse gap-2"
+      />
+      <div
+        data-espera="elise(prefer-primitives)"
+        data-mensaje="Use `InlineStack` from @calumet/elise-ui instead of a `<div>` with layout or text classes."
+        className="flex space-x-2 space-x-reverse"
+      />
+      <div
+        data-espera="elise(prefer-primitives)"
+        data-mensaje="Use `InlineStack` from @calumet/elise-ui instead of a `<div>` with layout or text classes."
+        className="flex gap-2!"
+      />
+      <ul
+        data-espera="elise(prefer-primitives)"
+        data-mensaje="Use `List` from @calumet/elise-ui instead of a `<ul>` with layout or text classes."
+        className="list-disc space-y-0.5"
+      />
       <div data-espera="elise(prefer-primitives)" className={abierto ? "grid grid-cols-2" : ""} />
       <span data-espera="elise(prefer-primitives)" className="text-sm font-medium" />
       <h2 data-espera="elise(prefer-primitives)" className="text-xl font-semibold">

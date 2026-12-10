@@ -136,18 +136,23 @@ El usuario viene a leer o editar un registro concreto.
 | Datos de apoyo    | Columna al lado, con `DescriptionList`      |
 
 La columna de apoyo mide 320px y se apila por debajo de 1024px. Ninguna prop
-de `Grid` dice una columna de ancho propio, así que las pistas van en una clase
-con nombre de la hoja de estilos de la aplicación, como pide
-[Maquetar y escribir texto](reglas-ui.md#17-maquetar-y-escribir-texto):
+de `Grid` dice una columna de ancho propio, así que la rejilla entera va en una
+clase con nombre de la hoja de estilos de la aplicación, sobre un `<div>`, como
+pide [Maquetar y escribir texto](reglas-ui.md#17-maquetar-y-escribir-texto):
 
 ```tsx
-<Grid gap={5} align="start" className="ficha-con-apoyo">
+<div className="ficha-con-apoyo">
 ```
 
 ```css
+.ficha-con-apoyo {
+  display: grid;
+  gap: calc(var(--spacing) * 5);
+}
 @media (width >= 64rem) {
   .ficha-con-apoyo {
     grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
   }
 }
 ```

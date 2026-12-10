@@ -80,7 +80,7 @@ const layoutFor = (classes, has) => {
   // `inline-flex` e `inline-grid` quedan fuera: las primitivas son de bloque.
   if (has(/^inline-(flex|grid)$/)) return null;
   if (has(/^grid$|^grid-(cols|rows)-/)) return "Grid";
-  if (classes.has("flex")) return classes.has("flex-col") ? "BlockStack" : "InlineStack";
+  if (classes.has("flex")) return has(/^flex-col(-reverse)?$/) ? "BlockStack" : "InlineStack";
   if (has(/^space-y-/)) return "BlockStack";
   if (has(/^space-x-/)) return "InlineStack";
   if (has(/^gap(-x|-y)?-/)) return "BlockStack` or `InlineStack";
@@ -167,14 +167,24 @@ const preferPrimitives = {
               ? "InlineStack"
               : "BlockStack";
         // Una base invertida también se conserva: la pila no tiene prop para invertir.
-        const reverse = tokens.filter((c) => /^!?flex-(row|col)-reverse!?$/.test(c));
-        const keep = stack
-          ? `, and keep ${[...reverse, ...direction].map((c) => `\`${c}\``).join(" ")} on it as a class`
-          : "";
+        const reverse = primitive.endsWith("Stack")
+          ? tokens.filter((c) => /^!?flex-(row|col)-reverse!?$/.test(c))
+          : [];
+        const keep =
+          stack || reverse.length
+            ? `, and keep ${[...reverse, ...direction].map((c) => `\`${c}\``).join(" ")} on it as a class`
+            : "";
         // Un hueco fuera de la escala sube al paso siguiente, y por encima del último se queda en él.
-        const offScale = tokens
-          .map((c) => c.slice(c.lastIndexOf(":") + 1))
-          .filter((c) => /^(gap(-x|-y)?|space-[xy])-/.test(c) && !SCALE.test(c));
+        // `List` trae su hueco fijo, y `space-x-reverse` o el `!` final no son un paso.
+        const offScale =
+          primitive === "List"
+            ? []
+            : tokens
+                .map((c) => c.slice(c.lastIndexOf(":") + 1).replace(/^!|!$/g, ""))
+                .filter(
+                  (c) =>
+                    /^(gap(-x|-y)?|space-[xy])-/.test(c) && !/-reverse$/.test(c) && !SCALE.test(c),
+                );
         const round = offScale.length
           ? `, rounding ${offScale.map((c) => `\`${c}\``).join(" ")} up to the next step of the scale (16 at most)`
           : "";

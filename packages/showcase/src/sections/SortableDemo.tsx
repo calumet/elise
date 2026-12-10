@@ -182,7 +182,7 @@ export default function SortableDemo() {
               <SortableItem asChild key={banner.id} id={banner.id}>
                 <TableRow clickDelegate={`edit-${banner.id}`}>
                   <TableCell>
-                    <InlineStack as="span" gap={2}>
+                    <InlineStack as="span" gap={2} wrap={false}>
                       <SortableHandle label={banner.title} />
                       <a id={`edit-${banner.id}`} href={`#${banner.id}`}>
                         {banner.title}

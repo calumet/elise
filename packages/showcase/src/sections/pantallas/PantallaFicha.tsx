@@ -4,7 +4,6 @@ import { Button } from "@calumet/elise-ui/button";
 import { ButtonGroup } from "@calumet/elise-ui/button-group";
 import { Container } from "@calumet/elise-ui/container";
 import { Field } from "@calumet/elise-ui/field";
-import { Grid } from "@calumet/elise-ui/grid";
 import { Image } from "@calumet/elise-ui/image";
 import { Input } from "@calumet/elise-ui/input";
 import { Link } from "@calumet/elise-ui/link";
@@ -66,7 +65,7 @@ const PantallaFicha = () => (
       </InlineStack>
     </header>
 
-    <Grid gap={5} align="start" className="ficha-con-apoyo">
+    <div className="ficha-con-apoyo">
       <div className="flex min-w-0 flex-col gap-5">
         <Section heading="Información del producto">
           <div className="flex flex-col gap-3">
@@ -212,7 +211,7 @@ const PantallaFicha = () => (
           </div>
         </Section>
       </aside>
-    </Grid>
+    </div>
   </Container>
 );
 

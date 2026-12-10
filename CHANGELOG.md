@@ -49,6 +49,12 @@ pide la pila y que el hueco suba al paso siguiente de la escala, como dice
 nombra `gap`, `gapX`, `gapY`, `smGap`, `mdGap` y `lgGap`, y un relleno sobre
 ellas pide un `Box` alrededor.
 
+Los mensajes nuevos remiten a `gapX`, `gapY` y a los huecos por ancho, que
+piden `elise-ui` 0.57.0 o posterior.
+
+Un hueco fuera de la escala, que antes callaba la regla, ahora avisa. Un sitio
+que tenía `gap-1.5` o `gap-2.5` en un `<div>` recibe avisos nuevos.
+
 ## `@calumet/elise-ui` 0.56.0
 
 ### Quita

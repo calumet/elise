@@ -29,7 +29,6 @@ import {
   DescriptionListTerm,
 } from "@calumet/elise-ui/description-list";
 import { DropdownMenuItem } from "@calumet/elise-ui/dropdown-menu";
-import { Grid } from "@calumet/elise-ui/grid";
 import { Link } from "@calumet/elise-ui/link";
 import { Section } from "@calumet/elise-ui/section";
 import { InlineStack, BlockStack } from "@calumet/elise-ui/stack";
@@ -110,7 +109,7 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
             <Badge>En desarrollo</Badge>
           </InlineStack>
 
-          <Grid gap={5} align="start" className="ficha-con-apoyo">
+          <div className="ficha-con-apoyo">
             <div className="flex min-w-0 flex-col gap-5">
               <Section heading="Dónde va el proceso">
                 <div className="flex flex-col gap-3">
@@ -212,7 +211,7 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
                 </div>
               </Section>
             </aside>
-          </Grid>
+          </div>
         </Container>
       </AppShellMain>
     </AppShell>

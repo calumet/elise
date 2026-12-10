@@ -156,7 +156,10 @@ la primitiva y no con otro elemento:
 
 Una maquetación que ninguna primitiva expresa ni con clases, como una columna
 de ancho propio junto a otra que llena el resto, va en una clase con nombre en
-la hoja de estilos de la aplicación, no en un elemento HTML con clases sueltas.
+la hoja de estilos de la aplicación, sobre un `<div>` y no sobre la primitiva:
+el contrato de una primitiva no admite una clase que no sabe leer. La clase
+dice todo lo que hace, `display` y hueco incluidos, y el `<div>` no lleva
+clases sueltas.
 
 Un elemento HTML sin clases de maquetación ni de texto sigue siendo HTML: un
 `<div className="relative">` o un `<span>` dentro de un párrafo no piden
