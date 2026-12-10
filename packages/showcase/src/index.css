@@ -32,3 +32,16 @@
   object-fit: none;
   object-position: top;
 }
+
+/* La ficha con su columna de apoyo: la pista principal en `minmax(0, 1fr)`, porque una pista
+   `1fr` no baja de su contenido y una tabla ancha empujaría la columna fuera de la pantalla. */
+.ficha-con-apoyo {
+  display: grid;
+  gap: calc(var(--spacing) * 5);
+}
+@media (width >= 64rem) {
+  .ficha-con-apoyo {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+}

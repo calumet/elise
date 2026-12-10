@@ -22,6 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@calumet/elise-ui/select";
+import { InlineStack } from "@calumet/elise-ui/stack";
 import {
   Table,
   TableBody,
@@ -80,7 +81,7 @@ const PantallaListado = () => {
 
   return (
     <Container size="lg" gutter={false} className="flex flex-col gap-5">
-      <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+      <InlineStack as="header" align="start" justify="between" gapX={4} gapY={2}>
         {/* En una pantalla de verdad este título es el `h1`. Acá baja a `h2`
             porque la vitrina ya tiene el suyo. */}
         <Text as="h2" size="xl" weight="semibold">
@@ -99,7 +100,7 @@ const PantallaListado = () => {
           </Button>
           <Button size="sm">Crear producto</Button>
         </ButtonGroup>
-      </header>
+      </InlineStack>
 
       {vacio ? (
         <Section accessibilityLabel="Sin productos">

@@ -7,39 +7,30 @@
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { type GapAxes, type GapBreakpoints, gapClassesFor } from "@/lib/gap";
 
 import type { SpaceScale } from "./box";
 
-type StackBase = React.ComponentProps<"div"> & {
-  as?: React.ElementType;
-  gap?: SpaceScale;
-  align?: "start" | "center" | "end" | "stretch" | "baseline";
-  justify?: "start" | "center" | "end" | "between" | "around" | "evenly";
-};
+export { gapClasses } from "@/lib/gap";
+export type { GapAxes, GapBreakpoints } from "@/lib/gap";
+
+type StackBase = React.ComponentProps<"div"> &
+  GapBreakpoints & {
+    as?: React.ElementType;
+    gap?: SpaceScale;
+    align?: "start" | "center" | "end" | "stretch" | "baseline";
+    justify?: "start" | "center" | "end" | "between" | "around" | "evenly";
+  };
 
 /** Props de {@link BlockStack}. */
 export type BlockStackProps = StackBase;
 
 /** Props de {@link InlineStack}. */
-export type InlineStackProps = StackBase & {
-  /** Permite que los hijos bajen de línea cuando no entran. */
-  wrap?: boolean;
-};
-
-/** El hueco entre hijos, por escalón de la escala de espaciado. */
-export const gapClasses: Record<SpaceScale, string> = {
-  0: "gap-0",
-  1: "gap-1",
-  2: "gap-2",
-  3: "gap-3",
-  4: "gap-4",
-  5: "gap-5",
-  6: "gap-6",
-  8: "gap-8",
-  10: "gap-10",
-  12: "gap-12",
-  16: "gap-16",
-};
+export type InlineStackProps = StackBase &
+  GapAxes & {
+    /** Permite que los hijos bajen de línea cuando no entran. */
+    wrap?: boolean;
+  };
 
 const alignClasses: Record<NonNullable<StackBase["align"]>, string> = {
   start: "items-start",
@@ -68,6 +59,9 @@ function BlockStack({
   className,
   as: Comp = "div",
   gap = 0,
+  smGap,
+  mdGap,
+  lgGap,
   align,
   justify,
   ...props
@@ -77,7 +71,7 @@ function BlockStack({
       data-slot="block-stack"
       className={cn(
         "flex flex-col",
-        gapClasses[gap],
+        gapClassesFor({ gap, smGap, mdGap, lgGap }),
         align && alignClasses[align],
         justify && justifyClasses[justify],
         className,
@@ -92,6 +86,17 @@ function InlineStack({
   className,
   as: Comp = "div",
   gap = 0,
+  gapX,
+  gapY,
+  smGap,
+  mdGap,
+  lgGap,
+  smGapX,
+  smGapY,
+  mdGapX,
+  mdGapY,
+  lgGapX,
+  lgGapY,
   align = "center",
   justify,
   wrap = true,
@@ -103,7 +108,20 @@ function InlineStack({
       className={cn(
         "flex flex-row",
         wrap ? "flex-wrap" : "flex-nowrap",
-        gapClasses[gap],
+        gapClassesFor({
+          gap,
+          gapX,
+          gapY,
+          smGap,
+          mdGap,
+          lgGap,
+          smGapX,
+          smGapY,
+          mdGapX,
+          mdGapY,
+          lgGapX,
+          lgGapY,
+        }),
         alignClasses[align],
         justify && justifyClasses[justify],
         className,

@@ -18,20 +18,20 @@ Las cuatro comparten el mismo esqueleto.
 ```tsx
 <AppShellMain>
   <Container size="lg" className="flex flex-col gap-5">
-    <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-      <div className="flex min-w-0 flex-col gap-0.5">
+    <InlineStack as="header" align="start" justify="between" gapX={4} gapY={2}>
+      <BlockStack gap={1} className="min-w-0">
         <Text as="h1" size="xl" weight="semibold">
           Pedidos
         </Text>
         <Text as="p" size="sm" tone="muted">
           Los últimos treinta días
         </Text>
-      </div>
+      </BlockStack>
       <ButtonGroup>
         <Button variant="outline">Exportar</Button>
         <Button>Crear pedido</Button>
       </ButtonGroup>
-    </header>
+    </InlineStack>
 
     {/* las secciones de la pantalla */}
   </Container>
@@ -135,13 +135,29 @@ El usuario viene a leer o editar un registro concreto.
 | Contenido         | Varias `Section`, una por grupo de campos   |
 | Datos de apoyo    | Columna al lado, con `DescriptionList`      |
 
-La columna de apoyo mide 320px y se apila por debajo de 1024px:
+La columna de apoyo mide 320px y se apila por debajo de 1024px. Ninguna prop
+de `Grid` dice una columna de ancho propio, así que la rejilla entera va en una
+clase con nombre de la hoja de estilos de la aplicación, sobre un `<div>`, como
+pide [Maquetar y escribir texto](reglas-ui.md#17-maquetar-y-escribir-texto):
 
 ```tsx
-<div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+<div className="ficha-con-apoyo">
 ```
 
-`minmax(0,1fr)` en la pista principal, ya que una pista `1fr` no baja de su
+```css
+.ficha-con-apoyo {
+  display: grid;
+  gap: calc(var(--spacing) * 5);
+}
+@media (width >= 64rem) {
+  .ficha-con-apoyo {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+}
+```
+
+`minmax(0, 1fr)` en la pista principal, ya que una pista `1fr` no baja de su
 contenido y una tabla ancha empuja la columna de apoyo fuera de la pantalla.
 
 **Eliminar pasa por `AlertDialog`.** Destruye un registro y no hay deshacer.

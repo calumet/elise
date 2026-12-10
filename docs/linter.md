@@ -130,6 +130,9 @@ De [Lo que el sistema ya resuelve](reglas-ui.md#3-lo-que-el-sistema-ya-resuelve)
   `w-*` ni `*:flex-*`
 - `Box`, `Section`, `PopoverContent` y `TabsContent` tienen la propiedad
   `padding`, así que no llevan `p-*`
+- `BlockStack` tiene `gap`, `smGap`, `mdGap` y `lgGap`, e `InlineStack` y
+  `Grid` además `gapX`, `gapY` y los de un eje por ancho, así que no llevan
+  `gap-*` ni relleno
 
 De [Lo que no se escribe](reglas-ui.md#4-lo-que-no-se-escribe):
 
@@ -179,7 +182,11 @@ Use `BlockStack` from @calumet/elise-ui instead of a `<div>` with layout or text
 ```
 
 Lee las cadenas literales de `className`, también dentro de `cn(...)` y de un
-ternario, y quita la variante: `md:flex` cuenta como `flex`. Va en aviso
+ternario, y quita la variante: `md:flex` cuenta como `flex`. Si la dirección
+cambia con el ancho, como `flex-col md:flex-row`, elige la pila por la dirección
+de base y pide conservar la clase de dirección sobre ella. Un hueco fuera de la
+escala, como `gap-0.5`, también pide la primitiva, y el mensaje dice que suba al
+paso siguiente, con 16 como tope. Va en aviso
 aunque `severity` sea `error`, mientras los proyectos saldan lo que ya tenían;
 con `severity: "off"` se apaga.
 

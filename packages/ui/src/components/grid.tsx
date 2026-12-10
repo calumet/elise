@@ -9,26 +9,28 @@
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { type GapAxes, type GapBreakpoints, gapClassesFor } from "@/lib/gap";
 
 import type { SpaceScale } from "./box";
-import { gapClasses } from "./stack";
 
 /** Las columnas que admite `Grid`. */
 export type GridColumns = 1 | 2 | 3 | 4 | 5 | 6 | 12;
 
 /** Props de {@link Grid}. */
-export type GridProps = React.ComponentProps<"div"> & {
-  as?: React.ElementType;
+export type GridProps = React.ComponentProps<"div"> &
+  GapAxes &
+  GapBreakpoints & {
+    as?: React.ElementType;
 
-  /** Columnas en el ancho más chico. Los demás breakpoints heredan de este. */
-  columns?: GridColumns;
-  smColumns?: GridColumns;
-  mdColumns?: GridColumns;
-  lgColumns?: GridColumns;
+    /** Columnas en el ancho más chico. Los demás breakpoints heredan de este. */
+    columns?: GridColumns;
+    smColumns?: GridColumns;
+    mdColumns?: GridColumns;
+    lgColumns?: GridColumns;
 
-  gap?: SpaceScale;
-  align?: "start" | "center" | "end" | "stretch";
-};
+    gap?: SpaceScale;
+    align?: "start" | "center" | "end" | "stretch";
+  };
 
 /* Un mapa por breakpoint. Tailwind necesita la clase literal en el fuente, así
    que `sm:grid-cols-${n}` no se generaría. */
@@ -92,6 +94,17 @@ function Grid({
   mdColumns,
   lgColumns,
   gap = 4,
+  gapX,
+  gapY,
+  smGap,
+  mdGap,
+  lgGap,
+  smGapX,
+  smGapY,
+  mdGapX,
+  mdGapY,
+  lgGapX,
+  lgGapY,
   align,
   ...props
 }: GridProps): React.JSX.Element {
@@ -104,7 +117,20 @@ function Grid({
         smColumns && smColumnClasses[smColumns],
         mdColumns && mdColumnClasses[mdColumns],
         lgColumns && lgColumnClasses[lgColumns],
-        gapClasses[gap],
+        gapClassesFor({
+          gap,
+          gapX,
+          gapY,
+          smGap,
+          mdGap,
+          lgGap,
+          smGapX,
+          smGapY,
+          mdGapX,
+          mdGapY,
+          lgGapX,
+          lgGapY,
+        }),
         align && alignClasses[align],
         className,
       )}

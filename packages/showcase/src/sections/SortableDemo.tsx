@@ -15,6 +15,7 @@ import {
   SheetTrigger,
 } from "@calumet/elise-ui/sheet";
 import { SortableHandle, SortableItem, SortableList } from "@calumet/elise-ui/sortable";
+import { InlineStack } from "@calumet/elise-ui/stack";
 import {
   Table,
   TableBody,
@@ -181,12 +182,12 @@ export default function SortableDemo() {
               <SortableItem asChild key={banner.id} id={banner.id}>
                 <TableRow clickDelegate={`edit-${banner.id}`}>
                   <TableCell>
-                    <span className="flex items-center gap-1.5">
+                    <InlineStack as="span" gap={2} wrap={false}>
                       <SortableHandle label={banner.title} />
                       <a id={`edit-${banner.id}`} href={`#${banner.id}`}>
                         {banner.title}
                       </a>
-                    </span>
+                    </InlineStack>
                   </TableCell>
                   <TableCell>{banner.visible ? "Sí" : "No"}</TableCell>
                 </TableRow>

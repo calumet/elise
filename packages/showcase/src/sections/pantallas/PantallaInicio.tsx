@@ -211,7 +211,7 @@ const PantallaInicio = () => {
                 radius="md"
                 paddingX={1}
                 paddingY={2}
-                className="flex flex-col gap-1.5"
+                className="flex flex-col gap-2"
               >
                 <Text size="sm" weight="semibold">
                   {metrica.titulo}
@@ -343,7 +343,7 @@ const PantallaInicio = () => {
                 accessibilityLabel={`Ver ${app.nombre}`}
                 radius="md"
                 padding={1}
-                className="-m-1 flex min-w-0 flex-1 flex-col gap-0.5"
+                className="-m-1 flex min-w-0 flex-1 flex-col gap-1"
               >
                 <Text size="sm" weight="semibold">
                   {app.nombre}

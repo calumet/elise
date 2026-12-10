@@ -31,6 +31,7 @@ import {
 import { DropdownMenuItem } from "@calumet/elise-ui/dropdown-menu";
 import { Link } from "@calumet/elise-ui/link";
 import { Section } from "@calumet/elise-ui/section";
+import { InlineStack, BlockStack } from "@calumet/elise-ui/stack";
 import { Stepper, StepperItem, StepperTitle } from "@calumet/elise-ui/stepper";
 import {
   Table,
@@ -93,8 +94,8 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
 
       <AppShellMain>
         <Container size="lg" className="flex flex-col gap-5">
-          <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-            <div className="flex min-w-0 flex-col gap-1">
+          <InlineStack as="header" align="start" justify="between" gapX={4} gapY={2}>
+            <BlockStack gap={1} className="min-w-0">
               <Text as="h2" size="xl" weight="semibold">
                 Aprendizaje federado para detectar anomalías en la red de sensores del campus
               </Text>
@@ -104,11 +105,11 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
                   Ingeniería de Sistemas · 2026-II
                 </Text>
               </div>
-            </div>
+            </BlockStack>
             <Badge>En desarrollo</Badge>
-          </header>
+          </InlineStack>
 
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+          <div className="ficha-con-apoyo">
             <div className="flex min-w-0 flex-col gap-5">
               <Section heading="Dónde va el proceso">
                 <div className="flex flex-col gap-3">
@@ -132,13 +133,13 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
 
               <Section heading="Lo que sigue">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex min-w-0 flex-col gap-0.5">
+                  <BlockStack gap={1} className="min-w-0">
                     <Text weight="semibold">Subir la entrega final</Text>
                     <Text size="sm" tone="muted">
                       Le faltan dos requisitos. El plazo del calendario de la escuela vence el 18 de
                       septiembre de 2026.
                     </Text>
-                  </div>
+                  </BlockStack>
                   {/* Apagado con el motivo al lado, y no un enlace a la lista completa:
                       la tarjeta de acción tiene que llevar la acción. */}
                   <Button disabled>

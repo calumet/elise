@@ -3,6 +3,58 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.57.0
+
+### Añade
+
+**`gapX` y `gapY` en `Grid` e `InlineStack`.** Una rejilla que separa filas
+y columnas a distancias distintas no tenía cómo decirlo: `gap` pone el mismo
+hueco en los dos ejes, y `gap-x-*` sobre la primitiva lo rechaza el contrato.
+Cada uno pisa a `gap` en su eje, como `paddingX` y `paddingY` en `Box`.
+
+**`smGap`, `mdGap` y `lgGap` en `Grid`, `BlockStack` e `InlineStack`.** El
+hueco desde ese ancho, como `smColumns` en `Grid`. Vale para los dos ejes y
+sobrescribe hacia arriba a `gap`, `gapX` y `gapY`. Para un solo eje desde un
+ancho, `smGapX`, `mdGapX`, `lgGapX`, `smGapY`, `mdGapY` y `lgGapY` en `Grid`
+e `InlineStack`.
+
+Los tipos de esas props se publican como `GapAxes` y `GapBreakpoints`, desde
+`@calumet/elise-ui/stack`.
+
+**`smSize` y `lgSize` en `Text`,** junto a `mdSize`. `Heading` los recibe por
+ser un `Text`.
+
+`elise-alerts` 0.4.3, `elise-blocks` 0.7.4, `elise-editor` 0.2.5,
+`elise-forms` 0.3.9, `elise-tables` 0.10.4, `elise-themes` 0.1.26 y
+`elise-toasts` 0.5.3 se republican para que JSR los publique contra `elise-ui`
+0.57.0. No cambian.
+
+## `@calumet/elise-linter` 0.10.1
+
+### Corrige
+
+**`elise/prefer-primitives` y la dirección por ancho.** Con
+`flex gap-2 max-md:flex-col` pedía `BlockStack`, que empieza en columna, y no
+decía qué hacer con la clase de dirección. Ahora elige la pila por la dirección
+de base y pide conservar la clase sobre ella: «Use `InlineStack` [...], and
+keep `max-md:flex-col` on it as a class».
+
+**`elise/prefer-primitives` ya no deja pasar un hueco fuera de la escala.**
+`flex flex-col gap-0.5` no pedía nada, porque ninguna primitiva lo decía. Ahora
+pide la pila y que el hueco suba al paso siguiente de la escala, como dice
+[Maquetar y escribir texto](docs/reglas-ui.md#17-maquetar-y-escribir-texto).
+
+**`no-restyle` lleva a las props de hueco.** Un `md:gap-6` sobre `BlockStack`,
+`InlineStack` o `Grid` decía «use margin here or gap on the parent». Ahora
+nombra las props de hueco de cada una (`gapX` y `gapY` solo en `InlineStack` y
+`Grid`), y un relleno sobre ellas pide un `Box` alrededor.
+
+Los mensajes nuevos remiten a `gapX`, `gapY` y a los huecos por ancho, que
+piden `elise-ui` 0.57.0 o posterior.
+
+Un hueco fuera de la escala, que antes callaba la regla, ahora avisa. Un sitio
+que tenía `gap-1.5` o `gap-2.5` en un `<div>` recibe avisos nuevos.
+
 ## `@calumet/elise-ui` 0.56.0
 
 ### Quita

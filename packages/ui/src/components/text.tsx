@@ -33,8 +33,12 @@ export type TextProps = React.ComponentProps<"p"> & {
   as?: React.ElementType;
 
   size?: TextSize;
-  /** El tamaño desde el breakpoint `md`, para un titular que crece con el ancho. */
+  /** El tamaño desde `sm`, para un titular que crece con el ancho. */
+  smSize?: TextSize;
+  /** El tamaño desde `md`. Sobrescribe a `smSize` hacia arriba. */
   mdSize?: TextSize;
+  /** El tamaño desde `lg`. Sobrescribe a `mdSize` hacia arriba. */
+  lgSize?: TextSize;
   weight?: "normal" | "medium" | "semibold" | "bold";
   tone?: "default" | "muted" | "primary" | "success" | "warning" | "danger" | "info" | "inherit";
   align?: "start" | "center" | "end";
@@ -72,6 +76,21 @@ const sizeClasses: Record<TextSize, string> = {
   "6xl": "text-6xl",
 };
 
+/** El tamaño desde `sm`. */
+const smSizeClasses: Record<TextSize, string> = {
+  "2xs": "sm:text-2xs",
+  xs: "sm:text-xs",
+  sm: "sm:text-sm",
+  base: "sm:text-base",
+  lg: "sm:text-lg",
+  xl: "sm:text-xl",
+  "2xl": "sm:text-2xl",
+  "3xl": "sm:text-3xl",
+  "4xl": "sm:text-4xl",
+  "5xl": "sm:text-5xl",
+  "6xl": "sm:text-6xl",
+};
+
 const mdSizeClasses: Record<TextSize, string> = {
   "2xs": "md:text-2xs",
   xs: "md:text-xs",
@@ -84,6 +103,21 @@ const mdSizeClasses: Record<TextSize, string> = {
   "4xl": "md:text-4xl",
   "5xl": "md:text-5xl",
   "6xl": "md:text-6xl",
+};
+
+/** El tamaño desde `lg`. */
+const lgSizeClasses: Record<TextSize, string> = {
+  "2xs": "lg:text-2xs",
+  xs: "lg:text-xs",
+  sm: "lg:text-sm",
+  base: "lg:text-base",
+  lg: "lg:text-lg",
+  xl: "lg:text-xl",
+  "2xl": "lg:text-2xl",
+  "3xl": "lg:text-3xl",
+  "4xl": "lg:text-4xl",
+  "5xl": "lg:text-5xl",
+  "6xl": "lg:text-6xl",
 };
 
 const familyClasses: Record<NonNullable<TextProps["family"]>, string> = {
@@ -133,7 +167,9 @@ function Text({
   className,
   as: Comp = "p",
   size = "base",
+  smSize,
   mdSize,
+  lgSize,
   weight = "normal",
   tone = "default",
   family = "sans",
@@ -148,7 +184,9 @@ function Text({
       data-slot="text"
       className={cn(
         sizeClasses[size],
+        smSize && smSizeClasses[smSize],
         mdSize && mdSizeClasses[mdSize],
+        lgSize && lgSizeClasses[lgSize],
         weightClasses[weight],
         toneClasses[tone],
         familyClasses[family],
