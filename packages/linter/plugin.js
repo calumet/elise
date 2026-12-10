@@ -152,25 +152,30 @@ const preferPrimitives = {
         const strings = literals(className.value);
         let primitive = primitiveFor(node.name.name, utilities(strings));
         if (!primitive) return;
-        // La dirección por ancho no tiene prop: va como clase sobre la pila, que se elige por la base.
-        const tokens = strings.join(" ").split(/\s+/);
-        const direction = tokens.filter(
-          (c) => !/(^|:)(\*|\[&)/.test(c) && /:!?flex-(row|col)(-reverse)?!?$/.test(c),
-        );
+        // Las clases del propio elemento: `*:` y `[&...]:` son de los hijos.
+        const tokens = strings
+          .join(" ")
+          .split(/\s+/)
+          .filter((c) => c && !/(^|:)(\*|\[&)/.test(c));
+        // La dirección por ancho no tiene prop: va como clase sobre la pila, que se elige por la
+        // base. Solo un `flex` sin variante y sin `flex-col` empieza en fila; lo demás apila.
+        const direction = tokens.filter((c) => /:!?flex-(row|col)(-reverse)?!?$/.test(c));
         const stack = direction.length > 0 && primitive.endsWith("Stack");
         if (stack)
-          primitive = tokens.some((c) => /^!?flex-col(-reverse)?!?$/.test(c))
-            ? "BlockStack"
-            : "InlineStack";
+          primitive =
+            tokens.some((c) => /^!?flex!?$/.test(c)) &&
+            !tokens.some((c) => /^!?flex-col(-reverse)?!?$/.test(c))
+              ? "InlineStack"
+              : "BlockStack";
         const keep = stack
           ? `, and keep ${direction.map((c) => `\`${c}\``).join(" ")} on it as a class`
           : "";
-        // Un hueco fuera de la escala sube al paso siguiente.
+        // Un hueco fuera de la escala sube al paso siguiente, y por encima del último se queda en él.
         const offScale = tokens
           .map((c) => c.slice(c.lastIndexOf(":") + 1))
           .filter((c) => /^(gap(-x|-y)?|space-[xy])-/.test(c) && !SCALE.test(c));
         const round = offScale.length
-          ? `, rounding ${offScale.map((c) => `\`${c}\``).join(" ")} up to the next step of the scale`
+          ? `, rounding ${offScale.map((c) => `\`${c}\``).join(" ")} up to the next step of the scale (16 at most)`
           : "";
         // Las primitivas aceptan `as`: un `<li>` hecho pila sigue siendo `<li>`.
         const tag = node.name.name;

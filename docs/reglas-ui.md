@@ -145,9 +145,12 @@ la primitiva y no con otro elemento:
   `gapX` y `gapY` en `Grid` y en `InlineStack`. Si cambia con el ancho, `smGap`,
   `mdGap` y `lgGap` para los dos ejes, o `smGapX`, `mdGapX`, `lgGapX`,
   `smGapY`, `mdGapY` y `lgGapY` para uno. Un hueco fuera de la escala sube al
-  paso siguiente.
+  paso siguiente, y por encima del 16 se queda en 16.
 - **El tamaño de un texto** que cambia con el ancho va con `smSize`, `mdSize` y
   `lgSize` de `Text` y de `Heading`.
+- **Una superficie** es un `Box` con `background`, `border` y `radius`. Si
+  además acomoda su contenido, lleva las clases de maquetación sobre el mismo
+  `Box`.
 - **La familia de titular** es solo de `Heading`. Un texto que no es un
   encabezado va en `Text`.
 

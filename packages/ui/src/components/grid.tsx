@@ -9,9 +9,9 @@
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { type GapAxes, type GapBreakpoints, gapClassesFor } from "@/lib/gap";
 
 import type { SpaceScale } from "./box";
-import { type GapAxes, type GapBreakpoints, gapClassesFor } from "./stack";
 
 /** Las columnas que admite `Grid`. */
 export type GridColumns = 1 | 2 | 3 | 4 | 5 | 6 | 12;

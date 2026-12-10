@@ -33,12 +33,11 @@ export type TextProps = React.ComponentProps<"p"> & {
   as?: React.ElementType;
 
   size?: TextSize;
-  /**
-   * El tamaño desde `sm`, `md` y `lg`, para un titular que crece con el ancho.
-   * Cada uno sobrescribe hacia arriba, como `smColumns` en `Grid`.
-   */
+  /** El tamaño desde `sm`, para un titular que crece con el ancho. */
   smSize?: TextSize;
+  /** El tamaño desde `md`. Sobrescribe a `smSize` hacia arriba. */
   mdSize?: TextSize;
+  /** El tamaño desde `lg`. Sobrescribe a `mdSize` hacia arriba. */
   lgSize?: TextSize;
   weight?: "normal" | "medium" | "semibold" | "bold";
   tone?: "default" | "muted" | "primary" | "success" | "warning" | "danger" | "info" | "inherit";

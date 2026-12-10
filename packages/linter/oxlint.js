@@ -177,6 +177,16 @@ const CONTRACTS = [
     },
   },
   {
+    pattern: "^(BlockStack|InlineStack|Grid)$",
+    allow: ["layout"],
+    deny: DENY,
+    message: {
+      ...DENY_MESSAGE,
+      spacing:
+        "{{component}} owns its gap: use `gap`, `gapX` and `gapY`, and `smGap`, `mdGap` or `lgGap` for a gap that changes with the width. See docs/reglas-ui.md#17-maquetar-y-escribir-texto.",
+    },
+  },
+  {
     pattern: "^(Box|Section|PopoverContent|TabsContent)$",
     allow: ["layout", "spacing"],
     deny: [...DENY, "p-*", "px-*", "py-*", "pt-*", "pb-*", "ps-*", "pe-*", "pl-*", "pr-*"],

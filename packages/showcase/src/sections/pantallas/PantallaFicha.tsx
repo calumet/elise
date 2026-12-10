@@ -18,6 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@calumet/elise-ui/select";
+import { InlineStack } from "@calumet/elise-ui/stack";
 import { Switch } from "@calumet/elise-ui/switch";
 import {
   Table,
@@ -46,7 +47,7 @@ const PantallaFicha = () => (
           Productos
         </Link>
       </div>
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+      <InlineStack align="start" justify="between" gapX={4} gapY={2}>
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <Text as="h2" size="xl" weight="semibold">
             Café Andes
@@ -61,7 +62,7 @@ const PantallaFicha = () => (
             Eliminar
           </Button>
         </ButtonGroup>
-      </div>
+      </InlineStack>
     </header>
 
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">

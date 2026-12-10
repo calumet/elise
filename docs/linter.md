@@ -183,7 +183,7 @@ ternario, y quita la variante: `md:flex` cuenta como `flex`. Si la dirección
 cambia con el ancho, como `flex-col md:flex-row`, elige la pila por la dirección
 de base y pide conservar la clase de dirección sobre ella. Un hueco fuera de la
 escala, como `gap-0.5`, también pide la primitiva, y el mensaje dice que suba al
-paso siguiente. Va en aviso
+paso siguiente, con 16 como tope. Va en aviso
 aunque `severity` sea `error`, mientras los proyectos saldan lo que ya tenían;
 con `severity: "off"` se apaga.
 

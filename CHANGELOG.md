@@ -18,6 +18,9 @@ sobrescribe hacia arriba a `gap`, `gapX` y `gapY`. Para un solo eje desde un
 ancho, `smGapX`, `mdGapX`, `lgGapX`, `smGapY`, `mdGapY` y `lgGapY` en `Grid`
 e `InlineStack`.
 
+Los tipos de esas props se publican como `GapAxes` y `GapBreakpoints`, desde
+`@calumet/elise-ui/stack`.
+
 **`smSize` y `lgSize` en `Text`,** junto a `mdSize`. `Heading` los recibe por
 ser un `Text`.
 
@@ -40,6 +43,10 @@ keep `max-md:flex-col` on it as a class».
 `flex flex-col gap-0.5` no pedía nada, porque ninguna primitiva lo decía. Ahora
 pide la pila y que el hueco suba al paso siguiente de la escala, como dice
 [Maquetar y escribir texto](docs/reglas-ui.md#17-maquetar-y-escribir-texto).
+
+**`no-restyle` lleva a las props de hueco.** Un `md:gap-6` sobre `BlockStack`,
+`InlineStack` o `Grid` decía «use margin here or gap on the parent». Ahora
+nombra `gap`, `gapX`, `gapY`, `smGap`, `mdGap` y `lgGap`.
 
 ## `@calumet/elise-ui` 0.56.0
 
