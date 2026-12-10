@@ -221,6 +221,12 @@ Tres reglas:
   lo que haya debajo y no tiene contraste calculado. Si falta un tono, se pide
   al sistema.
 
+Estas reglas son para la interfaz que se arma con Elise, no para la firma
+visual de cada aplicación. El vidrio de una cabecera, el arte de un hero o un
+halo propio los decide quien diseña la aplicación, y van en su propia hoja,
+con clases que parten de los tokens para seguir el tema:
+`background-color: oklch(from var(--background) l c h / 0.85)`.
+
 `elise/color-roles` comprueba lo que se ve en las clases: la opacidad, `primary`
 y los estados como trazo, y `accent` fuera de lo elegido
 ([Linter](linter.md#uso-del-design-system)). Si algo es pieza o superficie se

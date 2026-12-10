@@ -215,7 +215,8 @@ sobre cualquier elemento y solo con los tokens de Elise:
 
 Lee `className` como `prefer-primitives`, y además resuelve una constante del
 módulo por su nombre. Un color propio de la aplicación, escrito con sus propias
-clases o con sus variables, no lo toca. Lo que no se ve en las clases, como si
+clases o con sus variables, no lo toca: es donde va la firma visual de la
+aplicación, como un vidrio o un arte de fondo. Lo que no se ve en las clases, como si
 algo es pieza o superficie, se revisa a mano. Va con `severity`, como las de
 `shadcn/`: en error por defecto.
 
