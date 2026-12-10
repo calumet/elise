@@ -11,14 +11,15 @@ import * as React from "react";
 import { cn } from "@/lib/cn";
 
 import type { SpaceScale } from "./box";
-import { type GapAxes, gapClasses, gapXClasses, gapYClasses } from "./stack";
+import { type GapAxes, type GapBreakpoints, gapClassesFor } from "./stack";
 
 /** Las columnas que admite `Grid`. */
 export type GridColumns = 1 | 2 | 3 | 4 | 5 | 6 | 12;
 
 /** Props de {@link Grid}. */
 export type GridProps = React.ComponentProps<"div"> &
-  GapAxes & {
+  GapAxes &
+  GapBreakpoints & {
     as?: React.ElementType;
 
     /** Columnas en el ancho más chico. Los demás breakpoints heredan de este. */
@@ -95,6 +96,9 @@ function Grid({
   gap = 4,
   gapX,
   gapY,
+  smGap,
+  mdGap,
+  lgGap,
   align,
   ...props
 }: GridProps): React.JSX.Element {
@@ -107,9 +111,7 @@ function Grid({
         smColumns && smColumnClasses[smColumns],
         mdColumns && mdColumnClasses[mdColumns],
         lgColumns && lgColumnClasses[lgColumns],
-        gapClasses[gap],
-        gapX !== undefined && gapXClasses[gapX],
-        gapY !== undefined && gapYClasses[gapY],
+        gapClassesFor({ gap, gapX, gapY, smGap, mdGap, lgGap }),
         align && alignClasses[align],
         className,
       )}

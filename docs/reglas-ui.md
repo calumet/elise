@@ -141,9 +141,12 @@ elemento:
 - **La dirección** va como clase sobre la pila, que se elige por cómo empieza:
   `<BlockStack gap={3} className="md:flex-row">`. El contrato de las pilas
   admite las clases de maquetación, así que no hay prop de dirección.
-- **El hueco** es uno por primitiva, de la escala, y no cambia con el ancho. Si
-  filas y columnas se separan distinto, `gapX` y `gapY` en `Grid` y en
-  `InlineStack`. Un hueco fuera de la escala sube al paso siguiente.
+- **El hueco** sale de la escala. Si filas y columnas se separan distinto,
+  `gapX` y `gapY` en `Grid` y en `InlineStack`. Si cambia con el ancho, `smGap`,
+  `mdGap` y `lgGap`, que valen para los dos ejes. Un hueco fuera de la escala
+  sube al paso siguiente.
+- **El tamaño de un texto** que cambia con el ancho va con `smSize`, `mdSize` y
+  `lgSize` de `Text` y de `Heading`.
 - **La familia de titular** es solo de `Heading`. Un texto que no es un
   encabezado va en `Text`.
 

@@ -10,12 +10,13 @@ import { cn } from "@/lib/cn";
 
 import type { SpaceScale } from "./box";
 
-type StackBase = React.ComponentProps<"div"> & {
-  as?: React.ElementType;
-  gap?: SpaceScale;
-  align?: "start" | "center" | "end" | "stretch" | "baseline";
-  justify?: "start" | "center" | "end" | "between" | "around" | "evenly";
-};
+type StackBase = React.ComponentProps<"div"> &
+  GapBreakpoints & {
+    as?: React.ElementType;
+    gap?: SpaceScale;
+    align?: "start" | "center" | "end" | "stretch" | "baseline";
+    justify?: "start" | "center" | "end" | "between" | "around" | "evenly";
+  };
 
 /** Props de {@link BlockStack}. */
 export type BlockStackProps = StackBase;
@@ -26,6 +27,16 @@ export type InlineStackProps = StackBase &
     /** Permite que los hijos bajen de línea cuando no entran. */
     wrap?: boolean;
   };
+
+/**
+ * El hueco desde un ancho, en los dos ejes. Sobrescribe hacia arriba a `gap`, y
+ * también a `gapX` y `gapY`, como `smColumns` a `columns` en `Grid`.
+ */
+export type GapBreakpoints = {
+  smGap?: SpaceScale;
+  mdGap?: SpaceScale;
+  lgGap?: SpaceScale;
+};
 
 /**
  * El hueco de un solo eje, para cuando las filas y las columnas se separan
@@ -52,6 +63,69 @@ export const gapClasses: Record<SpaceScale, string> = {
   12: "gap-12",
   16: "gap-16",
 };
+
+/** El hueco desde `sm`, por escalón. */
+export const smGapClasses: Record<SpaceScale, string> = {
+  0: "sm:gap-0",
+  1: "sm:gap-1",
+  2: "sm:gap-2",
+  3: "sm:gap-3",
+  4: "sm:gap-4",
+  5: "sm:gap-5",
+  6: "sm:gap-6",
+  8: "sm:gap-8",
+  10: "sm:gap-10",
+  12: "sm:gap-12",
+  16: "sm:gap-16",
+};
+
+/** El hueco desde `md`, por escalón. */
+export const mdGapClasses: Record<SpaceScale, string> = {
+  0: "md:gap-0",
+  1: "md:gap-1",
+  2: "md:gap-2",
+  3: "md:gap-3",
+  4: "md:gap-4",
+  5: "md:gap-5",
+  6: "md:gap-6",
+  8: "md:gap-8",
+  10: "md:gap-10",
+  12: "md:gap-12",
+  16: "md:gap-16",
+};
+
+/** El hueco desde `lg`, por escalón. */
+export const lgGapClasses: Record<SpaceScale, string> = {
+  0: "lg:gap-0",
+  1: "lg:gap-1",
+  2: "lg:gap-2",
+  3: "lg:gap-3",
+  4: "lg:gap-4",
+  5: "lg:gap-5",
+  6: "lg:gap-6",
+  8: "lg:gap-8",
+  10: "lg:gap-10",
+  12: "lg:gap-12",
+  16: "lg:gap-16",
+};
+
+/** Las clases del hueco: el de base, el de cada eje y el de cada ancho, en ese orden. */
+export const gapClassesFor = ({
+  gap,
+  gapX,
+  gapY,
+  smGap,
+  mdGap,
+  lgGap,
+}: GapAxes & GapBreakpoints & { gap: SpaceScale }): string =>
+  cn(
+    gapClasses[gap],
+    gapX !== undefined && gapXClasses[gapX],
+    gapY !== undefined && gapYClasses[gapY],
+    smGap !== undefined && smGapClasses[smGap],
+    mdGap !== undefined && mdGapClasses[mdGap],
+    lgGap !== undefined && lgGapClasses[lgGap],
+  );
 
 /** El hueco entre columnas, por escalón. */
 export const gapXClasses: Record<SpaceScale, string> = {
@@ -110,6 +184,9 @@ function BlockStack({
   className,
   as: Comp = "div",
   gap = 0,
+  smGap,
+  mdGap,
+  lgGap,
   align,
   justify,
   ...props
@@ -119,7 +196,7 @@ function BlockStack({
       data-slot="block-stack"
       className={cn(
         "flex flex-col",
-        gapClasses[gap],
+        gapClassesFor({ gap, smGap, mdGap, lgGap }),
         align && alignClasses[align],
         justify && justifyClasses[justify],
         className,
@@ -136,6 +213,9 @@ function InlineStack({
   gap = 0,
   gapX,
   gapY,
+  smGap,
+  mdGap,
+  lgGap,
   align = "center",
   justify,
   wrap = true,
@@ -147,9 +227,7 @@ function InlineStack({
       className={cn(
         "flex flex-row",
         wrap ? "flex-wrap" : "flex-nowrap",
-        gapClasses[gap],
-        gapX !== undefined && gapXClasses[gapX],
-        gapY !== undefined && gapYClasses[gapY],
+        gapClassesFor({ gap, gapX, gapY, smGap, mdGap, lgGap }),
         alignClasses[align],
         justify && justifyClasses[justify],
         className,

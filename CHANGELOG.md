@@ -12,6 +12,13 @@ y columnas a distancias distintas no tenía cómo decirlo: `gap` pone el mismo
 hueco en los dos ejes, y `gap-x-*` sobre la primitiva lo rechaza el contrato.
 Cada uno pisa a `gap` en su eje, como `paddingX` y `paddingY` en `Box`.
 
+**`smGap`, `mdGap` y `lgGap` en `Grid`, `BlockStack` e `InlineStack`.** El
+hueco desde ese ancho, como `smColumns` en `Grid`. Vale para los dos ejes y
+sobrescribe hacia arriba a `gap`, `gapX` y `gapY`.
+
+**`smSize` y `lgSize` en `Text`,** junto a `mdSize`. `Heading` los recibe por
+ser un `Text`.
+
 `elise-alerts` 0.4.3, `elise-blocks` 0.7.4, `elise-editor` 0.2.5,
 `elise-forms` 0.3.9, `elise-tables` 0.10.4, `elise-themes` 0.1.26 y
 `elise-toasts` 0.5.3 se republican para que JSR los publique contra `elise-ui`

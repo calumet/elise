@@ -99,13 +99,14 @@ import { BlockStack, InlineStack } from "@calumet/elise-ui/stack";
 </BlockStack>;
 ```
 
-| Prop            | Tipo                                                                | Default                   |
-| --------------- | ------------------------------------------------------------------- | ------------------------- |
-| `gap`           | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 8 \| 10 \| 12 \| 16`            | `0`                       |
-| `gapX` / `gapY` | escala de espaciado (solo InlineStack)                              | —                         |
-| `align`         | `"start" \| "center" \| "end" \| "stretch" \| "baseline"`           | `"center"` en InlineStack |
-| `justify`       | `"start" \| "center" \| "end" \| "between" \| "around" \| "evenly"` | —                         |
-| `wrap`          | `boolean` (solo InlineStack)                                        | `true`                    |
+| Prop                        | Tipo                                                                | Default                   |
+| --------------------------- | ------------------------------------------------------------------- | ------------------------- |
+| `gap`                       | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 8 \| 10 \| 12 \| 16`            | `0`                       |
+| `gapX` / `gapY`             | escala de espaciado (solo InlineStack)                              | —                         |
+| `smGap` / `mdGap` / `lgGap` | escala de espaciado, desde ese ancho                                | —                         |
+| `align`                     | `"start" \| "center" \| "end" \| "stretch" \| "baseline"`           | `"center"` en InlineStack |
+| `justify`                   | `"start" \| "center" \| "end" \| "between" \| "around" \| "evenly"` | —                         |
+| `wrap`                      | `boolean` (solo InlineStack)                                        | `true`                    |
 
 #### Box
 
@@ -172,6 +173,16 @@ pisa el hueco entre columnas y `gapY` el hueco entre filas, como `paddingX` y
 `paddingY` en `Box`. `InlineStack` los admite también, porque con `wrap` forma
 filas.
 
+`smGap`, `mdGap` y `lgGap` cambian el hueco desde ese ancho, como `smColumns`
+las columnas, y valen también en `BlockStack`. Sobrescriben hacia arriba a
+`gap` en los dos ejes, y también a `gapX` y `gapY`:
+
+```tsx
+<Grid columns={1} mdColumns={4} gap={0} mdGap={6}>
+  {tarjetas}
+</Grid>
+```
+
 #### Bleed
 
 Rompe el padding del padre con margen negativo, para que algo llegue al borde
@@ -204,24 +215,25 @@ hay que combinar `text-*` con `leading-*` y `tracking-*` a mano.
 <Text size="xs" family="mono">/srv/app/coma_test1</Text>
 ```
 
-| Prop       | Tipo                                                                                             | Default     |
-| ---------- | ------------------------------------------------------------------------------------------------ | ----------- |
-| `as`       | `React.ElementType`                                                                              | `"p"`       |
-| `size`     | `"2xs"` a `"3xl"`, y `"4xl"`, `"5xl"` y `"6xl"` para portada                                     | `"base"`    |
-| `mdSize`   | Los mismos, desde el breakpoint `md`                                                             | —           |
-| `weight`   | `"normal" \| "medium" \| "semibold" \| "bold"`                                                   | `"normal"`  |
-| `tone`     | `"default" \| "muted" \| "primary" \| "success" \| "warning" \| "danger" \| "info" \| "inherit"` | `"default"` |
-| `family`   | `"sans" \| "mono"`                                                                               | `"sans"`    |
-| `align`    | `"start" \| "center" \| "end"`                                                                   | —           |
-| `truncate` | `boolean`                                                                                        | —           |
-| `lines`    | `2 \| 3 \| 4`                                                                                    | —           |
-| `balance`  | `boolean`                                                                                        | —           |
+| Prop                           | Tipo                                                                                             | Default     |
+| ------------------------------ | ------------------------------------------------------------------------------------------------ | ----------- |
+| `as`                           | `React.ElementType`                                                                              | `"p"`       |
+| `size`                         | `"2xs"` a `"3xl"`, y `"4xl"`, `"5xl"` y `"6xl"` para portada                                     | `"base"`    |
+| `smSize` / `mdSize` / `lgSize` | Los mismos, desde ese breakpoint                                                                 | —           |
+| `weight`                       | `"normal" \| "medium" \| "semibold" \| "bold"`                                                   | `"normal"`  |
+| `tone`                         | `"default" \| "muted" \| "primary" \| "success" \| "warning" \| "danger" \| "info" \| "inherit"` | `"default"` |
+| `family`                       | `"sans" \| "mono"`                                                                               | `"sans"`    |
+| `align`                        | `"start" \| "center" \| "end"`                                                                   | —           |
+| `truncate`                     | `boolean`                                                                                        | —           |
+| `lines`                        | `2 \| 3 \| 4`                                                                                    | —           |
+| `balance`                      | `boolean`                                                                                        | —           |
 
 `as` y `size` son independientes a propósito, de modo que un `h2` puede verse
 pequeño sin dejar de ser un `h2` para el lector de pantalla.
 
 Un titular de portada no cabe con el mismo tamaño en móvil y en escritorio.
-`mdSize` lo cambia desde `md`, como `mdColumns` en `Grid`, y cada tamaño trae su
+`smSize`, `mdSize` y `lgSize` lo cambian desde ese ancho, como `smColumns` en
+`Grid`, y cada tamaño trae su
 espaciado entre letras, que del `4xl` en adelante se aprieta más:
 
 ```tsx
