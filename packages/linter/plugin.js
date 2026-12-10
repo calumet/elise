@@ -42,19 +42,22 @@ const literals = (node, out = []) => {
   return out;
 };
 
+/** Las clases del propio elemento: `*:` y `[&...]:` son de los hijos. */
+const own = (strings) =>
+  strings
+    .join(" ")
+    .split(/\s+/)
+    .filter((c) => c && !/(^|:)(\*|\[&)/.test(c));
+
 /** Las utilidades sin variante: `md:flex` cuenta como `flex`, y `*:flex`, que es de los hijos, no. */
 const utilities = (strings) =>
   new Set(
-    strings
-      .join(" ")
-      .split(/\s+/)
-      .filter((c) => c && !/(^|:)(\*|\[&)/.test(c))
-      .map((c) =>
-        c
-          .slice(c.lastIndexOf(":") + 1)
-          .replace(/^!|!$/g, "")
-          .replace(/^(text-[a-z0-9]+)\/\S+$/, "$1"),
-      ),
+    own(strings).map((c) =>
+      c
+        .slice(c.lastIndexOf(":") + 1)
+        .replace(/^!|!$/g, "")
+        .replace(/^(text-[a-z0-9]+)\/\S+$/, "$1"),
+    ),
   );
 
 const TEXT_SIZE = /^text-(2xs|xs|sm|base|lg|xl|[2-9]xl)$/;
@@ -152,11 +155,7 @@ const preferPrimitives = {
         const strings = literals(className.value);
         let primitive = primitiveFor(node.name.name, utilities(strings));
         if (!primitive) return;
-        // Las clases del propio elemento: `*:` y `[&...]:` son de los hijos.
-        const tokens = strings
-          .join(" ")
-          .split(/\s+/)
-          .filter((c) => c && !/(^|:)(\*|\[&)/.test(c));
+        const tokens = own(strings);
         // La dirección por ancho no tiene prop: va como clase sobre la pila, que se elige por la
         // base. Solo un `flex` sin variante y sin `flex-col` empieza en fila; lo demás apila.
         const direction = tokens.filter((c) => /:!?flex-(row|col)(-reverse)?!?$/.test(c));
@@ -167,8 +166,10 @@ const preferPrimitives = {
             !tokens.some((c) => /^!?flex-col(-reverse)?!?$/.test(c))
               ? "InlineStack"
               : "BlockStack";
+        // Una base invertida también se conserva: la pila no tiene prop para invertir.
+        const reverse = tokens.filter((c) => /^!?flex-(row|col)-reverse!?$/.test(c));
         const keep = stack
-          ? `, and keep ${direction.map((c) => `\`${c}\``).join(" ")} on it as a class`
+          ? `, and keep ${[...reverse, ...direction].map((c) => `\`${c}\``).join(" ")} on it as a class`
           : "";
         // Un hueco fuera de la escala sube al paso siguiente, y por encima del último se queda en él.
         const offScale = tokens

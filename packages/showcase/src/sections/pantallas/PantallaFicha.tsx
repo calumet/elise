@@ -4,6 +4,7 @@ import { Button } from "@calumet/elise-ui/button";
 import { ButtonGroup } from "@calumet/elise-ui/button-group";
 import { Container } from "@calumet/elise-ui/container";
 import { Field } from "@calumet/elise-ui/field";
+import { Grid } from "@calumet/elise-ui/grid";
 import { Image } from "@calumet/elise-ui/image";
 import { Input } from "@calumet/elise-ui/input";
 import { Link } from "@calumet/elise-ui/link";
@@ -48,12 +49,12 @@ const PantallaFicha = () => (
         </Link>
       </div>
       <InlineStack align="start" justify="between" gapX={4} gapY={2}>
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
+        <InlineStack gap={2} className="min-w-0">
           <Text as="h2" size="xl" weight="semibold">
             Café Andes
           </Text>
           <Badge tone="success">Publicado</Badge>
-        </div>
+        </InlineStack>
         <ButtonGroup>
           <Button size="sm" variant="outline">
             Duplicar
@@ -65,7 +66,7 @@ const PantallaFicha = () => (
       </InlineStack>
     </header>
 
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+    <Grid gap={5} align="start" className="ficha-con-apoyo">
       <div className="flex min-w-0 flex-col gap-5">
         <Section heading="Información del producto">
           <div className="flex flex-col gap-3">
@@ -211,7 +212,7 @@ const PantallaFicha = () => (
           </div>
         </Section>
       </aside>
-    </div>
+    </Grid>
   </Container>
 );
 

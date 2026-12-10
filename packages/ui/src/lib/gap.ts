@@ -1,7 +1,7 @@
 /**
  * El hueco de las pilas y de `Grid`: los mapas de clases por eje y por ancho, y el
- * orden en que se pisan. Vive aparte para que las dos primitivas lo compartan sin
- * publicarlo.
+ * orden en que se pisan. Vive aparte para que las dos primitivas lo compartan;
+ * `stack.tsx` publica `gapClasses` y los tipos, y `gapClassesFor` queda dentro.
  */
 
 import type { SpaceScale } from "@/components/box";

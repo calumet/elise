@@ -29,6 +29,7 @@ import {
   DescriptionListTerm,
 } from "@calumet/elise-ui/description-list";
 import { DropdownMenuItem } from "@calumet/elise-ui/dropdown-menu";
+import { Grid } from "@calumet/elise-ui/grid";
 import { Link } from "@calumet/elise-ui/link";
 import { Section } from "@calumet/elise-ui/section";
 import { InlineStack, BlockStack } from "@calumet/elise-ui/stack";
@@ -95,7 +96,7 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
       <AppShellMain>
         <Container size="lg" className="flex flex-col gap-5">
           <InlineStack as="header" align="start" justify="between" gapX={4} gapY={2}>
-            <div className="flex min-w-0 flex-col gap-1">
+            <BlockStack gap={1} className="min-w-0">
               <Text as="h2" size="xl" weight="semibold">
                 Aprendizaje federado para detectar anomalías en la red de sensores del campus
               </Text>
@@ -105,11 +106,11 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
                   Ingeniería de Sistemas · 2026-II
                 </Text>
               </div>
-            </div>
+            </BlockStack>
             <Badge>En desarrollo</Badge>
           </InlineStack>
 
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+          <Grid gap={5} align="start" className="ficha-con-apoyo">
             <div className="flex min-w-0 flex-col gap-5">
               <Section heading="Dónde va el proceso">
                 <div className="flex flex-col gap-3">
@@ -211,7 +212,7 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
                 </div>
               </Section>
             </aside>
-          </div>
+          </Grid>
         </Container>
       </AppShellMain>
     </AppShell>

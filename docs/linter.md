@@ -130,6 +130,8 @@ De [Lo que el sistema ya resuelve](reglas-ui.md#3-lo-que-el-sistema-ya-resuelve)
   `w-*` ni `*:flex-*`
 - `Box`, `Section`, `PopoverContent` y `TabsContent` tienen la propiedad
   `padding`, así que no llevan `p-*`
+- `BlockStack`, `InlineStack` y `Grid` tienen `gap`, `gapX`, `gapY` y los de
+  cada ancho, así que no llevan `gap-*` ni relleno
 
 De [Lo que no se escribe](reglas-ui.md#4-lo-que-no-se-escribe):
 

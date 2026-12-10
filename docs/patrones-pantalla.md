@@ -135,13 +135,24 @@ El usuario viene a leer o editar un registro concreto.
 | Contenido         | Varias `Section`, una por grupo de campos   |
 | Datos de apoyo    | Columna al lado, con `DescriptionList`      |
 
-La columna de apoyo mide 320px y se apila por debajo de 1024px:
+La columna de apoyo mide 320px y se apila por debajo de 1024px. Ninguna prop
+de `Grid` dice una columna de ancho propio, así que las pistas van en una clase
+con nombre de la hoja de estilos de la aplicación, como pide
+[Maquetar y escribir texto](reglas-ui.md#17-maquetar-y-escribir-texto):
 
 ```tsx
-<div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+<Grid gap={5} align="start" className="ficha-con-apoyo">
 ```
 
-`minmax(0,1fr)` en la pista principal, ya que una pista `1fr` no baja de su
+```css
+@media (width >= 64rem) {
+  .ficha-con-apoyo {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+```
+
+`minmax(0, 1fr)` en la pista principal, ya que una pista `1fr` no baja de su
 contenido y una tabla ancha empuja la columna de apoyo fuera de la pantalla.
 
 **Eliminar pasa por `AlertDialog`.** Destruye un registro y no hay deshacer.

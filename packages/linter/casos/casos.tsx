@@ -54,6 +54,11 @@ export function Casos({
         data-mensaje="Use `BlockStack` from @calumet/elise-ui instead of a `<div>` with layout or text classes, and keep `md:flex-col` on it as a class."
         className="gap-2 md:flex md:flex-col"
       />
+      <div
+        data-espera="elise(prefer-primitives)"
+        data-mensaje="and keep `flex-col-reverse` `md:flex-row` on it as a class."
+        className="flex flex-col-reverse md:flex-row"
+      />
       <div data-espera="elise(prefer-primitives)" className={abierto ? "grid grid-cols-2" : ""} />
       <span data-espera="elise(prefer-primitives)" className="text-sm font-medium" />
       <h2 data-espera="elise(prefer-primitives)" className="text-xl font-semibold">
@@ -93,8 +98,13 @@ export function Casos({
 
       <BlockStack
         data-espera="shadcn(no-restyle)"
-        data-mensaje="use `gap`, `gapX` and `gapY`"
+        data-mensaje="the gap goes in `gap`, `gapX` and `gapY`"
         className="md:gap-6"
+      />
+      <BlockStack
+        data-espera="shadcn(no-restyle)"
+        data-mensaje="padding goes in a `Box` around it"
+        className="p-4"
       />
       <BlockStack className="md:flex-row" />
       <Button data-espera="shadcn(no-restyle)" className="flex-none" />
