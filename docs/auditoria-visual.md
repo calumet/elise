@@ -55,8 +55,10 @@ Playwright reparte los proyectos entre sus workers, en paralelo.
 Cada proyecto corre dos pruebas. «página sin paneles» mide la página entera.
 «paneles abiertos» pulsa cada disparador de panel, mide con el panel abierto y lo
 cierra, porque la mitad de los defectos de alineación y de recorte solo existen
-con el menú desplegado. Con un panel abierto se mide la página entera, ya que
-abrirlo también mueve lo que tiene alrededor.
+con el menú desplegado. Con un panel abierto se miden los paneles que flotan y
+la sección del disparador, que es donde se abre lo que va en línea: el resto de
+la página no cambió desde «página sin paneles». Medirla entera con cada uno de
+los 83 disparadores de la vitrina llevó la prueba de 1,5 a 3 minutos.
 
 Las esperas no son tiempos fijos. Con las transiciones congeladas, un panel se
 pinta en el siguiente frame, así que tras abrirlo se espera a que el disparador

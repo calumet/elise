@@ -124,6 +124,17 @@ arranca en el borde del contenido.
 `elise-toasts` 0.5.2 se republican para que JSR los publique contra `elise-ui`
 0.56.0. No cambian.
 
+## `@calumet/elise-audit` 0.1.2
+
+### Corrige
+
+**«paneles abiertos» vuelve a caber en su tiempo.** Con cada panel abierto la
+sonda medía la página entera, así que cada chequeo nuevo se pagaba una vez por
+disparador: en la vitrina la prueba pasó de 1,5 a 2,8 minutos, al borde de su
+límite de 3. Ahora mide los paneles que flotan y la sección del disparador, que
+es lo que abrir el panel pudo cambiar; el resto lo mide «página sin paneles».
+En local, a 1280px, baja de 78 a 48 segundos con los mismos hallazgos.
+
 ## `@calumet/elise-audit` 0.1.1
 
 ### Corrige

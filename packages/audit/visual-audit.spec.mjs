@@ -196,6 +196,18 @@ const open = async (page, theme) => {
 
 const probe = (page) => page.evaluate(() => window.__visualProbe());
 
+/* Con un panel abierto se mide lo que abrirlo pudo cambiar: los paneles que
+   flotan y la sección del disparador, que es donde se abre lo que va en línea. */
+const probePanel = async (page, trigger) =>
+  page.evaluate(
+    ([el, floating]) =>
+      window.__visualProbe([
+        ...document.querySelectorAll(floating),
+        el.closest("section") ?? document.body,
+      ]),
+    [await trigger.elementHandle(), FLOATING],
+  );
+
 /* WCAG 1.4.3 exime del contraste el texto de un control inactivo, y la sonda
    también. axe exime el rótulo de un control deshabilitado pero no su
    descripción, así que se marcan las que apunta su `aria-describedby`. */
@@ -293,8 +305,9 @@ test("página sin paneles", async ({ page }, info) => {
 });
 
 /* Los paneles flotantes solo existen abiertos, y es ahí donde vive la mitad de
-   los defectos de alineación y recorte. Con un panel abierto se mide la página
-   entera, porque abrirlo también mueve lo que tiene alrededor. */
+   los defectos de alineación y recorte. Con un panel abierto se mide el panel y
+   la sección de su disparador, porque abrirlo también mueve lo que tiene
+   alrededor. */
 test("paneles abiertos", async ({ page }, info) => {
   const { theme, width } = info.project.metadata;
   const pageErrors = await open(page, theme);
@@ -308,7 +321,7 @@ test("paneles abiertos", async ({ page }, info) => {
       await trigger.click({ timeout: 2000 });
       await settle(page, trigger, before);
       const panel = (await page.locator(OPEN_PANEL).count()) ? OPEN_PANEL : null;
-      for (const f of await probe(page)) findings.push({ ...f, context });
+      for (const f of await probePanel(page, trigger)) findings.push({ ...f, context });
       if (panel) for (const f of await axe(page, panel)) findings.push({ ...f, context });
       const floating = page.locator(FLOATING);
       const layers = await floating.count();

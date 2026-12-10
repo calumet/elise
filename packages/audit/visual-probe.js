@@ -14,6 +14,10 @@
 (() => {
   /* --- utilidades compartidas --- */
 
+  /* Dónde se mide: la página entera, o solo las raíces que pase el conductor. */
+  let roots = [document];
+  const query = (selector) => roots.flatMap((root) => [...root.querySelectorAll(selector)]);
+
   const path = (el) => {
     const parts = [];
     for (let n = el; n && n !== document.body && parts.length < 4; n = n.parentElement) {
@@ -78,7 +82,7 @@
 
   const checkIcons = (annotate) => {
     const ICONS = window.__ICONS;
-    for (const svg of document.querySelectorAll("svg")) {
+    for (const svg of query("svg")) {
       if (!visible(svg)) continue;
       const r = svg.getBoundingClientRect();
       const w = Math.round(r.width * 100) / 100;
@@ -107,7 +111,7 @@
 
   const checkFractional = (annotate) => {
     const CONTROLS = 'button, input, select, textarea, [role="combobox"], [data-slot$="trigger"]';
-    for (const el of document.querySelectorAll(CONTROLS)) {
+    for (const el of query(CONTROLS)) {
       if (!visible(el)) continue;
       const { height } = el.getBoundingClientRect();
       if (Math.abs(height - Math.round(height)) > 0.02) {
@@ -120,7 +124,7 @@
 
   const checkNesting = (annotate) => {
     const INTERACTIVE = "button, a[href], input, select, textarea";
-    for (const el of document.querySelectorAll(INTERACTIVE)) {
+    for (const el of query(INTERACTIVE)) {
       const parent = el.parentElement?.closest(INTERACTIVE);
       if (parent) {
         annotate(
@@ -182,9 +186,7 @@
       return { left, top, right, bottom };
     };
     const byLayer = new Map();
-    for (const el of [...document.querySelectorAll("button, [role='button']")]
-      .filter(visible)
-      .filter(inFlow)) {
+    for (const el of query("button, [role='button']").filter(visible).filter(inFlow)) {
       const key = layer(el);
       if (!byLayer.has(key)) byLayer.set(key, []);
       byLayer.get(key).push(el);
@@ -310,7 +312,7 @@
       return { row, x: Math.round(range.getBoundingClientRect().left * 10) / 10 };
     };
 
-    for (const list of document.querySelectorAll(LISTS)) {
+    for (const list of query(LISTS)) {
       if (!visible(list)) continue;
       const rows = [...list.querySelectorAll('[data-slot$="-item"], [role="option"]')].filter(
         visible,
@@ -534,7 +536,7 @@
      el texto puede quedar alineado con el título y la línea sobresalir igual:
      medir dónde empieza el texto no lo ve. */
   const checkTabs = (annotate) => {
-    for (const list of document.querySelectorAll('[data-slot="tabs-list"]')) {
+    for (const list of query('[data-slot="tabs-list"]')) {
       const column = list.closest('[data-slot="tabs-list-scroll"]')?.parentElement;
       if (!column || !visible(list)) continue;
       const cs = getComputedStyle(column);
@@ -552,10 +554,15 @@
     }
   };
 
-  window.__visualProbe = () => {
+  /* Sin raíces mide la página entera. Con un panel abierto el conductor pasa el
+     panel y la sección de su disparador: es lo único que cambió desde la medida
+     de la página sin paneles, y medir el resto con cada panel multiplicaba el
+     tiempo por el número de disparadores. */
+  window.__visualProbe = (scope) => {
+    roots = scope?.length ? scope : [document];
     const failures = [];
     const annotate = (check, el, detail) => failures.push({ check, path: path(el), detail });
-    const all = [...document.querySelectorAll("*")].filter(visible);
+    const all = query("*").filter(visible);
 
     checkRadii(all, annotate);
     checkIcons(annotate);
