@@ -62,6 +62,25 @@ son ninguna de las cuatro, porque el usuario no viene a recorrerlas sino a
 trabajar dentro. Ahí no hay `Container` que tope el ancho, las franjas van de
 canto a canto y lo que se desplaza es cada panel.
 
+### Una página pública
+
+La cabecera de la página, con el título, tiene el mismo ancho y la misma
+alineación en todas. Lo que cambia es el contenido, según de dónde cuelga la
+página:
+
+| Página                                                      | Contenido                                                  |
+| ----------------------------------------------------------- | ---------------------------------------------------------- |
+| Cuelga del menú del sitio: un texto, un catálogo, una ficha | `<Container size="reading" align="start">`, bajo el título |
+| Suelta o personal: una noticia, un aviso, los datos de uno  | `Container` `sm` o `md`, centrado                          |
+| De datos: una tabla, un calendario, una rejilla             | El ancho entero                                            |
+
+En una página que cuelga del menú importa dónde está uno, y la lectura arranca
+en el borde del título; un índice de la sección va a su izquierda y lo que
+acompaña, a su derecha. A una página suelta se llega desde una lista o un aviso,
+no recorriendo el sitio, y se lee sola en el centro. Por lo mismo, solo la que
+cuelga del menú lleva migas: empiezan en la portada y terminan en la página de
+arriba, porque el título ya nombra la actual.
+
 ## 2. Inicio
 
 El usuario viene a enterarse del estado general y a seguir a otra pantalla.

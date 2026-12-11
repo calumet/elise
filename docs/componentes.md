@@ -38,7 +38,7 @@ system debería evitar.
 | Box                     | `@calumet/elise-ui/box`       | Contenedor: espaciado, superficie, borde, radio |
 | BlockStack, InlineStack | `@calumet/elise-ui/stack`     | Apilado en el eje de bloque / en línea          |
 | Grid                    | `@calumet/elise-ui/grid`      | Rejilla de columnas, mobile-first               |
-| Container               | `@calumet/elise-ui/container` | Ancho máximo + centrado + gutter responsive     |
+| Container               | `@calumet/elise-ui/container` | Ancho máximo + alineación + gutter responsive   |
 | Bleed                   | `@calumet/elise-ui/bleed`     | Rompe el padding del contenedor padre           |
 | Text                    | `@calumet/elise-ui/text`      | Primitiva tipográfica                           |
 | Heading                 | `@calumet/elise-ui/heading`   | El titular de una sección                       |

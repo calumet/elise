@@ -240,7 +240,7 @@ medida, la toma de quien la posee.
 
 | Medida                | Dueño               | Valores                                                                       |
 | --------------------- | ------------------- | ----------------------------------------------------------------------------- |
-| Ancho de una pantalla | `Container`         | `xs` 512, `sm` 672, `md` 896, `lg` 1152, `xl` 1280, `full`                    |
+| Ancho de una pantalla | `Container`         | `xs` 512, `sm` 672, `reading` 768, `md` 896, `lg` 1152, `xl` 1280, `full`     |
 | Contorno de un marco  | `SURFACE`           | Lo comparten `Card`, `Table` y `DataTable`                                    |
 | Espaciado             | `Box` y los `Stack` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16                                            |
 | Tamaño de texto       | `Text`              | 11, 12, 13, 14, 16, 20, 24, 30 px                                             |

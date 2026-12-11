@@ -14,7 +14,11 @@ import { cn } from "@/lib/cn";
 export type ContainerProps = React.ComponentProps<"div"> & {
   as?: React.ElementType;
 
-  size?: "xs" | "sm" | "md" | "lg" | "xl" | "full";
+  /** `reading` mide 768px, dos tercios de `lg`: la columna de una página que se lee, con líneas que no se alargan de más. */
+  size?: "xs" | "sm" | "reading" | "md" | "lg" | "xl" | "full";
+
+  /** `start` lo pega al borde izquierdo en vez de centrarlo, para que arranque donde arranca el título. */
+  align?: "center" | "start";
 
   /** Padding horizontal responsive. Ponelo en `false` si el padre ya lo trae. */
   gutter?: boolean;
@@ -23,6 +27,7 @@ export type ContainerProps = React.ComponentProps<"div"> & {
 const sizeClasses: Record<NonNullable<ContainerProps["size"]>, string> = {
   xs: "max-w-lg",
   sm: "max-w-2xl",
+  reading: "max-w-3xl",
   md: "max-w-4xl",
   lg: "max-w-6xl",
   xl: "max-w-7xl",
@@ -42,12 +47,19 @@ function Container({
   as: Comp = "div",
   size = "lg",
   gutter = true,
+  align = "center",
   ...props
 }: ContainerProps): React.JSX.Element {
   return (
     <Comp
       data-slot="container"
-      className={cn("mx-auto w-full", sizeClasses[size], gutter && gutterClasses, className)}
+      className={cn(
+        "w-full",
+        align === "center" && "mx-auto",
+        sizeClasses[size],
+        gutter && gutterClasses,
+        className,
+      )}
       {...props}
     />
   );

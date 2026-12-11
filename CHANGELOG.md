@@ -3,6 +3,17 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.60.0
+
+### Añade
+
+**`Container` gana `size="reading"` y `align="start"`.** `reading` mide 768px,
+dos tercios de `lg`, para la columna de una página que se lee. `align="start"`
+quita el centrado y deja el contenido en el borde izquierdo, donde arranca el
+título. Por defecto `align` sigue en `center`, así que nada cambia. Antes, una
+aplicación que quería esa columna escribía su propio `max-w-3xl`: un segundo
+juego de anchos que se desfasaba en cuanto cambiaba la escala.
+
 ## `@calumet/elise-editor` 0.3.1
 
 ### Corrige
