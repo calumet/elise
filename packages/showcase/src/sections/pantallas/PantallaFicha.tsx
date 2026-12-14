@@ -50,6 +50,7 @@ const PantallaFicha = () => {
   return (
     <Container size="lg" gutter={false} className="flex flex-col gap-5">
       <SaveBar
+        retain
         dirty={sucio}
         onSave={() => {
           setSucio(false);
@@ -100,6 +101,7 @@ const PantallaFicha = () => {
                 )}
               </Field>
               <NumberField
+                onValueChange={marcar}
                 label="Precio"
                 description="Se muestra con impuestos incluidos."
                 prefix="$"
@@ -199,6 +201,7 @@ const PantallaFicha = () => {
                 )}
               </Field>
               <NumberField
+                onValueChange={marcar}
                 label="Stock disponible"
                 description="Se descuenta con cada pedido pagado."
                 defaultValue="50"

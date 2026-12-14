@@ -22,9 +22,9 @@ Las cuatro comparten el mismo esqueleto.
   <Container size="lg" className="flex flex-col gap-5">
     <InlineStack as="header" align="start" justify="between" gapX={4} gapY={2}>
       <BlockStack gap={1} className="min-w-0">
-        <Text as="h1" size="xl" weight="semibold">
+        <Heading level={1} size="xl">
           Pedidos
-        </Text>
+        </Heading>
         <Text as="p" size="sm" tone="muted">
           Los últimos treinta días
         </Text>
@@ -54,7 +54,7 @@ Las cuatro comparten el mismo esqueleto.
 
 | Pieza                  | Regla                                                                                     |
 | ---------------------- | ----------------------------------------------------------------------------------------- |
-| Título                 | `Text as="h1"`, uno por documento. El tamaño va aparte de la semántica                    |
+| Título                 | `Heading level={1}`, uno por documento. El tamaño va aparte de la semántica               |
 | Ancho                  | Sale de `Container`. La pantalla no declara `max-w-*`                                     |
 | Margen lateral         | Lo pone `AppShellMain`. `Container` no suma el suyo ahí dentro: no pases `gutter={false}` |
 | Acciones               | Una sólida como mucho y hasta tres en `outline`. Las demás, en «Más acciones»             |
@@ -111,8 +111,10 @@ El usuario viene a enterarse del estado general y a seguir a otra pantalla.
 | Ayuda                | [Pie de ayuda](patrones-bloque.md#9-pie-de-ayuda)                         |
 
 **Ninguna parte es obligatoria, y las que estén van en el orden de la tabla.**
-Un inicio sin nada que configurar no lleva la guía. Una sección propia de la
-aplicación, que no está en la tabla, va entre «Algo que ofrecer» y «Ayuda».
+Un inicio sin nada que configurar no lleva la guía. Lo que falta configurar va
+antes que los números porque, mientras falte, los números salen vacíos. Una
+sección propia de la aplicación, que no está en la tabla, va entre «Algo que
+ofrecer» y «Ayuda», que cierra la pantalla.
 
 **Es la única pantalla sin título propio.** El nombre de la aplicación ya está
 en la barra, y repetirlo como encabezado gasta el primer renglón.
@@ -251,16 +253,20 @@ Cualquiera de las cuatro pasa por estos estados, y cada uno tiene su sitio.
 llegan los datos: el título de una ficha, que es el nombre del registro, y las
 acciones, que no se pueden pulsar sobre un registro que quizá no existe. Polaris
 lo pide así: ni texto provisional en un título que va a cambiar, y las acciones
-siempre en esqueleto. El `Skeleton` toma la forma de lo que llega: filas para una tabla, bloques para una tarjeta. No hay un spinner a
-pantalla entera, que deja la vista vacía, como pide Polaris. Una carga que
-tarda menos de un segundo no muestra nada, como pide Primer. `Skeleton` lleva
-`aria-busy` y no se anuncia, así que la pantalla lleva un único
+siempre en esqueleto. El `Skeleton` toma la forma de lo que llega: filas para
+una tabla, bloques para una tarjeta. No hay un spinner a pantalla entera, que
+deja la vista vacía, como pide Polaris. Una carga que tarda menos de un segundo
+no muestra nada, como pide Primer.
+
+**La carga se anuncia al empezar y al terminar.** `Skeleton` lleva `aria-busy`
+y no se anuncia, así que la pantalla lleva un único
 `<span role="status" className="sr-only">` montado desde el principio, al que
-solo se le cambia el texto: «Cargando pedidos» mientras carga, nada al
-terminar. Un texto oculto que aparece de golpe no se anuncia. Carbon pide
-avisar que la aplicación carga, y Primer, un solo anuncio para todos los
-esqueletos con un `role="status"` que siempre está. `Table` lo hace así con
-su `loading`.
+solo se le cambia el texto: «Cargando pedidos» mientras carga, y «Pedidos
+cargados» o el título del `EmptyState` al terminar. Un texto oculto que
+aparece de golpe no se anuncia. Carbon pide avisar que la aplicación carga, y
+Primer, un solo anuncio con un `role="status"` que siempre está, también
+cuando termina o falla. Si lo que carga es una `Table`, la región es la suya:
+se le pasan `loading` y `loadingLabel`, y la pantalla no añade otra.
 
 **Si no carga, el marco se queda.** La cabecera y la navegación siguen en pie,
 y en el sitio del contenido va un `EmptyState` que dice qué pasó y ofrece una
@@ -275,7 +281,7 @@ de 404 y de 500, y el caso sin permiso sigue el mismo criterio.
 
 **Salir con cambios pide confirmar.** Mientras la `SaveBar` está a la vista,
 navegar a otra pantalla abre un `AlertDialog` que ofrece descartar o seguir
-editando. `retain` cubre cerrar la pestaña; la navegación interna la conecta la
+editando. La `SaveBar` lleva `retain`, que cubre cerrar la pestaña; la navegación interna la conecta la
 pantalla con su enrutador leyendo el mismo `dirty`. Ese `AlertDialog` lo arma
 la pantalla, porque el de «Descartar» es interno de la barra, y lleva su mismo
 texto: «Descartar» en `danger` y «Seguir editando».
@@ -312,7 +318,8 @@ desplaza, y una página nueva es para cuando el diálogo más grande no alcanza.
 
 Dos reglas del marco tienen comprobación automática en parte: el ancho, porque
 `shadcn/no-restyle` niega `max-w-*` sobre los componentes de Elise, y el
-título, porque `elise/prefer-primitives` marca un `h1` con clases de texto.
+título, porque `elise/prefer-primitives` pide `Heading level={1}` en vez de
+un `h1` con clases de texto.
 Las demás no tienen ninguna. La tabla recoge las que no se revisan leyendo su
 propio enunciado: las cinco primeras se encuentran buscando en el código, y las
 demás se miran sobre la pantalla.
@@ -327,5 +334,5 @@ demás se miran sobre la pantalla.
 | Las secundarias en un menú                 | A 360px, a la vista solo la sólida, si la hay, y las secundarias en un botón de icono                               |
 | Mientras carga                             | Con la red lenta, el lector de pantalla anuncia una vez que carga                                                   |
 | Lo que no carga deja el marco              | Con la red cortada, la cabecera y la navegación siguen a la vista                                                   |
-| Salir con cambios pide confirmar           | Con la barra a la vista, pulsar un enlace del menú abre el diálogo                                                  |
+| Salir con cambios pide confirmar           | La `SaveBar` lleva `retain`, y con la barra a la vista pulsar un enlace del menú abre el diálogo                    |
 | El resumen de errores                      | Enviar con dos campos mal deja el foco en el resumen, con dos enlaces                                               |

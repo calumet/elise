@@ -34,7 +34,7 @@ const iconColor = {
    Solo anima la subida: al irse la barra baja de golpe, y el toast de «guardado»
    que llega con ella no entra deslizándose. */
 const ABOVE_SAVE_BAR =
-  "bottom-[calc(var(--el-save-bar-alto,0px)+var(--spacing)*4)] [body:has([data-slot=save-bar])_&]:transition-[bottom] [body:has([data-slot=save-bar])_&]:duration-(--duration-base) [body:has([data-slot=save-bar])_&]:ease-out";
+  "bottom-[calc(var(--el-save-bar-franja,0px)+var(--spacing)*4)] max-h-[calc(100dvh-var(--el-save-bar-franja,0px)-var(--spacing)*8)] overflow-y-auto [body:has([data-slot=save-bar])_&]:transition-[bottom] [body:has([data-slot=save-bar])_&]:duration-(--duration-base) [body:has([data-slot=save-bar])_&]:ease-out";
 
 const VISIBLE = 3;
 
@@ -63,6 +63,13 @@ const viewportPosition = (position: Position) => {
 export const Toaster = ({ position = "bottom-center" }: ToasterProps): React.JSX.Element => {
   const [toasts, setToasts] = React.useState<ToastEvent[]>([]);
   const closeLabel = useElLabel("close");
+  const viewport = React.useRef<HTMLOListElement>(null);
+
+  /* Ocultar un toast con el foco adentro lo tiraría a `body`; vuelve al viewport, como al cerrar. */
+  React.useLayoutEffect(() => {
+    const focused = document.activeElement;
+    if (focused?.closest("[data-slot=toast-viewport] li[hidden]")) viewport.current?.focus();
+  }, [toasts]);
 
   React.useEffect(() => {
     const unsubscribeToast = onToast((toast) => setToasts((current) => [...current, toast]));
@@ -123,6 +130,7 @@ export const Toaster = ({ position = "bottom-center" }: ToasterProps): React.JSX
         </Toast>
       ))}
       <ToastViewport
+        ref={viewport}
         className={`pointer-events-none fixed z-toast flex max-h-screen flex-col gap-2 outline-none ${viewportPosition(position)}`}
       />
     </ToastProvider>

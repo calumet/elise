@@ -82,7 +82,7 @@ menos cuatro pasos de espaciado por lado, que siguen la densidad del tema.
 lo que queda a sus lados se puede pulsar.
 
 **Abajo, el toast no tapa la `SaveBar`.** La barra flotante publica en
-`--el-save-bar-alto` la franja que ocupa abajo, y los toasts de abajo suben
+`--el-save-bar-franja` la franja que ocupa abajo, y los toasts de abajo suben
 cuatro pasos de espaciado por encima de ella, con una transición cuando la
 barra aparece. Al irse la barra el toast baja de golpe, para que el de
 «guardado» que llega con ella no entre deslizándose.

@@ -27,8 +27,8 @@ const ToastDemo = () => {
         tone="warning"
         onClick={() =>
           toast({
-            title: "Advertencia",
-            description: "Revisa los campos antes de continuar.",
+            title: "Sesión por vencer",
+            description: "Guarde lo que esté editando",
             variant: "alert",
           })
         }
@@ -40,8 +40,8 @@ const ToastDemo = () => {
         tone="danger"
         onClick={() =>
           toast({
-            title: "Error",
-            description: "Algo salió mal, intenta de nuevo.",
+            title: "Sin conexión",
+            description: "Revise la red e inténtelo de nuevo",
             duration: 6000,
             variant: "error",
           })

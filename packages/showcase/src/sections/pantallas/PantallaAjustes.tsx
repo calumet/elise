@@ -112,6 +112,7 @@ const PantallaAjustes = () => {
      en ellos. */
     <Container size="sm" gutter={false} className="flex flex-col gap-5">
       <SaveBar
+        retain
         dirty={sucio}
         saving={guardando}
         onSave={() => {

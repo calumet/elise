@@ -54,7 +54,7 @@ export function SaveBar(props: SaveBarProps): React.JSX.Element | null {
     const root = document.documentElement;
     const measure = () =>
       root.style.setProperty(
-        "--el-save-bar-alto",
+        "--el-save-bar-franja",
         `${window.innerHeight - bar.getBoundingClientRect().top}px`,
       );
     measure();
@@ -62,7 +62,7 @@ export function SaveBar(props: SaveBarProps): React.JSX.Element | null {
     ro.observe(bar);
     return () => {
       ro.disconnect();
-      root.style.removeProperty("--el-save-bar-alto");
+      root.style.removeProperty("--el-save-bar-franja");
     };
   }, [props.dirty]);
 
