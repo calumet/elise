@@ -26,6 +26,14 @@ sale la clave nueva `ui.comboboxNoOptions`, «No hay opciones». Quien tradujo
 `ui.comboboxEmpty` en su catálogo conserva su texto, que ahora recibe
 `{query}`.
 
+**Crear un registro corto sigue en un diálogo.** [Patrones de
+pantalla](docs/patrones-pantalla.md#4-ficha) pedía crear en la ficha vacía todo
+registro con ficha. Un registro cuyos datos son una tarea corta, como un nombre,
+un código y una descripción, puede tener página solo para lo que cuelga de él,
+como los miembros de un grupo, y sus campos se editan en un diálogo. Crearlo en
+la ficha partía sus campos en dos sitios. Ahora la norma decide por dónde se
+editan los datos: crear y editar usan el mismo sitio.
+
 **Las listas con buscador de `elise-themes` nombran lo escrito.**
 `themes.list.empty` pasa de «Nothing matches» a «Nothing matches “{query}”».
 `elise-themes` pide ahora `elise-ui` 0.63.0 o superior.

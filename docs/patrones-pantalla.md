@@ -195,10 +195,13 @@ pide [Maquetar y escribir texto](reglas-ui.md#17-maquetar-y-escribir-texto):
 `minmax(0, 1fr)` en la pista principal, ya que una pista `1fr` no baja de su
 contenido y una tabla ancha empuja la columna de apoyo fuera de la pantalla.
 
-**Crear usa la misma ficha, vacía.** Vale para un registro que tiene ficha; uno
-que es solo un nombre, como una etiqueta, se crea en un diálogo
-([# 7](#7-diálogo-o-pantalla)). Quien crea un registro aprende ahí cómo se
-ve y dónde se edita después. No hay un paso intermedio en un diálogo antes de
+**Crear usa la misma ficha, vacía.** Vale para un registro cuyos datos se
+llenan en su ficha. Uno cuyos datos son una tarea corta, como un nombre, un
+código y una descripción, se crea y se edita en un diálogo
+([# 7](#7-diálogo-o-pantalla)), aunque tenga página para lo que cuelga de él:
+los miembros de un grupo o los permisos de un rol. Lo que decide es dónde se
+editan sus campos, no si el registro tiene página; crear y editar usan el mismo
+sitio. Quien crea un registro aprende ahí cómo se ve y dónde se edita después. No hay un paso intermedio en un diálogo antes de
 llegar a ella: lo que se configuraría ahí va en la ficha recién creada, y así
 cada campo se aprende en un solo sitio. Polaris también crea y edita en la misma
 disposición. El título dice qué se crea,
@@ -395,7 +398,7 @@ encuentran buscando en él, y las demás se miran sobre la pantalla.
 | Un grupo con su propio guardar             | Ninguna pantalla tiene dos `SaveBar` a la vista a la vez                                                       |
 | El orden del Inicio                        | Las partes siguen el orden de la tabla y el `h1` está con `sr-only`                                            |
 | El aviso se descarta                       | Cada `Alert` del Inicio lleva `onDismiss`, salvo el que pide una acción                                        |
-| Crear usa la ficha                         | La acción de crear de un listado abre la ficha vacía, no un diálogo, si el registro tiene ficha                |
+| Crear usa la ficha                         | Crear abre el mismo sitio donde se editan los datos: la ficha vacía o, si son una tarea corta, el diálogo      |
 | Las acciones mientras carga                | Con la red lenta, las acciones sobre el registro están en `Skeleton` y la de crear está activa                 |
 | El título del toast                        | Cada `toast()` lleva un `title` de tres palabras como mucho y una `description`                                |
 | El resumen o el `Alert` de fallo           | Con un error de servidor sobre campos, la pantalla muestra el resumen y no el `Alert` de fallo                 |
