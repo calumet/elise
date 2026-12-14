@@ -65,6 +65,13 @@ republican para que JSR los publique contra `elise-ui` 0.64.0. No cambian.
 
 ### Corrige
 
+**`Alert` con `AlertTitle` vuelve a salir como anuncio de página.** Reconocía su
+título por `displayName`, que se perdió al pasar el empaquetado a tsdown, así que
+el título se quedaba en el cuerpo como un párrafo más y todo `Alert` salía en la
+forma sutil. Ahora lo reconoce por identidad: con título, el `Alert` es la
+tarjeta con la barra del tono arriba, como dice su documentación, y eso incluye
+el resumen de errores.
+
 **`ErrorSummary` enfoca un `RadioGroup` sin opción elegida.** Radix deja todas
 sus opciones fuera de Tab hasta que se elige una, así que el enlace no movía el
 foco. Ahora, si ningún control del grupo está en el orden de Tab, va a la

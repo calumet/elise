@@ -93,9 +93,9 @@ function Alert({
      quien escriba: `<Alert><AlertTitle/>…</Alert>` en los dos casos. */
   const title: React.ReactNode[] = [];
   const body: React.ReactNode[] = [];
+  /* Por identidad y no por `displayName`, que el empaquetado no conserva. */
   React.Children.forEach(children, (child) => {
-    const kind = React.isValidElement(child) ? (child.type as { displayName?: string }) : null;
-    if (kind?.displayName === "AlertTitle") title.push(child);
+    if (React.isValidElement(child) && child.type === AlertTitle) title.push(child);
     else body.push(child);
   });
 

@@ -16,8 +16,7 @@
  * los dos por eso.
  *
  * El anillo va con `focus-visible`, como pide la norma de foco de Elise. Los
- * enlaces van en el tono crítico del aviso, no en el azul de enlace sobre el
- * rojo.
+ * enlaces van en el tono crítico del aviso, no en el azul de enlace.
  *
  * Cada enlace lleva a su campo, o a su grupo con el `id` del grupo. Sube a la
  * vista el rótulo del campo o del grupo, y después enfoca el control sin
