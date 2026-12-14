@@ -93,7 +93,7 @@ function Alert({
      quien escriba: `<Alert><AlertTitle/>…</Alert>` en los dos casos. */
   const title: React.ReactNode[] = [];
   const body: React.ReactNode[] = [];
-  /* Por identidad y no por `displayName`, que el empaquetado no conserva. */
+  /* Por identidad: un componente plano no lleva `displayName`. */
   React.Children.forEach(children, (child) => {
     if (React.isValidElement(child) && child.type === AlertTitle) title.push(child);
     else body.push(child);

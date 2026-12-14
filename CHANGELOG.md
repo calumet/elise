@@ -15,7 +15,13 @@ anuncia en una región viva oculta. Lo que se decide al enviar se mantiene hasta
 el envío siguiente, y un `submitCount` que vuelve a cero, como con `reset`,
 cuenta como envío nuevo. También deja de salir sin un valor nuevo de
 `submitCount`: unos errores precargados con el contador en cero ya no se ven.
-Monta siempre un `<div role="status">` oculto, el de ese anuncio. La norma de
+Monta siempre un `<div role="status">` oculto, el de ese anuncio.
+
+**`submitCount` de `ErrorSummary` cuenta los envíos que fallaron.** Antes la
+guía pedía pasar `formState.submitCount` de react-hook-form; con él, un envío
+bueno seguido de un error al escribir mueve el foco a quien escribe. Con
+react-hook-form se usa `FormErrorSummary`, que lleva esa cuenta; sin él, se
+pasa un contador propio de envíos fallidos. La norma de
 [Patrones de pantalla](docs/patrones-pantalla.md#6-los-estados-de-una-pantalla)
 cambia con él.
 
@@ -66,7 +72,7 @@ republican para que JSR los publique contra `elise-ui` 0.64.0. No cambian.
 ### Corrige
 
 **`Alert` con `AlertTitle` vuelve a salir como anuncio de página.** Reconocía su
-título por `displayName`, que se perdió al pasar el empaquetado a tsdown, así que
+título por `displayName`, que se quitó al pasar el empaquetado a tsdown, así que
 el título se quedaba en el cuerpo como un párrafo más y todo `Alert` salía en la
 forma sutil. Ahora lo reconoce por identidad: con título, el `Alert` es la
 tarjeta con la barra del tono arriba, como dice su documentación, y eso incluye
