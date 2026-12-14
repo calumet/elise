@@ -17,7 +17,7 @@ export default defineConfig(
       "**/.next/**",
       // Fallan a propósito; los comprueba `check:linter`.
       "packages/linter/casos/**",
-      // Copiadas sin modificar de emilkowalski/skills.
+      // Skills de Claude Code, en Markdown, que oxlint no analiza.
       ".claude/**",
     ],
     overrides: [

@@ -2,8 +2,8 @@
 
 Cada eje dice a qué clases de cambio aplica (fase 1 de `SKILL.md`), qué se
 pregunta, dónde lo dice Elise y qué sistemas de diseño piden lo mismo. Las URL
-se leyeron el 2026-12-13. Antes de citar una, ábrela, porque la regla 1 pide
-el pasaje y no el recuerdo.
+se leyeron el 2026-12-13, salvo la que se indica. Antes de citar una, ábrela,
+porque la regla 1 pide el pasaje y no el recuerdo.
 
 Dos ejes quedan fuera mientras Elise no los necesite: el presupuesto de tamaño
 del paquete y la escritura de derecha a izquierda. Si un cambio los toca de
@@ -22,15 +22,17 @@ lleno, nómbralo en la cobertura.
 - En un paquete nuevo, ¿cumple los criterios de fragmentación?
 
 **Elise:** `arquitectura.md` # Criterios de fragmentación de paquetes;
-`reglas-ui.md` # 1 y # 3; `plan.md`, que dice qué entra al catálogo.
+`reglas-ui.md` # 1 y # 3; `plan.md`, que dice qué entra al catálogo;
+`bloques.md` # El criterio, que para un bloque hace del número de usos una
+señal y no un requisito.
 
 **Referentes:**
 
 - Astryx es el sistema que Elise consulta para el alcance del catálogo
-  (`docs/referencias.md` # Design systems de referencia): https://astryx.meta.com/
-
+  (`docs/referencias.md` # Design systems de referencia). Su sitio no abrió
+  el 2026-12-13, así que no sirve de fuente hasta que se pueda leer.
 - GOV.UK pide que lo propuesto sea útil para muchos servicios y que no exista
-  ya: criterios *Useful* y *Unique* en
+  ya: criterios _Useful_ y _Unique_ en
   https://design-system.service.gov.uk/community/contribution-criteria/
 - Primer pregunta si el patrón lo usan varios equipos, y pesa el costo de
   mantenerlo: https://primer.style/product/contribute/adding-new-components/
@@ -118,7 +120,9 @@ cambiada, corrección.
 - ¿El salto de versión corresponde a lo que cambia? En `0.x`, lo que corrige
   sube el parche, y lo que añade o rompe sube el minor. Lo que rompe se cuenta
   además bajo `### Rompe` en el `CHANGELOG.md`, como en la 0.59.0 de
-  `elise-ui`. Un cambio que rompe nunca va en un parche.
+  `elise-ui`. Un cambio que rompe nunca va en un parche. `CONTRIBUTING.md`
+  dice «`major` para cambios incompatibles» sin excepción para `0.x`; mientras
+  no la tenga, cita el `CHANGELOG.md` como precedente, no `CONTRIBUTING.md`.
 - ¿`package.json` y `deno.json` dicen la misma versión? ¿Suben los paquetes
   que la política obliga a subir junto con `elise-ui`?
 - ¿El `CHANGELOG.md` cuenta qué cambia para quien consume, y qué debe hacer?

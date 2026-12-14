@@ -56,8 +56,8 @@ Estas mandan sobre cualquier impulso de ser exhaustivo:
 
 1. **Un hallazgo sin `archivo:línea` y sin fuente no se reporta.** La fuente es
    una de tres:
-   - la cita literal de una norma de Elise: `docs/`, `CONTRIBUTING.md` o la
-     política de versiones;
+   - la cita literal de una norma de Elise: `docs/`, `CONTRIBUTING.md` o
+     `CHANGELOG.md`;
    - un criterio de `ejes.md`, con su URL abierta y el pasaje que lo dice;
    - la comparación con un proyecto similar: el enlace a su documentación o a
      su código, qué hace él y qué consecuencia concreta tiene en Elise hacerlo
@@ -65,6 +65,7 @@ Estas mandan sobre cualquier impulso de ser exhaustivo:
 
    Sin ninguna de las tres, va como sugerencia marcada, después de los
    hallazgos, o no va.
+
 2. **Todo hallazgo se valida antes de reportarlo** (fase 6). Cómo se valida lo
    fija el nivel; que se valide, no. El que no sobreviva no se menciona.
 3. **Que otro sistema lo haga distinto no basta.** La comparación es hallazgo
@@ -142,20 +143,7 @@ Estas mandan sobre cualquier impulso de ser exhaustivo:
 
 ## Fase 2. Comprobaciones
 
-Las de `.github/workflows/ci.yml`, en su orden. Léelo antes, por si cambió:
-
-```bash
-pnpm format:check
-pnpm lint
-pnpm check:linter
-pnpm check:peers
-for p in ui themes forms tables editor toasts alerts i18n icons; do
-  npx -y react-doctor@0.9.17 --lint --no-supply-chain --no-score --blocking warning packages/$p
-done
-pnpm build
-pnpm jsr:check        # incluye check:versions
-pnpm audit:visual
-```
+Corre los `run:` de `.github/workflows/ci.yml` en su orden, de los dos jobs.
 
 `audit:visual` va en un job de la CI que no bloquea el merge, y necesita el
 build y el Chromium de Playwright
@@ -217,9 +205,9 @@ Para cada primitiva nueva o cambio de API, busca cómo lo resuelven al menos
 dos de estos. Empieza por los que Elise declara en `docs/referencias.md`:
 Radix Primitives, que es su base, y Polaris y Astryx, que consulta para los
 tokens, la división de componentes y el alcance del catálogo. Sigue con React
-Aria y Spectrum, Primer, Carbon y GOV.UK Frontend. Lee su documentación o su código, no lo
-recuerdes: nombres de props, partes del compuesto, valores por defecto,
-comportamiento con teclado y lector de pantalla.
+Aria y Spectrum, Primer, Carbon y GOV.UK Frontend. Lee su documentación o su
+código, no lo recuerdes: nombres de props, partes del compuesto, valores por
+defecto, comportamiento con teclado y lector de pantalla.
 
 Lo que coincide no se reporta. Lo que difiere es candidato solo si cumple la
 regla 3. En `ultra` la hace un subagente propio con la misma instrucción de la
@@ -280,14 +268,17 @@ No se cierra la revisión hasta que todas salgan que sí:
 ## Hallazgos
 
 ### BLOQUEA
+
 1. `archivo:línea`, qué falla. Fuente: <documento # sección, "<cita>" | criterio
    de <sistema> (<URL>) | <proyecto> lo resuelve así (<URL>), y en Elise eso
    cuesta <consecuencia>>. Arreglo: <concreto>.
 
 ### AVISO
+
 ...
 
 ### SUGERENCIA (sin fuente detrás)
+
 ...
 
 ## Dudosos

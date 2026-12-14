@@ -9,13 +9,16 @@ export default defineConfig({
   },
   // Generados: los reescribe su herramienta y reformatearlos los desincroniza
   // en el siguiente install o build.
-  // Las skills de .claude/skills se copian sin modificar de emilkowalski/skills.
+  // Las skills copiadas de emilkowalski/skills no se tocan; revisar-pr-elise es propia.
   ignorePatterns: [
     "pnpm-lock.yaml",
     "dist/",
     "jsr/",
     "node_modules/",
-    ".claude/",
+    ".claude/*",
+    "!.claude/skills",
+    ".claude/skills/*",
+    "!.claude/skills/revisar-pr-elise",
     "test-results/",
     "playwright-report/",
   ],
