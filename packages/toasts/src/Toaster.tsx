@@ -50,7 +50,7 @@ const viewportPosition = (position: Position) => {
       return `right-4 top-auto ${ABOVE_SAVE_BAR}`;
     case "bottom-center":
     default:
-      return `inset-x-4 top-auto w-auto items-center ${ABOVE_SAVE_BAR}`;
+      return `left-1/2 right-auto top-auto -translate-x-1/2 ${ABOVE_SAVE_BAR}`;
   }
 };
 
@@ -79,8 +79,8 @@ export const Toaster = ({ position = "bottom-center" }: ToasterProps): React.JSX
     <ToastProvider swipeDirection="right">
       {toasts.map((toastItem, index) => (
         <Toast
-          /* Tres a la vista, como Sonner: más no caben sobre la barra en un móvil. Los
-             demás esperan ocultos a que se cierre uno de los nuevos o a su tiempo. */
+          /* Tres a la vista; con textos cortos, más no caben sobre la barra en un móvil.
+             Los demás esperan ocultos a que se cierre uno de los nuevos o a su tiempo. */
           hidden={index < toasts.length - VISIBLE}
           key={toastItem.id}
           duration={toastItem.duration}

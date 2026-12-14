@@ -39,7 +39,7 @@ export const AccionesDeCabecera = ({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
-            size="sm"
+            size="icon-sm"
             variant="outline"
             aria-label="Más acciones"
             className={secundarias.some(({ peligro }) => peligro) ? undefined : "sm:hidden"}

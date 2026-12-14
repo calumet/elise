@@ -111,7 +111,8 @@ El usuario viene a enterarse del estado general y a seguir a otra pantalla.
 | Ayuda                | [Pie de ayuda](patrones-bloque.md#9-pie-de-ayuda)                         |
 
 **Ninguna parte es obligatoria, y las que estén van en el orden de la tabla.**
-Un inicio sin nada que configurar no lleva la guía.
+Un inicio sin nada que configurar no lleva la guía. Una sección propia de la
+aplicación, que no está en la tabla, va entre «Algo que ofrecer» y «Ayuda».
 
 **Es la única pantalla sin título propio.** El nombre de la aplicación ya está
 en la barra, y repetirlo como encabezado gasta el primer renglón.
@@ -245,12 +246,12 @@ otra cosa.
 
 Cualquiera de las cuatro pasa por estos estados, y cada uno tiene su sitio.
 
-**Mientras carga, la forma de la pantalla.** Lo que la pantalla ya sabe va con
-su texto real: el título fijo, como «Pedidos», y las acciones. Lo que llega con
-los datos va en `Skeleton`, también el título de una ficha, que es el nombre
-del registro; Polaris no pone texto provisional en un título que va a cambiar.
-Donde irán los datos va `Skeleton` con la forma de lo que
-llega: filas para una tabla, bloques para una tarjeta. No hay un spinner a
+**Mientras carga, la forma de la pantalla.** El título fijo, como
+«Pedidos», va con su texto real. Todo lo demás va en `Skeleton` hasta que
+llegan los datos: el título de una ficha, que es el nombre del registro, y las
+acciones, que no se pueden pulsar sobre un registro que quizá no existe. Polaris
+lo pide así: ni texto provisional en un título que va a cambiar, y las acciones
+siempre en esqueleto. El `Skeleton` toma la forma de lo que llega: filas para una tabla, bloques para una tarjeta. No hay un spinner a
 pantalla entera, que deja la vista vacía, como pide Polaris. Una carga que
 tarda menos de un segundo no muestra nada, como pide Primer. `Skeleton` lleva
 `aria-busy` y no se anuncia, así que la pantalla lleva un único
@@ -301,18 +302,20 @@ mismo elemento, JAWS no leía el resumen entero.
 ## 7. Diálogo o pantalla
 
 **Un diálogo es para una decisión o una tarea corta.** Confirmar, elegir una
-opción, escribir un nombre. Un formulario que no cabe en el diálogo sin
-desplazarse a 1280×800, o que necesita ver el resto de la página para
-llenarse, va en su propia pantalla. Primer y Carbon coinciden: un diálogo no
-lleva una página entera adentro.
+opción, escribir un nombre. El cuerpo del diálogo se desplaza en
+vertical cuando hace falta, nunca en horizontal. Un formulario que no cabe ni en
+`DialogContent size="lg"`, o que necesita ver el resto de la página para
+llenarse, va en su propia pantalla. Así lo dicen Carbon y Primer: el cuerpo se
+desplaza, y una página nueva es para cuando el diálogo más grande no alcanza.
 
 ## 8. Cómo se revisa
 
-Salvo el ancho, que `shadcn/no-restyle` vigila en parte al negar `max-w-*` sobre
-los componentes de Elise, ninguna de estas reglas tiene todavía una
-comprobación automática. La tabla
-recoge las que no se revisan leyendo su propio enunciado: las cuatro primeras
-se encuentran buscando en el código, y las demás se miran sobre la pantalla.
+Dos reglas del marco tienen comprobación automática en parte: el ancho, porque
+`shadcn/no-restyle` niega `max-w-*` sobre los componentes de Elise, y el
+título, porque `elise/prefer-primitives` marca un `h1` con clases de texto.
+Las demás no tienen ninguna. La tabla recoge las que no se revisan leyendo su
+propio enunciado: las cinco primeras se encuentran buscando en el código, y las
+demás se miran sobre la pantalla.
 
 | Regla                                      | Cómo se revisa                                                                                                      |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |

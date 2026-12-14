@@ -8,7 +8,8 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 ### Añade
 
 **`Toaster position="bottom-center"`.** Una posición nueva, abajo y centrada,
-que ocupa el ancho de la pantalla menos su margen.
+con el mismo ancho que las esquinas: 380px, o el de la pantalla menos su margen
+si es más estrecha.
 
 **Las reglas de los estados de una pantalla** en
 [Patrones de pantalla](docs/patrones-pantalla.md#6-los-estados-de-una-pantalla):
