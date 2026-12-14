@@ -7,12 +7,13 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 
 ### Corrige
 
-**Las opciones de una decisión bajan de fila cuando no caben.** `DecisionControl`
-ponía todas en una fila, por estrechas que quedaran. En un panel de 226px,
-«Esquinas» dejaba cuatro tarjetas de 51px, y el rótulo «Slightly» (39px) se
-salía de su caja de 33px. Ahora cada tarjeta mide al menos 5rem: si no caben
-`columns` en la fila, la rejilla pasa a menos columnas. Donde caben, se ve
-igual que antes.
+**Las opciones de una decisión pasan a la mitad de columnas cuando no caben.**
+`DecisionControl` ponía `columns` opciones por fila (por defecto, todas), por
+estrechas que quedaran. En un panel de 226px, la decisión `corners` dejaba
+cuatro tarjetas de 51px, y «Slightly», la palabra más larga de «Slightly round»,
+medía 39px en una caja de 33. Ahora una consulta de contenedor pone `columns`
+por fila solo si cada tarjeta mide al menos 5rem, y la mitad si no: cuatro
+opciones quedan en 2 y 2, nunca en 3 y 1. Donde caben, se ve igual que antes.
 
 ## `@calumet/elise-ui` 0.60.0
 

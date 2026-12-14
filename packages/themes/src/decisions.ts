@@ -57,7 +57,7 @@ export type ColorDecision = Common & {
 export type ChoiceDecision = Common & {
   kind: "choice";
   options: readonly ChoiceOption[];
-  /** Cuántas van por fila como máximo, y menos si el ancho no alcanza. Por defecto, todas. */
+  /** Cuántas van por fila, y la mitad si el ancho no alcanza. Por defecto, todas. */
   columns?: number;
 };
 
