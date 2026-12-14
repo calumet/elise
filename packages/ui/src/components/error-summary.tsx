@@ -10,6 +10,10 @@
  * con el rol en el elemento enfocado, JAWS leía solo el título. GOV.UK separó
  * los dos por eso.
  *
+ * El anillo sale solo si el foco llegó con el teclado, como el `Banner` de
+ * Polaris: tras pulsar «Enviar» con el ratón sobraría. Los enlaces van en el
+ * tono crítico del aviso, no en el azul de enlace sobre el rojo.
+ *
  * Cada enlace lleva a su campo, o a su grupo con el `id` del grupo. Sube a la
  * vista el rótulo del campo o del grupo, y después enfoca el control sin
  * desplazar: si el navegador desplaza solo hasta el control, el rótulo queda
@@ -109,7 +113,7 @@ export function ErrorSummary({
       tabIndex={-1}
       data-slot="error-summary"
       className={cn(
-        "rounded-xl outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background",
+        "rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,
       )}
       {...props}
@@ -122,7 +126,7 @@ export function ErrorSummary({
         <List>
           {errors.map((error) => (
             <ListItem key={error.id}>
-              <Link href={`#${error.id}`} onClick={focusField(error.id)}>
+              <Link href={`#${error.id}`} tone="critical" onClick={focusField(error.id)}>
                 {error.message}
               </Link>
             </ListItem>

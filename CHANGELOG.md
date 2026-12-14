@@ -33,6 +33,12 @@ es a donde lleva el enlace de `FormErrorSummary`, como
 
 ### Corrige
 
+**El anillo de `ErrorSummary` sale solo con el teclado.** Tras pulsar «Enviar»
+con el ratón, el foco llega igual al resumen, pero sin el anillo azul alrededor
+del aviso; con Intro sí sale, como el `Banner` de Polaris. Los enlaces pasan del
+azul de enlace al tono crítico del aviso, que en oscuro se leía mal sobre el
+rojo.
+
 **`ErrorSummary` enfoca un `RadioGroup` sin opción elegida.** Radix deja todas
 sus opciones fuera de Tab hasta que se elige una, así que el enlace no movía el
 foco. Ahora, si ningún control del grupo está en el orden de Tab, va a la
