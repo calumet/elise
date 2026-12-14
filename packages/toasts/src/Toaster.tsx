@@ -42,9 +42,9 @@ const VISIBLE = 3;
 const viewportPosition = (position: Position) => {
   switch (position) {
     case "top-right":
-      return "right-4 top-4 max-h-screen";
+      return "right-4 top-4";
     case "top-left":
-      return "left-4 top-4 max-h-screen";
+      return "left-4 top-4";
     case "bottom-left":
       return `left-4 right-auto top-auto ${ABOVE_SAVE_BAR}`;
     case "bottom-right":

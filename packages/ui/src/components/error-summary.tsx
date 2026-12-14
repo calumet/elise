@@ -66,10 +66,14 @@ export function ErrorSummary({
   React.useImperativeHandle(ref, () => inner.current as HTMLDivElement);
   const hasErrors = errors.length > 0;
 
-  /* Corre después de pintar, así que gana al foco que el formulario deja en el
-     primer campo al enviar. */
+  /* Una vez por envío, también si los errores del servidor llegan después; los
+     que aparecen al corregir un campo no le quitan el foco a quien escribe. Corre
+     después de pintar, así que gana al foco que el formulario deja en el campo. */
+  const focusedFor = React.useRef(0);
   React.useEffect(() => {
-    if (submitCount > 0 && hasErrors) inner.current?.focus();
+    if (!hasErrors || submitCount <= focusedFor.current) return;
+    focusedFor.current = submitCount;
+    inner.current?.focus();
   }, [submitCount, hasErrors]);
 
   if (!hasErrors) return null;

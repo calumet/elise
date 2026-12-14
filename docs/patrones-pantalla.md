@@ -68,9 +68,11 @@ listado. Guardar no es una de ellas: va en la `SaveBar`, como dice
 [Ajustes](#5-ajustes). Una pantalla que solo se lee, sin una tarea única, no
 lleva ninguna sólida en la cabecera; los bloques de su contenido, como una
 tarjeta de anuncio, llevan la suya. Con más de tres secundarias a la vista
-ninguna se distingue y la fila ya no cabe junto a un título largo; Polaris pone
-el mismo tope en su página. El botón de icono de «Más acciones» no cuenta: no
-es una acción sino el sitio donde están las demás.
+ninguna se distingue y la fila ya no cabe junto a un título largo. Polaris no
+fija un número: mide el ancho y pasa al menú lo que no cabe. Elise lo fija en
+tres para que la revisión no dependa del ancho de la ventana. El botón de icono
+de «Más acciones» no cuenta: no es una acción sino el sitio donde están las
+demás.
 
 **En estrecho, las secundarias se juntan en un menú.** Por debajo de `sm`
 (640px) queda a la vista la sólida, y las demás pasan a un único `DropdownMenu`
@@ -135,7 +137,8 @@ que el documento siga teniendo un título que el lector de pantalla encuentre.
 **El aviso se descarta, salvo que pida actuar.** Un aviso que no se va deja de
 leerse, así que lleva `onDismiss`. El que
 pide una acción para que algo siga funcionando no lo lleva y se queda hasta que
-se resuelve, como el banner de Polaris.
+se resuelve. Polaris tampoco deja descartar el banner que pide una acción
+obligatoria.
 
 ## 3. Listado
 
@@ -236,10 +239,12 @@ cercano al ancho estrecho de la página de Polaris, 662px
 **Se guarda con `SaveBar`, y solo con ella.** Aparece en cuanto hay un cambio,
 con una sección o con diez, y lleva guardar y descartar a un sitio fijo que no
 se desplaza con el formulario. Dentro del marco ese sitio es la cabecera:
-`AppShellSaveBar` la pinta donde va el buscador. Fuera del marco, la `SaveBar`
-flota abajo. No hay botón de guardar al pie: en una página larga hay que bajar a
-buscarlo, y con la barra serían dos botones que hacen lo mismo. Polaris también
-retiró las acciones al pie en favor de su barra. Cómo se conecta está en
+`AppShellSaveBar` la pinta en el sitio del buscador, o al final si no lo hay.
+Fuera del marco, la `SaveBar` flota abajo. No hay botón de guardar al pie: en
+una página larga hay que bajar a buscarlo, y con la barra serían dos botones que
+hacen lo mismo. Shopify también retiró `PageActions`, las acciones al pie, en
+favor de su barra de guardado.
+Cómo se conecta está en
 [Componentes](componentes.md#la-barra-de-guardado-va-en-la-pantalla).
 
 **El interruptor aplica al instante y nunca va con guardar.** Un `Switch`
@@ -283,7 +288,7 @@ arma su página de carga de la misma forma.
 **El esqueleto aparece pasado un segundo.** Antes, la pantalla muestra solo el
 marco con el título fijo, y el anuncio de carga espera lo mismo. Una carga más
 corta que eso no muestra nada, y así no parpadea un esqueleto que se va antes de
-leerse. Primer usa el mismo umbral.
+leerse. Primer tampoco muestra carga en lo que dura menos de un segundo.
 
 **La carga se anuncia al empezar y al terminar.** `Skeleton` lleva `aria-busy`
 y no se anuncia, así que la pantalla lleva un único
@@ -291,8 +296,9 @@ y no se anuncia, así que la pantalla lleva un único
 solo se le cambia el texto: «Cargando pedidos» mientras carga, y «Pedidos
 cargados» o el título del `EmptyState` al terminar. Una región que se monta
 con el texto ya puesto no se anuncia, y sin el aviso del final quien no ve la
-pantalla no sabe cuándo puede seguir. Primer pide lo mismo: un solo anuncio por
-grupo de esqueletos y otro al terminar o fallar. Una
+pantalla no sabe cuándo puede seguir. Primer pide lo mismo: una región
+`role="status"` siempre montada que avisa al empezar, al terminar y al fallar.
+Una
 `Table` con `loading` anuncia el inicio en su propia región, con su
 `loadingLabel`; el final, que esa región no dice, lo anuncia la región de la
 pantalla.
@@ -356,9 +362,10 @@ tendría que desplazarse, o si necesita ver el resto de la página para llenarse
 En una pantalla más baja el cuerpo se desplaza en vertical, nunca en
 horizontal. Un diálogo que se desplaza esconde parte de la tarea tras su borde
 y tapa la página que habría que consultar. Primer y Carbon admiten un cuerpo
-que se desplaza y mandan a una página solo lo que no cabe en el diálogo grande;
-Elise corta antes, en el desplazamiento, porque a 1280 por 800 el diálogo
-grande ya ocupa casi toda la vista y lo que no cabe ahí es una pantalla.
+que se desplaza: Carbon manda a una página lo que no cabe en el diálogo grande,
+y Primer pide considerarla antes de usar el extragrande. Elise corta antes, en
+el desplazamiento, porque a 1280 por 800 el diálogo grande ya mide 980 por
+640px, cuatro quintos de la vista, y lo que no cabe ahí es una pantalla.
 
 ## 8. Cómo se revisa
 
