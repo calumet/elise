@@ -193,16 +193,16 @@ const OptionLabel = ({
   </span>
 );
 
-/* Columnas según el ancho del contenedor. Cada escalón entra cuando caben tarjetas de 5rem, o sea
-   n·5rem más n−1 huecos de `gap-2` con la densidad por defecto. Cuatro opciones quedan en 2 y 2,
+/* Columnas según el ancho del contenedor. Cada escalón entra cuando caben tarjetas de 5.75rem, o sea
+   n·5.75rem más n−1 huecos de `gap-2` con la densidad por defecto. Cuatro opciones quedan en 2 y 2,
    nunca en 3 y 1; tres o cinco sí dejan una fila incompleta. Fuera de esta tabla, `columns` va tal
    cual. */
 const COLUMNS_BY_WIDTH: Record<number, string> = {
-  2: "grid-cols-1 @min-[10.5rem]:grid-cols-2",
-  3: "grid-cols-1 @min-[10.5rem]:grid-cols-2 @min-[16rem]:grid-cols-3",
-  4: "grid-cols-1 @min-[10.5rem]:grid-cols-2 @min-[21.5rem]:grid-cols-4",
-  5: "grid-cols-1 @min-[10.5rem]:grid-cols-2 @min-[16rem]:grid-cols-3 @min-[27rem]:grid-cols-5",
-  6: "grid-cols-1 @min-[10.5rem]:grid-cols-2 @min-[16rem]:grid-cols-3 @min-[32.5rem]:grid-cols-6",
+  2: "grid-cols-1 @min-[12rem]:grid-cols-2",
+  3: "grid-cols-1 @min-[12rem]:grid-cols-2 @min-[18.25rem]:grid-cols-3",
+  4: "grid-cols-1 @min-[12rem]:grid-cols-2 @min-[24.5rem]:grid-cols-4",
+  5: "grid-cols-1 @min-[12rem]:grid-cols-2 @min-[18.25rem]:grid-cols-3 @min-[30.75rem]:grid-cols-5",
+  6: "grid-cols-1 @min-[12rem]:grid-cols-2 @min-[18.25rem]:grid-cols-3 @min-[37rem]:grid-cols-6",
 };
 
 /* Diez fichas no caben en un sidebar, y el nombre ya se lee en su propia letra. */

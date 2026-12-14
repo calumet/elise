@@ -12,7 +12,7 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 estrechas que quedaran. En un panel de 226px, la decisión `corners` dejaba
 cuatro tarjetas de 51px, y «Slightly», la palabra más larga de «Slightly round»,
 medía 39px en una caja de 33. Ahora una consulta de contenedor pone `columns`
-por fila solo si cada tarjeta mide al menos 5rem, y si no baja a 3, 2 o 1:
+por fila solo si cada tarjeta mide al menos 5.75rem, y si no baja a 3, 2 o 1:
 cuatro opciones quedan en 2 y 2, nunca en 3 y 1. Donde caben, se ve igual que
 antes. Vale para `columns` de 2 a 6; fuera de ese rango, va tal cual.
 
