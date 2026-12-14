@@ -83,7 +83,7 @@ también el tinte.
 | `--input` | `border-input` | Bordes de campos de entrada |
 | `--ring` | `ring-ring` | Anillo de focus |
 | `--state-hover` | `bg-state-hover` | Velo al apuntar, sobre cualquier superficie |
-| `--track` | `bg-track` | Carril de un interruptor o un deslizador |
+| `--track` | `bg-track`, `border-track`, `text-track` | Carril de un interruptor o un deslizador, contorno de casilla y radio, y estrella sin llenar de `Rating` |
 | `--success` | `bg-success` | Relleno de éxito |
 | `--warning` | `bg-warning` | Relleno de advertencia |
 | `--info` | `bg-info` | Relleno de información |
@@ -351,6 +351,10 @@ Los componentes no eligen radio libremente. La convención es:
 | Controles y barras (Button, Input, Select, Toolbar) | `rounded-md`   | 8px   |
 | Items dentro de una superficie (opciones de menú)   | `rounded-sm`   | 6px   |
 | Píldoras y avatares                                 | `rounded-full` | —     |
+
+La casilla de `Checkbox` es la excepción: toma `rounded-sm` pero no pasa de
+6px, el valor del tema por defecto. Con un tema más redondo una caja de 20px se
+leería como un radio.
 
 ### Tipografía
 

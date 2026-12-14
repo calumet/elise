@@ -105,7 +105,7 @@ export const Rating: React.ForwardRefExoticComponent<
         className={cn(
           sizes[size],
           "transition-[color,fill] duration-(--duration-fast) ease-out",
-          n <= dots ? "fill-warning text-warning" : "fill-transparent text-border-strong",
+          n <= dots ? "fill-warning text-warning" : "fill-transparent text-track",
         )}
       />
     );

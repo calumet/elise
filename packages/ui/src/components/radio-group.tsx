@@ -213,7 +213,7 @@ function RadioGroupItem({
         /* Los 20px del punto son los mismos que el interlineado del rótulo, así
            que los dos quedan a ras sin empujar ninguno. */
         className={cn(
-          "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-card transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-out",
+          "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-track bg-card transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-out",
           "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:shadow-bevel",
           "aria-invalid:border-destructive",
           "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",

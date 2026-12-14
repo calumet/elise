@@ -74,10 +74,11 @@ la dirección contraria a la del grafo. La API no cambia.
 
 `ChecklistPicker` nace aquí: opciones con
 `id/label/description/filter`, pestañas con `value/label` (el vocabulario de
-`Combobox`), búsqueda sin mayúsculas ni tildes ordenada con
-`Intl.Collator(locale)`, y la selección (`selected`/`onToggle`) de quien lo
-usa. Aplicar o cancelar es cosa del diálogo que lo contiene, y por eso no
-trae pie ni botones. Con `layout="groups"` cambia las pestañas por un
+`Combobox`), búsqueda sin mayúsculas ni tildes ordenada primero por dónde cae
+lo escrito (nombre igual, que empieza así, palabra que empieza así, en medio,
+solo en la descripción) y después con `Intl.Collator(locale)`, y la selección
+(`selected`/`onToggle`) de quien lo usa. Aplicar o cancelar es cosa del diálogo
+que lo contiene, y por eso no trae pie ni botones. Con `layout="groups"` cambia las pestañas por un
 encabezado fijo por filtro, para cuando los filtros no caben en una fila.
 Con `max` limita cuántas se marcan: al llegar, las que quedan sin marcar se
 apagan y la cabecera cuenta «3 de 5 marcadas» (texto `checklistPickerCount`).

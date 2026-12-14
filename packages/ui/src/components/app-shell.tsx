@@ -1056,7 +1056,9 @@ function NavGuide({ variant }: { variant: Guide | "stub" }) {
 type GroupContextValue = {
   listId: string;
   isOpen: boolean;
-  toggle: () => void;
+  toggle: (childActive?: boolean) => void;
+  /** Lo que la fila del padre anuncia: con una hija activa no pliega, así que no dice que pliega. */
+  disclosure: (childActive?: boolean) => { "aria-expanded"?: boolean; "aria-controls"?: string };
 };
 
 const GroupContext = React.createContext<GroupContextValue | null>(null);
@@ -1078,7 +1080,8 @@ export type AppShellNavGroupProps = Omit<React.ComponentProps<"li">, "onToggle">
  * del `<li>` y recibe las dos cosas.
  *
  * De paso es quien puede plegar: le pone `aria-expanded` y `aria-controls` a la
- * fila del padre, que es lo que dice que esa fila manda sobre esa lista.
+ * fila del padre, que es lo que dice que esa fila manda sobre esa lista. Con una
+ * hija activa y el grupo abierto no pliega, así que la fila no los lleva.
  *
  * ```tsx
  * <AppShellNavGroup defaultOpen>
@@ -1102,13 +1105,28 @@ function AppShellNavGroup({
   const controlled = open !== undefined;
   const isOpen = controlled ? open : internal;
 
-  const toggle = React.useCallback(() => {
-    const next = !isOpen;
-    if (!controlled) setInternal(next);
-    onOpenChange?.(next);
-  }, [isOpen, controlled, onOpenChange]);
+  /* Con una hija activa el padre suele llevar a una de ellas: plegar escondería
+     justo la página a la que se va y dejaría la guía sin rama. */
+  const toggle = React.useCallback(
+    (childActive?: boolean) => {
+      if (childActive && isOpen) return;
+      const next = !isOpen;
+      if (!controlled) setInternal(next);
+      onOpenChange?.(next);
+    },
+    [isOpen, controlled, onOpenChange],
+  );
 
-  const ctx = React.useMemo(() => ({ listId, isOpen, toggle }), [listId, isOpen, toggle]);
+  const disclosure = React.useCallback(
+    (childActive?: boolean) =>
+      childActive && isOpen ? {} : { "aria-expanded": isOpen, "aria-controls": listId },
+    [isOpen, listId],
+  );
+
+  const ctx = React.useMemo(
+    () => ({ listId, isOpen, toggle, disclosure }),
+    [listId, isOpen, toggle, disclosure],
+  );
 
   return (
     <GroupContext.Provider value={ctx}>
@@ -1266,7 +1284,9 @@ export type AppShellNavItemProps = React.ComponentProps<"a"> & {
   /**
    * De esta entrada cuelga una lista con una hija activa.
    *
-   * Dibuja el arranque de la guía, y nada más: lo elegido es la hija, y marcar
+   * Dibuja el arranque de la guía y, dentro de un grupo abierto, impide que la
+   * fila lo pliegue, porque escondería la hija a la que se va. No marca al
+   * padre: lo elegido es la hija, y marcar
    * también al padre pone dos filas con el mismo aspecto de seleccionado. Quien
    * dice de dónde cuelga es la guía. Se pide que la hija esté activa, y no solo
    * que haya lista, porque sin hija activa no hay guía debajo y el arranque
@@ -1281,7 +1301,8 @@ export type AppShellNavItemProps = React.ComponentProps<"a"> & {
  * Dentro de un `AppShellNavGroup` no emite su propio `<li>`, porque el dueño es
  * el grupo, y toma el `aria-expanded` y el `aria-controls` de la lista que
  * cuelga de ella. Pulsarla despliega además de llevar a su sitio: es lo mismo
- * que hace falta las dos veces, ver lo que hay dentro.
+ * que hace falta las dos veces, ver lo que hay dentro. Con una hija activa no
+ * pliega ni se anuncia como desplegable: es solo el enlace al padre.
  */
 function AppShellNavItem({
   className,
@@ -1305,10 +1326,9 @@ function AppShellNavItem({
         data-slot="app-shell-nav-item"
         href={href}
         aria-current={active ? "page" : undefined}
-        aria-expanded={group ? group.isOpen : undefined}
-        aria-controls={group ? group.listId : undefined}
+        {...group?.disclosure(childActive)}
         onClick={(e) => {
-          group?.toggle();
+          group?.toggle(childActive);
           onClick?.(e);
         }}
         className={cn(
@@ -1324,7 +1344,7 @@ function AppShellNavItem({
         )}
         {...props}
       >
-        {childActive ? <NavGuide variant="stub" /> : null}
+        {childActive && group?.isOpen !== false ? <NavGuide variant="stub" /> : null}
         {glyph ? (
           <span
             aria-hidden="true"

@@ -134,7 +134,7 @@ function Carousel({
     <CarouselContext.Provider value={context}>
       <div
         onKeyDownCapture={handleKeyDown}
-        className={cn("relative", className)}
+        className={cn("relative has-[[data-placement=below]]:pb-11", className)}
         role="region"
         aria-roledescription="carousel"
         data-slot="carousel"
@@ -179,11 +179,30 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">): Rea
   );
 }
 
+/* Las dos flechas van juntas abajo a la derecha, nunca por fuera de la caja, que
+   desbordaría el carrusel a todo el ancho. Sobre una foto (`overlay`) van encima;
+   si no, en una fila propia debajo de la pista, que el carrusel reserva, para no
+   tapar la última tarjeta. */
+const placement = (variant: React.ComponentProps<typeof Button>["variant"]) =>
+  variant === "overlay" ? "over" : "below";
+/* Clases sueltas y no variantes `data-[…]`: así el `className` de quien las
+   coloca a mano sigue pisándolas. */
+const CONTROL = {
+  over: {
+    previous: "absolute touch-manipulation bottom-6 right-18",
+    next: "absolute touch-manipulation bottom-6 right-8",
+  },
+  below: {
+    previous: "absolute touch-manipulation bottom-0 right-10",
+    next: "absolute touch-manipulation bottom-0 right-0",
+  },
+};
+
 /** El control que retrocede una diapositiva. */
 function CarouselPrevious({
   className,
   variant = "outline",
-  size = "icon",
+  size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>): React.JSX.Element {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel();
@@ -192,13 +211,12 @@ function CarouselPrevious({
   return (
     <Button
       data-slot="carousel-previous"
+      data-placement={placement(variant)}
       variant={variant}
       size={size}
       className={cn(
-        "absolute touch-manipulation",
-        orientation === "horizontal"
-          ? "top-1/2 -left-12 -translate-y-1/2"
-          : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
+        CONTROL[placement(variant)].previous,
+        orientation === "vertical" && "rotate-90",
         className,
       )}
       disabled={!canScrollPrev}
@@ -215,7 +233,7 @@ function CarouselPrevious({
 function CarouselNext({
   className,
   variant = "outline",
-  size = "icon",
+  size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>): React.JSX.Element {
   const { orientation, scrollNext, canScrollNext } = useCarousel();
@@ -224,13 +242,12 @@ function CarouselNext({
   return (
     <Button
       data-slot="carousel-next"
+      data-placement={placement(variant)}
       variant={variant}
       size={size}
       className={cn(
-        "absolute touch-manipulation",
-        orientation === "horizontal"
-          ? "top-1/2 -right-12 -translate-y-1/2"
-          : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
+        CONTROL[placement(variant)].next,
+        orientation === "vertical" && "rotate-90",
         className,
       )}
       disabled={!canScrollNext}

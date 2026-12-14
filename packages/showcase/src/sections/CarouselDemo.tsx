@@ -61,16 +61,8 @@ export default function CarouselDemo() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious
-          variant="overlay"
-          size="icon-sm"
-          className="top-auto right-18 bottom-6 left-auto translate-y-0"
-        />
-        <CarouselNext
-          variant="overlay"
-          size="icon-sm"
-          className="top-auto right-8 bottom-6 translate-y-0"
-        />
+        <CarouselPrevious variant="overlay" />
+        <CarouselNext variant="overlay" />
       </Carousel>
 
       <Carousel className="w-full max-w-sm">

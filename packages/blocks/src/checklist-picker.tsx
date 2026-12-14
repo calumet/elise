@@ -92,11 +92,23 @@ export const includedLabels = (
 const matches = (text: string, term: string, locale?: string): boolean =>
   fold(text, locale).includes(term);
 
+/* Dónde cae lo escrito, como puntúa cmdk: el nombre igual, el que empieza así,
+   una palabra que empieza así, en medio del nombre y, al final, fuera de él. */
+const rank = (label: string, term: string, locale?: string): number => {
+  const name = fold(label, locale);
+  if (name === term) return 0;
+  if (name.startsWith(term)) return 1;
+  if (name.split(/[^\p{L}\p{N}]+/u).some((word) => word.startsWith(term))) return 2;
+  return name.includes(term) ? 3 : 4;
+};
+
 /**
  * Elegir con casillas entre muchas opciones, filtradas por pestañas y por nombre.
  *
  * La búsqueda ignora mayúsculas y tildes y mira el nombre y la descripción; las
- * opciones salen ordenadas por nombre según el `locale`. La selección es de quien
+ * opciones salen ordenadas por nombre según el `locale` y, con texto escrito,
+ * antes por dónde cae: nombre igual, que empieza así, palabra que empieza así,
+ * en medio y solo en la descripción. La selección es de quien
  * lo usa. Los textos salen del namespace `ui` de `elise-i18n`.
  */
 export function ChecklistPicker({
@@ -139,7 +151,11 @@ export function ChecklistPicker({
             locale,
           ),
       )
-      .sort((a, b) => collator.compare(a.label, b.label));
+      .sort(
+        (a, b) =>
+          (term ? rank(a.label, term, locale) - rank(b.label, term, locale) : 0) ||
+          collator.compare(a.label, b.label),
+      );
   }, [options, filters, grouped, filter, term, locale]);
 
   const bodyRef = React.useRef<HTMLDivElement>(null);

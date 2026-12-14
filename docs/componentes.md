@@ -1164,10 +1164,14 @@ lo pone el hijo entero.
 | Calendar                                                                | `@calumet/elise-ui/calendar`     | [react-day-picker](https://daypicker.dev/)                           |
 | DatePicker, DateRangePicker                                             | `@calumet/elise-ui/date-picker`  | [react-day-picker](https://daypicker.dev/)                           |
 
-`CarouselPrevious` y `CarouselNext` aceptan las props de `Button`. En un banner
-van encima de la foto con `variant="overlay"`, abajo a la derecha, donde el velo
-es más oscuro. El texto va en un `Box background="scrim"`, y una diapositiva sin
-texto no lo lleva, así que la foto se ve limpia:
+`CarouselPrevious` y `CarouselNext` aceptan las props de `Button` y van juntos
+abajo a la derecha, nunca por fuera de la caja, donde desbordarían el carrusel
+que ocupa todo el ancho. Sobre una foto van con `variant="overlay"`, encima de la
+diapositiva; con cualquier otra variante el `Carousel` les reserva una fila de
+44px debajo de la pista, y `pb-0!` en el `Carousel` la quita. En un banner, abajo
+a la derecha es donde el velo es más oscuro. El texto va en un
+`Box background="scrim"`, y una diapositiva sin texto no lo lleva, así que la
+foto se ve limpia:
 
 ```tsx
 <Carousel>
@@ -1178,21 +1182,13 @@ texto no lo lleva, así que la foto se ve limpia:
       </Box>
     </CarouselItem>
   </CarouselContent>
-  <CarouselPrevious
-    variant="overlay"
-    size="icon-sm"
-    className="top-auto right-18 bottom-6 left-auto translate-y-0"
-  />
-  <CarouselNext
-    variant="overlay"
-    size="icon-sm"
-    className="top-auto right-8 bottom-6 translate-y-0"
-  />
+  <CarouselPrevious variant="overlay" />
+  <CarouselNext variant="overlay" />
 </Carousel>
 ```
 
 Un carrusel de tarjetas o de logos sobre fondo liso deja los controles en
-`outline`, a los costados.
+`outline`, en su fila debajo de la pista, para que no tapen la última tarjeta.
 
 ### Acciones
 
@@ -1272,7 +1268,8 @@ primitiva. El criterio y el catálogo de bloques están en [Bloques](bloques.md)
 único sitio que inicia el arrastre, así que el resto de la fila sigue siendo un
 enlace. Con teclado, espacio levanta, las flechas mueven y espacio suelta, y el
 lector de pantalla oye la posición. `onReorder` recibe los ids en el orden nuevo;
-guardarlo es cosa de la aplicación. Con `asChild`, la lista y sus elementos
+guardarlo es cosa de la aplicación. `gap` separa las filas, `2` por defecto; con
+`0` las separa solo un filete. Con `asChild`, la lista y sus elementos
 pasan a una tabla. El asa va en la celda principal, junto al título, y no en una
 columna propia: en la vista de lista esa celda es la que encabeza la fila.
 
@@ -1573,6 +1570,8 @@ Dentro de un `<ul>` solo pueden ir `<li>`, así que la lista de hijas tiene que
 colgar del `<li>` del padre y no ser su hermana. El grupo también es quien puede
 plegar: le pone `aria-expanded` y `aria-controls` a la fila del padre, y la lista
 plegada va `inert`, porque recortarla no basta y se llegaría a enlaces invisibles.
+Con una hija activa y el grupo abierto, el padre no pliega ni lleva esos dos
+atributos: plegar escondería la página a la que lleva y dejaría la guía sin rama.
 
 **La guía de continuidad** baja desde el icono del padre y dobla en codo sobre la
 hija activa; por debajo de ella ya no sigue. Un borde izquierdo plano diría «estas
