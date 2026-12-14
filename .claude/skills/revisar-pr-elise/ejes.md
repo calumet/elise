@@ -119,9 +119,8 @@ cambiada, corrección, e infraestructura cuando cambia lo que se publica
 - ¿El salto de versión corresponde a lo que cambia? En `0.x`, lo que corrige
   sube el parche, y lo que añade o rompe sube el minor. Lo que rompe se cuenta
   además bajo `### Rompe` en el `CHANGELOG.md`, como en la 0.59.0 de
-  `elise-ui`. Un cambio que rompe nunca va en un parche. `CONTRIBUTING.md`
-  dice «`major` para cambios incompatibles» sin excepción para `0.x`; mientras
-  no la tenga, cita el `CHANGELOG.md` como precedente, no `CONTRIBUTING.md`.
+  `elise-ui`. Un cambio que rompe nunca va en un parche, como dice
+  `CONTRIBUTING.md` # Versionado y Publicación.
 - ¿`package.json` y `deno.json` dicen la misma versión? ¿Suben los paquetes
   que la política obliga a subir junto con `elise-ui`?
 - ¿El `CHANGELOG.md` cuenta qué cambia para quien consume, y qué debe hacer?
