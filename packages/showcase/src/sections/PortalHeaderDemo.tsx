@@ -145,7 +145,7 @@ const PortalHeader = (): React.JSX.Element => {
   return (
     <div className="w-full overflow-hidden rounded-xl border border-border bg-card">
       <Text size="xs" tone="muted" className="px-4 pt-2">
-        Despliegue de móvil {abierto ? "abierto" : "cerrado"}, leído con onDrawerOpenChange.
+        Despliegue de móvil {abierto ? "abierto" : "cerrado"}, leído con onDrawerOpenChange
       </Text>
       <NavigationMenu variant="plain" drawerOpen={abierto} onDrawerOpenChange={setAbierto}>
         <div className="flex flex-wrap items-center gap-3 px-4 py-3">
@@ -157,7 +157,7 @@ const PortalHeader = (): React.JSX.Element => {
               <Button variant="ghost" size="icon-sm" aria-label="Redes">
                 <Share2 />
               </Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Escribinos">
+              <Button variant="ghost" size="icon-sm" aria-label="Escribir a la escuela">
                 <AtSign />
               </Button>
               <div className="ms-auto flex items-center gap-2">

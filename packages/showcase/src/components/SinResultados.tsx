@@ -25,10 +25,10 @@ export function SinResultados({
         <Search className="size-icon-xl" aria-hidden />
       </EmptyStateMedia>
       <EmptyStateTitle>
-        Sin {cosas} de «{busqueda}»
+        No hay {cosas} que coincidan con «{busqueda}»
       </EmptyStateTitle>
       <EmptyStateDescription>
-        Los {cosas} siguen ahí; lo que no encuentra nada es este filtro.
+        Los {cosas} siguen ahí; lo que no encuentra nada es este filtro
       </EmptyStateDescription>
       <EmptyStateActions>
         <Button size="sm" variant="outline" onClick={onQuitar}>

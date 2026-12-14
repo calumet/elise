@@ -3,6 +3,151 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-toasts` 0.6.0, `@calumet/elise-ui` 0.61.0 y `@calumet/elise-alerts` 0.5.0
+
+### Añade
+
+**`Toaster position="bottom-center"`.** Una posición nueva, abajo y centrada,
+con el mismo ancho que las esquinas: 380px, o el de la pantalla menos su margen
+si es más estrecha.
+
+**Las reglas de los estados de una pantalla** en
+[Patrones de pantalla](docs/patrones-pantalla.md#6-los-estados-de-una-pantalla):
+qué se ve mientras carga, si no carga, al salir con cambios, al guardar y ante
+un error. Y cuándo una tarea va en un diálogo o en su propia pantalla
+([# 7](docs/patrones-pantalla.md#7-diálogo-o-pantalla)).
+
+**`SaveBarDiscardDialog`**, en `@calumet/elise-ui/save-bar`. Es el diálogo que
+abre «Descartar» en la barra, con sus textos ya traducidos. La pantalla lo abre
+cuando su enrutador intenta salir con cambios, y así las dos salidas preguntan
+lo mismo. La norma nueva pide confirmar también al navegar dentro de la
+aplicación, y esa salida la conecta la pantalla, no la barra; con el diálogo
+exportado no repite sus textos ni su traducción. `onCancel` y `onDiscard` van
+por separado, para conectarlos al `reset` y al `proceed` del bloqueador del enrutador.
+
+**`ErrorSummary`**, en `@calumet/elise-ui/error-summary`. El resumen de errores
+que pide la norma: se enfoca al enviar, con el anillo del tema, y cada enlace
+sube a la vista el rótulo del campo antes de enfocarlo. La norma lo
+pide y hasta ahora ninguna pieza de Elise lo daba.
+
+**`InlineError announce`.** Por defecto `true`: el error suelto se anuncia con
+`role="alert"`. Quien arma su propio campo con `InlineError` y lo enlaza por
+`aria-describedby` pasa `announce={false}`, como hacen ya los campos de Elise.
+
+### Cambia
+
+**El error de un campo ya no interrumpe al lector de pantalla.** El
+`InlineError` que dibujan `Field`, `Checkbox`, `CheckboxGroup`, `RadioGroup`,
+`Switch` y `FormMessage` deja de llevar `role="alert"`; ya llegaba al campo
+por `aria-describedby` y se lee al enfocarlo. Al enviar un formulario con tres
+errores sonaban cuatro alertas seguidas, el resumen y una por campo; ahora suena
+el resumen, como en Polaris y GOV.UK. El `InlineError` suelto, sin campo que
+lo lea, sigue anunciándose.
+
+**Las acciones de la cabecera tienen tope.** Una sólida como mucho, ninguna si
+la pantalla solo se lee, y hasta tres en `outline`; las demás, en «Más
+acciones». Por debajo de `sm`, las secundarias pasan a ese menú
+([El marco común](docs/patrones-pantalla.md#1-el-marco-común)).
+
+**Un grupo con su propio guardar pasa a su propia pantalla**, detrás de un menú
+de subpantallas.
+
+**El Inicio ordena sus partes** como su tabla, y el aviso que pide actuar ya no
+se descarta.
+
+**Crear usa la ficha vacía**, sin un diálogo antes, y Eliminar va al final de
+«Más acciones».
+
+**El Inicio lleva su título oculto.** No se ve, porque el nombre de la
+aplicación ya está en la barra, pero el `Heading level={1}` va con
+`sr-only` para que el documento tenga título.
+
+**Textos de interfaz admite «Seguir editando».** Al descartar cambios, el botón
+que vuelve es «Seguir editando» y no «Cancelar», que ahí se lee al revés. El
+título de un aviso de éxito puede llevar su sustantivo: «Pedido guardado».
+
+**El ancho de una página pública pasa a
+[Patrones del sitio](docs/patrones-sitio.md).** La página suelta que se lee va
+en `reading` y la que se llena en `sm`; antes era `sm` o `md`.
+
+**`Toaster` muestra tres toasts como mucho.** Los anteriores siguen abiertos,
+ocultos, hasta que se cierran o vuelve a haber sitio, como en Sonner: más no
+caben encima de la `SaveBar` en un móvil.
+
+**`elise-toasts` pide `elise-ui` 0.61.0 o posterior.** Lee la franja que
+publica la `SaveBar` y el ancho de `ToastViewport`, que llegan en esa versión.
+
+**El interruptor ya no va con guardar.** Un `Switch` aplica al instante; en un
+grupo que se guarda con la `SaveBar`, la opción va en `Checkbox`
+([Ajustes](docs/patrones-pantalla.md#5-ajustes)).
+
+**Lo que aplica al instante va en su propia sección.** No comparte `Section`
+con campos que esperan la `SaveBar`, y si su efecto no se ve se confirma con un
+toast.
+
+**La `SaveBar` es la única forma de guardar.** Antes la norma dejaba además un
+botón al pie; ahora no lo lleva.
+
+**Un error que el usuario tiene que resolver no va en un toast.** Va en un
+`Alert` sobre el formulario. El toast `error` queda para lo que el usuario no
+causó, como perder la conexión.
+
+**Los textos de los paquetes siguen [Textos de interfaz](docs/textos.md).**
+Tratan de usted: «Lo que editó se pierde», «Arrastre archivos o haga clic para
+elegir», «Escriba / y elija Imagen». Usan la palabra de cada acción: «Elegir…»
+y «Elegir fecha» en vez de «Seleccionar», «Vaciar selección» en vez de
+«Limpiar selección», «Quitar» en vez de «Retirar». Y una ayuda o un anuncio de
+una sola oración va sin punto. Cambian en `elise-ui`, `elise-editor`,
+`elise-blocks` y `elise-tables`.
+
+`elise-blocks` 0.7.8, `elise-editor` 0.3.3 y `elise-tables` 0.10.8 se
+republican contra `elise-ui` 0.61.0 con esos textos. `elise-forms` 0.3.13 y
+`elise-themes` 0.2.3 se republican para que JSR los publique contra `elise-ui`
+0.61.0. No cambian.
+
+### Rompe
+
+**`Toaster` sale por defecto abajo al centro.** Antes salía en `top-right`,
+encima del menú de la cuenta y de las acciones de la cabecera, y mientras duraba
+no dejaba pulsarlas. Ahora el valor por defecto es `bottom-center`, como el
+toast de React Spectrum; el de Polaris React también salía abajo. Quien quiera
+la esquina de antes pasa `position="top-right"`.
+
+**`openAlert` con `variant: "confirm"` exige `confirmLabel`.** El botón
+repite el verbo del título, como «Eliminar», y no hay uno genérico que valga:
+el «Confirmar» de antes es lo que [Textos de interfaz](docs/textos.md#6-confirmaciones)
+prohíbe. Las demás variantes cierran con «Cerrar», que antes era «Aceptar», y
+ya no aceptan `cancelLabel` ni `onCancel`: «Cancelar» solo aparece en una
+confirmación. El catálogo de `alerts` pierde la clave `confirm`.
+
+**`onAlert` recibe las opciones tal como llegaron.** `openAlert` ya no rellena
+`confirmLabel` ni `cancelLabel`; un host propio pone los rótulos por defecto
+desde el catálogo, como hace `AlertHost`.
+
+### Corrige
+
+**`openAlert` respeta el idioma activo.** Fijaba «Aceptar» y «Cancelar» en
+español antes de llegar a `AlertHost`, que nunca usaba su traducción. Por lo
+mismo, toda alerta `alert` mostraba «Cancelar» aunque no tuviera `onCancel`.
+
+**Las posiciones de abajo salían arriba.** La base de `ToastViewport` fija
+`top-4`, y `bottom-left` y `bottom-right` le sumaban `bottom-4` sin quitarlo:
+la columna de toasts ocupaba el alto entero y el primero aparecía arriba. Ahora
+quitan el `top`.
+
+**El toast cabe en una pantalla estrecha.** La base de `ToastViewport` medía
+380px fijos y a 360px se salía 36px. Ahora no pasa del ancho de la pantalla
+menos cuatro pasos de espaciado por lado, que siguen la densidad del tema.
+
+**La columna de toasts no se queda con los clics.** Solo cada toast los recibe;
+lo que queda a sus lados se puede pulsar.
+
+**Abajo, el toast no tapa la `SaveBar`.** La barra flotante publica en
+`--el-save-bar-franja` la franja que ocupa abajo, y los toasts de abajo suben
+cuatro pasos de espaciado por encima de ella, con una transición cuando la
+barra aparece. Al irse la barra el toast baja de golpe, para que el de
+«guardado» que llega con ella no entre deslizándose.
+
 ## `@calumet/elise-themes` 0.2.2
 
 ### Corrige

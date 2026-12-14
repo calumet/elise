@@ -171,7 +171,7 @@ import { Toaster } from "@calumet/elise-toasts";
 function App() {
   return (
     <>
-      <Toaster position="top-right" />
+      <Toaster />
       {/* Tu app */}
     </>
   );
@@ -184,25 +184,29 @@ function App() {
 import { toast, dismiss } from "@calumet/elise-toasts";
 
 // Toast basico
-toast({ title: "Guardado", description: "Los cambios se guardaron correctamente." });
+toast({ title: "Guardado", description: "Los cambios ya se ven en la tienda" });
 
 // Con variante
-toast({ title: "Error", description: "No se pudo conectar.", variant: "error" });
+toast({
+  title: "Sin conexión",
+  description: "Revise la red e inténtelo de nuevo",
+  variant: "error",
+});
 
-// Con accion
+// Con acción
 toast({
   title: "Archivo eliminado",
-  description: "Se movio a la papelera.",
+  description: "Está en la papelera",
   variant: "alert",
   actionLabel: "Deshacer",
   action: () => restaurarArchivo(),
 });
 
 // Con duracion personalizada (ms)
-toast({ title: "Procesando", description: "Estamos con tu pedido.", duration: 8000 });
+toast({ title: "Pedido enviado", description: "Le llegará un correo", duration: 8000 });
 
 // Cerrar un toast especifico
-const id = toast({ title: "Cargando", description: "Trayendo los datos." });
+const id = toast({ title: "Copiado", description: "El enlace quedó en el portapapeles" });
 dismiss(id);
 ```
 
@@ -211,35 +215,50 @@ lado, el icono queda por debajo del titular.
 
 ### Variantes
 
-| Variante           | Icono                 | Color           |
-| ------------------ | --------------------- | --------------- |
-| `"info"` (default) | Info circulo          | `--primary`     |
-| `"success"`        | Check circulo         | `--success`     |
-| `"alert"`          | Triángulo exclamación | `--warning`     |
-| `"error"`          | Cruz circulo          | `--destructive` |
+| Variante           | Icono                 | Color               |
+| ------------------ | --------------------- | ------------------- |
+| `"info"` (default) | Info círculo          | `--inverse-info`    |
+| `"success"`        | Check círculo         | `--inverse-success` |
+| `"alert"`          | Triángulo exclamación | `--inverse-warning` |
+| `"error"`          | Cruz círculo          | `--inverse-danger`  |
+
+El toast va sobre la superficie inversa, que da estos tokens a los iconos; los
+`--*-subtle-foreground` de `Alert` y los badges no lo cambian.
+
+`"error"` es solo para lo que no causó el usuario, como perder la conexión. Un
+error que el usuario tiene que resolver va en un `Alert` sobre el formulario:
+ver [Los estados de una
+pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
 
 ### API `toast()`
 
 ```typescript
 type ToastOptions = {
   id?: string; // ID personalizado (auto-generado si se omite)
-  title: string; // Titulo del toast
-  description: string; // Descripcion/cuerpo
+  title: string; // Título del toast
+  description: string; // Descripción/cuerpo
   variant?: "info" | "alert" | "error" | "success"; // Default: "info"
   duration?: number; // Duracion en ms (default: 4000)
-  actionLabel?: string; // Texto del boton de accion
+  actionLabel?: string; // Texto del botón de acción
   action?: () => void; // Callback al hacer click en la accion
 };
 ```
 
 ### Posiciones del Toaster
 
-| Valor                   | Ubicación             |
-| ----------------------- | --------------------- |
-| `"top-right"` (default) | Arriba a la derecha   |
-| `"top-left"`            | Arriba a la izquierda |
-| `"bottom-right"`        | Abajo a la derecha    |
-| `"bottom-left"`         | Abajo a la izquierda  |
+| Valor                       | Ubicación             |
+| --------------------------- | --------------------- |
+| `"bottom-center"` (default) | Abajo al centro       |
+| `"bottom-right"`            | Abajo a la derecha    |
+| `"bottom-left"`             | Abajo a la izquierda  |
+| `"top-right"`               | Arriba a la derecha   |
+| `"top-left"`                | Arriba a la izquierda |
+
+Abajo al centro queda lejos de la cabecera y sus acciones. Las tres de abajo
+suben por encima de una `SaveBar` flotante mientras está a la vista.
+
+Se ven tres como mucho, los más nuevos. Los anteriores siguen abiertos y
+ocultos, hasta que se cierran por su tiempo o vuelve a haber sitio.
 
 ---
 
@@ -271,52 +290,51 @@ import { openAlert, closeAlert } from "@calumet/elise-alerts";
 
 // Alerta informativa
 openAlert({
-  title: "Informacion",
-  description: "Tu sesion expirara en 5 minutos.",
+  title: "Sesión por vencer",
+  description: "La sesión se cierra en 5 minutos",
   variant: "info",
 });
 
-// Confirmacion
+// Confirmación: el botón repite el verbo del título
 openAlert({
-  title: "Eliminar archivo",
-  description: "Esta accion no se puede deshacer. ¿Estas seguro?",
+  title: "¿Eliminar «informe.pdf»?",
+  description: "Se borra el archivo. No se puede deshacer.",
   variant: "confirm",
-  confirmLabel: "Si, eliminar",
-  cancelLabel: "Cancelar",
+  confirmLabel: "Eliminar",
   onConfirm: () => eliminarArchivo(),
   onCancel: () => console.log("Cancelado"),
 });
 
 // Alerta de error
 openAlert({
-  title: "Error de conexion",
-  description: "No se pudo contactar al servidor.",
+  title: "Sin conexión",
+  description: "No se pudo contactar al servidor",
   variant: "error",
 });
 ```
 
 ### Variantes
 
-| Variante            | Icono                  | Color           | Comportamiento                                           |
-| ------------------- | ---------------------- | --------------- | -------------------------------------------------------- |
-| `"alert"` (default) | Triángulo exclamación  | `--warning`     | Muestra botón cancelar si hay `onCancel` o `cancelLabel` |
-| `"info"`            | Info circulo           | `--primary`     | Solo botón "Aceptar"                                     |
-| `"error"`           | Cruz circulo           | `--destructive` | Solo botón "Aceptar"                                     |
-| `"confirm"`         | Signo de interrogación | `--primary`     | Siempre muestra "Confirmar" + "Cancelar"                 |
-| `"success"`         | Check circulo          | `--success`     | Solo botón "Aceptar"                                     |
+| Variante            | Icono                  | Color           | Comportamiento                            |
+| ------------------- | ---------------------- | --------------- | ----------------------------------------- |
+| `"alert"` (default) | Triángulo exclamación  | `--warning`     | Solo «Cerrar»                             |
+| `"info"`            | Info círculo           | `--primary`     | Solo «Cerrar»                             |
+| `"error"`           | Cruz círculo           | `--destructive` | Solo «Cerrar»                             |
+| `"confirm"`         | Signo de interrogación | `--primary`     | `confirmLabel`, obligatorio, y «Cancelar» |
+| `"success"`         | Check círculo          | `--success`     | Solo «Cerrar»                             |
 
 ### API `openAlert()`
 
 ```typescript
 type AlertOptions = {
   id?: string; // ID personalizado (auto-generado si se omite)
-  title?: string; // Titulo de la alerta
-  description?: string; // Descripcion/cuerpo
+  title?: string; // Título de la alerta
+  description?: string; // Descripción/cuerpo
   variant?: "alert" | "info" | "error" | "confirm" | "success"; // Default: "alert"
-  confirmLabel?: string; // Texto del boton de confirmacion (default: "Aceptar")
-  cancelLabel?: string; // Texto del boton de cancelar (default: "Cancelar")
-  onConfirm?: () => void; // Callback al confirmar
-  onCancel?: () => void; // Callback al cancelar
+  confirmLabel?: string; // Obligatorio en "confirm": el verbo del título. En las demás, default «Cerrar»
+  cancelLabel?: string; // Solo en "confirm". Default: «Cancelar»
+  onConfirm?: () => void; // Al pulsar el verbo, o «Cerrar» en las demás
+  onCancel?: () => void; // Solo en "confirm", al cancelar
 };
 ```
 

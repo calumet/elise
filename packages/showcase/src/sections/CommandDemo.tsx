@@ -18,7 +18,7 @@ const CommandDemo = () => {
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">Palette ligera para acciones rápidas.</p>
+      <p className="text-sm text-muted-foreground">Palette ligera para acciones rápidas</p>
       <Button onClick={() => setOpen(true)}>Abrir palette</Button>
 
       <Command shouldFilter={false} className="max-w-120 overflow-visible bg-transparent">
@@ -36,12 +36,12 @@ const CommandDemo = () => {
         open={open}
         onOpenChange={setOpen}
         title="Acciones rápidas"
-        description="Buscar o ejecutar comandos."
+        description="Buscar o ejecutar comandos"
       >
         <Command>
-          <CommandInput placeholder="Buscar comando..." />
+          <CommandInput placeholder="Buscar comando…" />
           <CommandList>
-            <CommandEmpty>Sin resultados.</CommandEmpty>
+            <CommandEmpty>Sin resultados</CommandEmpty>
 
             <CommandGroup heading="Acciones">
               <CommandItem onSelect={() => setOpen(false)}>

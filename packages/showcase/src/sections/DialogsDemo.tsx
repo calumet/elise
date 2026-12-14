@@ -43,7 +43,7 @@ const DialogsDemo = () => {
           <DialogHeader>
             <DialogTitle>Nueva compañía</DialogTitle>
             <DialogDescription>
-              Los campos marcados con asterisco son obligatorios.
+              Los campos marcados con asterisco son obligatorios
             </DialogDescription>
           </DialogHeader>
 
@@ -51,16 +51,16 @@ const DialogsDemo = () => {
             <Field label="Nombre" required>
               {(control) => <Input {...control} placeholder="Calumet S.A.S." />}
             </Field>
-            <Field label="NIT" description="Sin dígito de verificación.">
+            <Field label="NIT" description="Sin dígito de verificación">
               {(control) => <Input {...control} placeholder="900123456" inputMode="numeric" />}
             </Field>
             <DateField label="Inicio del contrato" min="2026-01-01" />
-            <Field label="Notas" description="Solo lo ve tu equipo.">
+            <Field label="Notas" description="Solo lo ve su equipo">
               {(control) => <Textarea {...control} rows={4} placeholder="Contexto del acuerdo…" />}
             </Field>
             <p className="text-sm text-muted-foreground">
-              El cuerpo es lo único que se desplaza: baja aquí y verás que el título y las acciones
-              se quedan donde están.
+              El cuerpo es lo único que se desplaza: baje aquí y verá que el título y las acciones
+              se quedan donde están
             </p>
             <div
               className="h-40 rounded-md border border-dashed border-border"
@@ -86,7 +86,7 @@ const DialogsDemo = () => {
             <DialogTitle>¿Descartar los cambios?</DialogTitle>
           </DialogHeader>
           <DialogBody>
-            <DialogDescription>Se perderá lo que hayas escrito en el formulario.</DialogDescription>
+            <DialogDescription>Se perderá lo que haya escrito en el formulario</DialogDescription>
           </DialogBody>
           <DialogFooter>
             <DialogClose asChild>
@@ -108,7 +108,7 @@ const DialogsDemo = () => {
         <SheetContent>
           <SheetHeader>
             <SheetTitle>Filtros del catálogo</SheetTitle>
-            <SheetDescription>Se aplican al cerrar el panel.</SheetDescription>
+            <SheetDescription>Se aplican al cerrar el panel</SheetDescription>
           </SheetHeader>
 
           <SheetBody className="flex flex-col gap-4">
@@ -119,8 +119,8 @@ const DialogsDemo = () => {
               {(control) => <Input {...control} placeholder="Finca…" />}
             </Field>
             <p className="text-sm text-muted-foreground">
-              El cuerpo es lo único que se desplaza: baja aquí y verás que el título y las acciones
-              se quedan donde están.
+              El cuerpo es lo único que se desplaza: baje aquí y verá que el título y las acciones
+              se quedan donde están
             </p>
             <div
               className="h-64 rounded-md border border-dashed border-border"
@@ -130,7 +130,7 @@ const DialogsDemo = () => {
 
           <SheetFooter>
             <SheetClose asChild>
-              <Button variant="outline">Limpiar</Button>
+              <Button variant="outline">Quitar filtros</Button>
             </SheetClose>
             <SheetClose asChild>
               <Button>Aplicar</Button>
@@ -144,14 +144,14 @@ const DialogsDemo = () => {
         onClick={() =>
           openAlert({
             variant: "confirm",
-            title: "¿Seguro?",
-            description: "Esta acción no se puede deshacer. Confirma para continuar.",
-            confirmLabel: "Confirmar",
+            title: "¿Eliminar el borrador?",
+            description: "Se borra el borrador. No se puede deshacer.",
+            confirmLabel: "Eliminar",
             cancelLabel: "Cancelar",
           })
         }
       >
-        Confirmar
+        Pedir confirmación
       </Button>
 
       <Button
@@ -159,7 +159,7 @@ const DialogsDemo = () => {
           openAlert({
             variant: "info",
             title: "Información",
-            description: "Esto es un ejemplo de alerta informativa.",
+            description: "Esto es un ejemplo de alerta informativa",
           })
         }
       >
@@ -172,7 +172,7 @@ const DialogsDemo = () => {
           openAlert({
             variant: "alert",
             title: "Alerta",
-            description: "Revisa este cambio antes de continuar.",
+            description: "Revise este cambio antes de continuar",
           })
         }
       >
@@ -184,8 +184,8 @@ const DialogsDemo = () => {
         onClick={() =>
           openAlert({
             variant: "error",
-            title: "Error",
-            description: "Ocurrió un problema al guardar.",
+            title: "No se pudo guardar",
+            description: "Revise la conexión e inténtelo de nuevo",
           })
         }
       >
@@ -197,12 +197,12 @@ const DialogsDemo = () => {
         onClick={() =>
           openAlert({
             variant: "success",
-            title: "Listo",
-            description: "La operación se completó correctamente.",
+            title: "Guardado",
+            description: "Los cambios ya están en el portal",
           })
         }
       >
-        Success
+        Éxito
       </Button>
     </div>
   );

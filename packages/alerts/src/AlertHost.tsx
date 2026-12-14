@@ -43,7 +43,6 @@ export const AlertHost: React.FC = () => {
   const current = queue[0];
 
   const labelCancel = useElLabel("cancel");
-  const labelConfirm = useElLabel("confirm");
   const labelOk = useElLabel("ok");
 
   React.useEffect(() => {
@@ -65,10 +64,6 @@ export const AlertHost: React.FC = () => {
   );
 
   if (!current) return null;
-
-  const showCancel =
-    current.variant === "confirm" ||
-    (current.variant === "alert" && (!!current.onCancel || !!current.cancelLabel));
 
   return (
     <AlertDialog open onOpenChange={(open) => !open && handleClose(current.id)}>
@@ -95,7 +90,7 @@ export const AlertHost: React.FC = () => {
           </AlertDialogBody>
         ) : null}
         <AlertDialogFooter>
-          {showCancel ? (
+          {current.variant === "confirm" ? (
             <AlertDialogCancel
               onClick={() => {
                 current.onCancel?.();
@@ -112,7 +107,7 @@ export const AlertHost: React.FC = () => {
               closeAlert(current.id);
             }}
           >
-            {current.confirmLabel ?? (current.variant === "confirm" ? labelConfirm : labelOk)}
+            {current.confirmLabel ?? labelOk}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

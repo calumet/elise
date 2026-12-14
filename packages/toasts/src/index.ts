@@ -6,7 +6,7 @@
  * ```tsx
  * import { Toaster, toast } from "@calumet/elise-toasts";
  *
- * <Toaster position="bottom-right" />;
+ * <Toaster />;
  * toast({ variant: "success", title: "Guardado" });
  * ```
  *

@@ -28,7 +28,7 @@ const DatePickersDemo = () => {
         <div className="max-w-sm">
           <DateField
             label="Fecha de entrega"
-            description="Se puede escribir o elegir en el calendario."
+            description="Se puede escribir o elegir en el calendario"
             error={errorEntrega}
             required
             min="2026-08-01"
@@ -37,12 +37,15 @@ const DatePickersDemo = () => {
               setEntrega(v);
               setErrorEntrega(undefined);
             }}
-            onInvalid={(crudo) => setErrorEntrega(`«${crudo}» no es una fecha admitida.`)}
+            onInvalid={(crudo) =>
+              setErrorEntrega(`«${crudo}» no es una fecha admitida. Escríbala como 2026-08-14.`)
+            }
           />
         </div>
         <p className="text-xs text-muted-foreground">
-          Escribe <code className="font-mono">2026-02-31</code> y sal del campo: no se avisa
-          mientras tecleas, porque una fecha a medio escribir pasa por todos los estados inválidos.
+          Escriba <code className="font-mono">2026-02-31</code> y salga del campo: no se avisa
+          mientras teclea, porque una fecha a medio escribir pasa por estados que todavía no son
+          fechas
         </p>
       </div>
     </div>

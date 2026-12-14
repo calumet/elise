@@ -60,7 +60,7 @@ export const en: Record<Label, string> = {
   sortableDropped: "{label} dropped in position {position} of {total}.",
   sortableHandle: "Move {label}",
   sortableInstructions:
-    "To move an item, press space, use the up and down arrows, and press space again to drop it. Escape cancels.",
+    "To move an item, press space, use the up and down arrows, and press space again to drop it. Esc cancels.",
   sortableMoved: "{label} moves to position {position} of {total}.",
   sortablePickedUp: "{label} picked up. It is in position {position} of {total}.",
   stepComplete: "Completed",

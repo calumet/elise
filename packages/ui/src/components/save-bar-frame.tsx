@@ -100,9 +100,6 @@ export function SaveBarFrame({
   const renderLabel = useElLabel("saveBarMessage");
   const dismissLabel = useElLabel("saveBarDiscard");
   const saveLabel = useElLabel("saveBarSave");
-  const confirmTitle = useElLabel("saveBarConfirmTitle");
-  const confirmText = useElLabel("saveBarConfirmDescription");
-  const followLabel = useElLabel("saveBarKeepEditing");
 
   React.useEffect(() => {
     if (!dirty || !retain) return;
@@ -169,28 +166,69 @@ export function SaveBarFrame({
         </InlineStack>
       </Box>
 
-      <AlertDialog open={confirming} onOpenChange={setConfirming}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{confirmTitle}</AlertDialogTitle>
-          </AlertDialogHeader>
-          <AlertDialogBody>
-            <AlertDialogDescription>{confirmText}</AlertDialogDescription>
-          </AlertDialogBody>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{followLabel}</AlertDialogCancel>
-            <AlertDialogAction
-              tone="danger"
-              onClick={() => {
-                setConfirming(false);
-                onDiscard();
-              }}
-            >
-              {dismissLabel}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <SaveBarDiscardDialog
+        open={confirming}
+        onCancel={() => setConfirming(false)}
+        onDiscard={() => {
+          setConfirming(false);
+          onDiscard();
+        }}
+      />
     </>
+  );
+}
+
+/** Props de {@link SaveBarDiscardDialog}. */
+export type SaveBarDiscardDialogProps = Omit<
+  React.ComponentProps<typeof AlertDialogContent>,
+  "children"
+> & {
+  open: boolean;
+  /** «Seguir editando» o Escape. La pantalla cierra el diálogo y se queda. */
+  onCancel: () => void;
+  /** «Descartar». Se llama sola, sin `onCancel`: la pantalla cierra el diálogo y sale. */
+  onDiscard: () => void;
+};
+
+/**
+ * La confirmación de descartar los cambios, con sus textos ya traducidos. La
+ * abre «Descartar» en la barra, y la pantalla la abre cuando su enrutador
+ * intenta salir con cambios: así las dos salidas preguntan lo mismo.
+ */
+export function SaveBarDiscardDialog({
+  open,
+  onCancel,
+  onDiscard,
+  ...props
+}: SaveBarDiscardDialogProps): React.JSX.Element {
+  const dismissLabel = useElLabel("saveBarDiscard");
+  const confirmTitle = useElLabel("saveBarConfirmTitle");
+  const confirmText = useElLabel("saveBarConfirmDescription");
+  const followLabel = useElLabel("saveBarKeepEditing");
+
+  return (
+    <AlertDialog open={open} onOpenChange={(next) => (next ? null : onCancel())}>
+      <AlertDialogContent data-slot="save-bar-discard-dialog" {...props}>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{confirmTitle}</AlertDialogTitle>
+        </AlertDialogHeader>
+        <AlertDialogBody>
+          <AlertDialogDescription>{confirmText}</AlertDialogDescription>
+        </AlertDialogBody>
+        <AlertDialogFooter>
+          <AlertDialogCancel>{followLabel}</AlertDialogCancel>
+          <AlertDialogAction
+            tone="danger"
+            onClick={(event) => {
+              /* Sin esto Radix cierra por `onOpenChange` y llamaría también a `onCancel`. */
+              event.preventDefault();
+              onDiscard();
+            }}
+          >
+            {dismissLabel}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

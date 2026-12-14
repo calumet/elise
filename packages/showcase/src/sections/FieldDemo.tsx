@@ -9,10 +9,10 @@ import { Textarea } from "@calumet/elise-ui/textarea";
 import { useState } from "react";
 
 const esquema = z.object({
-  nombre: z.string().min(2, "Escribe al menos 2 caracteres"),
-  email: z.email("Revisa el formato del correo"),
-  plan: z.string().min(1, "Elige un plan"),
-  mensaje: z.string().max(200, "Maximo 200 caracteres").optional(),
+  nombre: z.string().min(2, "Escriba al menos 2 caracteres"),
+  email: z.email("Escriba el correo completo, como ada@elise.dev"),
+  plan: z.string().min(1, "Elija un plan"),
+  mensaje: z.string().max(200, "El mensaje admite hasta 200 caracteres").optional(),
 });
 
 const planes = [
@@ -36,8 +36,8 @@ const FieldDemo = () => {
   return (
     <BlockStack gap={5} className="w-full max-w-sm">
       <Text size="xs" tone="muted">
-        El control se pasa como funcion, asi que aplicar las props de accesibilidad es obligatorio.
-        Envia el formulario vacio para ver el enlace entre error y campo.
+        El control se pasa como función, así que aplicar las props de accesibilidad es obligatorio.
+        Envíe el formulario vacío para ver el enlace entre error y campo.
       </Text>
 
       <form
@@ -52,7 +52,7 @@ const FieldDemo = () => {
 
         <Field
           label="Correo"
-          description="Te enviamos la confirmacion a esta direccion."
+          description="La confirmación llega a esta dirección"
           error={errors.email?.message}
           required
         >
@@ -75,7 +75,7 @@ const FieldDemo = () => {
 
         <Field
           label="Mensaje"
-          description="Opcional, hasta 200 caracteres."
+          description="Opcional, hasta 200 caracteres"
           error={errors.mensaje?.message}
         >
           {(control) => <Textarea {...control} {...register("mensaje")} rows={3} />}

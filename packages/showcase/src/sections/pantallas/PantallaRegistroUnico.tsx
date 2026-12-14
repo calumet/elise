@@ -29,6 +29,7 @@ import {
   DescriptionListTerm,
 } from "@calumet/elise-ui/description-list";
 import { DropdownMenuItem } from "@calumet/elise-ui/dropdown-menu";
+import { Heading } from "@calumet/elise-ui/heading";
 import { Link } from "@calumet/elise-ui/link";
 import { Section } from "@calumet/elise-ui/section";
 import { InlineStack, BlockStack } from "@calumet/elise-ui/stack";
@@ -44,8 +45,8 @@ import {
 import { Text } from "@calumet/elise-ui/text";
 
 const PENDIENTES = [
-  { nombre: "Informe final", estado: "ENTREGA_FINAL_SUBIDA" },
-  { nombre: "Formato de propiedad intelectual", estado: "ENTREGA_FINAL_SUBIDA" },
+  { nombre: "Informe final", estado: "La entrega final" },
+  { nombre: "Formato de propiedad intelectual", estado: "La entrega final" },
 ];
 
 /**
@@ -96,9 +97,9 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
         <Container size="lg" className="flex flex-col gap-5">
           <InlineStack as="header" align="start" justify="between" gapX={4} gapY={2}>
             <BlockStack gap={1} className="min-w-0">
-              <Text as="h2" size="xl" weight="semibold">
+              <Heading level={2} size="xl">
                 Aprendizaje federado para detectar anomalías en la red de sensores del campus
-              </Text>
+              </Heading>
               <div className="flex flex-wrap items-center gap-2">
                 <Code>TG-01K2QY7M3ZB4</Code>
                 <Text size="sm" tone="muted">
@@ -164,9 +165,7 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
                     {PENDIENTES.map((f) => (
                       <TableRow key={f.nombre}>
                         <TableCell>{f.nombre}</TableCell>
-                        <TableCell>
-                          <Code>{f.estado}</Code>
-                        </TableCell>
+                        <TableCell>{f.estado}</TableCell>
                         <TableCell>
                           <Badge tone="warning">Pendiente</Badge>
                         </TableCell>
@@ -200,7 +199,7 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
               <Section heading="Última decisión">
                 <div className="flex flex-col gap-2">
                   <Text size="sm" weight="semibold">
-                    Acta 07 de 2026-I — Comité Metodológico
+                    Acta 07 de 2026-I del Comité Metodológico
                   </Text>
                   <Text size="sm" tone="muted">
                     21 de mayo de 2026. La propuesta quedó aprobada y el proyecto pasó a desarrollo.

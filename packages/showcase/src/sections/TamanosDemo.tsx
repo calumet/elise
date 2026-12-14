@@ -28,7 +28,7 @@ const TamanosDemo = () => (
   <BlockStack gap={5} className="w-full">
     <Text size="xs" tone="muted">
       Los cuatro controles comparten la escala, así que una fila que los mezcle cuadra de alto sin
-      que nadie ajuste nada por fuera.
+      que nadie ajuste nada por fuera
     </Text>
 
     {PASOS.map((paso) => (

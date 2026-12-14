@@ -28,7 +28,7 @@ const SectionDemo = () => (
 
     <Section heading="Notificaciones" actions={<Button size="sm">Probar envío</Button>}>
       <div className="flex flex-col gap-4">
-        <Switch label="Pedidos nuevos" description="Un correo por cada pedido que entre." />
+        <Switch label="Pedidos nuevos" description="Un correo por cada pedido que entre" />
         <Switch label="Resumen semanal" />
       </div>
     </Section>
@@ -62,7 +62,7 @@ const SectionDemo = () => (
     <Section accessibilityLabel="Aviso legal">
       <Text size="sm" tone="muted">
         Sin rótulo a la vista, pero la región tiene nombre igual: si no, un lector de pantalla la
-        anuncia como «región» a secas.
+        anuncia como «región» a secas
       </Text>
     </Section>
   </div>

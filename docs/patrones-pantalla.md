@@ -2,7 +2,9 @@
 
 Un panel de administración tiene cuatro clases de pantalla. Cada una se
 reconoce por lo que el usuario viene a hacer, y todo lo demás que aparece en
-ella es un bloque de [Patrones de bloque](patrones-bloque.md).
+ella es un bloque de [Patrones de bloque](patrones-bloque.md). Las páginas de un
+sitio público, que no viven dentro de `AppShellMain`, están en
+[Patrones del sitio](patrones-sitio.md).
 
 Ninguna de las cuatro es un componente. Son composiciones del catálogo, y por
 eso se documentan acá en vez de exportarse. Un componente-pantalla obliga a
@@ -17,69 +19,97 @@ Las cuatro comparten el mismo esqueleto.
 
 ```tsx
 <AppShellMain>
-  <Container size="lg" className="flex flex-col gap-5">
-    <InlineStack as="header" align="start" justify="between" gapX={4} gapY={2}>
-      <BlockStack gap={1} className="min-w-0">
-        <Text as="h1" size="xl" weight="semibold">
-          Pedidos
-        </Text>
-        <Text as="p" size="sm" tone="muted">
-          Los últimos treinta días
-        </Text>
-      </BlockStack>
-      <ButtonGroup>
-        <Button variant="outline">Exportar</Button>
-        <Button>Crear pedido</Button>
-      </ButtonGroup>
-    </InlineStack>
+  <Container size="lg">
+    <BlockStack gap={5}>
+      <InlineStack as="header" align="start" justify="between" gapX={4} gapY={2}>
+        <BlockStack gap={1} className="min-w-0">
+          <Heading level={1} size="xl">
+            Pedidos
+          </Heading>
+          <Text as="p" size="sm" tone="muted">
+            Los últimos treinta días
+          </Text>
+        </BlockStack>
+        <ButtonGroup>
+          <Button variant="outline" className="max-sm:hidden">
+            Exportar
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" aria-label="Más acciones" className="sm:hidden">
+                <Ellipsis aria-hidden />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem>Exportar</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <Button>Crear pedido</Button>
+        </ButtonGroup>
+      </InlineStack>
 
-    {/* las secciones de la pantalla */}
+      {/* las secciones de la pantalla */}
+    </BlockStack>
   </Container>
 </AppShellMain>
 ```
 
-| Pieza                  | Regla                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------ |
-| Título                 | `Text as="h1"`, uno por documento. El tamaño va aparte de la semántica                     |
-| Ancho                  | Sale de `Container`. La pantalla no declara `max-w-*`                                      |
-| Margen lateral         | Lo pone `AppShellMain`. `Container` no suma el suyo ahí dentro: no pases `gutter={false}`  |
-| Acciones               | Una sólida como mucho. El resto en `outline`                                               |
-| `flex-wrap` y `gap-y`  | Sin envolver, tres botones piden 302px y a 360px de pantalla se salen de la banda de 228px |
-| `min-w-0` en el título | Sin él, un título largo empuja las acciones fuera del contenedor                           |
+| Pieza                  | Regla                                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| Título                 | `Heading level={1}`, uno por documento. El tamaño va aparte de la semántica                   |
+| Ancho                  | Sale de `Container`. La pantalla no declara `max-w-*`                                         |
+| Margen lateral         | Lo pone `AppShellMain`. `Container` no suma el suyo ahí dentro: no pases `gutter={false}`     |
+| Acciones               | En la cabecera, una sólida como mucho y hasta tres en `outline`. Las demás, en «Más acciones» |
+| `gapY` en la fila      | `InlineStack` envuelve: con un título largo, las acciones bajan de renglón sin apretarlo      |
+| `min-w-0` en el título | Sin él, un título largo empuja las acciones fuera del contenedor                              |
 
-El contenido de las cuatro se reparte en `Section`, una por grupo. Una pantalla
-que ponga contenido suelto entre secciones pierde el ritmo vertical y deja
-huérfano lo que no está en ninguna.
+**La acción sólida de la cabecera es la tarea a la que se viene.** Crear en un
+listado. Guardar no es una de ellas: va en la `SaveBar`, como dice
+[Ajustes](#5-ajustes). Una pantalla que solo se lee, sin una tarea única, no
+lleva ninguna sólida en la cabecera; los bloques de su contenido, como una
+tarjeta de anuncio, llevan la suya. Con más de tres secundarias a la vista
+ninguna se distingue y la fila ya no cabe junto a un título largo. Polaris no
+fija un número: mide el ancho y pasa al menú lo que no cabe. Elise lo fija en
+tres para que la revisión no dependa del ancho de la ventana. El botón de icono
+de «Más acciones» no cuenta: no es una acción sino el sitio donde están las
+demás.
+
+**En estrecho, las secundarias se juntan en un menú.** Por debajo de `sm`
+(640px) queda a la vista la sólida, y las demás pasan a un único `DropdownMenu`
+abierto desde un botón de icono, como en el ejemplo, porque a 360px tres
+botones y un título no caben en una fila. Polaris también las enrolla.
+En la cabecera de una pantalla esto
+manda sobre el `ButtonGroup` que baja los botones de renglón. Si el menú lleva
+algo sin botón propio, como Eliminar, el disparador queda a la vista en todo
+ancho y solo las entradas repetidas llevan `sm:hidden`.
+
+El contenido de las cuatro se reparte en `Section`, una por grupo. Un grupo es
+un solo tema: si su `heading` junta dos que se entienden por separado, como
+«Envío y pagos», son dos grupos; «Términos y condiciones» es uno.
+Una pantalla que ponga contenido suelto
+entre secciones pierde el ritmo vertical y deja huérfano lo que no está en
+ninguna.
+
+**Un grupo pasa a su propia pantalla cuando tiene su propio guardar.** Si sus
+cambios se guardan con una barra propia, aparte de los del resto, deja de ser
+una sección y queda detrás de un
+[Menú de subpantallas](patrones-bloque.md#4-menú-de-subpantallas). Un listado
+dentro de la ficha, como las variantes de un producto, sigue siendo una sección
+mientras se guarde con ella. Lo que aplica al instante no tiene guardar y se
+queda en la misma pantalla, en su propia sección. Dos barras de guardado en una
+pantalla dejan sin saber cuál guarda qué. Primer advierte lo mismo.
 
 **La navegación depende de cuántos destinos hay.** Hasta cinco, en la segunda
 fila de la cabecera con `AppShellHeaderNav`; desde seis, en la barra lateral con
 `AppShellNav`. Ninguno de los dos casos va en `Tabs` dentro de
 la página: ver [Pocos destinos](componentes.md#pocos-destinos-la-segunda-fila).
 
-**La pantalla que no fluye hacia abajo lleva `AppShellMain fill`.** Un editor
+**La pantalla con más de un panel que se desplaza por su cuenta lleva
+`AppShellMain fill`.** Un editor
 con su panel de resultados, una consola, un maestro-detalle de dos paneles: no
 son ninguna de las cuatro, porque el usuario no viene a recorrerlas sino a
 trabajar dentro. Ahí no hay `Container` que tope el ancho, las franjas van de
 canto a canto y lo que se desplaza es cada panel.
-
-### Una página pública
-
-La cabecera de la página, con el título, tiene el mismo ancho y la misma
-alineación en todas. Lo que cambia es el contenido, según de dónde cuelga la
-página:
-
-| Página                                                      | Contenido                                                  |
-| ----------------------------------------------------------- | ---------------------------------------------------------- |
-| Cuelga del menú del sitio: un texto, un catálogo, una ficha | `<Container size="reading" align="start">`, bajo el título |
-| Suelta o personal: una noticia, un aviso, los datos de uno  | `Container` `sm` o `md`, centrado                          |
-| De datos: una tabla, un calendario, una rejilla             | El ancho entero                                            |
-
-En una página que cuelga del menú importa dónde está uno, y la lectura arranca
-en el borde del título; un índice de la sección va a su izquierda y lo que
-acompaña, a su derecha. A una página suelta se llega desde una lista o un aviso,
-no recorriendo el sitio, y se lee sola en el centro. Por lo mismo, solo la que
-cuelga del menú lleva migas: empiezan en la portada y terminan en la página de
-arriba, porque el título ya nombra la actual.
 
 ## 2. Inicio
 
@@ -87,17 +117,28 @@ El usuario viene a enterarse del estado general y a seguir a otra pantalla.
 
 | Parte                | Bloque                                                                    |
 | -------------------- | ------------------------------------------------------------------------- |
-| Algo que atender ya  | `Alert` descartable, encima de todas las secciones                        |
-| Números del negocio  | [Tarjeta de métricas](patrones-bloque.md#5-tarjeta-de-métricas)           |
+| Algo que atender ya  | `Alert`, encima de todas las secciones                                    |
 | Qué falta configurar | [Guía de puesta en marcha](patrones-bloque.md#8-guía-de-puesta-en-marcha) |
+| Números del negocio  | [Tarjeta de métricas](patrones-bloque.md#5-tarjeta-de-métricas)           |
 | Algo que ofrecer     | [Tarjeta de anuncio](patrones-bloque.md#6-tarjeta-de-anuncio)             |
 | Ayuda                | [Pie de ayuda](patrones-bloque.md#9-pie-de-ayuda)                         |
 
-**Es la única pantalla sin título propio.** El nombre de la aplicación ya está
-en la barra, y repetirlo como encabezado gasta el primer renglón.
+**Ninguna parte es obligatoria, y las que estén van en el orden de la tabla.**
+Un inicio sin nada que configurar no lleva la guía. Lo que falta configurar va
+antes que los números porque, mientras falte, los números salen vacíos. Una
+sección propia de la aplicación, que no está en la tabla, va entre «Algo que
+ofrecer» y «Ayuda», que cierra la pantalla.
 
-**El aviso va arriba y se puede descartar.** Un aviso permanente en el inicio
-deja de leerse a la tercera visita.
+**Es la única pantalla sin título a la vista.** El nombre de la aplicación ya
+está en la barra, y repetirlo como encabezado gasta el primer renglón. El
+`Heading level={1}` va igual, con ese nombre y `className="sr-only"`, para
+que el documento siga teniendo un título que el lector de pantalla encuentre.
+
+**El aviso se descarta, salvo que pida actuar.** Un aviso que no se va deja de
+leerse, así que lleva `onDismiss`. El que
+pide una acción para que algo siga funcionando no lo lleva y se queda hasta que
+se resuelve. Polaris tampoco deja descartar el banner que pide una acción
+obligatoria.
 
 ## 3. Listado
 
@@ -114,37 +155,12 @@ El usuario viene a encontrar un registro entre muchos.
 estado vacío ocupa el lugar de la tabla entera, porque no hay filtros que
 preservar. Con filtros puestos que no devuelven nada, el aviso va dentro del
 marco y debajo de la barra de filtros, ya que la salida es quitar el filtro y
-para eso tiene que seguir a la vista.
-
-El segundo caso va en un `TableEmpty`, que ocupa el sitio de las filas y deja la
-barra en pie. Se declara al lado del cuerpo y sale cuando `empty` lo dice; con
-eso la franja de paginar desaparece, ya que sin filas no hay páginas.
-
-```tsx
-<Table
-  empty={filas.length === 0}
-  filters={<SearchField … value={escrito} onValueChange={setEscrito} onValueCommit={buscar} />}
->
-  <TableHeader>…</TableHeader>
-  <TableBody>…</TableBody>
-  <TableEmpty>
-    <EmptyState size="sm">…</EmptyState>
-  </TableEmpty>
-</Table>
-```
-
-**El buscador consulta solo.** Con las filas en memoria basta con
-`onValueChange`. Si cada búsqueda va al servidor, `onValueCommit` la lanza tras
-una pausa al escribir, con Intro o al vaciar, sin que la pantalla monte un
-formulario ni su propio temporizador.
-
-**La tabla decide entre tabla y lista.** `Table` con `variant="auto"` pasa a
-lista por debajo de 490px, donde tres columnas ya no caben sin partir el texto
-por letras.
+para eso tiene que seguir a la vista. Cómo se arma el segundo está en
+[Tabla de índice](patrones-bloque.md#2-tabla-de-índice).
 
 ## 4. Ficha
 
-El usuario viene a leer o editar un registro concreto.
+El usuario viene a crear, leer o editar un registro concreto.
 
 | Parte             | Componente                                  |
 | ----------------- | ------------------------------------------- |
@@ -179,12 +195,26 @@ pide [Maquetar y escribir texto](reglas-ui.md#17-maquetar-y-escribir-texto):
 `minmax(0, 1fr)` en la pista principal, ya que una pista `1fr` no baja de su
 contenido y una tabla ancha empuja la columna de apoyo fuera de la pantalla.
 
+**Crear usa la misma ficha, vacía.** Vale para un registro que tiene ficha; uno
+que es solo un nombre, como una etiqueta, se crea en un diálogo
+([# 7](#7-diálogo-o-pantalla)). Quien crea un registro aprende ahí cómo se
+ve y dónde se edita después. No hay un paso intermedio en un diálogo antes de
+llegar a ella: lo que se configuraría ahí va en la ficha recién creada, y así
+cada campo se aprende en un solo sitio. Polaris también crea y edita en la misma
+disposición. El título dice qué se crea,
+como «Pedido nuevo», y tras guardar la pantalla queda en la ficha del registro,
+ya con su nombre.
+
+**Se guarda como los ajustes.** Una ficha que se edita sigue las reglas de
+guardar de [Ajustes](#5-ajustes): `SaveBar` mientras haya cambios, sin botón al
+pie, y el interruptor solo donde aplica al instante.
+
 **Eliminar pasa por `AlertDialog`.** Destruye un registro y no hay deshacer.
-Lo que actúa sobre el registro entero (duplicar, archivar, eliminar) va en la
-fila del título, alineado a la derecha: las acciones frecuentes como botones y
-el resto en «Más acciones». Eliminar va al final de ese menú, en `danger`. No
-lleva sección de peligro al final: eso es de los [Ajustes](#5-ajustes). Desde
-el listado, eliminar es una acción en lote sobre la selección
+Lo que actúa sobre el registro entero (duplicar, archivar, eliminar) va en las
+acciones de la cabecera, con el tope del [marco](#1-el-marco-común). Eliminar va
+al final de «Más acciones», en `danger`. No lleva sección de peligro al final:
+eso es de los [Ajustes](#5-ajustes). Desde el listado, eliminar es una acción
+en lote sobre la selección
 ([Tabla de índice](patrones-bloque.md#2-tabla-de-índice)).
 
 ## 5. Ajustes
@@ -195,28 +225,178 @@ El usuario viene a cambiar algo que ya estaba configurado.
 | --------------------- | ----------------------------------------------------------------- |
 | Cada grupo            | `Section` con su `heading`                                        |
 | Explicación del grupo | Un `Text` con `tone="muted"` dentro                               |
-| Controles             | `Field`, `Switch`, `CheckboxGroup`, `Select`                      |
+| Controles             | `Field`, `Checkbox`, `CheckboxGroup`, `Select`                    |
 | Ir a un subajuste     | [Menú de subpantallas](patrones-bloque.md#4-menú-de-subpantallas) |
 | Acciones destructivas | Su propia sección, al final (borrar la cuenta o el espacio)       |
-| Cambios sin guardar   | `SaveBar`, flotando abajo mientras haya sin guardar               |
+| Cambios sin guardar   | `SaveBar`, la única forma de guardar                              |
 
 **El ancho baja a `sm`.** Una pantalla de ajustes es una columna de
 formularios, y a los 1152px de `lg` los campos quedan más anchos que cualquier
-valor que se escriba en ellos. Los 672px de `sm` son la medida más cercana a la
-que usa la referencia, 662px.
+valor que se escriba en ellos. Los 672px de `sm` son el paso de la escala más
+cercano al ancho estrecho de la página de Polaris, 662px
+(`--pg-layout-width-primary-max`).
 
-**Un interruptor no necesita botón de guardar.** El resto de los controles sí,
-y el botón vive al pie de la pantalla, no dentro de cada grupo.
+**Se guarda con `SaveBar`, y solo con ella.** Aparece en cuanto hay un cambio,
+con una sección o con diez, y lleva guardar y descartar a un sitio fijo que no
+se desplaza con el formulario. Dentro del marco ese sitio es la cabecera:
+`AppShellSaveBar` la pinta en el sitio del buscador, o al final si no lo hay.
+Fuera del marco, la `SaveBar` flota abajo. No hay botón de guardar al pie: en
+una página larga hay que bajar a buscarlo, y con la barra serían dos botones que
+hacen lo mismo. Shopify también retiró `PageActions`, las acciones al pie, en
+favor de su barra de guardado.
+Cómo se conecta está en
+[Componentes](componentes.md#la-barra-de-guardado-va-en-la-pantalla).
 
-**Con varias secciones, el pie no alcanza.** A los cinco grupos queda varias
-pantallas por debajo del primer campo, así que quien cambia algo arriba pierde
-de vista el único control que lo aplica y nada le dice que sigue sin guardarse.
-Ahí entra `SaveBar`, que aparece mientras haya cambios y se lleva el guardar y
-el descartar a una capa que flota abajo, sin mover lo que se está editando.
-Dentro del marco va `AppShellSaveBar`: se escribe en la pantalla y la cabecera
-la pinta en el sitio del buscador. El botón del pie se
-queda: la barra avisa, no lo sustituye.
+**El interruptor aplica al instante y nunca va con guardar.** Un `Switch`
+cambia el ajuste en el momento en que se pulsa, sin `SaveBar` que lo confirme.
+Si el grupo se guarda con la barra, la opción va en `Checkbox`. Un interruptor
+que espera a la barra se ve encendido sin estarlo, y deja sin saber cuándo se
+aplicó el cambio. Polaris, Primer y Carbon lo reservan igual para lo que aplica
+al instante.
+
+**Lo que aplica al instante va en su propia sección.** Un `Switch`, un orden
+que se arrastra o cualquier control que guarda solo no comparte `Section` con
+campos que esperan la barra. La barra que aparece o no aparece es lo que le
+dice al usuario cuál de las dos tocó, sin texto que lo explique, y eso solo se
+lee si cada forma tiene su sección. Primer evita mezclarlas en un formulario y
+en una página; acá basta con separarlas por sección.
+
+**Un cambio instantáneo que no se ve se confirma.** Si el control ya muestra el
+cambio, como un interruptor que se mueve o una fila que cambia de lugar, no
+lleva nada más. Si el efecto queda fuera de la vista al pulsarlo, nada dice que
+se aplicó, así que se confirma con un toast, como guardar, para que las dos
+confirmaciones se vean igual. Primer también pide confirmarlo.
 
 **Lo que destruye va al final y aparte.** Restablecer o borrar la cuenta en la
 misma sección que el nombre de la tienda invita a pulsarlo mientras se edita
 otra cosa.
+
+## 6. Los estados de una pantalla
+
+Cualquiera de las cuatro pasa por estos estados, y cada uno tiene su sitio.
+
+**Mientras carga, la forma de la pantalla.** El título fijo, como
+«Pedidos», va con su texto real. Lo que llega con los datos va en `Skeleton`:
+el título de una ficha, que es el nombre del registro, porque un texto
+provisional que cambia al llegar se lee dos veces; y las acciones sobre el
+registro, que no se pueden pulsar sobre uno que quizá no existe. La de crear de
+un listado, que no depende de ningún registro, va activa. El `Skeleton` toma la
+forma de lo que llega: filas para una tabla, bloques para una tarjeta. No hay un
+spinner a pantalla entera, que deja la vista vacía y no dice qué viene. Polaris
+arma su página de carga de la misma forma.
+
+**El esqueleto aparece pasado un segundo.** Antes, la pantalla muestra solo el
+marco con el título fijo, y el anuncio de carga espera lo mismo. Una carga más
+corta que eso no muestra nada, y así no parpadea un esqueleto que se va antes de
+leerse. Primer tampoco muestra carga en lo que dura menos de un segundo.
+
+**La carga se anuncia al empezar y al terminar.** `Skeleton` lleva `aria-busy`
+y no se anuncia, así que la pantalla lleva un único
+`<span role="status" className="sr-only">` montado desde el principio, al que
+solo se le cambia el texto: «Cargando pedidos» mientras carga, y «Pedidos
+cargados» o el título del `EmptyState` al terminar. Una región que se monta
+con el texto ya puesto no se anuncia, y sin el aviso del final quien no ve la
+pantalla no sabe cuándo puede seguir. Primer pide lo mismo: una región
+`role="status"` siempre montada que avisa al empezar, al terminar y al fallar.
+Una
+`Table` con `loading` anuncia el inicio en su propia región, con su
+`loadingLabel`; el final, que esa región no dice, lo anuncia la región de la
+pantalla.
+
+**Si no carga, el marco se queda.** La cabecera y la navegación siguen en pie,
+y en el sitio del contenido va un `EmptyState` que dice qué pasó y ofrece una
+salida. Ninguno muestra el código del error, que no le dice al usuario qué
+hacer. GOV.UK tampoco lo muestra en sus páginas de 404 y de 500.
+
+| Qué pasó                  | El título dice                   | La salida         |
+| ------------------------- | -------------------------------- | ----------------- |
+| Falló al traer los datos  | Que no se pudo cargar            | Reintentar        |
+| El registro no existe     | Que no se encontró               | Volver al listado |
+| No tiene permiso para ver | Que no tiene acceso a esta vista | Volver al inicio  |
+
+**Salir con cambios pide confirmar.** Mientras la `SaveBar` está a la vista,
+navegar a otra pantalla pregunta si descartar los cambios o seguir editando. La
+`SaveBar` lleva `retain`, que cubre cerrar la pestaña y recargar. La navegación
+interna la conecta la pantalla con su enrutador, que lee el mismo `dirty` y abre
+`SaveBarDiscardDialog`, el diálogo que abre «Descartar» en la barra: las dos
+salidas preguntan lo mismo, con los textos ya traducidos.
+
+**Guardar bien se confirma con un toast.** El título dice qué pasó en tres
+palabras como mucho, como «Pedido guardado», para leerse de un vistazo antes de
+que se vaya. La descripción dice qué cambia para el usuario, como «Ya se ve en
+la tienda». Sale abajo al centro, lejos de la cabecera. El toast de Polaris
+React tiene el mismo tope pero es un solo texto; en Elise lleva descripción,
+porque «guardado» solo no dice dónde se nota.
+
+**Un error que el usuario tiene que resolver no va en un toast.** Se va solo
+antes de que se pueda leer y actuar. Si guardar falla, el formulario conserva
+lo escrito, la barra sigue a la vista y arriba del formulario va un `Alert` en
+`danger` que dice qué pasó y se queda hasta que se resuelve. El toast `error`
+queda para lo que no causó el usuario y no tiene que resolver ahí, como «Sin
+conexión». Polaris reparte igual su banner y su toast. Si el servidor rechaza
+campos concretos, manda el resumen de errores de
+abajo, que ya dice qué pasó; el `Alert` de fallo es para cuando no hay campo
+que señalar. Nunca van los dos.
+
+**Un error de formulario se avisa dos veces.** Arriba del formulario va un
+`ErrorSummary` con la lista de lo que falló, cada punto enlazado a su campo.
+Cada campo lleva además su `InlineError`. El resumen va siempre, aunque
+falle un solo campo, para que el foco caiga siempre en el mismo sitio. Al enviar
+solo se anuncia el resumen: el `InlineError` de un campo no es región viva y se
+lee por `aria-describedby` al llegar al campo, y así tres errores no suenan como
+cuatro alertas seguidas. GOV.UK y Polaris lo hacen igual.
+
+Al enviar, el foco va al resumen: `ErrorSummary` va siempre montado y se enfoca
+una vez por cada valor nuevo de `submitCount`. Con `useZodForm` el contador es
+`formState.submitCount`, y el formulario va con `shouldFocusError: false` para
+que react-hook-form no lleve el foco al primer campo. `Form`, que valida con el
+navegador y no llega a enviar, sí lo lleva; el resumen se enfoca después y gana,
+y la pantalla sube su contador en el `onInvalid` del formulario y en cada
+respuesta del servidor con errores.
+
+## 7. Diálogo o pantalla
+
+**Un diálogo es para una decisión o una tarea corta.** Confirmar, elegir una
+opción, escribir un nombre. Una tarea va en su propia pantalla si en
+`DialogContent size="lg"`, sobre una pantalla de 1280 por 800, su cuerpo
+tendría que desplazarse, o si necesita ver el resto de la página para llenarse.
+En una pantalla más baja el cuerpo se desplaza en vertical, nunca en
+horizontal. Un diálogo que se desplaza esconde parte de la tarea tras su borde
+y tapa la página que habría que consultar. Primer y Carbon admiten un cuerpo
+que se desplaza: Carbon manda a una página lo que no cabe en el diálogo grande,
+y Primer pide considerarla antes de usar el extragrande. Elise corta antes, en
+el desplazamiento, porque a 1280 por 800 el diálogo grande ya mide 980 por
+640px, cuatro quintos de la vista, y lo que no cabe ahí es una pantalla.
+
+## 8. Cómo se revisa
+
+Ninguna regla de esta página tiene comprobación automática. La tabla da la
+prueba de cada una sobre la pantalla terminada: las que nombran código se
+encuentran buscando en él, y las demás se miran sobre la pantalla.
+
+| Regla                                      | Cómo se revisa                                                                                                 |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| El título                                  | El documento tiene un solo `h1`, y es un `Heading level={1}`                                                   |
+| El ancho                                   | La pantalla no lleva `max-w-*`: el ancho sale de `Container size`                                              |
+| Un grupo, un tema                          | Ningún `heading` de `Section` junta dos temas que se entienden por separado                                    |
+| El título de crear                         | La ficha vacía dice qué se crea, como «Pedido nuevo», y tras guardar muestra el nombre del registro            |
+| Lo instantáneo que no se ve                | Un control instantáneo cuyo efecto queda fuera de la vista lanza un toast al aplicarse                         |
+| Sin código de error                        | Ningún `EmptyState` de fallo muestra un código, y su título y su salida siguen la tabla de # 6                 |
+| El interruptor nunca va con guardar        | Ningún `Switch` guarda su valor con la barra                                                                   |
+| Un error que se resuelve no va en un toast | Cada `toast({ variant: "error" })` dice algo que el usuario no causó                                           |
+| Sin botón de guardar al pie                | Ningún `Button` de «Guardar» ni `type="submit"` fuera de la barra en una pantalla con `SaveBar`                |
+| Lo instantáneo, en su propia sección       | Un control que guarda solo no comparte `Section` con campos de la barra                                        |
+| Una sólida como mucho                      | La cabecera tiene a lo sumo un `Button` sólido y tres en `outline` con texto, y ningún sólido si solo se lee   |
+| Las secundarias en un menú                 | A 360px, a la vista solo la sólida, si la hay, y las secundarias en un botón de icono                          |
+| Mientras carga                             | Con la red lenta, el esqueleto sale pasado un segundo y el lector anuncia una vez que carga y otra al terminar |
+| Lo que no carga deja el marco              | Con la red cortada, la cabecera y la navegación siguen a la vista                                              |
+| Salir con cambios pide confirmar           | Con la barra a la vista, recargar pide confirmar y pulsar un enlace del menú abre `SaveBarDiscardDialog`       |
+| El resumen de errores                      | Enviar con dos campos mal deja el foco en el resumen, con dos enlaces                                          |
+| Un grupo con su propio guardar             | Ninguna pantalla tiene dos `SaveBar` a la vista a la vez                                                       |
+| El orden del Inicio                        | Las partes siguen el orden de la tabla y el `h1` está con `sr-only`                                            |
+| El aviso se descarta                       | Cada `Alert` del Inicio lleva `onDismiss`, salvo el que pide una acción                                        |
+| Crear usa la ficha                         | La acción de crear de un listado abre la ficha vacía, no un diálogo, si el registro tiene ficha                |
+| Las acciones mientras carga                | Con la red lenta, las acciones sobre el registro están en `Skeleton` y la de crear está activa                 |
+| El título del toast                        | Cada `toast()` lleva un `title` de tres palabras como mucho y una `description`                                |
+| El resumen o el `Alert` de fallo           | Con un error de servidor sobre campos, la pantalla muestra el resumen y no el `Alert` de fallo                 |
+| Diálogo o pantalla                         | A 1280 por 800, el cuerpo de un `DialogContent size="lg"` no se desplaza                                       |

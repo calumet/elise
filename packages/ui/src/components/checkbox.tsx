@@ -176,7 +176,7 @@ function Checkbox({
         ) : null}
 
         {hasError ? (
-          <InlineError data-slot="checkbox-error" id={errorId}>
+          <InlineError data-slot="checkbox-error" id={errorId} announce={false}>
             {error}
           </InlineError>
         ) : null}

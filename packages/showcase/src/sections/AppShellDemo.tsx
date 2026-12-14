@@ -306,7 +306,7 @@ const AppShellDemo = ({ pantallaCompleta = false }: { pantallaCompleta?: boolean
             <Text size="sm" tone="muted" className="mt-1">
               La guía baja desde el icono del padre y termina en codo sobre la hija activa; por
               debajo de ella ya no sigue. Al apuntar otra hija se asoma el codo que tendría si la
-              eligieras. El caret de la sección es una acción, no un desplegable, así que no gira.
+              eligiera. El caret de la sección es una acción, no un desplegable, así que no gira.
             </Text>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <Button loading={guardando} onClick={guardar}>
@@ -326,16 +326,16 @@ const AppShellDemo = ({ pantallaCompleta = false }: { pantallaCompleta?: boolean
               </Button>
             </div>
             <Text size="xs" tone="muted" className="mt-2">
-              Pulsa «Ensuciar el formulario»: la barra de cambios sin guardar toma el sitio del
+              Pulse «Ensuciar el formulario»: la barra de cambios sin guardar toma el sitio del
               buscador y deja a los lados el botón del cajón y las acciones. Al apretar el ancho el
               rótulo cede y se recorta; los botones no.
             </Text>
             <Text size="xs" tone="muted" className="mt-2">
-              Pulsa «Guardar cambios»: el rótulo se apaga pero no se va, así que el botón conserva
+              Pulse «Guardar cambios»: el rótulo se apaga pero no se va, así que el botón conserva
               su ancho y no empuja a los de al lado.
             </Text>
             <Text size="xs" tone="muted" className="mt-2">
-              Pulsa «Ver la pantalla a lo alto»: con `fill` el área cede el relleno y el
+              Pulse «Ver la pantalla a lo alto»: con `fill` el área cede el relleno y el
               desplazamiento, y quien se desplaza pasa a ser la pantalla.
             </Text>
             {aviso ? (

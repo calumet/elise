@@ -73,9 +73,9 @@ const TableDemo = () => {
     <div className="flex flex-col gap-6">
       <Text size="sm" tone="muted">
         Esto y la sección de abajo se ven igual a propósito. <code>Table</code> es el primitivo:
-        escribes el marcado y llevas tú el estado. <code>DataTable</code> es el envoltorio opinado
-        que va encima, sobre TanStack Table: le pasas columnas y datos y arma solo los filtros, el
-        orden, las páginas y la exportación. Lo que cambia es cuánto escribes y quién guarda el
+        escribe el marcado y lleva usted el estado. <code>DataTable</code> es el envoltorio opinado
+        que va encima, sobre TanStack Table: le pasa columnas y datos y arma solo los filtros, el
+        orden, las páginas y la exportación. Lo que cambia es cuánto escribe y quién guarda el
         estado, no cómo se ve.
       </Text>
 
@@ -103,7 +103,7 @@ const TableDemo = () => {
           Con <code>paginate</code> la franja va dentro de la tarjeta y al pie, y el rango se lee
           entre los dos pasos. <code>format</code> alinea a la derecha y numera a ancho fijo, así
           que las cifras cuadran columna abajo. Los filtros van por la ranura <code>filters</code>,
-          dentro de la misma tarjeta. Pulsa una fila: con <code>clickDelegate</code> el clic se lo
+          dentro de la misma tarjeta. Pulse una fila: con <code>clickDelegate</code> el clic se lo
           lleva el enlace del nombre, y pulsar el correo o la insignia no dispara nada. Al pasar de
           página baja el aviso de carga y lo de debajo deja de responder.
         </Text>

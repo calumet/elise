@@ -48,14 +48,14 @@ const crearPagina = (): EditorDocument => ({
     texto(
       "intro",
       "p",
-      "La escuela recibe aspirantes dos veces al año. Aquí están las fechas, los requisitos y a quién escribir si tienes dudas.",
+      "La escuela recibe aspirantes dos veces al año. Aquí están las fechas, los requisitos y a quién escribir si tiene dudas.",
     ),
-    texto("antes", "h2", "Antes de inscribirte"),
+    texto("antes", "h2", "Antes de inscribirse"),
     {
       id: "revisa",
       type: "p",
       children: [
-        { text: "Revisa que tu documento esté vigente. Si vienes de otra universidad, consulta " },
+        { text: "Revise que su documento esté vigente. Si viene de otra universidad, consulte " },
         {
           id: "guia",
           type: "a",
@@ -91,10 +91,10 @@ const crearPagina = (): EditorDocument => ({
       type: "callout",
       tone: "info",
       children: [
-        texto("aviso-p", "p", "¿Dudas sobre el proceso? Escribe a admisiones@calumet.edu.co."),
+        texto("aviso-p", "p", "¿Dudas sobre el proceso? Escriba a admisiones@calumet.edu.co."),
       ],
     },
-    texto("visita", "h3", "Visita la escuela"),
+    texto("visita", "h3", "Visite la escuela"),
     {
       id: "foto",
       type: "img",
@@ -120,7 +120,7 @@ const MENSAJE: EditorDocument = {
       id: "m1",
       type: "p",
       children: [
-        { text: "Hola, ya revisé tu solicitud. Te faltan " },
+        { text: "Hola, ya revisé su solicitud. Le faltan " },
         { text: "dos documentos", bold: true },
         { text: ":" },
       ],
@@ -153,7 +153,7 @@ const EditorDemo = () => {
           </Text>
           <Text size="sm" tone="muted">
             El esquema corto: párrafo, negrita, cursiva, código, enlace y listas, con la barra
-            siempre a la vista.
+            siempre a la vista
           </Text>
         </BlockStack>
         <Grid columns={1} lgColumns={2} gap={4}>
@@ -196,8 +196,8 @@ const EditorDemo = () => {
             Documento
           </Text>
           <Text size="sm" tone="muted">
-            Selecciona texto para darle formato, pulsa / en una línea vacía para insertar un bloque
-            y Alt+F10 para llegar a la barra con el teclado.
+            Seleccione texto para darle formato, pulse / en una línea vacía para insertar un bloque
+            y Alt+F10 para llegar a la barra con el teclado
           </Text>
         </BlockStack>
         <Grid columns={1} lgColumns={2} gap={4}>

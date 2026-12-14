@@ -25,14 +25,14 @@ const FormControlsDemo = () => {
         <RadioGroup
           label="Forma de envío"
           defaultValue="opt1"
-          description="El costo se calcula al confirmar el pedido."
+          description="El costo se calcula al confirmar el pedido"
         >
-          <RadioGroupItem value="opt1" label="Estándar" description="Llega en tres días." />
-          <RadioGroupItem value="opt2" label="Exprés" description="Llega mañana." />
+          <RadioGroupItem value="opt1" label="Estándar" description="Llega en tres días" />
+          <RadioGroupItem value="opt2" label="Exprés" description="Llega mañana" />
           <RadioGroupItem value="opt3" label="Recoger en tienda" disabled />
         </RadioGroup>
 
-        <RadioGroup label="Facturación" error="Elige a nombre de quién va la factura." required>
+        <RadioGroup label="Facturación" error="Elija a nombre de quién va la factura" required>
           <RadioGroupItem value="yo" label="A mi nombre" />
           <RadioGroupItem value="empresa" label="A nombre de una empresa" invalid />
         </RadioGroup>
@@ -67,8 +67,8 @@ const FormControlsDemo = () => {
         </div>
         <Checkbox
           label="Recibir novedades"
-          description="Un correo al mes, nada más."
-          error="Hay que aceptar antes de continuar."
+          description="Un correo al mes, nada más"
+          error="Hay que aceptar antes de continuar"
           required
         />
       </div>
@@ -77,7 +77,7 @@ const FormControlsDemo = () => {
         <Switch
           id="switch-demo"
           label="Notificaciones push"
-          description="Se avisa en el navegador cuando entra un pedido."
+          description="Se avisa en el navegador cuando entra un pedido"
           checked={enabled}
           onCheckedChange={setEnabled}
         />
@@ -87,9 +87,9 @@ const FormControlsDemo = () => {
           name="autoguardado"
           value="si"
           required
-          error="Hay que dejarlo encendido para poder salir sin perder cambios."
+          error="Hay que dejarlo encendido para poder salir sin perder cambios"
         />
-        <Switch label="Analítica de uso" disabled description="Lo decide el plan." />
+        <Switch label="Analítica de uso" disabled description="Lo decide el plan" />
         <div className="space-y-2">
           <Label htmlFor="slider-demo" className="text-base">
             Slider

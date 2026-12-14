@@ -214,7 +214,7 @@ export const en: Record<Label, string> = {
   staleTranslation: "The original changed",
   keepTranslation: "Still valid",
   noLanguages: "There are no other languages",
-  noLanguagesHint: "Declare them with the locales prop or in the I18nProvider.",
+  noLanguagesHint: "When the app offers another language, its texts show up here.",
   nothingMissing: "Everything is translated",
   nothingMissingHint: "Every text of this page has its {language} version.",
   nothingToTranslate: "Nothing to translate yet",

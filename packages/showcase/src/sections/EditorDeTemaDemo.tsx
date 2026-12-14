@@ -19,7 +19,7 @@ const PROPIOS: CustomToken[] = [
     label: "Superficie",
     kind: "color",
     value: "var(--accent)",
-    note: "La banda sobre la que se apoyan las tarjetas de esta app.",
+    note: "La banda sobre la que se apoyan las tarjetas de esta app",
   },
 ];
 

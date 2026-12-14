@@ -10,7 +10,10 @@ Las cuatro pantallas que los contienen están en
 
 ## 1. Estado vacío
 
-Aparece donde iban los datos, cuando no hay ninguno.
+Aparece donde iban los datos, cuando no hay ninguno o no se pudieron mostrar.
+Cuando viene de un fallo, el título dice qué pasó en vez de lo que falta, como
+manda [Los estados de una
+pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
 
 | Parte       | Componente                                      |
 | ----------- | ----------------------------------------------- |
@@ -55,6 +58,33 @@ enlace del nombre, la fila entera ya es el destino y lo dice el cursor y el
 fondo al apuntarla. Un enlace subrayado en azul en cada fila repite eso mismo y
 llena la columna de ruido. Va en peso medio, con un `Link` en `tone="neutral"`
 y `underline="hover"`, que solo se subraya al apuntarlo.
+
+**El vacío con filtros va en `TableEmpty`.** Ocupa el sitio de las filas y
+deja la barra de filtros en pie, porque la salida es quitar el filtro. Se
+declara al lado del cuerpo y sale cuando `empty` lo dice; con eso la franja de
+paginar desaparece, ya que sin filas no hay páginas.
+
+```tsx
+<Table
+  empty={hayFiltros && filas.length === 0}
+  filters={<SearchField … value={escrito} onValueChange={setEscrito} onValueCommit={buscar} />}
+>
+  <TableHeader>…</TableHeader>
+  <TableBody>…</TableBody>
+  <TableEmpty>
+    <EmptyState size="sm">…</EmptyState>
+  </TableEmpty>
+</Table>
+```
+
+**El buscador consulta solo.** Con las filas en memoria basta con
+`onValueChange`. Si cada búsqueda va al servidor, `onValueCommit` la lanza tras
+una pausa al escribir, con Intro o al vaciar, sin que la pantalla monte un
+formulario ni su propio temporizador.
+
+**La tabla decide entre tabla y lista.** `Table`, con `variant="auto"` por
+omisión, pasa a lista cuando el ancho que tiene disponible baja de 490px, donde
+tres columnas ya no caben sin partir el texto por letras.
 
 ## 3. Lista de recursos
 

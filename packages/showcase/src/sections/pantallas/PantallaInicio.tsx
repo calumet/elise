@@ -6,6 +6,7 @@ import { ButtonGroup } from "@calumet/elise-ui/button-group";
 import { Checkbox } from "@calumet/elise-ui/checkbox";
 import { Clickable } from "@calumet/elise-ui/clickable";
 import { Container } from "@calumet/elise-ui/container";
+import { Heading } from "@calumet/elise-ui/heading";
 import { Image, Thumbnail } from "@calumet/elise-ui/image";
 import { Link } from "@calumet/elise-ui/link";
 import { Section } from "@calumet/elise-ui/section";
@@ -13,20 +14,21 @@ import { Separator } from "@calumet/elise-ui/separator";
 import { Text } from "@calumet/elise-ui/text";
 import { Fragment, useState } from "react";
 
+import { AccionesDeCabecera } from "./AccionesDeCabecera";
 import { muestra } from "./muestra";
 
 const PASOS = [
   {
     id: "imagen",
-    titulo: "Subí la foto del producto",
+    titulo: "Subir la foto del producto",
     detalle:
-      "Empezá con una foto de buena calidad. Para que se vea bien en la tienda, usá al menos 1200 por 1200 píxeles.",
+      "Empiece con una foto de buena calidad. Para que se vea bien en la tienda, use al menos 1200 por 1200 píxeles.",
     accion: "Subir foto",
     secundaria: "Requisitos de la imagen",
   },
   {
     id: "precio",
-    titulo: "Poné el precio y el stock",
+    titulo: "Poner el precio y el stock",
     detalle:
       "El precio se muestra con impuestos incluidos. El stock se descuenta solo con cada pedido pagado.",
     accion: "Poner precio",
@@ -34,8 +36,8 @@ const PASOS = [
   },
   {
     id: "envio",
-    titulo: "Configurá los envíos",
-    detalle: "Definí a qué zonas llegás y cuánto cobrás por cada una.",
+    titulo: "Configurar los envíos",
+    detalle: "Defina a qué zonas llega y cuánto cobra por cada una",
     accion: "Configurar envíos",
     secundaria: "Ver zonas disponibles",
   },
@@ -56,10 +58,10 @@ const PLANTILLAS = [
 const INTEGRACIONES = [
   {
     nombre: "Facturación",
-    detalle: "Emití facturas al confirmar cada pedido.",
+    detalle: "Emita facturas al confirmar cada pedido",
     color: "#4f46e5",
   },
-  { nombre: "Envíos", detalle: "Cotizá y despachá sin salir del panel.", color: "#0f766e" },
+  { nombre: "Envíos", detalle: "Cotice y despache sin salir del panel", color: "#0f766e" },
 ];
 
 const NOVEDADES = [
@@ -67,13 +69,13 @@ const NOVEDADES = [
     fecha: "21 de enero de 2026",
     titulo: "Nuevas formas de cobro",
     cuerpo:
-      "Se agregaron transferencia inmediata y pago en cuotas sin interés para los pedidos de más de treinta mil pesos.",
+      "Se agregaron transferencia inmediata y pago en cuotas sin interés para los pedidos de más de treinta mil pesos",
   },
   {
     fecha: "6 de noviembre de 2025",
     titulo: "Control de stock por depósito",
     cuerpo:
-      "Ahora el stock se lleva por depósito, así que un producto puede estar disponible en un local y agotado en otro.",
+      "Ahora el stock se lleva por depósito, así que un producto puede estar disponible en un local y agotado en otro",
   },
 ];
 
@@ -90,25 +92,26 @@ const PantallaInicio = () => {
 
   return (
     <Container size="lg" gutter={false} className="flex flex-col gap-5">
-      {/* La cabecera del inicio no lleva título: el nombre de la aplicación ya
-          está en la barra. Solo las acciones. */}
+      {/* El título no se ve: el nombre de la aplicación ya está en la barra. Va
+          oculto para que el documento siga teniendo uno. */}
+      <Heading level={2} className="sr-only">
+        Calumet Café
+      </Heading>
       <header className="flex flex-wrap justify-end gap-2">
-        <ButtonGroup>
-          <Button variant="outline" size="sm">
-            Ver plantillas
-          </Button>
-          <Button variant="outline" size="sm">
-            Importar catálogo
-          </Button>
-          <Button size="sm">Crear producto</Button>
-        </ButtonGroup>
+        <AccionesDeCabecera
+          secundarias={[
+            { rotulo: "Ver plantillas" },
+            { rotulo: "Importar catálogo" },
+            { rotulo: "Crear producto" },
+          ]}
+        />
       </header>
 
       {visible.aviso ? (
         <Alert tone="info" onDismiss={() => setVisible({ ...visible, aviso: false })}>
-          <AlertTitle>Llevás 3 de 5 productos del plan gratuito</AlertTitle>
+          <AlertTitle>Lleva 3 de 5 productos del plan gratuito</AlertTitle>
           <p>
-            <Link href="#pantallas">Pasá al plan Tienda</Link> para publicar todos los que quieras.
+            <Link href="#pantallas">Pase al plan Tienda</Link> para publicar todos los que quiera
           </p>
         </Alert>
       ) : null}
@@ -121,7 +124,7 @@ const PantallaInicio = () => {
               <Button
                 variant="ghost"
                 size="icon-sm"
-                aria-label={abierta ? "Plegar la guía" : "Desplegar la guía"}
+                aria-label={abierta ? "Plegar guía" : "Desplegar guía"}
                 onClick={() => setAbierta((a) => !a)}
               >
                 {abierta ? (
@@ -133,7 +136,7 @@ const PantallaInicio = () => {
               <Button
                 variant="ghost"
                 size="icon-sm"
-                aria-label="Descartar la guía"
+                aria-label="Descartar guía"
                 onClick={() => setVisible({ ...visible, guia: false })}
               >
                 <X className="size-icon-md" aria-hidden />
@@ -142,7 +145,7 @@ const PantallaInicio = () => {
           }
         >
           <div className="flex flex-col gap-2">
-            <Text size="sm">Seguí estos pasos para dejar la tienda lista para vender.</Text>
+            <Text size="sm">Siga estos pasos para dejar la tienda lista para vender</Text>
             <Text size="sm" tone="muted">
               {hechos.length} de {PASOS.length} pasos completados
             </Text>
@@ -239,10 +242,10 @@ const PantallaInicio = () => {
                   columna encoja donde ese ancho ya no cabe. */}
               <div className="flex min-w-0 flex-1 basis-60 flex-col items-start gap-2">
                 <Text as="h3" size="base" weight="semibold">
-                  ¿Listo para publicar tu primer producto?
+                  ¿Listo para publicar su primer producto?
                 </Text>
                 <Text size="sm">
-                  Subí una foto a la galería o empezá desde una de las plantillas del catálogo.
+                  Suba una foto a la galería o empiece desde una de las plantillas del catálogo
                 </Text>
                 <ButtonGroup>
                   <Button size="sm">Subir foto</Button>
@@ -262,7 +265,7 @@ const PantallaInicio = () => {
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Descartar el anuncio"
+              aria-label="Descartar anuncio"
               onClick={() => setVisible({ ...visible, anuncio: false })}
             >
               <X className="size-icon-md" aria-hidden />
@@ -362,7 +365,7 @@ const PantallaInicio = () => {
       </Section>
 
       <Text size="sm" tone="muted" align="center">
-        Aprendé más sobre <Link href="#pantallas">cómo preparar tu tienda</Link>.
+        Aprenda más sobre <Link href="#pantallas">cómo preparar su tienda</Link>
       </Text>
     </Container>
   );

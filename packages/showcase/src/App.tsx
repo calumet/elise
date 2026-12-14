@@ -32,6 +32,7 @@ import { LocaleToggle } from "./components/LocaleToggle";
 import { SectionCard } from "./components/SectionCard";
 import { i18nConfig } from "./config";
 import { messages } from "./i18n";
+import { usePosicionToast } from "./toast-posicion";
 
 const AccordionCollapsibleDemo = React.lazy(() => import("./sections/AccordionCollapsibleDemo"));
 const CarouselDemo = React.lazy(() => import("./sections/CarouselDemo"));
@@ -70,6 +71,7 @@ const PantallaRegistroUnico = React.lazy(
   () => import("./sections/pantallas/PantallaRegistroUnico"),
 );
 const PantallaAjustes = React.lazy(() => import("./sections/pantallas/PantallaAjustes"));
+const PantallaEstados = React.lazy(() => import("./sections/pantallas/PantallaEstados"));
 const PrimitivesDemo = React.lazy(() => import("./sections/PrimitivesDemo"));
 const ProgressSkeletonDemo = React.lazy(() => import("./sections/ProgressSkeletonDemo"));
 const ScrollToolbarDemo = React.lazy(() => import("./sections/ScrollToolbarDemo"));
@@ -93,7 +95,7 @@ const ThemeToggle = () => {
         onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
         className="px-3"
       >
-        {theme === "dark" ? "Light" : "Dark"}
+        {theme === "dark" ? "Claro" : "Oscuro"}
       </Button>
     </div>
   );
@@ -109,7 +111,7 @@ const AppHeader = () => {
         </h1>
         <p className="text-muted-foreground">
           {t("subtitle", {
-            fallback: "Ejemplos rapidos usando Radix + Tailwind con el design system.",
+            fallback: "Ejemplos rápidos usando Radix + Tailwind con el design system",
           })}
         </p>
       </div>
@@ -136,23 +138,24 @@ const SECCIONES: { title: string; Demo: React.ComponentType }[] = [
   { title: "Alert Dialog (standalone)", Demo: AlertDialogStandalone },
   { title: "Accordion & Collapsible", Demo: AccordionCollapsibleDemo },
   { title: "Progress & Skeleton", Demo: ProgressSkeletonDemo },
-  { title: "AppShell: marco de aplicacion", Demo: AppShellDemo },
+  { title: "AppShell: marco de aplicación", Demo: AppShellDemo },
   { title: "Clickable: la caja entera que se pulsa", Demo: ClickableDemo },
   { title: "Image y Thumbnail", Demo: ImageDemo },
-  { title: "Section: el grupo con su rotulo", Demo: SectionDemo },
+  { title: "Section: el grupo con su rótulo", Demo: SectionDemo },
   { title: "CheckboxGroup, ButtonGroup y List", Demo: GruposDemo },
-  { title: "Los dos vacios de un listado", Demo: VaciosDemo },
+  { title: "Los dos vacíos de un listado", Demo: VaciosDemo },
   { title: "Pantalla de inicio", Demo: PantallaInicio },
   { title: "Pantalla de listado", Demo: PantallaListado },
-  { title: "Tema por seccion", Demo: TemaPorSeccionDemo },
+  { title: "Tema por sección", Demo: TemaPorSeccionDemo },
   { title: "Editor de apariencia", Demo: EditorDeTemaDemo },
   { title: "Portal: cabecera", Demo: PortalHeaderDemo },
-  { title: "Pantalla de registro unico", Demo: PantallaRegistroUnico },
+  { title: "Pantalla de registro único", Demo: PantallaRegistroUnico },
   { title: "Pantalla de ficha", Demo: PantallaFicha },
   { title: "Pantalla de ajustes", Demo: PantallaAjustes },
-  { title: "Field: rotulo, error y accesibilidad enlazada", Demo: FieldDemo },
+  { title: "Los estados de una pantalla", Demo: PantallaEstados },
+  { title: "Field: rótulo, error y accesibilidad enlazada", Demo: FieldDemo },
   { title: "MultiSelect, FileUpload, ImageUpload y Stepper", Demo: CatalogoDemo },
-  { title: "Combobox: select con busqueda", Demo: ComboboxDemo },
+  { title: "Combobox: select con búsqueda", Demo: ComboboxDemo },
   { title: "Primitivas: Box, Stack, Grid, Bleed y Text", Demo: PrimitivesDemo },
   { title: "Badge, Alert, Spinner y Empty State", Demo: FeedbackDemo },
   { title: "Menubar, Context Menu y Select", Demo: MenusSelectDemo },
@@ -165,7 +168,7 @@ const SECCIONES: { title: string; Demo: React.ComponentType }[] = [
   { title: "Number, Search, Segmented, Tags, Rating y Time", Demo: FormControlsExtraDemo },
   { title: "Color Picker", Demo: ColorPickerDemo },
   { title: "Table", Demo: TableDemo },
-  { title: "Data Table (filtros y exportacion)", Demo: DataTableDemo },
+  { title: "Data Table (filtros y exportación)", Demo: DataTableDemo },
   { title: "Sortable", Demo: SortableDemo },
   { title: "ChecklistPicker", Demo: ChecklistPickerDemo },
   { title: "Carousel", Demo: CarouselDemo },
@@ -173,6 +176,8 @@ const SECCIONES: { title: string; Demo: React.ComponentType }[] = [
   { title: "Toast", Demo: ToastDemo },
   { title: "Editor de texto y de bloques", Demo: EditorDemo },
 ];
+
+const ToasterDeVitrina = () => <Toaster position={usePosicionToast()} />;
 
 const App = () => (
   <I18nProvider
@@ -193,29 +198,27 @@ const App = () => (
                   <NavigationMenuLink asChild>
                     <a href="#hello">
                       <h3 className="text-sm font-semibold">Hello World</h3>
-                      <p className="text-xs text-muted-foreground">Primer componente de ejemplo.</p>
+                      <p className="text-xs text-muted-foreground">Primer componente de ejemplo</p>
                     </a>
                   </NavigationMenuLink>
                   <NavigationMenuLink asChild>
                     <a href="#contact">
                       <h3 className="text-sm font-semibold">Contacto</h3>
                       <p className="text-xs text-muted-foreground">
-                        Formulario con inputs y text area.
+                        Formulario con inputs y text area
                       </p>
                     </a>
                   </NavigationMenuLink>
                   <NavigationMenuLink asChild>
                     <a href="#components">
                       <h3 className="text-sm font-semibold">Sampler</h3>
-                      <p className="text-xs text-muted-foreground">
-                        Tabs, popover, progress y mas.
-                      </p>
+                      <p className="text-xs text-muted-foreground">Tabs, popover, progress y más</p>
                     </a>
                   </NavigationMenuLink>
                   <NavigationMenuLink asChild>
                     <a href="#login">
                       <h3 className="text-sm font-semibold">Login Card</h3>
-                      <p className="text-xs text-muted-foreground">Ejemplo de tarjeta simple.</p>
+                      <p className="text-xs text-muted-foreground">Ejemplo de tarjeta simple</p>
                     </a>
                   </NavigationMenuLink>
                 </div>
@@ -234,16 +237,16 @@ const App = () => (
 
           <SectionCard
             id="hello"
-            title="Hello world rapido con botones y tooltip."
+            title="Hello world rápido con botones y tooltip"
             action={
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button size="sm" variant="outline">
-                      Ver en accion
+                      Ver en acción
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent>Simple demo de componentes basicos.</TooltipContent>
+                  <TooltipContent>Simple demo de componentes básicos</TooltipContent>
                 </Tooltip>
               </TooltipProvider>
             }
@@ -257,16 +260,16 @@ const App = () => (
 
           <SectionCard
             id="contact"
-            title="Formulario de contacto con validacion minima."
+            title="Formulario de contacto con validación mínima"
             action={
               <Popover>
                 <PopoverTrigger asChild>
                   <Button size="sm" variant="outline">
-                    Ver codigo
+                    Ver código
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-64 text-sm">
-                  Usa inputs, textarea, checkbox y submit con estado local.
+                  Usa inputs, textarea, checkbox y submit con estado local
                 </PopoverContent>
               </Popover>
             }
@@ -280,7 +283,7 @@ const App = () => (
 
           <SectionCard
             id="components"
-            title="Component sampler: Tabs, Progress, Dialog, Toast."
+            title="Component sampler: Tabs, Progress, Dialog, Toast"
             action={
               <Dialog>
                 <DialogTrigger asChild>
@@ -293,7 +296,7 @@ const App = () => (
                     <DialogTitle>Dialog ligero</DialogTitle>
                   </DialogHeader>
                   <p className="text-sm text-muted-foreground">
-                    Usa Radix Dialog con estilos base del preset.
+                    Usa Radix Dialog con estilos base del preset
                   </p>
                 </DialogContent>
               </Dialog>
@@ -313,7 +316,7 @@ const App = () => (
               </LazySection>
             </SectionCard>
           ))}
-          <SectionCard id="login" title="Tarjeta de login simple.">
+          <SectionCard id="login" title="Tarjeta de login simple">
             <div className="relative flex min-h-[260px] items-center justify-center">
               <LazySection>
                 <LoginCard />
@@ -322,7 +325,7 @@ const App = () => (
           </SectionCard>
         </main>
       </div>
-      <Toaster />
+      <ToasterDeVitrina />
       <AlertHost />
     </ThemeProvider>
   </I18nProvider>

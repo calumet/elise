@@ -368,11 +368,12 @@ puede señalarse con `invalid` como la que dispara el error del grupo.
 </RadioGroup>
 ```
 
-`InlineError` es el mensaje de error suelto, el mismo que usan `Field` y los tres
-controles marcables. Lleva icono además de color, ya que el color por sí solo no
-distingue nada para quien no separa el rojo del gris, y debajo de un campo hay
-dos textos pequeños seguidos (la ayuda y el error) que si no solo se
-diferenciarían por eso.
+`InlineError` es el mensaje de error suelto, el mismo que usan `Field` y los
+tres controles marcables. Suelto lleva `role="alert"`, porque ningún campo lo
+lee; dentro de un campo, el componente pasa `announce={false}`. Lleva icono
+además de color, ya que el color por sí solo no distingue nada para quien no
+separa el rojo del gris, y debajo de un campo hay dos textos pequeños seguidos
+(la ayuda y el error) que si no solo se diferenciarían por eso.
 
 #### La escala de los campos
 
@@ -468,8 +469,9 @@ import { Field } from "@calumet/elise-ui/field";
 La función recibe `id`, `aria-describedby`, `aria-invalid` y `aria-required` ya
 calculados. Cuando hay ayuda y error a la vez, `aria-describedby` apunta a los
 dos, porque la ayuda hace falta sobre todo en el momento en que algo sale mal. El
-párrafo de error lleva `role="alert"` y se anuncia al aparecer, sin esperar a que
-el foco vuelva al campo.
+párrafo de error no es región viva: se lee al llegar al campo, y al enviar lo
+anuncia el resumen de errores. Si interrumpiera, un envío con varios errores
+pisaría al resumen con un anuncio por campo.
 
 `Field` no conoce react-hook-form ni Radix Form. Recibe `error` ya resuelto, así
 que sirve igual con `useZodForm`, con estado propio o sin librería. Con
@@ -480,6 +482,25 @@ del esquema.
 Para formularios que validan con la API nativa del navegador está `Form` y su
 familia, montada sobre Radix Form. Las dos no se mezclan en un mismo campo, ya
 que cada una quiere ser dueña del estado.
+
+#### ErrorSummary
+
+El resumen de errores que va arriba del formulario, con un enlace por campo.
+Recibe `errors` como `{ id, message }`, con el `id` del control, y se enfoca
+una vez por cada valor nuevo de `submitCount`. Cada enlace sube a la vista el
+rótulo del campo o del grupo, y enfoca el control sin desplazar; para un
+`CheckboxGroup` o un `RadioGroup` se pasa el `id` del grupo. Va siempre
+montado: sin errores no dibuja nada, y así recuerda a qué envío ya le dio el
+foco. Cuándo va y cómo se conecta al formulario está en
+[Patrones de pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
+
+```tsx
+<ErrorSummary
+  title={`Hay ${errores.length} ${errores.length === 1 ? "error" : "errores"}`}
+  errors={errores.map((e) => ({ id: e.campo, message: e.mensaje }))}
+  submitCount={form.formState.submitCount}
+/>
+```
 
 #### Combobox
 
@@ -881,18 +902,19 @@ tapa. Sin ellas, el cajón guarda su estado por dentro.
 
 ### Feedback
 
-| Componente                                                                             | Import                           | Radix                                                                           |
-| -------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------- |
-| Toast, ToastProvider, ToastViewport, ToastTitle, ToastDescription, ToastClose          | `@calumet/elise-ui/toast`        | [Toast](https://www.radix-ui.com/primitives/docs/components/toast)              |
-| AlertDialog, AlertDialogTrigger, AlertDialogContent, ...                               | `@calumet/elise-ui/alert-dialog` | [AlertDialog](https://www.radix-ui.com/primitives/docs/components/alert-dialog) |
-| Progress                                                                               | `@calumet/elise-ui/progress`     | [Progress](https://www.radix-ui.com/primitives/docs/components/progress)        |
-| Skeleton                                                                               | `@calumet/elise-ui/skeleton`     | —                                                                               |
-| Alert, AlertTitle, AlertDescription                                                    | `@calumet/elise-ui/alert`        | —                                                                               |
-| SaveBar                                                                                | `@calumet/elise-ui/save-bar`     | —                                                                               |
-| Badge                                                                                  | `@calumet/elise-ui/badge`        | —                                                                               |
-| Chip                                                                                   | `@calumet/elise-ui/chip`         | —                                                                               |
-| Spinner                                                                                | `@calumet/elise-ui/spinner`      | —                                                                               |
-| EmptyState, EmptyStateMedia, EmptyStateTitle, EmptyStateDescription, EmptyStateActions | `@calumet/elise-ui/empty-state`  | —                                                                               |
+| Componente                                                                             | Import                            | Radix                                                                           |
+| -------------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------- |
+| Toast, ToastProvider, ToastViewport, ToastTitle, ToastDescription, ToastClose          | `@calumet/elise-ui/toast`         | [Toast](https://www.radix-ui.com/primitives/docs/components/toast)              |
+| AlertDialog, AlertDialogTrigger, AlertDialogContent, ...                               | `@calumet/elise-ui/alert-dialog`  | [AlertDialog](https://www.radix-ui.com/primitives/docs/components/alert-dialog) |
+| Progress                                                                               | `@calumet/elise-ui/progress`      | [Progress](https://www.radix-ui.com/primitives/docs/components/progress)        |
+| Skeleton                                                                               | `@calumet/elise-ui/skeleton`      | —                                                                               |
+| Alert, AlertTitle, AlertDescription                                                    | `@calumet/elise-ui/alert`         | —                                                                               |
+| SaveBar, SaveBarDiscardDialog                                                          | `@calumet/elise-ui/save-bar`      | —                                                                               |
+| ErrorSummary                                                                           | `@calumet/elise-ui/error-summary` | —                                                                               |
+| Badge                                                                                  | `@calumet/elise-ui/badge`         | —                                                                               |
+| Chip                                                                                   | `@calumet/elise-ui/chip`          | —                                                                               |
+| Spinner                                                                                | `@calumet/elise-ui/spinner`       | —                                                                               |
+| EmptyState, EmptyStateMedia, EmptyStateTitle, EmptyStateDescription, EmptyStateActions | `@calumet/elise-ui/empty-state`   | —                                                                               |
 
 #### Badge vs Chip
 
@@ -1074,14 +1096,14 @@ entera y el mensaje se lee como un subtítulo.
 ```tsx
 <AlertDialogContent>
   <AlertDialogHeader>
-    <AlertDialogTitle>¿Descartar los cambios?</AlertDialogTitle>
+    <AlertDialogTitle>¿Eliminar «Informe final»?</AlertDialogTitle>
   </AlertDialogHeader>
   <AlertDialogBody>
-    <AlertDialogDescription>Lo que editaste se pierde.</AlertDialogDescription>
+    <AlertDialogDescription>Se borra el archivo. No se puede deshacer.</AlertDialogDescription>
   </AlertDialogBody>
   <AlertDialogFooter>
-    <AlertDialogCancel>Seguir editando</AlertDialogCancel>
-    <AlertDialogAction tone="danger">Descartar</AlertDialogAction>
+    <AlertDialogCancel>Cancelar</AlertDialogCancel>
+    <AlertDialogAction tone="danger">Eliminar</AlertDialogAction>
   </AlertDialogFooter>
 </AlertDialogContent>
 ```

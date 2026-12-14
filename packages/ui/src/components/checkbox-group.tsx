@@ -100,6 +100,7 @@ function CheckboxGroup({
 
       <div
         data-slot="checkbox-group"
+        id={id}
         role="group"
         aria-labelledby={labelId}
         aria-describedby={control["aria-describedby"]}
@@ -119,7 +120,7 @@ function CheckboxGroup({
       ) : null}
 
       {hasError ? (
-        <InlineError data-slot="checkbox-group-error" id={errorId}>
+        <InlineError data-slot="checkbox-group-error" id={errorId} announce={false}>
           {error}
         </InlineError>
       ) : null}

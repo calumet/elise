@@ -50,7 +50,7 @@ const MenusHoverDemo = () => {
           </HoverCardTrigger>
           <HoverCardContent>
             <p className="font-semibold">Equipo Elise</p>
-            <p className="text-sm text-muted-foreground">Radix + Tailwind + tokens de diseño.</p>
+            <p className="text-sm text-muted-foreground">Radix + Tailwind + tokens de diseño</p>
           </HoverCardContent>
         </HoverCard>
       </div>

@@ -9,7 +9,23 @@ import * as React from "react";
 import { Container } from "./container";
 import { SaveBarFrame, type SaveBarProps } from "./save-bar-frame";
 
+export { SaveBarDiscardDialog, type SaveBarDiscardDialogProps } from "./save-bar-frame";
 export type { SaveBarProps };
+
+/* Las barras a la vista, en orden de llegada: la franja es la de la última. */
+const visibles: HTMLElement[] = [];
+
+const publish = () => {
+  const root = document.documentElement;
+  const bar = visibles[visibles.length - 1];
+  const box = bar?.getBoundingClientRect();
+  /* Una barra dentro de algo oculto mide 0 y no ocupa sitio abajo. */
+  if (box && box.height > 0) {
+    root.style.setProperty("--el-save-bar-franja", `${window.innerHeight - box.top}px`);
+  } else {
+    root.style.removeProperty("--el-save-bar-franja");
+  }
+};
 
 /**
  * La barra que avisa de cambios sin guardar.
@@ -30,7 +46,8 @@ export type { SaveBarProps };
  * `retain` cubre la mitad que es del navegador: cerrar la pestaña, recargar o
  * escribir otra dirección. La otra mitad, navegar dentro de la aplicación, no
  * tiene evento que valga porque el enrutado es de cada app; esa la conecta la
- * pantalla con su propio enrutador leyendo el mismo `dirty` que le pasa acá.
+ * pantalla con su propio enrutador leyendo el mismo `dirty` que le pasa acá, y
+ * pregunta con `SaveBarDiscardDialog`, el mismo diálogo que abre «Descartar».
  *
  * ```tsx
  * const form = useZodForm(esquema);
@@ -44,10 +61,28 @@ export type { SaveBarProps };
  * ```
  */
 export function SaveBar(props: SaveBarProps): React.JSX.Element | null {
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  /* Publica la franja que ocupa abajo; el toast la lee para no taparle los botones. */
+  React.useLayoutEffect(() => {
+    const bar = ref.current;
+    if (!bar) return;
+
+    visibles.push(bar);
+    publish();
+    const ro = new ResizeObserver(publish);
+    ro.observe(bar);
+    return () => {
+      ro.disconnect();
+      visibles.splice(visibles.indexOf(bar), 1);
+      publish();
+    };
+  }, [props.dirty]);
+
   if (!props.dirty) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-sticky px-4">
+    <div ref={ref} className="pointer-events-none fixed inset-x-0 bottom-4 z-sticky px-4">
       <Container size="xs" gutter={false} className="pointer-events-auto">
         <SaveBarFrame floating {...props} />
       </Container>

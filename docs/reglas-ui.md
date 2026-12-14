@@ -5,8 +5,9 @@ cada medida. Quien escribe una pantalla ya sabe cómo funciona un `Button`; lo
 que se pregunta es cuál de los tres parecidos le toca.
 
 Los componentes están en [Componentes](componentes.md). Las pantallas armadas
-con ellos, en [Patrones de pantalla](patrones-pantalla.md) y
-[Patrones de bloque](patrones-bloque.md).
+con ellos, en [Patrones de pantalla](patrones-pantalla.md),
+[Patrones de bloque](patrones-bloque.md) y
+[Patrones del sitio](patrones-sitio.md).
 
 ## 1. Qué componente para qué trabajo
 
@@ -102,8 +103,10 @@ El rótulo sigue en texto corriente: es una palabra, no un dato.
 | Al validar un campo                          | `InlineError` | Debajo del campo         |
 | Al cargar la pantalla, y sigue mientras dure | `Alert`       | Dentro del contenido     |
 | Después de una acción, y se va solo          | `toast`       | Encima de todo           |
+| Una acción falló y hay que resolverlo        | `Alert`       | Encima del formulario    |
 | Antes de algo que destruye                   | `AlertDialog` | Interrumpe la pantalla   |
 | No hay datos para mostrar                    | `EmptyState`  | En el hueco de los datos |
+| No se pudo cargar, no existe o sin acceso    | `EmptyState`  | En el hueco de los datos |
 
 Un aviso que el usuario tiene que poder releer no va en un toast, porque el
 toast se va solo.

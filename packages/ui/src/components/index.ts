@@ -24,6 +24,7 @@ export * from "./context-menu";
 export * from "./dialog";
 export * from "./dropdown-menu";
 export * from "./empty-state";
+export * from "./error-summary";
 export * from "./field";
 export * from "./inline-error";
 export * from "./code";

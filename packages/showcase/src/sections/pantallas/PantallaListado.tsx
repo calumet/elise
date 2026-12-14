@@ -1,7 +1,6 @@
 import { Plus } from "@calumet/elise-icons";
 import { Badge } from "@calumet/elise-ui/badge";
 import { Button } from "@calumet/elise-ui/button";
-import { ButtonGroup } from "@calumet/elise-ui/button-group";
 import { Clickable } from "@calumet/elise-ui/clickable";
 import { Container } from "@calumet/elise-ui/container";
 import {
@@ -11,6 +10,7 @@ import {
   EmptyStateMedia,
   EmptyStateTitle,
 } from "@calumet/elise-ui/empty-state";
+import { Heading } from "@calumet/elise-ui/heading";
 import { Image } from "@calumet/elise-ui/image";
 import { Link } from "@calumet/elise-ui/link";
 import { SearchField, fold } from "@calumet/elise-ui/search-field";
@@ -32,10 +32,10 @@ import {
   TableHeader,
   TableRow,
 } from "@calumet/elise-ui/table";
-import { Text } from "@calumet/elise-ui/text";
 import { useState } from "react";
 
 import { SinResultados } from "../../components/SinResultados";
+import { AccionesDeCabecera } from "./AccionesDeCabecera";
 import { muestra } from "./muestra";
 
 const PRODUCTOS = [
@@ -84,22 +84,18 @@ const PantallaListado = () => {
       <InlineStack as="header" align="start" justify="between" gapX={4} gapY={2}>
         {/* En una pantalla de verdad este título es el `h1`. Acá baja a `h2`
             porque la vitrina ya tiene el suyo. */}
-        <Text as="h2" size="xl" weight="semibold">
+        <Heading level={2} size="xl">
           Productos
-        </Text>
-        <ButtonGroup>
-          {/* El primero es del demo, para poder ver el catálogo vacío. */}
+        </Heading>
+        <AccionesDeCabecera
+          secundarias={[{ rotulo: "Exportar" }, { rotulo: "Importar" }]}
+          solida="Crear producto"
+        >
+          {/* Es del demo, para poder ver el catálogo vacío. */}
           <Button size="sm" variant="ghost" onClick={() => setVacio((v) => !v)}>
-            {vacio ? "Devolver los productos" : "Vaciar el catálogo"}
+            {vacio ? "Devolver productos" : "Vaciar catálogo"}
           </Button>
-          <Button size="sm" variant="outline">
-            Exportar
-          </Button>
-          <Button size="sm" variant="outline">
-            Importar
-          </Button>
-          <Button size="sm">Crear producto</Button>
-        </ButtonGroup>
+        </AccionesDeCabecera>
       </InlineStack>
 
       {vacio ? (
@@ -108,9 +104,9 @@ const PantallaListado = () => {
             <EmptyStateMedia>
               <Plus className="size-icon-xl" aria-hidden />
             </EmptyStateMedia>
-            <EmptyStateTitle>Empezá a cargar productos</EmptyStateTitle>
+            <EmptyStateTitle>Todavía no hay productos</EmptyStateTitle>
             <EmptyStateDescription>
-              Creá y administrá el catálogo que van a ver tus clientes.
+              Cree el primero para armar el catálogo que verán sus clientes
             </EmptyStateDescription>
             <EmptyStateActions>
               <Button size="sm" variant="outline">

@@ -188,6 +188,7 @@ Consulta la documentación completa en [`./docs`](docs/):
 - [Reglas de interfaz](docs/reglas-ui.md)
 - [Patrones de pantalla](docs/patrones-pantalla.md)
 - [Patrones de bloque](docs/patrones-bloque.md)
+- [Patrones del sitio](docs/patrones-sitio.md)
 - [Utilidades](docs/utilidades.md)
 - [Internacionalización (i18n)](docs/i18n.md)
 - [Linter y formato](docs/linter.md)
