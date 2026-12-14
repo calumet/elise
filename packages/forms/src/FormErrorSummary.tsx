@@ -46,7 +46,8 @@ const byPosition = (a: Element | null, b: Element | null): number => {
  * El resumen de errores de un formulario de `useZodForm`, arriba de los campos.
  * Lee los errores del formulario y enlaza cada uno al control de su `FormField`,
  * en el orden de la pantalla: cada campo no necesita más que su `name`. Sale tras
- * un envío que falló y se enfoca una vez por envío; el formulario va con
+ * un envío que falló en dos campos o más y se enfoca una vez por envío; con uno
+ * solo, el foco va a ese campo. El formulario va con
  * `shouldFocusError: false`. Un error sin campo, el de `errors.root`, va en un
  * `Alert` cuando no hay errores de campo.
  *
@@ -98,7 +99,7 @@ export function FormErrorSummary<
   return (
     <>
       <ErrorSummary title={title} errors={items} submitCount={seen.failed} />
-      {rootMessage && items.length === 0 ? (
+      {rootMessage && linked.length === 0 ? (
         <Alert tone="danger">
           {rootTitle ? <AlertTitle>{rootTitle}</AlertTitle> : null}
           <AlertDescription>{rootMessage}</AlertDescription>

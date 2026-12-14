@@ -341,16 +341,19 @@ campos concretos, manda el resumen de errores de
 abajo, que ya dice qué pasó; el `Alert` de fallo es para cuando no hay campo
 que señalar. Nunca van los dos.
 
-**Un error de formulario se avisa dos veces.** Arriba del formulario va un
-`ErrorSummary` con la lista de lo que falló, cada punto enlazado a su campo.
-Cada campo lleva además su `InlineError`. El resumen va siempre, aunque
-falle un solo campo, para que el foco caiga siempre en el mismo sitio. Al enviar
-solo se anuncia el resumen: el `InlineError` de un campo no es región viva y se
-lee por `aria-describedby` al llegar al campo, y así tres errores no suenan como
-cuatro alertas seguidas. GOV.UK y Polaris lo hacen igual.
+**Un error de formulario se avisa en su campo.** Cada campo con error lleva su
+`InlineError`. Si el envío falla en dos campos o más, arriba del formulario va
+además un `ErrorSummary` con la lista de lo que hay que hacer, cada punto
+enlazado a su campo, y el título dice cuántos cambios faltan: «Para continuar,
+haga 2 cambios», no «Hay 2 errores». Con un solo error no hay resumen: el foco va
+al campo, que ya dice qué falta, y un aviso arriba repetiría lo mismo. Así lo
+hace Polaris; GOV.UK pone el resumen siempre, pero sus formularios son largos y
+de una pregunta por página. Al enviar solo se anuncia el resumen: el
+`InlineError` de un campo no es región viva y se lee por `aria-describedby` al
+llegar al campo, y así tres errores no suenan como cuatro alertas seguidas.
 
-Al enviar, el foco va al resumen: `ErrorSummary` va siempre montado y se enfoca
-una vez por cada valor nuevo de `submitCount`. Con `useZodForm` va
+Al enviar, el foco va al resumen, o al campo si falla uno solo: `ErrorSummary`
+va siempre montado y lo decide una vez por cada valor nuevo de `submitCount`. Con `useZodForm` va
 `FormErrorSummary`, que lee los errores y el contador del formulario y enlaza
 cada error a su `FormField`; el formulario va con `shouldFocusError: false` para
 que react-hook-form no lleve el foco al primer campo. `Form`, que valida con el
@@ -395,7 +398,7 @@ encuentran buscando en él, y las demás se miran sobre la pantalla.
 | Mientras carga                             | Con la red lenta, el esqueleto sale pasado un segundo y el lector anuncia una vez que carga y otra al terminar |
 | Lo que no carga deja el marco              | Con la red cortada, la cabecera y la navegación siguen a la vista                                              |
 | Salir con cambios pide confirmar           | Con la barra a la vista, recargar pide confirmar y pulsar un enlace del menú abre `SaveBarDiscardDialog`       |
-| El resumen de errores                      | Enviar con dos campos mal deja el foco en el resumen, con dos enlaces                                          |
+| El resumen de errores                      | Enviar con dos campos mal deja el foco en el resumen, con dos enlaces; con uno, en el campo y sin resumen      |
 | Un grupo con su propio guardar             | Ninguna pantalla tiene dos `SaveBar` a la vista a la vez                                                       |
 | El orden del Inicio                        | Las partes siguen el orden de la tabla y el `h1` está con `sr-only`                                            |
 | El aviso se descarta                       | Cada `Alert` del Inicio lleva `onDismiss`, salvo el que pide una acción                                        |

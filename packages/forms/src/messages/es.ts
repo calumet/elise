@@ -1,7 +1,7 @@
 /** Los textos de elise-forms en español, que es el idioma por defecto. */
 export const es = {
-  errorSummaryOne: "Hay 1 error",
-  errorSummaryMany: "Hay {count} errores",
+  errorSummaryOne: "Para continuar, haga 1 cambio",
+  errorSummaryMany: "Para continuar, haga {count} cambios",
 };
 
 /** Las claves de los textos de elise-forms. */

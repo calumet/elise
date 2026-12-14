@@ -164,7 +164,7 @@ const Formulario = () => {
       </InlineStack>
 
       <ErrorSummary
-        title={`Hay ${lista.length} ${lista.length === 1 ? "error" : "errores"}`}
+        title={`Para guardar, haga ${lista.length} ${lista.length === 1 ? "cambio" : "cambios"}`}
         errors={lista.map(([campo, mensaje]) => ({ id: `estados-${campo}`, message: mensaje }))}
         submitCount={intento}
       />

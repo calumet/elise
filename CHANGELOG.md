@@ -33,6 +33,11 @@ es a donde lleva el enlace de `FormErrorSummary`, como
 
 ### Corrige
 
+**`ErrorSummary` sale con dos errores o más.** Con uno solo no sale y el foco va
+al campo, que ya dice qué falta, como en Polaris. Lo que se decide al enviar se
+mantiene hasta el envío siguiente. Los títulos de `FormErrorSummary` dicen qué
+hacer: «Para continuar, haga 2 cambios».
+
 **El anillo de `ErrorSummary` sale solo con el teclado.** Tras pulsar «Enviar»
 con el ratón, el foco llega igual al resumen, pero sin el anillo azul alrededor
 del aviso; con Intro sí sale, como el `Banner` de Polaris. Los enlaces pasan del

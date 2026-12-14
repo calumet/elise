@@ -1,10 +1,11 @@
 /**
  * El resumen de errores de un formulario, arriba de los campos.
  *
- * Al enviar con errores el foco viene aquí, así que quien usa lector de pantalla
- * oye cuántos hay y la lista entera, y quien mira ve un solo sitio con todo lo
- * que falta. Va siempre, aunque falle un solo campo, para que el foco caiga
- * siempre en el mismo sitio.
+ * Sale cuando un envío falla en dos campos o más, como en Polaris: el foco viene
+ * aquí, quien usa lector de pantalla oye la lista entera y quien mira ve un solo
+ * sitio con todo lo que falta. Con un solo error no sale y el foco va al campo,
+ * que ya dice qué falta. Lo que se decide al enviar se mantiene: si quedan dos y
+ * se corrige uno, el resumen sigue con el que falta.
  *
  * El foco va al contenedor y el rol de alerta lo pone el `Alert` de adentro:
  * con el rol en el elemento enfocado, JAWS leía solo el título. GOV.UK separó
@@ -36,7 +37,7 @@ export type ErrorSummaryItem = { id: string; message: React.ReactNode };
 
 /** Props de {@link ErrorSummary}. */
 export type ErrorSummaryProps = Omit<React.ComponentProps<"div">, "title" | "children"> & {
-  /** Cuántos errores hay, como «Hay 2 errores». */
+  /** Lo que hay que hacer, como «Para continuar, haga 2 cambios». */
   title: React.ReactNode;
   errors: readonly ErrorSummaryItem[];
   /**
@@ -59,10 +60,10 @@ const firstControl = (group: HTMLElement) => {
   );
 };
 
-const focusField = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+/* Sube a la vista el rótulo y enfoca el control; dice si encontró el campo. */
+const focusField = (id: string): boolean => {
   const target = document.getElementById(id);
-  if (!target) return;
-  event.preventDefault();
+  if (!target) return false;
   /* Un grupo de Elise lleva el id en su contenedor y el rótulo por
      `aria-labelledby`; el foco va a la opción marcada o a la primera. */
   const isGroup = target.matches("[role=group],[role=radiogroup]");
@@ -77,6 +78,11 @@ const focusField = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) 
     target;
   label.scrollIntoView({ block: "start" });
   control?.focus({ preventScroll: true });
+  return true;
+};
+
+const followLink = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+  if (focusField(id)) event.preventDefault();
 };
 
 /**
@@ -95,17 +101,23 @@ export function ErrorSummary({
   React.useImperativeHandle(ref, () => inner.current as HTMLDivElement);
   const hasErrors = errors.length > 0;
 
-  /* Una vez por envío, también si los errores del servidor llegan después; los
-     que aparecen al corregir un campo no le quitan el foco a quien escribe. Corre
-     después de pintar, así que gana al foco que `Form` deja en el primer campo. */
-  const focusedFor = React.useRef(0);
-  React.useEffect(() => {
-    if (!hasErrors || submitCount <= focusedFor.current) return;
-    focusedFor.current = submitCount;
-    inner.current?.focus();
-  }, [submitCount, hasErrors]);
+  /* Se decide una vez por envío, con los primeros errores que llegan, también si
+     los del servidor llegan después; los que aparecen al corregir un campo no le
+     quitan el foco a quien escribe. */
+  const [attempt, setAttempt] = React.useState({ count: 0, field: "", show: false });
+  if (hasErrors && submitCount > attempt.count) {
+    setAttempt({ count: submitCount, field: errors[0]?.id ?? "", show: errors.length > 1 });
+  }
 
-  if (!hasErrors) return null;
+  /* Corre después de pintar, así que gana al foco que `Form` deja en el primer
+     campo. */
+  React.useEffect(() => {
+    if (attempt.count === 0) return;
+    if (attempt.show) inner.current?.focus();
+    else focusField(attempt.field);
+  }, [attempt]);
+
+  if (!hasErrors || !attempt.show) return null;
 
   return (
     <div
@@ -126,7 +138,7 @@ export function ErrorSummary({
         <List>
           {errors.map((error) => (
             <ListItem key={error.id}>
-              <Link href={`#${error.id}`} tone="critical" onClick={focusField(error.id)}>
+              <Link href={`#${error.id}`} tone="critical" onClick={followLink(error.id)}>
                 {error.message}
               </Link>
             </ListItem>

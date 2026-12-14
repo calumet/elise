@@ -142,7 +142,8 @@ tanto el evento de un input como el valor suelto, así que sirve para
 El resumen de errores del formulario, arriba de los campos. Lee los errores del
 formulario y enlaza cada uno al control de su `FormField`, en el orden de la
 pantalla, así que ningún campo necesita más que su `name`. Sale tras un envío
-que falló, se enfoca una vez por envío y cuenta también los errores que el
+que falló en dos campos o más, se enfoca una vez por envío, y con un solo error
+enfoca ese campo sin salir. Cuenta también los errores que el
 servidor pone con `setError` dentro del envío. Un error sin campo, el de
 `errors.root`, va en un `Alert` cuando no hay errores de campo. El formulario
 va con `shouldFocusError: false`, para que el foco caiga en el resumen.
@@ -164,8 +165,8 @@ const form = useZodForm(schema, { defaultValues, shouldFocusError: false });
 | `rootTitle`   | `React.ReactNode`            | Título del `Alert` del error sin campo                                                      |
 | `submitCount` | `number`                     | Los envíos; por defecto `formState.submitCount`, y se suma lo que valida sin `handleSubmit` |
 
-El título dice cuántos errores hay con `forms.errorSummaryOne` y
-`forms.errorSummaryMany`, que reciben `{count}`.
+El título dice cuántos cambios faltan, «Para continuar, haga 2 cambios», con
+`forms.errorSummaryOne` y `forms.errorSummaryMany`, que reciben `{count}`.
 
 ### API
 

@@ -493,8 +493,10 @@ que cada una quiere ser dueña del estado.
 #### ErrorSummary
 
 El resumen de errores que va arriba del formulario, con un enlace por campo.
-Recibe `errors` como `{ id, message }`, con el `id` del control, y se enfoca
-una vez por cada valor nuevo de `submitCount`. Cada enlace sube a la vista el
+Recibe `errors` como `{ id, message }`, con el `id` del control. Con cada
+valor nuevo de `submitCount` decide: con dos errores o más sale y se enfoca;
+con uno no sale y enfoca ese campo. Lo decidido se mantiene hasta el envío
+siguiente. Cada enlace sube a la vista el
 rótulo del campo o del grupo, y enfoca el control sin desplazar; para un
 `CheckboxGroup` o un `RadioGroup` se pasa el `id` del grupo. Va siempre
 montado: sin errores no dibuja nada, y así recuerda a qué envío ya le dio el
@@ -504,7 +506,7 @@ arma la lista sola. Cuándo va y cómo se conecta al formulario está en
 
 ```tsx
 <ErrorSummary
-  title={`Hay ${errores.length} ${errores.length === 1 ? "error" : "errores"}`}
+  title={`Para guardar, haga ${errores.length} ${errores.length === 1 ? "cambio" : "cambios"}`}
   errors={errores.map((e) => ({ id: e.campo, message: e.mensaje }))}
   submitCount={form.formState.submitCount}
 />
