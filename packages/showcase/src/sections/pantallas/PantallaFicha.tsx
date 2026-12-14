@@ -4,11 +4,16 @@ import { Badge } from "@calumet/elise-ui/badge";
 import { Button } from "@calumet/elise-ui/button";
 import { Checkbox } from "@calumet/elise-ui/checkbox";
 import { Container } from "@calumet/elise-ui/container";
+import {
+  DescriptionList,
+  DescriptionListDescription,
+  DescriptionListTerm,
+} from "@calumet/elise-ui/description-list";
 import { Field } from "@calumet/elise-ui/field";
+import { Heading } from "@calumet/elise-ui/heading";
 import { Image } from "@calumet/elise-ui/image";
 import { Input } from "@calumet/elise-ui/input";
 import { Link } from "@calumet/elise-ui/link";
-import { List, ListItem } from "@calumet/elise-ui/list";
 import { NumberField } from "@calumet/elise-ui/number-field";
 import { SaveBar } from "@calumet/elise-ui/save-bar";
 import { SearchField } from "@calumet/elise-ui/search-field";
@@ -29,7 +34,6 @@ import {
   TableHeader,
   TableRow,
 } from "@calumet/elise-ui/table";
-import { Text } from "@calumet/elise-ui/text";
 import { Textarea } from "@calumet/elise-ui/textarea";
 import * as React from "react";
 
@@ -70,9 +74,9 @@ const PantallaFicha = () => {
         </div>
         <InlineStack align="start" justify="between" gapX={4} gapY={2}>
           <InlineStack gap={2} className="min-w-0">
-            <Text as="h2" size="xl" weight="semibold">
+            <Heading level={2} size="xl">
               Café Andes
-            </Text>
+            </Heading>
             <Badge tone="success">Publicado</Badge>
           </InlineStack>
           <AccionesDeCabecera
@@ -92,10 +96,10 @@ const PantallaFicha = () => {
         <div className="flex min-w-0 flex-col gap-5">
           <Section heading="Información del producto">
             <div className="flex flex-col gap-3">
-              <Field label="Nombre" description="Es el nombre que ven tus clientes al navegar.">
+              <Field label="Nombre" description="Es el nombre que ven sus clientes al navegar">
                 {(props) => <Input {...props} defaultValue="Café Andes" />}
               </Field>
-              <Field label="Descripción" description="Contá de dónde viene y a qué sabe.">
+              <Field label="Descripción" description="Cuente de dónde viene y a qué sabe">
                 {(props) => (
                   <Textarea {...props} defaultValue="Tostado medio, de finca, con notas a cacao." />
                 )}
@@ -103,7 +107,7 @@ const PantallaFicha = () => {
               <NumberField
                 onValueChange={marcar}
                 label="Precio"
-                description="Se muestra con impuestos incluidos."
+                description="Se muestra con impuestos incluidos"
                 prefix="$"
                 defaultValue="9990"
                 min={0}
@@ -117,7 +121,7 @@ const PantallaFicha = () => {
                 <SearchField
                   label="Buscar variantes"
                   labelHidden
-                  placeholder="Buscar variantes"
+                  placeholder="Buscar variantes…"
                   className="min-w-0 flex-1"
                 />
                 <Button variant="outline">Agregar</Button>
@@ -203,7 +207,7 @@ const PantallaFicha = () => {
               <NumberField
                 onValueChange={marcar}
                 label="Stock disponible"
-                description="Se descuenta con cada pedido pagado."
+                description="Se descuenta con cada pedido pagado"
                 defaultValue="50"
                 min={0}
                 suffix="bolsas"
@@ -211,7 +215,7 @@ const PantallaFicha = () => {
               <Checkbox
                 onCheckedChange={marcar}
                 label="Vender sin stock"
-                description="Permite comprar aunque el stock esté en cero."
+                description="Permite comprar aunque el stock esté en cero"
               />
             </div>
           </Section>
@@ -219,22 +223,16 @@ const PantallaFicha = () => {
 
         <aside aria-label="Resumen del producto" className="flex min-w-0 flex-col gap-5">
           <Section heading="Resumen">
-            <div className="flex flex-col gap-2">
-              <Text size="base" weight="semibold">
-                Café Andes
-              </Text>
-              <List>
-                <ListItem>Tostado medio, de finca</ListItem>
-                <ListItem>Dos variantes, de 250 g y de 1 kg</ListItem>
-                <ListItem>Envío a todo el país</ListItem>
-                <ListItem>
-                  <span className="inline-flex items-center gap-2">
-                    Estado actual:
-                    <Badge tone="success">Publicado</Badge>
-                  </span>
-                </ListItem>
-              </List>
-            </div>
+            <DescriptionList gap="tight">
+              <DescriptionListTerm>Estado</DescriptionListTerm>
+              <DescriptionListDescription>
+                <Badge tone="success">Publicado</Badge>
+              </DescriptionListDescription>
+              <DescriptionListTerm>Variantes</DescriptionListTerm>
+              <DescriptionListDescription>250 g y 1 kg</DescriptionListDescription>
+              <DescriptionListTerm>Envío</DescriptionListTerm>
+              <DescriptionListDescription>A todo el país</DescriptionListDescription>
+            </DescriptionList>
           </Section>
         </aside>
       </div>

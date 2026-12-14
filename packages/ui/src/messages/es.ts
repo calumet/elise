@@ -45,7 +45,7 @@ export const es = {
   ratingValue: "{value} de {max}",
   remove: "Quitar",
   required: "obligatorio",
-  saveBarConfirmDescription: "Lo que editaste se pierde y no se puede recuperar.",
+  saveBarConfirmDescription: "Lo que editó se pierde y no se puede recuperar.",
   saveBarConfirmTitle: "¿Descartar los cambios?",
   saveBarDiscard: "Descartar",
   saveBarKeepEditing: "Seguir editando",

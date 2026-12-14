@@ -29,6 +29,7 @@ import {
   DescriptionListTerm,
 } from "@calumet/elise-ui/description-list";
 import { DropdownMenuItem } from "@calumet/elise-ui/dropdown-menu";
+import { Heading } from "@calumet/elise-ui/heading";
 import { Link } from "@calumet/elise-ui/link";
 import { Section } from "@calumet/elise-ui/section";
 import { InlineStack, BlockStack } from "@calumet/elise-ui/stack";
@@ -96,9 +97,9 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
         <Container size="lg" className="flex flex-col gap-5">
           <InlineStack as="header" align="start" justify="between" gapX={4} gapY={2}>
             <BlockStack gap={1} className="min-w-0">
-              <Text as="h2" size="xl" weight="semibold">
+              <Heading level={2} size="xl">
                 Aprendizaje federado para detectar anomalías en la red de sensores del campus
-              </Text>
+              </Heading>
               <div className="flex flex-wrap items-center gap-2">
                 <Code>TG-01K2QY7M3ZB4</Code>
                 <Text size="sm" tone="muted">

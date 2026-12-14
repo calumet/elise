@@ -368,11 +368,12 @@ puede señalarse con `invalid` como la que dispara el error del grupo.
 </RadioGroup>
 ```
 
-`InlineError` es el mensaje de error suelto, el mismo que usan `Field` y los tres
-controles marcables. Lleva icono además de color, ya que el color por sí solo no
-distingue nada para quien no separa el rojo del gris, y debajo de un campo hay
-dos textos pequeños seguidos (la ayuda y el error) que si no solo se
-diferenciarían por eso.
+`InlineError` es el mensaje de error suelto, el mismo que usan `Field` y los
+tres controles marcables. Suelto lleva `role="alert"`, porque ningún campo lo
+lee; dentro de un campo, el componente pasa `announce={false}`. Lleva icono
+además de color, ya que el color por sí solo no distingue nada para quien no
+separa el rojo del gris, y debajo de un campo hay dos textos pequeños seguidos
+(la ayuda y el error) que si no solo se diferenciarían por eso.
 
 #### La escala de los campos
 
@@ -468,8 +469,9 @@ import { Field } from "@calumet/elise-ui/field";
 La función recibe `id`, `aria-describedby`, `aria-invalid` y `aria-required` ya
 calculados. Cuando hay ayuda y error a la vez, `aria-describedby` apunta a los
 dos, porque la ayuda hace falta sobre todo en el momento en que algo sale mal. El
-párrafo de error lleva `role="alert"` y se anuncia al aparecer, sin esperar a que
-el foco vuelva al campo.
+párrafo de error no es región viva: se lee al llegar al campo, y al enviar lo
+anuncia el resumen de errores. Si interrumpiera, un envío con varios errores
+pisaría al resumen con un anuncio por campo.
 
 `Field` no conoce react-hook-form ni Radix Form. Recibe `error` ya resuelto, así
 que sirve igual con `useZodForm`, con estado propio o sin librería. Con
@@ -888,7 +890,7 @@ tapa. Sin ellas, el cajón guarda su estado por dentro.
 | Progress                                                                               | `@calumet/elise-ui/progress`     | [Progress](https://www.radix-ui.com/primitives/docs/components/progress)        |
 | Skeleton                                                                               | `@calumet/elise-ui/skeleton`     | —                                                                               |
 | Alert, AlertTitle, AlertDescription                                                    | `@calumet/elise-ui/alert`        | —                                                                               |
-| SaveBar                                                                                | `@calumet/elise-ui/save-bar`     | —                                                                               |
+| SaveBar, SaveBarDiscardDialog                                                          | `@calumet/elise-ui/save-bar`     | —                                                                               |
 | Badge                                                                                  | `@calumet/elise-ui/badge`        | —                                                                               |
 | Chip                                                                                   | `@calumet/elise-ui/chip`         | —                                                                               |
 | Spinner                                                                                | `@calumet/elise-ui/spinner`      | —                                                                               |
@@ -1077,7 +1079,7 @@ entera y el mensaje se lee como un subtítulo.
     <AlertDialogTitle>¿Descartar los cambios?</AlertDialogTitle>
   </AlertDialogHeader>
   <AlertDialogBody>
-    <AlertDialogDescription>Lo que editaste se pierde.</AlertDialogDescription>
+    <AlertDialogDescription>Lo que editó se pierde.</AlertDialogDescription>
   </AlertDialogBody>
   <AlertDialogFooter>
     <AlertDialogCancel>Seguir editando</AlertDialogCancel>

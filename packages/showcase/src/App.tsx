@@ -70,6 +70,7 @@ const PantallaRegistroUnico = React.lazy(
   () => import("./sections/pantallas/PantallaRegistroUnico"),
 );
 const PantallaAjustes = React.lazy(() => import("./sections/pantallas/PantallaAjustes"));
+const PantallaEstados = React.lazy(() => import("./sections/pantallas/PantallaEstados"));
 const PrimitivesDemo = React.lazy(() => import("./sections/PrimitivesDemo"));
 const ProgressSkeletonDemo = React.lazy(() => import("./sections/ProgressSkeletonDemo"));
 const ScrollToolbarDemo = React.lazy(() => import("./sections/ScrollToolbarDemo"));
@@ -150,6 +151,7 @@ const SECCIONES: { title: string; Demo: React.ComponentType }[] = [
   { title: "Pantalla de registro unico", Demo: PantallaRegistroUnico },
   { title: "Pantalla de ficha", Demo: PantallaFicha },
   { title: "Pantalla de ajustes", Demo: PantallaAjustes },
+  { title: "Los estados de una pantalla", Demo: PantallaEstados },
   { title: "Field: rotulo, error y accesibilidad enlazada", Demo: FieldDemo },
   { title: "MultiSelect, FileUpload, ImageUpload y Stepper", Demo: CatalogoDemo },
   { title: "Combobox: select con busqueda", Demo: ComboboxDemo },

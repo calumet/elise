@@ -3,7 +3,7 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
-## `@calumet/elise-toasts` 0.6.0 y `@calumet/elise-ui` 0.60.1
+## `@calumet/elise-toasts` 0.6.0 y `@calumet/elise-ui` 0.61.0
 
 ### Añade
 
@@ -17,7 +17,20 @@ qué se ve mientras carga, si no carga, al salir con cambios, al guardar y ante
 un error. Y cuándo una tarea va en un diálogo o en su propia pantalla
 ([# 7](docs/patrones-pantalla.md#7-diálogo-o-pantalla)).
 
+**`SaveBarDiscardDialog`**, en `@calumet/elise-ui/save-bar`. Es el diálogo que
+abre «Descartar» en la barra, con sus textos ya traducidos. La pantalla lo abre
+cuando su enrutador intenta salir con cambios, y así las dos salidas preguntan
+lo mismo. Antes era interno de la barra y cada pantalla copiaba sus textos.
+
 ### Cambia
+
+**El error de un campo ya no interrumpe al lector de pantalla.** El
+`InlineError` que dibujan `Field`, `Checkbox`, `CheckboxGroup`, `RadioGroup`,
+`Switch` y `FormMessage` deja de llevar `role="alert"`; ya llegaba al campo
+por `aria-describedby` y se lee al enfocarlo. Al enviar un formulario con tres
+errores sonaban cuatro alertas seguidas, el resumen y una por campo; ahora suena
+el resumen, como en Polaris y GOV.UK. El `InlineError` suelto, sin campo que
+lo lea, sigue anunciándose.
 
 **Las acciones de la cabecera tienen tope.** Una sólida como mucho, ninguna si
 la pantalla solo se lee, y hasta tres en `outline`; las demás, en «Más
@@ -33,6 +46,14 @@ se descarta.
 **Crear usa la ficha vacía**, sin un diálogo antes, y Eliminar va al final de
 «Más acciones».
 
+**El Inicio lleva su título oculto.** No se ve, porque el nombre de la
+aplicación ya está en la barra, pero el `Heading level={1}` va con
+`sr-only` para que el documento tenga título.
+
+**Textos de interfaz admite «Seguir editando».** Al descartar cambios, el botón
+que vuelve es «Seguir editando» y no «Cancelar», que ahí se lee al revés. El
+título de un aviso de éxito puede llevar su sustantivo: «Pedido guardado».
+
 **El ancho de una página pública pasa a
 [Patrones del sitio](docs/patrones-sitio.md).** La página suelta que se lee va
 en `reading` y la que se llena en `sm`; antes era `sm` o `md`.
@@ -41,8 +62,12 @@ en `reading` y la que se llena en `sm`; antes era `sm` o `md`.
 ocultos, hasta que se cierran o vuelve a haber sitio, como en Sonner: más no
 caben encima de la `SaveBar` en un móvil.
 
-**`elise-toasts` pide `elise-ui` 0.60.1 o posterior.** Lee la franja que
+**`elise-toasts` pide `elise-ui` 0.61.0 o posterior.** Lee la franja que
 publica la `SaveBar` y el ancho de `ToastViewport`, que llegan en esa versión.
+
+`elise-alerts` 0.4.7, `elise-blocks` 0.7.8, `elise-editor` 0.3.3,
+`elise-forms` 0.3.13, `elise-tables` 0.10.8 y `elise-themes` 0.2.3 se
+republican para que JSR los publique contra `elise-ui` 0.61.0. No cambian.
 
 **El interruptor ya no va con guardar.** Un `Switch` aplica al instante; en un
 grupo que se guarda con la `SaveBar`, la opción va en `Checkbox`
@@ -59,13 +84,17 @@ botón al pie; ahora no lo lleva.
 `Alert` sobre el formulario. El toast `error` queda para lo que el usuario no
 causó, como perder la conexión.
 
+**La confirmación de descartar trata de usted.** Decía «Lo que editaste se
+pierde»; ahora dice «Lo que editó se pierde», como pide
+[Textos de interfaz](docs/textos.md#1-trato).
+
 ### Rompe
 
 **`Toaster` sale por defecto abajo al centro.** Antes salía en `top-right`,
-encima del menú de la cuenta y de las acciones de la cabecera, y mientras
-duraba no dejaba pulsarlas. Ahora el valor por defecto es `bottom-center`, como
-el toast de Polaris y el de React Spectrum. Quien quiera la esquina de antes
-pasa `position="top-right"`.
+encima del menú de la cuenta y de las acciones de la cabecera, y mientras duraba
+no dejaba pulsarlas. Ahora el valor por defecto es `bottom-center`, como el
+toast de React Spectrum; el de Polaris React también salía abajo. Quien quiera
+la esquina de antes pasa `position="top-right"`.
 
 ### Corrige
 

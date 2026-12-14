@@ -137,6 +137,7 @@ export const FormMessage: React.ForwardRefExoticComponent<
   <FormPrimitive.Message asChild {...props}>
     <InlineError
       data-slot="form-message"
+      announce={false}
       ref={ref}
       className={cn("data-[state=delayed-open]:animate-in", className)}
     >

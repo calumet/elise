@@ -143,7 +143,7 @@ function RadioGroup({
       ) : null}
 
       {hasError ? (
-        <InlineError data-slot="radio-group-error" id={errorId}>
+        <InlineError data-slot="radio-group-error" id={errorId} announce={false}>
           {error}
         </InlineError>
       ) : null}

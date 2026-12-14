@@ -77,11 +77,14 @@ Una acción destructiva se confirma con un título en pregunta que lleva el verb
 y el objeto: `¿Eliminar «{nombre}»?`. El cuerpo dice la consecuencia y, si no
 tiene vuelta atrás, lo dice: «Sale del carrusel y se borra su imagen. No se
 puede deshacer.». Los botones son «Cancelar» y el mismo verbo del título,
-nunca «Aceptar», «Confirmar» ni «Sí».
+nunca «Aceptar», «Confirmar» ni «Sí». Descartar cambios es la excepción: ahí
+«Cancelar» se lee como cancelar la edición, que es lo contrario, y el botón que
+vuelve es «Seguir editando».
 
 ## 7. Avisos
 
-Un aviso de éxito es breve. El título es un participio, «Guardado», y el
+Un aviso de éxito es breve. El título es un participio, solo o con su
+sustantivo, «Guardado» o «Pedido guardado», y el
 cuerpo, si lo hay, dice dónde quedó el cambio: «Los cambios ya están en el
 portal». Sin «con éxito» y sin celebrar lo rutinario.
 

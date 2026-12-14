@@ -178,7 +178,7 @@ function Switch({
         ) : null}
 
         {hasError ? (
-          <InlineError data-slot="switch-error" id={errorId}>
+          <InlineError data-slot="switch-error" id={errorId} announce={false}>
             {error}
           </InlineError>
         ) : null}

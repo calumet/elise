@@ -9,6 +9,7 @@ import * as React from "react";
 import { Container } from "./container";
 import { SaveBarFrame, type SaveBarProps } from "./save-bar-frame";
 
+export { SaveBarDiscardDialog, type SaveBarDiscardDialogProps } from "./save-bar-frame";
 export type { SaveBarProps };
 
 /**
@@ -30,7 +31,8 @@ export type { SaveBarProps };
  * `retain` cubre la mitad que es del navegador: cerrar la pestaña, recargar o
  * escribir otra dirección. La otra mitad, navegar dentro de la aplicación, no
  * tiene evento que valga porque el enrutado es de cada app; esa la conecta la
- * pantalla con su propio enrutador leyendo el mismo `dirty` que le pasa acá.
+ * pantalla con su propio enrutador leyendo el mismo `dirty` que le pasa acá, y
+ * pregunta con `SaveBarDiscardDialog`, el mismo diálogo que abre «Descartar».
  *
  * ```tsx
  * const form = useZodForm(esquema);

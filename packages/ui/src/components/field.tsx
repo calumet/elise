@@ -224,7 +224,7 @@ function Field({
       ) : null}
 
       {hasError ? (
-        <InlineError data-slot="field-error" id={errorId}>
+        <InlineError data-slot="field-error" id={errorId} announce={false}>
           {error}
         </InlineError>
       ) : null}

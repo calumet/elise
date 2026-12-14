@@ -100,9 +100,6 @@ export function SaveBarFrame({
   const renderLabel = useElLabel("saveBarMessage");
   const dismissLabel = useElLabel("saveBarDiscard");
   const saveLabel = useElLabel("saveBarSave");
-  const confirmTitle = useElLabel("saveBarConfirmTitle");
-  const confirmText = useElLabel("saveBarConfirmDescription");
-  const followLabel = useElLabel("saveBarKeepEditing");
 
   React.useEffect(() => {
     if (!dirty || !retain) return;
@@ -169,28 +166,56 @@ export function SaveBarFrame({
         </InlineStack>
       </Box>
 
-      <AlertDialog open={confirming} onOpenChange={setConfirming}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{confirmTitle}</AlertDialogTitle>
-          </AlertDialogHeader>
-          <AlertDialogBody>
-            <AlertDialogDescription>{confirmText}</AlertDialogDescription>
-          </AlertDialogBody>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{followLabel}</AlertDialogCancel>
-            <AlertDialogAction
-              tone="danger"
-              onClick={() => {
-                setConfirming(false);
-                onDiscard();
-              }}
-            >
-              {dismissLabel}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <SaveBarDiscardDialog open={confirming} onOpenChange={setConfirming} onDiscard={onDiscard} />
     </>
+  );
+}
+
+/** Props de {@link SaveBarDiscardDialog}. */
+export type SaveBarDiscardDialogProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** Se llama al elegir descartar; el diálogo ya se cerró. */
+  onDiscard: () => void;
+};
+
+/**
+ * La confirmación de descartar los cambios, con sus textos ya traducidos. La
+ * abre «Descartar» en la barra, y la pantalla la abre cuando su enrutador
+ * intenta salir con cambios: así las dos salidas preguntan lo mismo.
+ */
+export function SaveBarDiscardDialog({
+  open,
+  onOpenChange,
+  onDiscard,
+}: SaveBarDiscardDialogProps): React.JSX.Element {
+  const dismissLabel = useElLabel("saveBarDiscard");
+  const confirmTitle = useElLabel("saveBarConfirmTitle");
+  const confirmText = useElLabel("saveBarConfirmDescription");
+  const followLabel = useElLabel("saveBarKeepEditing");
+
+  return (
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{confirmTitle}</AlertDialogTitle>
+        </AlertDialogHeader>
+        <AlertDialogBody>
+          <AlertDialogDescription>{confirmText}</AlertDialogDescription>
+        </AlertDialogBody>
+        <AlertDialogFooter>
+          <AlertDialogCancel>{followLabel}</AlertDialogCancel>
+          <AlertDialogAction
+            tone="danger"
+            onClick={() => {
+              onOpenChange(false);
+              onDiscard();
+            }}
+          >
+            {dismissLabel}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

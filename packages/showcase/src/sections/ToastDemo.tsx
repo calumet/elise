@@ -8,13 +8,13 @@ const ToastDemo = () => {
         onClick={() =>
           toast({
             title: "Guardado",
-            description: "Cambios sincronizados.",
+            description: "Los cambios ya se ven en la tienda",
             variant: "info",
             actionLabel: "Deshacer",
             action: () =>
               toast({
                 title: "Cambios deshechos",
-                description: "Volvió la versión anterior.",
+                description: "Volvió la versión anterior",
                 variant: "info",
               }),
           })
@@ -27,8 +27,8 @@ const ToastDemo = () => {
         tone="warning"
         onClick={() =>
           toast({
-            title: "Sesión por vencer",
-            description: "Guarde lo que esté editando",
+            title: "Archivo grande",
+            description: "Puede tardar en subir",
             variant: "alert",
           })
         }
@@ -54,8 +54,8 @@ const ToastDemo = () => {
         tone="success"
         onClick={() =>
           toast({
-            title: "Éxito",
-            description: "La operación finalizó correctamente.",
+            title: "Pedido enviado",
+            description: "Le llegará un correo al cliente",
             variant: "success",
           })
         }

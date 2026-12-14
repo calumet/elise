@@ -7,6 +7,7 @@ import { Clickable } from "@calumet/elise-ui/clickable";
 import { Container } from "@calumet/elise-ui/container";
 import { Field } from "@calumet/elise-ui/field";
 import { FileField, type StoredFile } from "@calumet/elise-ui/file-field";
+import { Heading } from "@calumet/elise-ui/heading";
 import { Input } from "@calumet/elise-ui/input";
 import { RadioGroup, RadioGroupItem } from "@calumet/elise-ui/radio-group";
 import { SaveBar } from "@calumet/elise-ui/save-bar";
@@ -19,6 +20,7 @@ import {
   SelectValue,
 } from "@calumet/elise-ui/select";
 import { Separator } from "@calumet/elise-ui/separator";
+import { Switch } from "@calumet/elise-ui/switch";
 import { Text } from "@calumet/elise-ui/text";
 import { ValueField } from "@calumet/elise-ui/value-field";
 import * as React from "react";
@@ -28,19 +30,19 @@ const SUBPANTALLAS = [
     href: "#pantallas",
     icono: Truck,
     titulo: "Envíos y entregas",
-    detalle: "Métodos, tarifas, zonas y preparación de pedidos.",
+    detalle: "Métodos, tarifas, zonas y preparación de pedidos",
   },
   {
     href: "#pantallas",
     icono: Package,
     titulo: "Productos y catálogo",
-    detalle: "Valores por defecto y cómo se muestran en la tienda.",
+    detalle: "Valores por defecto y cómo se muestran en la tienda",
   },
   {
     href: "#pantallas",
     icono: CreditCard,
     titulo: "Cobros",
-    detalle: "Medios de pago, cuotas y comprobantes.",
+    detalle: "Medios de pago, cuotas y comprobantes",
   },
 ];
 
@@ -53,7 +55,7 @@ const HERRAMIENTAS = [
   },
   {
     titulo: "Exportar los ajustes",
-    detalle: "Descargá una copia de la configuración actual.",
+    detalle: "Descargue una copia de la configuración actual",
     accion: "Exportar",
     destructiva: false,
   },
@@ -86,6 +88,8 @@ const PantallaAjustes = () => {
   const [guardado, setGuardado] = React.useState(INICIALES);
   const [valores, setValores] = React.useState(INICIALES);
   const [guardando, setGuardando] = React.useState(false);
+  /* Se aplica al pulsarlo: no pasa por la barra ni comparte sección con lo que sí. */
+  const [abierta, setAbierta] = React.useState(true);
   /* El logo se compara por referencia: un `File` se serializa como `{}`. */
   const sucio =
     valores.logo !== guardado.logo ||
@@ -126,9 +130,9 @@ const PantallaAjustes = () => {
         onDiscard={() => setValores(guardado)}
       />
       <header>
-        <Text as="h2" size="xl" weight="semibold">
+        <Heading level={2} size="xl">
           Ajustes
-        </Text>
+        </Heading>
       </header>
 
       <Section heading="Información de la tienda">
@@ -144,9 +148,9 @@ const PantallaAjustes = () => {
           </Field>
           <ValueField
             label="Dirección comercial"
-            description="La que sale en las facturas."
+            description="La que sale en las facturas"
             addLabel="Agregar dirección"
-            editorDescription="Se guarda con el resto de los ajustes."
+            editorDescription="Se guarda con el resto de los ajustes"
             lines={valores.direccion ?? undefined}
             onDone={() => {
               poner("direccion", borrador);
@@ -194,8 +198,8 @@ const PantallaAjustes = () => {
             onReject={({ file, reason }) =>
               setErrorLogo(
                 reason === "size"
-                  ? `El archivo pesa ${(file.size / 1024 / 1024).toFixed(1)} MB y el máximo son 2.`
-                  : "Tiene que ser una imagen.",
+                  ? `El archivo pesa ${(file.size / 1024 / 1024).toFixed(1)} MB y el máximo es 2 MB`
+                  : "Elija una imagen SVG o PNG",
               )
             }
           />
@@ -211,9 +215,18 @@ const PantallaAjustes = () => {
         </div>
       </Section>
 
+      <Section heading="Disponibilidad">
+        <Switch
+          label="Recibir pedidos"
+          description="Con la tienda cerrada, los clientes ven el catálogo pero no pueden comprar."
+          checked={abierta}
+          onCheckedChange={setAbierta}
+        />
+      </Section>
+
       <Section heading="Notificaciones">
         <div className="flex flex-col gap-3">
-          <Field label="Cada cuánto te avisamos">
+          <Field label="Cada cuánto recibir avisos">
             {(props) => (
               <Select value={valores.frecuencia} onValueChange={(v) => poner("frecuencia", v)}>
                 <SelectTrigger {...props}>
@@ -227,7 +240,7 @@ const PantallaAjustes = () => {
               </Select>
             )}
           </Field>
-          <CheckboxGroup label="Qué te avisamos" description="Los avisos de cobro no se apagan.">
+          <CheckboxGroup label="Qué avisos recibir" description="Los avisos de cobro no se apagan">
             <Checkbox
               name="pedidos"
               label="Pedidos nuevos"

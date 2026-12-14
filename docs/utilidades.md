@@ -184,7 +184,7 @@ function App() {
 import { toast, dismiss } from "@calumet/elise-toasts";
 
 // Toast basico
-toast({ title: "Guardado", description: "Los cambios se guardaron correctamente." });
+toast({ title: "Guardado", description: "Los cambios ya se ven en la tienda" });
 
 // Con variante
 toast({
@@ -195,8 +195,8 @@ toast({
 
 // Con accion
 toast({
-  title: "Archivo eliminado",
-  description: "Se movio a la papelera.",
+  title: "Archivo en la papelera",
+  description: "Puede recuperarlo desde ahí",
   variant: "alert",
   actionLabel: "Deshacer",
   action: () => restaurarArchivo(),
@@ -215,16 +215,17 @@ lado, el icono queda por debajo del titular.
 
 ### Variantes
 
-| Variante           | Icono                 | Color           |
-| ------------------ | --------------------- | --------------- |
-| `"info"` (default) | Info circulo          | `--primary`     |
-| `"success"`        | Check circulo         | `--success`     |
-| `"alert"`          | Triángulo exclamación | `--warning`     |
-| `"error"`          | Cruz circulo          | `--destructive` |
+| Variante           | Icono                 | Color                             |
+| ------------------ | --------------------- | --------------------------------- |
+| `"info"` (default) | Info circulo          | `--info-subtle-foreground`        |
+| `"success"`        | Check circulo         | `--success-subtle-foreground`     |
+| `"alert"`          | Triángulo exclamación | `--warning-subtle-foreground`     |
+| `"error"`          | Cruz circulo          | `--destructive-subtle-foreground` |
 
 `"error"` es solo para lo que no causó el usuario, como perder la conexión. Un
 error que el usuario tiene que resolver va en un `Alert` sobre el formulario:
-ver [Los estados de una pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
+ver [Los estados de una
+pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
 
 ### API `toast()`
 

@@ -12,7 +12,8 @@ Las cuatro pantallas que los contienen están en
 
 Aparece donde iban los datos, cuando no hay ninguno o no se pudieron mostrar.
 Cuando viene de un fallo, el título dice qué pasó en vez de lo que falta, como
-manda [Los estados de una pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
+manda [Los estados de una
+pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
 
 | Parte       | Componente                                      |
 | ----------- | ----------------------------------------------- |
@@ -65,7 +66,7 @@ paginar desaparece, ya que sin filas no hay páginas.
 
 ```tsx
 <Table
-  empty={filas.length === 0}
+  empty={hayFiltros && filas.length === 0}
   filters={<SearchField … value={escrito} onValueChange={setEscrito} onValueCommit={buscar} />}
 >
   <TableHeader>…</TableHeader>
@@ -81,9 +82,9 @@ paginar desaparece, ya que sin filas no hay páginas.
 una pausa al escribir, con Intro o al vaciar, sin que la pantalla monte un
 formulario ni su propio temporizador.
 
-**La tabla decide entre tabla y lista.** `Table` con `variant="auto"` pasa a
-lista por debajo de 490px, donde tres columnas ya no caben sin partir el texto
-por letras.
+**La tabla decide entre tabla y lista.** `Table`, con `variant="auto"` por
+omisión, pasa a lista cuando el ancho que tiene disponible baja de 490px, donde
+tres columnas ya no caben sin partir el texto por letras.
 
 ## 3. Lista de recursos
 
