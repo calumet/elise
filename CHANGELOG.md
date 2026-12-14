@@ -22,7 +22,10 @@ diapositiva, como en un banner; sin él, en una fila debajo de la pista que el
 
 Quien las colocaba con `className` conserva lo que fijaba, pero lo que no fijaba
 cambia: el centrado vertical ya no viene de serie y el tamaño baja a `icon-sm`.
-Para dejarlas a los costados como antes:
+Además, con cualquier variante que no sea `overlay` el `Carousel` reserva 44px
+abajo, y ninguna clase de las flechas lo evita: sobre una foto, pase a
+`variant="overlay"`, o quite la fila con `pb-0!` en el `Carousel`. Para dejarlas
+a los costados como antes:
 
 ```tsx
 <Carousel className="pb-0!">

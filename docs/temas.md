@@ -352,6 +352,10 @@ Los componentes no eligen radio libremente. La convención es:
 | Items dentro de una superficie (opciones de menú)   | `rounded-sm`   | 6px   |
 | Píldoras y avatares                                 | `rounded-full` | —     |
 
+La casilla de `Checkbox` es la excepción: toma `rounded-sm` pero no pasa de
+6px, el valor del tema por defecto. Con un tema más redondo una caja de 20px se
+leería como un radio.
+
 ### Tipografía
 
 Cada tamaño trae su interlineado y su tracking emparejados, así que `text-sm` ya

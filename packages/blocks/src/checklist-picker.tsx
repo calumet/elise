@@ -106,7 +106,9 @@ const rank = (label: string, term: string, locale?: string): number => {
  * Elegir con casillas entre muchas opciones, filtradas por pestañas y por nombre.
  *
  * La búsqueda ignora mayúsculas y tildes y mira el nombre y la descripción; las
- * opciones salen ordenadas por nombre según el `locale`. La selección es de quien
+ * opciones salen ordenadas por nombre según el `locale` y, con texto escrito,
+ * antes por dónde cae: nombre igual, que empieza así, palabra que empieza así,
+ * en medio y solo en la descripción. La selección es de quien
  * lo usa. Los textos salen del namespace `ui` de `elise-i18n`.
  */
 export function ChecklistPicker({

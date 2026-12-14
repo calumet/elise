@@ -1080,7 +1080,8 @@ export type AppShellNavGroupProps = Omit<React.ComponentProps<"li">, "onToggle">
  * del `<li>` y recibe las dos cosas.
  *
  * De paso es quien puede plegar: le pone `aria-expanded` y `aria-controls` a la
- * fila del padre, que es lo que dice que esa fila manda sobre esa lista.
+ * fila del padre, que es lo que dice que esa fila manda sobre esa lista. Con una
+ * hija activa y el grupo abierto no pliega, así que la fila no los lleva.
  *
  * ```tsx
  * <AppShellNavGroup defaultOpen>
@@ -1283,7 +1284,9 @@ export type AppShellNavItemProps = React.ComponentProps<"a"> & {
   /**
    * De esta entrada cuelga una lista con una hija activa.
    *
-   * Dibuja el arranque de la guía, y nada más: lo elegido es la hija, y marcar
+   * Dibuja el arranque de la guía y, dentro de un grupo abierto, impide que la
+   * fila lo pliegue, porque escondería la hija a la que se va. No marca al
+   * padre: lo elegido es la hija, y marcar
    * también al padre pone dos filas con el mismo aspecto de seleccionado. Quien
    * dice de dónde cuelga es la guía. Se pide que la hija esté activa, y no solo
    * que haya lista, porque sin hija activa no hay guía debajo y el arranque
