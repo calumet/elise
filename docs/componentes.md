@@ -1164,9 +1164,10 @@ lo pone el hijo entero.
 | Calendar                                                                | `@calumet/elise-ui/calendar`     | [react-day-picker](https://daypicker.dev/)                           |
 | DatePicker, DateRangePicker                                             | `@calumet/elise-ui/date-picker`  | [react-day-picker](https://daypicker.dev/)                           |
 
-`CarouselPrevious` y `CarouselNext` aceptan las props de `Button`. En un banner
-van encima de la foto con `variant="overlay"`, abajo a la derecha, donde el velo
-es más oscuro. El texto va en un `Box background="scrim"`, y una diapositiva sin
+`CarouselPrevious` y `CarouselNext` aceptan las props de `Button` y van juntos
+abajo a la derecha, dentro de la caja: por fuera desbordarían el carrusel que
+ocupa todo el ancho. En un banner van con `variant="overlay"`, donde el velo es
+más oscuro. El texto va en un `Box background="scrim"`, y una diapositiva sin
 texto no lo lleva, así que la foto se ve limpia:
 
 ```tsx
@@ -1178,21 +1179,13 @@ texto no lo lleva, así que la foto se ve limpia:
       </Box>
     </CarouselItem>
   </CarouselContent>
-  <CarouselPrevious
-    variant="overlay"
-    size="icon-sm"
-    className="top-auto right-18 bottom-6 left-auto translate-y-0"
-  />
-  <CarouselNext
-    variant="overlay"
-    size="icon-sm"
-    className="top-auto right-8 bottom-6 translate-y-0"
-  />
+  <CarouselPrevious variant="overlay" />
+  <CarouselNext variant="overlay" />
 </Carousel>
 ```
 
 Un carrusel de tarjetas o de logos sobre fondo liso deja los controles en
-`outline`, a los costados.
+`outline`.
 
 ### Acciones
 

@@ -44,7 +44,9 @@ import { CSS } from "@dnd-kit/utilities";
 import { Slot } from "@radix-ui/react-slot";
 import * as React from "react";
 
+import type { SpaceScale } from "@/components/box";
 import { cn } from "@/lib/cn";
+import { gapClasses } from "@/lib/gap";
 import { useElLabel } from "@/lib/i18n";
 
 type ListContextValue = {
@@ -115,6 +117,8 @@ export type SortableListProps = Omit<React.HTMLAttributes<HTMLUListElement>, "on
   onReorder: (items: UniqueIdentifier[]) => void;
   /** Pasa la lista al hijo en vez de pintar un `<ul>`, por ejemplo a `TableBody`. */
   asChild?: boolean;
+  /** El hueco entre filas; `0` para filas separadas por un filete. Sin `asChild`. */
+  gap?: SpaceScale;
 };
 
 /**
@@ -125,6 +129,7 @@ export function SortableList({
   items,
   onReorder,
   asChild,
+  gap = 2,
   className,
   children,
   ...props
@@ -148,11 +153,15 @@ export function SortableList({
   };
 
   const list = React.useMemo(() => ({ labels }), []);
+  /* Sin id, dnd-kit numera su descripción con un contador global que no coincide
+     entre el servidor y el cliente. */
+  const id = React.useId();
   const Comp = asChild ? Slot : "ul";
 
   return (
     <ListContext.Provider value={list}>
       <DndContext
+        id={id}
         sensors={sensors}
         collisionDetection={closestCenter}
         modifiers={[restrictToVerticalAxis, restrictToParentElement]}
@@ -164,7 +173,7 @@ export function SortableList({
           <Comp
             ref={listRef}
             data-slot="sortable-list"
-            className={cn(!asChild && "flex list-none flex-col gap-2", className)}
+            className={cn(!asChild && ["flex list-none flex-col", gapClasses[gap]], className)}
             {...props}
           >
             {children}

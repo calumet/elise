@@ -123,9 +123,10 @@ function Checkbox({
         onCheckedChange={onCheckedChange}
         /* Los 20px del control son los mismos que el interlineado del rótulo,
            así que la casilla y su primera línea de texto quedan a ras sin tener
-           que empujar ninguna de las dos. */
+           que empujar ninguna de las dos. El radio no pasa del tema por defecto:
+           con uno más alto la casilla se leería como radio. */
         className={cn(
-          "group inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-border-strong bg-card text-transparent transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-out",
+          "group inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[min(var(--radius-sm),0.375rem)] border border-track bg-card text-transparent transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-out",
           "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:shadow-bevel",
           "data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground data-[state=indeterminate]:shadow-bevel",
           "aria-invalid:border-destructive",
