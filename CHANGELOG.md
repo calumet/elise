@@ -7,13 +7,18 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 
 ### Corrige
 
-**Las opciones de una decisión pasan a la mitad de columnas cuando no caben.**
+**Las opciones de una decisión bajan de columnas cuando no caben.**
 `DecisionControl` ponía `columns` opciones por fila (por defecto, todas), por
 estrechas que quedaran. En un panel de 226px, la decisión `corners` dejaba
 cuatro tarjetas de 51px, y «Slightly», la palabra más larga de «Slightly round»,
 medía 39px en una caja de 33. Ahora una consulta de contenedor pone `columns`
-por fila solo si cada tarjeta mide al menos 5rem, y la mitad si no: cuatro
-opciones quedan en 2 y 2, nunca en 3 y 1. Donde caben, se ve igual que antes.
+por fila solo si cada tarjeta mide al menos 5rem, y si no baja a 3, 2 o 1:
+cuatro opciones quedan en 2 y 2, nunca en 3 y 1. Donde caben, se ve igual que
+antes. Vale para `columns` de 2 a 6; fuera de ese rango, va tal cual.
+
+Por la consulta de contenedor, el control toma el ancho de su padre y no el de
+su contenido. Dentro de una fila flex sin ancho o de un `inline-block` se
+encoge: dale un padre con ancho.
 
 ## `@calumet/elise-ui` 0.60.0
 

@@ -193,14 +193,15 @@ const OptionLabel = ({
   </span>
 );
 
-/* El ancho desde el que caben `columns` tarjetas de 5rem, con holgura para los rótulos de hoy. Por
-   debajo van a la mitad, para que una escala de cuatro quede en 2 y 2, nunca en 3 y 1. */
-const ENTERAS: Record<number, string> = {
-  2: "@min-[10.5rem]:grid-cols-[repeat(var(--columnas),minmax(0,1fr))]",
-  3: "@min-[16rem]:grid-cols-[repeat(var(--columnas),minmax(0,1fr))]",
-  4: "@min-[21.5rem]:grid-cols-[repeat(var(--columnas),minmax(0,1fr))]",
-  5: "@min-[27rem]:grid-cols-[repeat(var(--columnas),minmax(0,1fr))]",
-  6: "@min-[32.5rem]:grid-cols-[repeat(var(--columnas),minmax(0,1fr))]",
+/* Columnas según el ancho del contenedor. Cada escalón entra cuando caben tarjetas de 5rem, o sea
+   n·5rem más n−1 huecos de `gap-2` con la densidad por defecto. Cuatro opciones quedan en 2 y 2,
+   nunca en 3 y 1. Fuera de esta tabla, `columns` va tal cual. */
+const COLUMNS_BY_WIDTH: Record<number, string> = {
+  2: "grid-cols-1 @min-[10.5rem]:grid-cols-2",
+  3: "grid-cols-1 @min-[10.5rem]:grid-cols-2 @min-[16rem]:grid-cols-3",
+  4: "grid-cols-1 @min-[10.5rem]:grid-cols-2 @min-[21.5rem]:grid-cols-4",
+  5: "grid-cols-1 @min-[10.5rem]:grid-cols-2 @min-[16rem]:grid-cols-3 @min-[27rem]:grid-cols-5",
+  6: "grid-cols-1 @min-[10.5rem]:grid-cols-2 @min-[16rem]:grid-cols-3 @min-[32.5rem]:grid-cols-6",
 };
 
 /* Diez fichas no caben en un sidebar, y el nombre ya se lee en su propia letra. */
@@ -260,38 +261,38 @@ const Choice = ({
   const columns = decision.columns ?? decision.options.length;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="@container flex flex-col gap-3">
       <Head decision={decision} />
-      <div className="@container">
-        <div
-          className={`grid grid-cols-[repeat(var(--mitad),minmax(0,1fr))] gap-2 ${ENTERAS[columns] ?? ""}`}
-          style={
-            { "--columnas": columns, "--mitad": Math.ceil(columns / 2) } as React.CSSProperties
-          }
-        >
-          {decision.options.map((option) => {
-            const selected = option.id === chosen;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => onChange(set(decision, value, option.id))}
-                className={`flex cursor-pointer flex-col gap-2 rounded-lg border bg-card p-2 text-left transition-[box-shadow,border-color] duration-(--duration-fast) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${
-                  selected
-                    ? "border-primary-subtle-foreground ring-2 ring-primary-subtle-foreground"
-                    : "border-border hover:border-border-strong"
-                }`}
-              >
-                <Preview
-                  shape={decision.shape ?? "card"}
-                  theme={{ ...sheetOf(value), ...set(decision, value, option.id) }}
-                />
-                <OptionLabel decision={decision} option={option} selected={selected} />
-              </button>
-            );
-          })}
-        </div>
+      <div
+        className={`grid gap-2 ${COLUMNS_BY_WIDTH[columns] ?? ""}`}
+        style={
+          COLUMNS_BY_WIDTH[columns]
+            ? undefined
+            : { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }
+        }
+      >
+        {decision.options.map((option) => {
+          const selected = option.id === chosen;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onChange(set(decision, value, option.id))}
+              className={`flex cursor-pointer flex-col gap-2 rounded-lg border bg-card p-2 text-left transition-[box-shadow,border-color] duration-(--duration-fast) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${
+                selected
+                  ? "border-primary-subtle-foreground ring-2 ring-primary-subtle-foreground"
+                  : "border-border hover:border-border-strong"
+              }`}
+            >
+              <Preview
+                shape={decision.shape ?? "card"}
+                theme={{ ...sheetOf(value), ...set(decision, value, option.id) }}
+              />
+              <OptionLabel decision={decision} option={option} selected={selected} />
+            </button>
+          );
+        })}
       </div>
     </div>
   );
