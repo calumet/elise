@@ -1,6 +1,5 @@
 import { Lock, RotateCw, SearchX } from "@calumet/elise-icons";
 import { toast } from "@calumet/elise-toasts";
-import { Alert, AlertTitle } from "@calumet/elise-ui/alert";
 import { Button } from "@calumet/elise-ui/button";
 import { Container } from "@calumet/elise-ui/container";
 import {
@@ -10,11 +9,10 @@ import {
   EmptyStateMedia,
   EmptyStateTitle,
 } from "@calumet/elise-ui/empty-state";
+import { ErrorSummary } from "@calumet/elise-ui/error-summary";
 import { Field } from "@calumet/elise-ui/field";
 import { Heading } from "@calumet/elise-ui/heading";
 import { Input } from "@calumet/elise-ui/input";
-import { Link } from "@calumet/elise-ui/link";
-import { List, ListItem } from "@calumet/elise-ui/list";
 import { SaveBar, SaveBarDiscardDialog } from "@calumet/elise-ui/save-bar";
 import { Section } from "@calumet/elise-ui/section";
 import {
@@ -119,12 +117,7 @@ const Formulario = () => {
   const [correo, setCorreo] = React.useState(guardado.correo);
   const [errores, setErrores] = React.useState<Errores>({});
   const [saliendo, setSaliendo] = React.useState(false);
-  const resumen = React.useRef<HTMLDivElement>(null);
-  /* Cada intento fallido mueve el foco al resumen, ya pintado. */
   const [intento, setIntento] = React.useState(0);
-  React.useEffect(() => {
-    if (intento > 0) resumen.current?.focus();
-  }, [intento]);
   const sucio = nombre !== guardado.nombre || correo !== guardado.correo;
   const lista = Object.entries(errores) as [keyof Errores, string][];
 
@@ -170,27 +163,11 @@ const Formulario = () => {
         </Button>
       </InlineStack>
 
-      {lista.length > 0 ? (
-        /* El foco va a la envoltura y el rol de alerta lo pone el `Alert`. */
-        <div
-          ref={resumen}
-          tabIndex={-1}
-          className="rounded-lg outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-        >
-          <Alert tone="danger">
-            <AlertTitle>
-              Hay {lista.length} {lista.length === 1 ? "error" : "errores"}
-            </AlertTitle>
-            <List>
-              {lista.map(([campo, mensaje]) => (
-                <ListItem key={campo}>
-                  <Link href={`#estados-${campo}`}>{mensaje}</Link>
-                </ListItem>
-              ))}
-            </List>
-          </Alert>
-        </div>
-      ) : null}
+      <ErrorSummary
+        title={`Hay ${lista.length} ${lista.length === 1 ? "error" : "errores"}`}
+        errors={lista.map(([campo, mensaje]) => ({ id: `estados-${campo}`, message: mensaje }))}
+        submitCount={intento}
+      />
 
       <Section heading="Datos del cliente">
         <BlockStack gap={3}>

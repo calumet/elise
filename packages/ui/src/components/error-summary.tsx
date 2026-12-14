@@ -1,0 +1,102 @@
+/**
+ * El resumen de errores de un formulario, arriba de los campos.
+ *
+ * Al enviar con errores el foco viene aquí, así que quien usa lector de pantalla
+ * oye cuántos hay y la lista entera, y quien mira ve un solo sitio con todo lo
+ * que falta. Va siempre, aunque falle un solo campo, para que el foco caiga
+ * siempre en el mismo sitio.
+ *
+ * El foco va al contenedor y el rol de alerta lo pone el `Alert` de adentro:
+ * con el rol en el elemento enfocado, JAWS leía solo el título. GOV.UK separó
+ * los dos por eso.
+ *
+ * Cada enlace lleva a su campo. Sube a la vista el rótulo, o la leyenda de un
+ * grupo, y después enfoca el control sin desplazar: si el navegador desplaza
+ * solo hasta el control, el rótulo queda fuera de la pantalla y NVDA anuncia
+ * solo el tipo de campo. Sin JavaScript, el enlace es un ancla normal.
+ *
+ * @module
+ */
+
+import * as React from "react";
+
+import { cn } from "@/lib/cn";
+
+import { Alert, AlertTitle } from "./alert";
+import { Link } from "./link";
+import { List, ListItem } from "./list";
+
+/** Un error del resumen: el id del control y lo que dice su `InlineError`. */
+export type ErrorSummaryItem = { id: string; message: React.ReactNode };
+
+/** Props de {@link ErrorSummary}. */
+export type ErrorSummaryProps = Omit<React.ComponentProps<"div">, "title" | "children"> & {
+  /** Cuántos errores hay, como «Hay 2 errores». */
+  title: React.ReactNode;
+  errors: readonly ErrorSummaryItem[];
+  /**
+   * Cada cambio lleva el foco al resumen. Con react-hook-form es
+   * `formState.submitCount`, y el formulario va con `shouldFocusError: false`.
+   */
+  submitCount: number;
+};
+
+const focusField = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+  const control = document.getElementById(id);
+  if (!control) return;
+  event.preventDefault();
+  const label =
+    control.closest("fieldset")?.querySelector("legend") ??
+    document.querySelector(`label[for="${CSS.escape(id)}"]`) ??
+    control;
+  label.scrollIntoView({ block: "start" });
+  control.focus({ preventScroll: true });
+};
+
+/** El resumen de errores. Sin errores no dibuja nada. */
+export function ErrorSummary({
+  title,
+  errors,
+  submitCount,
+  className,
+  ref,
+  ...props
+}: ErrorSummaryProps): React.JSX.Element | null {
+  const inner = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => inner.current as HTMLDivElement);
+  const hasErrors = errors.length > 0;
+
+  /* Corre después de pintar, así que gana al foco que el formulario deja en el
+     primer campo al enviar. */
+  React.useEffect(() => {
+    if (submitCount > 0 && hasErrors) inner.current?.focus();
+  }, [submitCount, hasErrors]);
+
+  if (!hasErrors) return null;
+
+  return (
+    <div
+      ref={inner}
+      tabIndex={-1}
+      data-slot="error-summary"
+      className={cn(
+        "rounded-xl outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background",
+        className,
+      )}
+      {...props}
+    >
+      <Alert tone="danger">
+        <AlertTitle>{title}</AlertTitle>
+        <List>
+          {errors.map((error) => (
+            <ListItem key={error.id}>
+              <Link href={`#${error.id}`} onClick={focusField(error.id)}>
+                {error.message}
+              </Link>
+            </ListItem>
+          ))}
+        </List>
+      </Alert>
+    </div>
+  );
+}

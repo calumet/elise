@@ -185,6 +185,11 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
     },
+    "./error-summary": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
     "./field": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",

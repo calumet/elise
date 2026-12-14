@@ -333,19 +333,19 @@ abajo, que ya dice qué pasó; el `Alert` de fallo es para cuando no hay campo
 que señalar. Nunca van los dos.
 
 **Un error de formulario se avisa dos veces.** Arriba del formulario va un
-`Alert` en `danger` con la lista de lo que falló, cada punto enlazado a su
-campo. Cada campo lleva además su `InlineError`. El resumen va siempre, aunque
+`ErrorSummary` con la lista de lo que falló, cada punto enlazado a su campo.
+Cada campo lleva además su `InlineError`. El resumen va siempre, aunque
 falle un solo campo, para que el foco caiga siempre en el mismo sitio. Al enviar
 solo se anuncia el resumen: el `InlineError` de un campo no es región viva y se
 lee por `aria-describedby` al llegar al campo, y así tres errores no suenan como
 cuatro alertas seguidas. GOV.UK y Polaris lo hacen igual.
 
-Al enviar, el foco va a un `<div tabIndex={-1}>` que envuelve al `Alert`, con
-el mismo anillo de foco que un botón, y el rol de alerta lo pone el `Alert`
-adentro. Con el rol en el que recibe el foco, JAWS leía solo el título; GOV.UK
-lo movió a un elemento interior por eso. `useZodForm`, como react-hook-form,
-lleva el foco al primer campo con error: pásale `shouldFocusError: false` y
-mueve el foco al resumen en el segundo argumento de `handleSubmit`.
+Al enviar, el foco va al resumen: `ErrorSummary` se enfoca cada vez que cambia
+su `submitCount`, después de que el formulario haya dejado el foco en el primer
+campo. Con `useZodForm` el contador es `formState.submitCount`, y el formulario
+va con `shouldFocusError: false` para no mover el foco dos veces. Con `Form`,
+que valida con el navegador y no llega a enviar, la pantalla sube su contador en
+el `onInvalid` del formulario y en cada respuesta del servidor con errores.
 
 ## 7. Diálogo o pantalla
 

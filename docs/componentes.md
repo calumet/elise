@@ -483,6 +483,23 @@ Para formularios que validan con la API nativa del navegador está `Form` y su
 familia, montada sobre Radix Form. Las dos no se mezclan en un mismo campo, ya
 que cada una quiere ser dueña del estado.
 
+#### ErrorSummary
+
+El resumen de errores que va arriba del formulario, con un enlace por campo.
+Recibe `errors` como `{ id, message }`, con el `id` del control, y se enfoca
+cada vez que cambia `submitCount`. Cada enlace sube a la vista el rótulo del
+campo, o la leyenda de su grupo, y enfoca el control sin desplazar. Sin errores
+no dibuja nada. Cuándo va y cómo se conecta al formulario está en
+[Patrones de pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
+
+```tsx
+<ErrorSummary
+  title={`Hay ${errores.length} errores`}
+  errors={errores.map((e) => ({ id: e.campo, message: e.mensaje }))}
+  submitCount={form.formState.submitCount}
+/>
+```
+
 #### Combobox
 
 Select con búsqueda. `Popover` posiciona el panel y `Command` (cmdk) aporta el
@@ -883,18 +900,19 @@ tapa. Sin ellas, el cajón guarda su estado por dentro.
 
 ### Feedback
 
-| Componente                                                                             | Import                           | Radix                                                                           |
-| -------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------- |
-| Toast, ToastProvider, ToastViewport, ToastTitle, ToastDescription, ToastClose          | `@calumet/elise-ui/toast`        | [Toast](https://www.radix-ui.com/primitives/docs/components/toast)              |
-| AlertDialog, AlertDialogTrigger, AlertDialogContent, ...                               | `@calumet/elise-ui/alert-dialog` | [AlertDialog](https://www.radix-ui.com/primitives/docs/components/alert-dialog) |
-| Progress                                                                               | `@calumet/elise-ui/progress`     | [Progress](https://www.radix-ui.com/primitives/docs/components/progress)        |
-| Skeleton                                                                               | `@calumet/elise-ui/skeleton`     | —                                                                               |
-| Alert, AlertTitle, AlertDescription                                                    | `@calumet/elise-ui/alert`        | —                                                                               |
-| SaveBar, SaveBarDiscardDialog                                                          | `@calumet/elise-ui/save-bar`     | —                                                                               |
-| Badge                                                                                  | `@calumet/elise-ui/badge`        | —                                                                               |
-| Chip                                                                                   | `@calumet/elise-ui/chip`         | —                                                                               |
-| Spinner                                                                                | `@calumet/elise-ui/spinner`      | —                                                                               |
-| EmptyState, EmptyStateMedia, EmptyStateTitle, EmptyStateDescription, EmptyStateActions | `@calumet/elise-ui/empty-state`  | —                                                                               |
+| Componente                                                                             | Import                            | Radix                                                                           |
+| -------------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------- |
+| Toast, ToastProvider, ToastViewport, ToastTitle, ToastDescription, ToastClose          | `@calumet/elise-ui/toast`         | [Toast](https://www.radix-ui.com/primitives/docs/components/toast)              |
+| AlertDialog, AlertDialogTrigger, AlertDialogContent, ...                               | `@calumet/elise-ui/alert-dialog`  | [AlertDialog](https://www.radix-ui.com/primitives/docs/components/alert-dialog) |
+| Progress                                                                               | `@calumet/elise-ui/progress`      | [Progress](https://www.radix-ui.com/primitives/docs/components/progress)        |
+| Skeleton                                                                               | `@calumet/elise-ui/skeleton`      | —                                                                               |
+| Alert, AlertTitle, AlertDescription                                                    | `@calumet/elise-ui/alert`         | —                                                                               |
+| SaveBar, SaveBarDiscardDialog                                                          | `@calumet/elise-ui/save-bar`      | —                                                                               |
+| ErrorSummary                                                                           | `@calumet/elise-ui/error-summary` | —                                                                               |
+| Badge                                                                                  | `@calumet/elise-ui/badge`         | —                                                                               |
+| Chip                                                                                   | `@calumet/elise-ui/chip`          | —                                                                               |
+| Spinner                                                                                | `@calumet/elise-ui/spinner`       | —                                                                               |
+| EmptyState, EmptyStateMedia, EmptyStateTitle, EmptyStateDescription, EmptyStateActions | `@calumet/elise-ui/empty-state`   | —                                                                               |
 
 #### Badge vs Chip
 

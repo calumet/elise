@@ -37,6 +37,7 @@
     "./dialog": "./jsr/components/dialog.js",
     "./dropdown-menu": "./jsr/components/dropdown-menu.js",
     "./empty-state": "./jsr/components/empty-state.js",
+    "./error-summary": "./jsr/components/error-summary.js",
     "./field": "./jsr/components/field.js",
     "./file-field": "./jsr/components/file-field.js",
     "./file-upload": "./jsr/components/file-upload.js",

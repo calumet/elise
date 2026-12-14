@@ -25,6 +25,11 @@ aplicación, y esa salida la conecta la pantalla, no la barra; con el diálogo
 exportado no repite sus textos ni su traducción. `onCancel` y `onDiscard` van
 por separado, para conectarlos al `reset` y al `proceed` del bloqueador del enrutador.
 
+**`ErrorSummary`**, en `@calumet/elise-ui/error-summary`. El resumen de errores
+que pide la norma: se enfoca al enviar, con el anillo del tema, y cada enlace
+sube a la vista el rótulo del campo antes de enfocarlo. La norma lo
+pide y hasta ahora ninguna pieza de Elise lo daba.
+
 **`InlineError announce`.** Por defecto `true`: el error suelto se anuncia con
 `role="alert"`. Quien arma su propio campo con `InlineError` y lo enlaza por
 `aria-describedby` pasa `announce={false}`, como hacen ya los campos de Elise.
