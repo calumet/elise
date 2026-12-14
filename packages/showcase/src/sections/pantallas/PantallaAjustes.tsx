@@ -1,4 +1,5 @@
 import { ChevronRight, CreditCard, Package, Truck } from "@calumet/elise-icons";
+import { toast } from "@calumet/elise-toasts";
 import { Button } from "@calumet/elise-ui/button";
 import { Checkbox } from "@calumet/elise-ui/checkbox";
 import { CheckboxGroup } from "@calumet/elise-ui/checkbox-group";
@@ -65,7 +66,10 @@ type Direccion = { nombre: string; calle: string; ciudad: string; pais: string }
 const PantallaAjustes = () => {
   const [nombre, setNombre] = React.useState(NOMBRE_GUARDADO);
   const [guardando, setGuardando] = React.useState(false);
-  const sucio = nombre !== NOMBRE_GUARDADO;
+  /* Cualquier control que cambia marca la pantalla; descartar la vuelve a montar. */
+  const [sucio, setSucio] = React.useState(false);
+  const [version, setVersion] = React.useState(0);
+  const marcar = () => setSucio(true);
 
   const [direccion, setDireccion] = React.useState<Direccion | null>(null);
   const [borrador, setBorrador] = React.useState<Direccion>({
@@ -92,10 +96,17 @@ const PantallaAjustes = () => {
           setGuardando(true);
           window.setTimeout(() => {
             setGuardando(false);
-            setNombre(NOMBRE_GUARDADO);
+            setSucio(false);
+            toast({ title: "Ajustes guardados", description: "Ya se ven en la tienda." });
           }, 900);
         }}
-        onDiscard={() => setNombre(NOMBRE_GUARDADO)}
+        onDiscard={() => {
+          setNombre(NOMBRE_GUARDADO);
+          setDireccion(null);
+          setLogo(null);
+          setSucio(false);
+          setVersion((v) => v + 1);
+        }}
       />
       <header>
         <Text as="h2" size="xl" weight="semibold">
@@ -103,92 +114,117 @@ const PantallaAjustes = () => {
         </Text>
       </header>
 
-      <Section heading="Información de la tienda">
-        <div className="flex flex-col gap-3">
-          <Field label="Nombre de la tienda">
-            {(props) => (
-              <Input {...props} value={nombre} onChange={(e) => setNombre(e.target.value)} />
-            )}
-          </Field>
-          <ValueField
-            label="Dirección comercial"
-            description="La que sale en las facturas."
-            addLabel="Agregar dirección"
-            editorDescription="Se guarda con el resto de los ajustes."
-            lines={direccion ?? undefined}
-            onDone={() => setDireccion(borrador)}
-            onClear={() => setDireccion(null)}
-          >
-            <div className="flex flex-col gap-3">
-              <Field label="Nombre o razón social">
-                {(props) => <Input {...props} value={borrador.nombre} onChange={campo("nombre")} />}
-              </Field>
-              <Field label="Dirección">
-                {(props) => <Input {...props} value={borrador.calle} onChange={campo("calle")} />}
-              </Field>
-              <Field label="Ciudad">
-                {(props) => <Input {...props} value={borrador.ciudad} onChange={campo("ciudad")} />}
-              </Field>
-              <Field label="País">
-                {(props) => <Input {...props} value={borrador.pais} onChange={campo("pais")} />}
-              </Field>
-            </div>
-          </ValueField>
-          <Field label="Teléfono">
-            {(props) => <Input {...props} defaultValue="+54 11 5555 1234" />}
-          </Field>
-          <FileField
-            label="Logo de la tienda"
-            description="SVG o PNG, hasta 2 MB. Se ve en la cabecera y en las facturas."
-            accept="image/*"
-            maxSize={2 * 1024 * 1024}
-            value={logo}
-            error={errorLogo}
-            emptyLabel="Todavía no hay logo"
-            onChange={(archivo) => {
-              setLogo(archivo);
-              setErrorLogo(undefined);
-            }}
-            onReject={({ file, reason }) =>
-              setErrorLogo(
-                reason === "size"
-                  ? `El archivo pesa ${(file.size / 1024 / 1024).toFixed(1)} MB y el máximo son 2.`
-                  : "Tiene que ser una imagen.",
-              )
-            }
-          />
-          <RadioGroup label="Moneda principal" defaultValue="ars">
-            <RadioGroupItem value="ars" label="Peso argentino ($)" />
-            <RadioGroupItem value="usd" label="Dólar estadounidense (US$)" />
-            <RadioGroupItem value="eur" label="Euro (€)" />
-          </RadioGroup>
-        </div>
-      </Section>
+      <React.Fragment key={version}>
+        <Section heading="Información de la tienda">
+          <div className="flex flex-col gap-3">
+            <Field label="Nombre de la tienda">
+              {(props) => (
+                <Input
+                  {...props}
+                  value={nombre}
+                  onChange={(e) => {
+                    setNombre(e.target.value);
+                    marcar();
+                  }}
+                />
+              )}
+            </Field>
+            <ValueField
+              label="Dirección comercial"
+              description="La que sale en las facturas."
+              addLabel="Agregar dirección"
+              editorDescription="Se guarda con el resto de los ajustes."
+              lines={direccion ?? undefined}
+              onDone={() => {
+                setDireccion(borrador);
+                marcar();
+              }}
+              onClear={() => {
+                setDireccion(null);
+                marcar();
+              }}
+            >
+              <div className="flex flex-col gap-3">
+                <Field label="Nombre o razón social">
+                  {(props) => (
+                    <Input {...props} value={borrador.nombre} onChange={campo("nombre")} />
+                  )}
+                </Field>
+                <Field label="Dirección">
+                  {(props) => <Input {...props} value={borrador.calle} onChange={campo("calle")} />}
+                </Field>
+                <Field label="Ciudad">
+                  {(props) => (
+                    <Input {...props} value={borrador.ciudad} onChange={campo("ciudad")} />
+                  )}
+                </Field>
+                <Field label="País">
+                  {(props) => <Input {...props} value={borrador.pais} onChange={campo("pais")} />}
+                </Field>
+              </div>
+            </ValueField>
+            <Field label="Teléfono">
+              {(props) => <Input {...props} defaultValue="+54 11 5555 1234" onChange={marcar} />}
+            </Field>
+            <FileField
+              label="Logo de la tienda"
+              description="SVG o PNG, hasta 2 MB. Se ve en la cabecera y en las facturas."
+              accept="image/*"
+              maxSize={2 * 1024 * 1024}
+              value={logo}
+              error={errorLogo}
+              emptyLabel="Todavía no hay logo"
+              onChange={(archivo) => {
+                setLogo(archivo);
+                setErrorLogo(undefined);
+                marcar();
+              }}
+              onReject={({ file, reason }) =>
+                setErrorLogo(
+                  reason === "size"
+                    ? `El archivo pesa ${(file.size / 1024 / 1024).toFixed(1)} MB y el máximo son 2.`
+                    : "Tiene que ser una imagen.",
+                )
+              }
+            />
+            <RadioGroup label="Moneda principal" defaultValue="ars" onValueChange={marcar}>
+              <RadioGroupItem value="ars" label="Peso argentino ($)" />
+              <RadioGroupItem value="usd" label="Dólar estadounidense (US$)" />
+              <RadioGroupItem value="eur" label="Euro (€)" />
+            </RadioGroup>
+          </div>
+        </Section>
 
-      <Section heading="Notificaciones">
-        <div className="flex flex-col gap-3">
-          <Field label="Cada cuánto te avisamos">
-            {(props) => (
-              <Select defaultValue="inmediato">
-                <SelectTrigger {...props}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="inmediato">Al momento</SelectItem>
-                  <SelectItem value="hora">Un resumen por hora</SelectItem>
-                  <SelectItem value="dia">Un resumen por día</SelectItem>
-                </SelectContent>
-              </Select>
-            )}
-          </Field>
-          <CheckboxGroup label="Qué te avisamos" description="Los avisos de cobro no se apagan.">
-            <Checkbox name="pedidos" label="Pedidos nuevos" defaultChecked />
-            <Checkbox name="stock" label="Stock bajo" />
-            <Checkbox name="reseñas" label="Reseñas de clientes" />
-            <Checkbox name="envios" label="Cambios en los envíos" />
-          </CheckboxGroup>
-        </div>
-      </Section>
+        <Section heading="Notificaciones">
+          <div className="flex flex-col gap-3">
+            <Field label="Cada cuánto te avisamos">
+              {(props) => (
+                <Select defaultValue="inmediato" onValueChange={marcar}>
+                  <SelectTrigger {...props}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="inmediato">Al momento</SelectItem>
+                    <SelectItem value="hora">Un resumen por hora</SelectItem>
+                    <SelectItem value="dia">Un resumen por día</SelectItem>
+                  </SelectContent>
+                </Select>
+              )}
+            </Field>
+            <CheckboxGroup label="Qué te avisamos" description="Los avisos de cobro no se apagan.">
+              <Checkbox
+                name="pedidos"
+                label="Pedidos nuevos"
+                defaultChecked
+                onCheckedChange={marcar}
+              />
+              <Checkbox name="stock" label="Stock bajo" onCheckedChange={marcar} />
+              <Checkbox name="reseñas" label="Reseñas de clientes" onCheckedChange={marcar} />
+              <Checkbox name="envios" label="Cambios en los envíos" onCheckedChange={marcar} />
+            </CheckboxGroup>
+          </div>
+        </Section>
+      </React.Fragment>
 
       {/* Las filas van en una caja con borde dentro de la sección, no pegadas a
         su filo: la sección conserva su relleno y el filete entre filas queda

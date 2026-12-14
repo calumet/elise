@@ -30,9 +30,9 @@ const iconColor = {
   success: "var(--success-subtle-foreground)",
 };
 
-/* Abajo, el toast sube por encima de una `SaveBar` flotante para no taparle los botones. */
+/* Abajo, el toast sube por encima de la franja que publica una `SaveBar` flotante. */
 const ABOVE_SAVE_BAR =
-  "[body:has([data-save-bar=floating])_&]:bottom-20 max-sm:[body:has([data-save-bar=floating])_&]:bottom-28";
+  "bottom-[calc(var(--el-save-bar-alto,0px)+var(--spacing)*4)] transition-[bottom] duration-(--duration-base)";
 
 const viewportPosition = (position: Position) => {
   switch (position) {
@@ -41,12 +41,12 @@ const viewportPosition = (position: Position) => {
     case "top-left":
       return "left-4 top-4";
     case "bottom-left":
-      return `left-4 right-auto top-auto bottom-4 ${ABOVE_SAVE_BAR}`;
+      return `left-4 right-auto top-auto ${ABOVE_SAVE_BAR}`;
     case "bottom-right":
-      return `right-4 top-auto bottom-4 ${ABOVE_SAVE_BAR}`;
+      return `right-4 top-auto ${ABOVE_SAVE_BAR}`;
     case "bottom-center":
     default:
-      return `inset-x-4 top-auto bottom-4 w-auto items-center ${ABOVE_SAVE_BAR}`;
+      return `inset-x-4 top-auto w-auto items-center ${ABOVE_SAVE_BAR}`;
   }
 };
 
@@ -82,7 +82,7 @@ export const Toaster = ({ position = "bottom-center" }: ToasterProps): React.JSX
              y otra tarjeta blanca más se confunde con ellas.
              Invertirlo lo despega sin recurrir a un color de estado, que aquí
              significaría otra cosa. Radio de 8px y 12 de relleno. */
-          className={`${INVERSE_SURFACE} group relative flex w-full max-w-md flex-col gap-2 rounded-md p-3 pr-12 shadow-lg transition data-[state=closed]:animate-out data-[state=open]:animate-in data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:duration-200 data-[swipe=end]:animate-swipe-out data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x)`}
+          className={`${INVERSE_SURFACE} group pointer-events-auto relative flex w-full max-w-md flex-col gap-2 rounded-md p-3 pr-12 shadow-lg transition data-[state=closed]:animate-out data-[state=open]:animate-in data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:duration-200 data-[swipe=end]:animate-swipe-out data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x)`}
         >
           <div className="flex items-start gap-2 pr-2">
             <ToastIcon variant={toastItem.variant} />
@@ -114,7 +114,7 @@ export const Toaster = ({ position = "bottom-center" }: ToasterProps): React.JSX
         </Toast>
       ))}
       <ToastViewport
-        className={`fixed z-toast flex max-h-screen flex-col gap-2 outline-none ${viewportPosition(position)}`}
+        className={`pointer-events-none fixed z-toast flex max-h-screen flex-col gap-2 outline-none ${viewportPosition(position)}`}
       />
     </ToastProvider>
   );

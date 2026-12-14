@@ -100,7 +100,9 @@ const PantallaInicio = () => {
           <Button variant="outline" size="sm">
             Importar catálogo
           </Button>
-          <Button size="sm">Crear producto</Button>
+          <Button variant="outline" size="sm">
+            Crear producto
+          </Button>
         </ButtonGroup>
       </header>
 

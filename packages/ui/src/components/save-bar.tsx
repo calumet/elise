@@ -44,13 +44,34 @@ export type { SaveBarProps };
  * ```
  */
 export function SaveBar(props: SaveBarProps): React.JSX.Element | null {
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  /* Publica la franja que ocupa abajo; el toast la lee para no taparle los botones. */
+  React.useLayoutEffect(() => {
+    const bar = ref.current;
+    if (!bar) return;
+
+    const root = document.documentElement;
+    const measure = () =>
+      root.style.setProperty(
+        "--el-save-bar-alto",
+        `${window.innerHeight - bar.getBoundingClientRect().top}px`,
+      );
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(bar);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+      root.style.removeProperty("--el-save-bar-alto");
+    };
+  }, [props.dirty]);
+
   if (!props.dirty) return null;
 
   return (
-    <div
-      data-save-bar="floating"
-      className="pointer-events-none fixed inset-x-0 bottom-4 z-sticky px-4"
-    >
+    <div ref={ref} className="pointer-events-none fixed inset-x-0 bottom-4 z-sticky px-4">
       <Container size="xs" gutter={false} className="pointer-events-auto">
         <SaveBarFrame floating {...props} />
       </Container>

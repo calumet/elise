@@ -5,6 +5,30 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 
 ## `@calumet/elise-toasts` 0.6.0 y `@calumet/elise-ui` 0.60.1
 
+### Añade
+
+**`Toaster position="bottom-center"`.** Una posición nueva, abajo y centrada,
+que ocupa el ancho de la pantalla menos su margen.
+
+**Las reglas de los estados de una pantalla** en
+[Patrones de pantalla](docs/patrones-pantalla.md#6-los-estados-de-una-pantalla):
+qué se ve mientras carga, si no carga, al salir con cambios, al guardar y ante
+un error. Y cuándo una tarea va en un diálogo o en su propia pantalla
+([# 7](docs/patrones-pantalla.md#7-diálogo-o-pantalla)).
+
+### Cambia
+
+**El interruptor ya no va con guardar.** Un `Switch` aplica al instante; en un
+grupo que se guarda con la `SaveBar`, la opción va en `Checkbox`
+([Ajustes](docs/patrones-pantalla.md#5-ajustes)).
+
+**La `SaveBar` es la única forma de guardar.** Antes la norma dejaba además un
+botón al pie; ahora no lo lleva.
+
+**Un error que el usuario tiene que resolver no va en un toast.** Va en un
+`Alert` sobre el formulario. El toast `error` queda para lo que el usuario no
+causó, como perder la conexión.
+
 ### Rompe
 
 **`Toaster` sale por defecto abajo al centro.** Antes salía en `top-right`,
@@ -16,15 +40,22 @@ pasa `position="top-right"`.
 ### Corrige
 
 **Las posiciones de abajo salían arriba.** La base de `ToastViewport` fija
-`top-4` y un ancho de 380px, y `bottom-left` y `bottom-right` le sumaban
-`bottom-4` sin quitar el `top-4`: la columna de toasts ocupaba el alto entero y
-el primero aparecía arriba. Ahora quitan el `top`, y `bottom-center` quita
-además el ancho fijo, que a 390px se salía de la pantalla.
+`top-4`, y `bottom-left` y `bottom-right` le sumaban `bottom-4` sin quitarlo:
+la columna de toasts ocupaba el alto entero y el primero aparecía arriba. Ahora
+quitan el `top`.
 
-**Abajo, el toast no tapa la `SaveBar`.** `SaveBar` marca su capa flotante con
-`data-save-bar="floating"`, y mientras está a la vista los toasts de abajo suben
-por encima de ella, a 20px de su borde. Con un `elise-ui` anterior a la 0.60.1
-la marca no existe y el toast se queda abajo.
+**El toast cabe en una pantalla estrecha.** La base de `ToastViewport` medía
+380px fijos y a 360px se salía 36px. Ahora no pasa del ancho de la pantalla
+menos 16px por lado.
+
+**La columna de toasts no se queda con los clics.** Solo cada toast los recibe;
+lo que queda a sus lados se puede pulsar.
+
+**Abajo, el toast no tapa la `SaveBar`.** La barra flotante publica en
+`--el-save-bar-alto` la franja que ocupa abajo, y los toasts de abajo suben
+cuatro pasos de espaciado por encima de ella, con una transición cuando la
+barra aparece o se va. Con un `elise-ui` anterior a la 0.60.1 la variable no
+existe y el toast se queda abajo.
 
 ## `@calumet/elise-themes` 0.2.2
 

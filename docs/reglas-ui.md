@@ -5,8 +5,8 @@ cada medida. Quien escribe una pantalla ya sabe cómo funciona un `Button`; lo
 que se pregunta es cuál de los tres parecidos le toca.
 
 Los componentes están en [Componentes](componentes.md). Las pantallas armadas
-con ellos, en [Patrones de pantalla](patrones-pantalla.md) y
-[Patrones de bloque](patrones-bloque.md).
+con ellos, en [Patrones de pantalla](patrones-pantalla.md),
+[Patrones de bloque](patrones-bloque.md) y [Patrones del sitio](patrones-sitio.md).
 
 ## 1. Qué componente para qué trabajo
 

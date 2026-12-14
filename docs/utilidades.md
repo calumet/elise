@@ -187,7 +187,11 @@ import { toast, dismiss } from "@calumet/elise-toasts";
 toast({ title: "Guardado", description: "Los cambios se guardaron correctamente." });
 
 // Con variante
-toast({ title: "Error", description: "No se pudo conectar.", variant: "error" });
+toast({
+  title: "Sin conexión",
+  description: "Revisa la red e intenta de nuevo.",
+  variant: "error",
+});
 
 // Con accion
 toast({
@@ -217,6 +221,10 @@ lado, el icono queda por debajo del titular.
 | `"success"`        | Check circulo         | `--success`     |
 | `"alert"`          | Triángulo exclamación | `--warning`     |
 | `"error"`          | Cruz circulo          | `--destructive` |
+
+`"error"` es solo para lo que no causó el usuario, como perder la conexión. Un
+error que el usuario tiene que resolver va en un `Alert` sobre el formulario:
+ver [Los estados de una pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
 
 ### API `toast()`
 
