@@ -44,7 +44,8 @@ export default {
     "toasts.body":
       "`toast()` is called from any function and the `Toaster` picks it up over an event bus.",
     "alerts.title": "Modal alerts",
-    "alerts.body": "`AlertHost` resolves `confirm()` as a promise, with no state in the caller.",
+    "alerts.body":
+      "`openAlert()` asks from any function and `AlertHost` draws the alert, with no state in the caller.",
     "icons.title": "Icons",
     "icons.body": "Lucide re-exported with types, so the dependency lives in one place.",
     "linter.title": "Linting and formatting",
@@ -69,9 +70,9 @@ export default {
     "note.i18n":
       "Dates and percentages follow the language. Change it in the bar and the whole table reformats.",
     "note.toasts":
-      "The notice below came from `toast.success()` inside the handler, with no nested providers.",
+      "The notice below came from `toast()` inside the handler, with no nested providers.",
     "note.forms":
-      "“Register a thesis” opens a form built with `useZodForm`. Deleting calls `confirm()` and awaits the promise.",
+      "A form is built with `useZodForm`, and deleting asks with `openAlert()` and the verb in `confirmLabel`.",
     "note.icons":
       "The icons come typed from Lucide, and the whole repo runs through the same Oxlint.",
 

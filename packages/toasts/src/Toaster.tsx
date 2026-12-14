@@ -32,18 +32,19 @@ const iconColor = {
 
 /* Abajo, el toast sube por encima de la franja que publica una `SaveBar` flotante.
    Solo anima la subida: al irse la barra baja de golpe, y el toast de «guardado»
-   que llega con ella no entra deslizándose. */
+   que llega con ella no entra deslizándose. Si los toasts no caben encima,
+   se recortan los más viejos por arriba y la barra sigue a la vista. */
 const ABOVE_SAVE_BAR =
-  "bottom-[calc(var(--el-save-bar-franja,0px)+var(--spacing)*4)] [body:has([data-slot=save-bar])_&]:transition-[bottom] [body:has([data-slot=save-bar])_&]:duration-(--duration-base) [body:has([data-slot=save-bar])_&]:ease-out";
+  "bottom-[calc(var(--el-save-bar-franja,0px)+var(--spacing)*4)] max-h-[calc(100dvh-var(--el-save-bar-franja,0px)-var(--spacing)*8)] justify-end overflow-y-clip [overflow-clip-margin:calc(var(--spacing)*4)] [body:has([data-slot=save-bar])_&]:transition-[bottom] [body:has([data-slot=save-bar])_&]:duration-(--duration-base) [body:has([data-slot=save-bar])_&]:ease-out";
 
 const VISIBLE = 3;
 
 const viewportPosition = (position: Position) => {
   switch (position) {
     case "top-right":
-      return "right-4 top-4";
+      return "right-4 top-4 max-h-screen";
     case "top-left":
-      return "left-4 top-4";
+      return "left-4 top-4 max-h-screen";
     case "bottom-left":
       return `left-4 right-auto top-auto ${ABOVE_SAVE_BAR}`;
     case "bottom-right":
@@ -133,7 +134,7 @@ export const Toaster = ({ position = "bottom-center" }: ToasterProps): React.JSX
       ))}
       <ToastViewport
         ref={viewport}
-        className={`pointer-events-none fixed z-toast flex max-h-screen flex-col gap-2 outline-none ${viewportPosition(position)}`}
+        className={`pointer-events-none fixed z-toast flex flex-col gap-2 outline-none ${viewportPosition(position)}`}
       />
     </ToastProvider>
   );

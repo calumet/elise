@@ -20,9 +20,10 @@ un error. Y cuándo una tarea va en un diálogo o en su propia pantalla
 **`SaveBarDiscardDialog`**, en `@calumet/elise-ui/save-bar`. Es el diálogo que
 abre «Descartar» en la barra, con sus textos ya traducidos. La pantalla lo abre
 cuando su enrutador intenta salir con cambios, y así las dos salidas preguntan
-lo mismo. Antes era interno de la barra, y la pantalla que quería preguntar al
-salir escribía su propio diálogo. `onCancel` y `onDiscard` van por separado,
-para conectarlos al `reset` y al `proceed` del bloqueador del enrutador.
+lo mismo. La norma nueva pide confirmar también al navegar dentro de la
+aplicación, y esa salida la conecta la pantalla, no la barra; con el diálogo
+exportado no repite sus textos ni su traducción. `onCancel` y `onDiscard` van
+por separado, para conectarlos al `reset` y al `proceed` del bloqueador del enrutador.
 
 **`InlineError announce`.** Por defecto `true`: el error suelto se anuncia con
 `role="alert"`. Quien arma su propio campo con `InlineError` y lo enlaza por
@@ -71,10 +72,6 @@ caben encima de la `SaveBar` en un móvil.
 **`elise-toasts` pide `elise-ui` 0.61.0 o posterior.** Lee la franja que
 publica la `SaveBar` y el ancho de `ToastViewport`, que llegan en esa versión.
 
-`elise-blocks` 0.7.8, `elise-editor` 0.3.3, `elise-forms` 0.3.13,
-`elise-tables` 0.10.8 y `elise-themes` 0.2.3 se republican contra `elise-ui`
-0.61.0, con los textos de abajo.
-
 **El interruptor ya no va con guardar.** Un `Switch` aplica al instante; en un
 grupo que se guarda con la `SaveBar`, la opción va en `Checkbox`
 ([Ajustes](docs/patrones-pantalla.md#5-ajustes)).
@@ -93,10 +90,15 @@ causó, como perder la conexión.
 **Los textos de los paquetes siguen [Textos de interfaz](docs/textos.md).**
 Tratan de usted: «Lo que editó se pierde», «Arrastre archivos o haga clic para
 elegir», «Escriba / y elija Imagen». Usan la palabra de cada acción: «Elegir…»
-y «Elegir fecha» en vez de «Seleccionar», «Vaciar la selección» en vez de
+y «Elegir fecha» en vez de «Seleccionar», «Vaciar selección» en vez de
 «Limpiar selección», «Quitar» en vez de «Retirar». Y una ayuda o un anuncio de
 una sola oración va sin punto. Cambian en `elise-ui`, `elise-editor`,
 `elise-blocks` y `elise-tables`.
+
+`elise-blocks` 0.7.8, `elise-editor` 0.3.3 y `elise-tables` 0.10.8 se
+republican contra `elise-ui` 0.61.0 con esos textos. `elise-forms` 0.3.13 y
+`elise-themes` 0.2.3 se republican para que JSR los publique contra `elise-ui`
+0.61.0. No cambian.
 
 ### Rompe
 
@@ -109,7 +111,13 @@ la esquina de antes pasa `position="top-right"`.
 **`openAlert` con `variant: "confirm"` exige `confirmLabel`.** El botón
 repite el verbo del título, como «Eliminar», y no hay uno genérico que valga:
 el «Confirmar» de antes es lo que [Textos de interfaz](docs/textos.md#6-confirmaciones)
-prohíbe. Las demás variantes cierran con «Cerrar», que antes era «Aceptar».
+prohíbe. Las demás variantes cierran con «Cerrar», que antes era «Aceptar», y
+ya no aceptan `cancelLabel` ni `onCancel`: «Cancelar» solo aparece en una
+confirmación. El catálogo de `alerts` pierde la clave `confirm`.
+
+**`onAlert` recibe las opciones tal como llegaron.** `openAlert` ya no rellena
+`confirmLabel` ni `cancelLabel`; un host propio pone los rótulos por defecto
+desde el catálogo, como hace `AlertHost`.
 
 ### Corrige
 

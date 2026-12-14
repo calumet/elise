@@ -12,6 +12,23 @@ import { SaveBarFrame, type SaveBarProps } from "./save-bar-frame";
 export { SaveBarDiscardDialog, type SaveBarDiscardDialogProps } from "./save-bar-frame";
 export type { SaveBarProps };
 
+/* Las barras a la vista, en orden de llegada: la franja es la de la última. */
+const visibles: HTMLElement[] = [];
+
+const publish = () => {
+  const root = document.documentElement;
+  const bar = visibles[visibles.length - 1];
+  /* Una barra dentro de algo oculto mide 0 y no ocupa sitio abajo. */
+  if (bar && bar.getBoundingClientRect().height > 0) {
+    root.style.setProperty(
+      "--el-save-bar-franja",
+      `${window.innerHeight - bar.getBoundingClientRect().top}px`,
+    );
+  } else {
+    root.style.removeProperty("--el-save-bar-franja");
+  }
+};
+
 /**
  * La barra que avisa de cambios sin guardar.
  *
@@ -45,22 +62,6 @@ export type { SaveBarProps };
  * />
  * ```
  */
-/* Las barras a la vista, en orden de llegada: la franja es la de la última. */
-const visibles: HTMLElement[] = [];
-
-const publish = () => {
-  const root = document.documentElement;
-  const bar = visibles[visibles.length - 1];
-  if (bar) {
-    root.style.setProperty(
-      "--el-save-bar-franja",
-      `${window.innerHeight - bar.getBoundingClientRect().top}px`,
-    );
-  } else {
-    root.style.removeProperty("--el-save-bar-franja");
-  }
-};
-
 export function SaveBar(props: SaveBarProps): React.JSX.Element | null {
   const ref = React.useRef<HTMLDivElement>(null);
 

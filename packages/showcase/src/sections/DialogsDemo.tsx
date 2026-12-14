@@ -130,7 +130,7 @@ const DialogsDemo = () => {
 
           <SheetFooter>
             <SheetClose asChild>
-              <Button variant="outline">Quitar los filtros</Button>
+              <Button variant="outline">Quitar filtros</Button>
             </SheetClose>
             <SheetClose asChild>
               <Button>Aplicar</Button>

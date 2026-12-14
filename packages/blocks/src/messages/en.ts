@@ -21,7 +21,7 @@ export const en: Record<Label, string> = {
   sortableTreeDropped: "{label} dropped {placement}.",
   sortableTreeInside: "inside {target}",
   sortableTreeInstructions:
-    "To move an item, press space. The up and down arrows change its position, and the left and right arrows its level. Press space again to drop it. Escape cancels.",
+    "To move an item, press space. The up and down arrows change its position, and the left and right arrows its level. Press space again to drop it. Esc cancels.",
   sortableTreeMoved: "{label} goes {placement}.",
   sortableTreePickedUp: "{label} picked up, at level {level}.",
   sortableTreeRejected: "{label} cannot be dropped there and goes back to its place.",

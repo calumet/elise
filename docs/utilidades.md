@@ -193,10 +193,10 @@ toast({
   variant: "error",
 });
 
-// Con accion
+// Con acción
 toast({
-  title: "Archivo en la papelera",
-  description: "Puede recuperarlo desde ahí",
+  title: "Archivo eliminado",
+  description: "Está en la papelera",
   variant: "alert",
   actionLabel: "Deshacer",
   action: () => restaurarArchivo(),
@@ -235,11 +235,11 @@ pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
 ```typescript
 type ToastOptions = {
   id?: string; // ID personalizado (auto-generado si se omite)
-  title: string; // Titulo del toast
-  description: string; // Descripcion/cuerpo
+  title: string; // Título del toast
+  description: string; // Descripción/cuerpo
   variant?: "info" | "alert" | "error" | "success"; // Default: "info"
   duration?: number; // Duracion en ms (default: 4000)
-  actionLabel?: string; // Texto del boton de accion
+  actionLabel?: string; // Texto del botón de acción
   action?: () => void; // Callback al hacer click en la accion
 };
 ```
@@ -315,26 +315,26 @@ openAlert({
 
 ### Variantes
 
-| Variante            | Icono                  | Color           | Comportamiento                                           |
-| ------------------- | ---------------------- | --------------- | -------------------------------------------------------- |
-| `"alert"` (default) | Triángulo exclamación  | `--warning`     | «Cerrar», y «Cancelar» si hay `onCancel` o `cancelLabel` |
-| `"info"`            | Info circulo           | `--primary`     | Solo «Cerrar»                                            |
-| `"error"`           | Cruz circulo           | `--destructive` | Solo «Cerrar»                                            |
-| `"confirm"`         | Signo de interrogación | `--primary`     | `confirmLabel`, obligatorio, y «Cancelar»                |
-| `"success"`         | Check circulo          | `--success`     | Solo «Cerrar»                                            |
+| Variante            | Icono                  | Color           | Comportamiento                            |
+| ------------------- | ---------------------- | --------------- | ----------------------------------------- |
+| `"alert"` (default) | Triángulo exclamación  | `--warning`     | Solo «Cerrar»                             |
+| `"info"`            | Info círculo           | `--primary`     | Solo «Cerrar»                             |
+| `"error"`           | Cruz círculo           | `--destructive` | Solo «Cerrar»                             |
+| `"confirm"`         | Signo de interrogación | `--primary`     | `confirmLabel`, obligatorio, y «Cancelar» |
+| `"success"`         | Check círculo          | `--success`     | Solo «Cerrar»                             |
 
 ### API `openAlert()`
 
 ```typescript
 type AlertOptions = {
   id?: string; // ID personalizado (auto-generado si se omite)
-  title?: string; // Titulo de la alerta
-  description?: string; // Descripcion/cuerpo
+  title?: string; // Título de la alerta
+  description?: string; // Descripción/cuerpo
   variant?: "alert" | "info" | "error" | "confirm" | "success"; // Default: "alert"
   confirmLabel?: string; // Obligatorio en "confirm": el verbo del título. En las demás, default «Cerrar»
-  cancelLabel?: string; // Texto del boton de cancelar (default: «Cancelar»)
-  onConfirm?: () => void; // Callback al confirmar
-  onCancel?: () => void; // Callback al cancelar
+  cancelLabel?: string; // Solo en "confirm". Default: «Cancelar»
+  onConfirm?: () => void; // Al pulsar el verbo, o «Cerrar» en las demás
+  onCancel?: () => void; // Solo en "confirm", al cancelar
 };
 ```
 

@@ -202,7 +202,7 @@ export function Decisions() {
               {t("imperative.confirm")}
             </Button>
           </div>
-          <Code>await confirm(&#123; tone &#125;)</Code>
+          <Code>openAlert(&#123; variant: &quot;confirm&quot;, confirmLabel &#125;)</Code>
         </Card>
 
         <Card className="gap-3.5 p-5 lg:col-span-4">

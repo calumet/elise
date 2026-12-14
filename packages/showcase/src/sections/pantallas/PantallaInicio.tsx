@@ -124,7 +124,7 @@ const PantallaInicio = () => {
               <Button
                 variant="ghost"
                 size="icon-sm"
-                aria-label={abierta ? "Plegar la guía" : "Desplegar la guía"}
+                aria-label={abierta ? "Plegar guía" : "Desplegar guía"}
                 onClick={() => setAbierta((a) => !a)}
               >
                 {abierta ? (
@@ -136,7 +136,7 @@ const PantallaInicio = () => {
               <Button
                 variant="ghost"
                 size="icon-sm"
-                aria-label="Descartar la guía"
+                aria-label="Descartar guía"
                 onClick={() => setVisible({ ...visible, guia: false })}
               >
                 <X className="size-icon-md" aria-hidden />
@@ -265,7 +265,7 @@ const PantallaInicio = () => {
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Descartar el anuncio"
+              aria-label="Descartar anuncio"
               onClick={() => setVisible({ ...visible, anuncio: false })}
             >
               <X className="size-icon-md" aria-hidden />

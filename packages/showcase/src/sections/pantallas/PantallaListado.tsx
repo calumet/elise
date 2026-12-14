@@ -93,7 +93,7 @@ const PantallaListado = () => {
         >
           {/* Es del demo, para poder ver el catálogo vacío. */}
           <Button size="sm" variant="ghost" onClick={() => setVacio((v) => !v)}>
-            {vacio ? "Devolver los productos" : "Vaciar el catálogo"}
+            {vacio ? "Devolver productos" : "Vaciar catálogo"}
           </Button>
         </AccionesDeCabecera>
       </InlineStack>

@@ -69,7 +69,8 @@ listado. Guardar no es una de ellas: va en la `SaveBar`, como dice
 lleva ninguna sólida en la cabecera; los bloques de su contenido, como una
 tarjeta de anuncio, llevan la suya. Con más de tres secundarias a la vista
 ninguna se distingue y la fila ya no cabe junto a un título largo; Polaris pone
-el mismo tope en su página.
+el mismo tope en su página. El botón de icono de «Más acciones» no cuenta: no
+es una acción sino el sitio donde están las demás.
 
 **En estrecho, las secundarias se juntan en un menú.** Por debajo de `sm`
 (640px) queda a la vista la sólida, y las demás pasan a un único `DropdownMenu`
@@ -354,26 +355,30 @@ opción, escribir un nombre. Una tarea va en su propia pantalla si en
 tendría que desplazarse, o si necesita ver el resto de la página para llenarse.
 En una pantalla más baja el cuerpo se desplaza en vertical, nunca en
 horizontal. Un diálogo que se desplaza esconde parte de la tarea tras su borde
-y tapa la página que habría que consultar. Carbon y Primer ponen el mismo
-límite: lo que no cabe en el diálogo grande va en una página propia.
+y tapa la página que habría que consultar. Primer y Carbon admiten un cuerpo
+que se desplaza y mandan a una página solo lo que no cabe en el diálogo grande;
+Elise corta antes, en el desplazamiento, porque a 1280 por 800 el diálogo
+grande ya ocupa casi toda la vista y lo que no cabe ahí es una pantalla.
 
 ## 8. Cómo se revisa
 
-Dos reglas del marco tienen comprobación automática en parte: el ancho, porque
-`shadcn/no-restyle` niega `max-w-*` sobre los componentes de Elise, y el
-título, porque `elise/prefer-primitives` pide `Heading level={1}` en vez de
-un `h1` con clases de texto.
-Las demás no tienen ninguna. La tabla da la prueba de cada regla que se
-comprueba en la pantalla terminada. Las que nombran código se encuentran
-buscando en él, y las demás se miran sobre la pantalla.
+Ninguna regla de esta página tiene comprobación automática. La tabla da la
+prueba de cada una sobre la pantalla terminada: las que nombran código se
+encuentran buscando en él, y las demás se miran sobre la pantalla.
 
 | Regla                                      | Cómo se revisa                                                                                                 |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| El título                                  | El documento tiene un solo `h1`, y es un `Heading level={1}`                                                   |
+| El ancho                                   | La pantalla no lleva `max-w-*`: el ancho sale de `Container size`                                              |
+| Un grupo, un tema                          | Ningún `heading` de `Section` junta dos temas que se entienden por separado                                    |
+| El título de crear                         | La ficha vacía dice qué se crea, como «Pedido nuevo», y tras guardar muestra el nombre del registro            |
+| Lo instantáneo que no se ve                | Un control instantáneo cuyo efecto queda fuera de la vista lanza un toast al aplicarse                         |
+| Sin código de error                        | Ningún `EmptyState` de fallo muestra un código, y su título y su salida siguen la tabla de # 6                 |
 | El interruptor nunca va con guardar        | Un `Switch` cuyo valor guarda la barra                                                                         |
 | Un error que se resuelve no va en un toast | Cada `toast({ variant: "error" })` dice algo que el usuario no causó                                           |
 | Sin botón de guardar al pie                | Ningún `Button` de «Guardar» ni `type="submit"` fuera de la barra en una pantalla con `SaveBar`                |
 | Lo instantáneo, en su propia sección       | Un control que guarda solo no comparte `Section` con campos de la barra                                        |
-| Una sólida como mucho                      | La cabecera tiene a lo sumo un `Button` sólido y tres en `outline`, y ningún sólido si la pantalla solo se lee |
+| Una sólida como mucho                      | La cabecera tiene a lo sumo un `Button` sólido y tres en `outline` con texto, y ningún sólido si solo se lee   |
 | Las secundarias en un menú                 | A 360px, a la vista solo la sólida, si la hay, y las secundarias en un botón de icono                          |
 | Mientras carga                             | Con la red lenta, el esqueleto sale pasado un segundo y el lector anuncia una vez que carga y otra al terminar |
 | Lo que no carga deja el marco              | Con la red cortada, la cabecera y la navegación siguen a la vista                                              |

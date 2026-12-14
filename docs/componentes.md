@@ -1076,14 +1076,14 @@ entera y el mensaje se lee como un subtítulo.
 ```tsx
 <AlertDialogContent>
   <AlertDialogHeader>
-    <AlertDialogTitle>¿Descartar los cambios?</AlertDialogTitle>
+    <AlertDialogTitle>¿Eliminar «Informe final»?</AlertDialogTitle>
   </AlertDialogHeader>
   <AlertDialogBody>
-    <AlertDialogDescription>Lo que editó se pierde.</AlertDialogDescription>
+    <AlertDialogDescription>Se borra el archivo. No se puede deshacer.</AlertDialogDescription>
   </AlertDialogBody>
   <AlertDialogFooter>
-    <AlertDialogCancel>Seguir editando</AlertDialogCancel>
-    <AlertDialogAction tone="danger">Descartar</AlertDialogAction>
+    <AlertDialogCancel>Cancelar</AlertDialogCancel>
+    <AlertDialogAction tone="danger">Eliminar</AlertDialogAction>
   </AlertDialogFooter>
 </AlertDialogContent>
 ```

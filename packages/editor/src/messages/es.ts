@@ -213,7 +213,7 @@ export const es = {
   staleTranslation: "El original cambió",
   keepTranslation: "Sigue valiendo",
   noLanguages: "No hay otros idiomas",
-  noLanguagesHint: "Declárelos con la prop locales o en el I18nProvider",
+  noLanguagesHint: "Cuando la aplicación ofrezca otro idioma, sus textos aparecen aquí",
   nothingMissing: "Todo está traducido",
   nothingMissingHint: "Cada texto de esta página tiene su versión en {language}",
   nothingToTranslate: "Todavía no hay nada que traducir",

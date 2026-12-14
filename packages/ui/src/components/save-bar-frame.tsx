@@ -184,7 +184,7 @@ export type SaveBarDiscardDialogProps = Omit<
   "children"
 > & {
   open: boolean;
-  /** «Seguir editando», Escape o un clic fuera. La pantalla cierra el diálogo y se queda. */
+  /** «Seguir editando» o Escape. La pantalla cierra el diálogo y se queda. */
   onCancel: () => void;
   /** «Descartar». Se llama sola, sin `onCancel`: la pantalla cierra el diálogo y sale. */
   onDiscard: () => void;
@@ -208,7 +208,7 @@ export function SaveBarDiscardDialog({
 
   return (
     <AlertDialog open={open} onOpenChange={(next) => (next ? null : onCancel())}>
-      <AlertDialogContent {...props}>
+      <AlertDialogContent data-slot="save-bar-discard-dialog" {...props}>
         <AlertDialogHeader>
           <AlertDialogTitle>{confirmTitle}</AlertDialogTitle>
         </AlertDialogHeader>

@@ -19,7 +19,7 @@ export const es = {
   sortableTreeDropped: "{label} soltado {placement}",
   sortableTreeInside: "dentro de {target}",
   sortableTreeInstructions:
-    "Para mover un elemento, pulse espacio. Las flechas arriba y abajo cambian su posición, y las flechas izquierda y derecha, su nivel. Vuelva a pulsar espacio para soltarlo. Escape cancela.",
+    "Para mover un elemento, pulse espacio. Las flechas arriba y abajo cambian su posición, y las flechas izquierda y derecha, su nivel. Vuelva a pulsar espacio para soltarlo. Esc cancela.",
   sortableTreeMoved: "{label} va {placement}",
   sortableTreePickedUp: "{label} levantado, en el nivel {level}",
   sortableTreeRejected: "{label} no se puede soltar ahí y vuelve a su sitio",

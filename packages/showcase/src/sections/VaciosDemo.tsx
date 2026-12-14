@@ -44,7 +44,7 @@ const VaciosDemo = () => {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="outline" onClick={() => setVaciado((v) => !v)}>
-          {vaciado ? "Devolver los pedidos" : "Vaciar la lista"}
+          {vaciado ? "Devolver pedidos" : "Vaciar lista"}
         </Button>
         <Text size="sm" tone="muted">
           Vacíe la lista para ver el cartel que ocupa el lugar de la tabla entera, o escriba un

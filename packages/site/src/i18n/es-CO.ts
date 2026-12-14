@@ -45,7 +45,7 @@ export default {
       "`toast()` se llama desde cualquier función y el `Toaster` lo recibe por un bus de eventos",
     "alerts.title": "Alertas modales",
     "alerts.body":
-      "`AlertHost` resuelve `confirm()` como una promesa, sin estado en quien pregunta",
+      "`openAlert()` pregunta desde cualquier función y `AlertHost` dibuja la alerta, sin estado en quien pregunta",
     "icons.title": "Iconos",
     "icons.body": "Lucide re-exportado con tipos, para tener la dependencia en un solo sitio",
     "linter.title": "Linter y formato",
@@ -64,7 +64,7 @@ export default {
     titleLine1: "Una pantalla real,",
     titleLine2: "ocho paquetes",
     lede: "Un módulo de COMA, el sistema de Calumet para la comunidad académica de la UIS. La tabla, el formato de fechas y cifras, el toast, los iconos y el anillo de foco salen del monorepo.",
-    catalogLink: "Abrir el catálogo",
+    catalogLink: "Abrir catálogo",
     "note.ui":
       "La barra, los botones, los campos y las etiquetas de estado, con el mismo anillo de foco en toda la vista",
     "note.tables":
@@ -72,9 +72,9 @@ export default {
     "note.i18n":
       "Las fechas y los porcentajes siguen al idioma. Al cambiarlo en la barra, la tabla se reformatea entera.",
     "note.toasts":
-      "El aviso de abajo salió de `toast.success()` dentro del handler, sin providers anidados",
+      "El aviso de abajo salió de `toast()` dentro del handler, sin providers anidados",
     "note.forms":
-      "«Registrar trabajo» abre un formulario con `useZodForm`. Eliminar llama a `confirm()` y espera la promesa.",
+      "Un formulario se arma con `useZodForm`, y eliminar pregunta con `openAlert()` y el verbo en `confirmLabel`",
     "note.icons": "Los iconos vienen tipados de Lucide y el repo entero pasa por el mismo Oxlint",
 
     "app.name": "COMA",

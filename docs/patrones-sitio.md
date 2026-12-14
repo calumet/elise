@@ -29,6 +29,18 @@ arriba, porque el título ya nombra la actual.
 
 **Una página suelta se mide por lo que lleva.** Un texto corrido pide `reading`,
 768px, que con texto de 16px deja unos 90 caracteres por línea; `lg` dejaría
-más de 130. Un formulario o una sola
-tarea pide `sm`, más angosto, como el ancho estrecho de Polaris para una tarea
-única.
+más de 130. Un formulario o una sola tarea pide `sm`, más angosto, porque a
+más ancho los campos quedan más largos que lo que se escribe en ellos, como en
+[Ajustes](patrones-pantalla.md#5-ajustes).
+
+## 2. Cómo se revisa
+
+Ninguna regla de esta página tiene comprobación automática. Se miran sobre la
+página terminada:
+
+| Regla                    | Cómo se revisa                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| La cabecera              | Las migas y el título van en `<Container size="lg">`, igual en todas las páginas     |
+| El contenido             | El `Container` del contenido es el de la fila de la tabla que describe la página     |
+| La lectura junto al menú | En una página del menú, el texto empieza en el borde del título, con `align="start"` |
+| Las migas                | Solo las lleva la página del menú, y terminan en la página de arriba                 |

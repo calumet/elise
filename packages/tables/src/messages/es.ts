@@ -1,7 +1,7 @@
 /** Los textos de elise-tables en español, que es el idioma por defecto. */
 export const es = {
   clear: "Vaciar",
-  clearFilters: "Quitar los filtros",
+  clearFilters: "Quitar filtros",
   export: "Exportar",
   loading: "Cargando los datos",
   max: "Máx.",

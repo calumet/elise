@@ -65,10 +65,6 @@ export const AlertHost: React.FC = () => {
 
   if (!current) return null;
 
-  const showCancel =
-    current.variant === "confirm" ||
-    (current.variant === "alert" && (!!current.onCancel || !!current.cancelLabel));
-
   return (
     <AlertDialog open onOpenChange={(open) => !open && handleClose(current.id)}>
       <AlertDialogContent>
@@ -94,7 +90,7 @@ export const AlertHost: React.FC = () => {
           </AlertDialogBody>
         ) : null}
         <AlertDialogFooter>
-          {showCancel ? (
+          {current.variant === "confirm" ? (
             <AlertDialogCancel
               onClick={() => {
                 current.onCancel?.();

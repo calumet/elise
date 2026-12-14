@@ -1,6 +1,7 @@
 /**
- * Tono de la alerta. Elige el icono y el color, y `confirm` es la única que
- * dibuja el botón de cancelar.
+ * Tono de la alerta. Elige el icono y el color. `confirm` es la única que
+ * pregunta: dibuja «Cancelar» y el verbo de `confirmLabel`; las demás, solo
+ * «Cerrar».
  */
 export type AlertVariant = "alert" | "info" | "error" | "confirm" | "success";
 
@@ -9,10 +10,8 @@ type AlertBase = {
   id?: string;
   title?: string;
   description?: string;
-  /** Rótulo del botón de cancelar. Por defecto, «Cancelar» en el idioma activo. */
-  cancelLabel?: string;
+  /** En `confirm`, al pulsar el verbo; en las demás, al pulsar «Cerrar». */
   onConfirm?: () => void;
-  onCancel?: () => void;
 };
 
 /**
@@ -21,12 +20,20 @@ type AlertBase = {
  * y no hay uno genérico que valga. Las demás cierran con «Cerrar».
  */
 export type AlertOptions =
-  | (AlertBase & { variant: "confirm"; confirmLabel: string })
+  | (AlertBase & {
+      variant: "confirm";
+      confirmLabel: string;
+      /** Rótulo del botón de cancelar. Por defecto, «Cancelar» en el idioma activo. */
+      cancelLabel?: string;
+      onCancel?: () => void;
+    })
   | (AlertBase & {
       /** Por defecto `"alert"`. */
       variant?: Exclude<AlertVariant, "confirm">;
       /** Rótulo del botón que cierra. Por defecto, «Cerrar» en el idioma activo. */
       confirmLabel?: string;
+      cancelLabel?: never;
+      onCancel?: never;
     });
 
 /** Lo que llega a los suscriptores de {@link onAlert}, ya con id y variante resueltos. */
