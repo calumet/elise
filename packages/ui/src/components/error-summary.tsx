@@ -1,14 +1,13 @@
 /**
  * El resumen de errores de un formulario, arriba de los campos.
  *
- * Sale cuando un envío falla en dos campos o más: el foco viene
- * aquí, quien usa lector de pantalla oye la lista entera y quien mira ve un solo
- * sitio con todo lo que falta. Con un solo error no sale y el foco va al campo,
- * que ya dice qué falta. Si ese campo no está en la pantalla, sale el resumen.
- * Si el foco ya estaba en él, como al pulsar Intro dentro, el error se anuncia
- * en una región viva oculta, siempre montada, porque enfocarlo otra vez no dice
- * nada. Lo que se
- * decide al enviar se mantiene: si quedan dos y se corrige uno, el resumen
+ * Sale cuando un envío falla en dos campos o más: el foco viene aquí, quien usa
+ * lector de pantalla oye la lista entera y quien mira ve un solo sitio con todo
+ * lo que falta. Con un solo error no sale y el foco va al campo, que ya dice qué
+ * falta. Si ese campo no está en la pantalla, sale el resumen. Si el foco ya
+ * estaba en él, como al pulsar Intro dentro, el error se anuncia en una región
+ * viva oculta, siempre montada, porque enfocarlo otra vez no dice nada. Lo que
+ * se decide al enviar se mantiene: si quedan dos y se corrige uno, el resumen
  * sigue con el que falta.
  *
  * El foco va al contenedor y el rol de alerta lo pone el `Alert` de adentro:
@@ -44,8 +43,10 @@ export type ErrorSummaryProps = Omit<React.ComponentProps<"div">, "title" | "chi
   errors: readonly ErrorSummaryItem[];
   /**
    * Cada valor nuevo decide si el resumen sale y adónde va el foco; puede
-   * volver a cero, como con `reset`. Con react-hook-form es
-   * `formState.submitCount`, y el formulario va con `shouldFocusError: false`.
+   * volver a cero, como con `reset`. Cuenta los envíos que fallaron, no todos:
+   * un envío bueno seguido de un error al escribir no debe moverlo. Con
+   * react-hook-form se usa `FormErrorSummary` de `@calumet/elise-forms`, que
+   * lleva esa cuenta.
    */
   submitCount: number;
 };

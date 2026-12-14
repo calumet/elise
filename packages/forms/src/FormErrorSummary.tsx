@@ -94,12 +94,13 @@ export function FormErrorSummary<
     setSeen({ attempts, failed: seen.failed + Number(failed), show: failed });
   }
 
-  const items: ErrorSummaryItem[] = seen.show
-    ? linked
-        .map((item) => ({ item, element: document.getElementById(item.id) }))
-        .sort((a, b) => byPosition(a.element, b.element))
-        .map(({ item }) => item)
-    : [];
+  const items: ErrorSummaryItem[] =
+    seen.show && typeof document !== "undefined"
+      ? linked
+          .map((item) => ({ item, element: document.getElementById(item.id) }))
+          .sort((a, b) => byPosition(a.element, b.element))
+          .map(({ item }) => item)
+      : [];
   const defaultTitle = useElLabel(items.length === 1 ? "errorSummaryOne" : "errorSummary", {
     count: items.length,
   });

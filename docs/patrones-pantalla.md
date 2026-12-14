@@ -358,13 +358,13 @@ Al enviar se anuncia el resumen o, con un solo error, el campo o esa región: el
 llegar al campo, y así tres errores no suenan como cuatro alertas seguidas.
 
 Al enviar, el foco va al resumen, o al campo si falla uno solo: `ErrorSummary`
-va siempre montado y lo decide una vez por cada valor nuevo de `submitCount`. Con `useZodForm` va
-`FormErrorSummary`, que lee los errores y el contador del formulario y enlaza
-cada error a su `FormField`; el formulario va con `shouldFocusError: false` para
-que react-hook-form no lleve el foco al primer campo. `Form`, que valida con el
-navegador y no llega a enviar, sí lo lleva; el resumen se enfoca después y gana,
-y la pantalla sube su contador en el `onInvalid` del formulario y en cada
-respuesta del servidor con errores.
+va siempre montado y lo decide una vez por cada valor nuevo de `submitCount`.
+Con `useZodForm` va `FormErrorSummary`, que lee los errores y el contador del
+formulario y enlaza cada error a su `FormField`; el formulario va con
+`shouldFocusError: false` para que react-hook-form no lleve el foco al primer
+campo. `Form`, que valida con el navegador y no llega a enviar, sí lo lleva; el
+resumen se enfoca después y gana, y la pantalla sube su contador en el
+`onInvalid` del formulario y en cada respuesta del servidor con errores.
 
 ## 7. Diálogo o pantalla
 

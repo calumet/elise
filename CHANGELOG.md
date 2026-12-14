@@ -35,9 +35,9 @@ campos repetida en el mismo orden que la pantalla:
 Se enfoca una vez por envío, también con los errores que el servidor pone con
 `setError` dentro del envío. Un error sin campo, el de `errors.root`, va en un
 `Alert` con `rootTitle` cuando no hay errores de campo. Su título sale de
-`forms.errorSummary` y `forms.errorSummaryOne`, o de `title`, que puede ser una
-función de la cuenta para nombrar la acción: «Para guardar, haga 2 cambios». `elise-forms` pide
-ahora `elise-ui` 0.64.0 o superior.
+`forms.errorSummary` y `forms.errorSummaryOne`, o de `title`, que puede ser
+una función de la cuenta para nombrar la acción: «Para guardar, haga 2
+cambios». `elise-forms` pide ahora `elise-ui` 0.64.0 o superior.
 
 ### Cambia
 

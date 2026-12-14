@@ -502,15 +502,17 @@ mantiene hasta el envío siguiente. Cada enlace sube a la vista el
 rótulo del campo o del grupo, y enfoca el control sin desplazar; para un
 `CheckboxGroup` o un `RadioGroup` se pasa el `id` del grupo. Va siempre
 montado: sin resumen deja solo esa región viva, y así recuerda a qué envío ya
-le dio el foco. Con `useZodForm` va `FormErrorSummary` de `@calumet/elise-forms`, que
-arma la lista sola. Cuándo va y cómo se conecta al formulario está en
+le dio el foco. `submitCount` cuenta los envíos que fallaron: un envío bueno
+seguido de un error al escribir no debe mover el foco. Con `useZodForm` va
+`FormErrorSummary` de `@calumet/elise-forms`, que arma la lista y lleva la
+cuenta sola. Cuándo va y cómo se conecta al formulario está en
 [Patrones de pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
 
 ```tsx
 <ErrorSummary
   title={`Para guardar, haga ${errores.length} ${errores.length === 1 ? "cambio" : "cambios"}`}
   errors={errores.map((e) => ({ id: e.campo, message: e.mensaje }))}
-  submitCount={form.formState.submitCount}
+  submitCount={enviosFallidos}
 />
 ```
 
