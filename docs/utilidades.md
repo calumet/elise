@@ -189,7 +189,7 @@ toast({ title: "Guardado", description: "Los cambios se guardaron correctamente.
 // Con variante
 toast({
   title: "Sin conexión",
-  description: "Revisa la red e intenta de nuevo.",
+  description: "Revise la red e inténtelo de nuevo",
   variant: "error",
 });
 
@@ -203,10 +203,10 @@ toast({
 });
 
 // Con duracion personalizada (ms)
-toast({ title: "Procesando", description: "Estamos con tu pedido.", duration: 8000 });
+toast({ title: "Pedido enviado", description: "Le llegará un correo", duration: 8000 });
 
 // Cerrar un toast especifico
-const id = toast({ title: "Cargando", description: "Trayendo los datos." });
+const id = toast({ title: "Copiado", description: "El enlace quedó en el portapapeles" });
 dismiss(id);
 ```
 

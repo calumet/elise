@@ -104,6 +104,7 @@ El rótulo sigue en texto corriente: es una palabra, no un dato.
 | Después de una acción, y se va solo          | `toast`       | Encima de todo           |
 | Antes de algo que destruye                   | `AlertDialog` | Interrumpe la pantalla   |
 | No hay datos para mostrar                    | `EmptyState`  | En el hueco de los datos |
+| No se pudo cargar, no existe o sin acceso    | `EmptyState`  | En el hueco de los datos |
 
 Un aviso que el usuario tiene que poder releer no va en un toast, porque el
 toast se va solo.

@@ -13,6 +13,7 @@ import { Separator } from "@calumet/elise-ui/separator";
 import { Text } from "@calumet/elise-ui/text";
 import { Fragment, useState } from "react";
 
+import { AccionesDeCabecera } from "./AccionesDeCabecera";
 import { muestra } from "./muestra";
 
 const PASOS = [
@@ -93,17 +94,13 @@ const PantallaInicio = () => {
       {/* La cabecera del inicio no lleva título: el nombre de la aplicación ya
           está en la barra. Solo las acciones. */}
       <header className="flex flex-wrap justify-end gap-2">
-        <ButtonGroup>
-          <Button variant="outline" size="sm">
-            Ver plantillas
-          </Button>
-          <Button variant="outline" size="sm">
-            Importar catálogo
-          </Button>
-          <Button variant="outline" size="sm">
-            Crear producto
-          </Button>
-        </ButtonGroup>
+        <AccionesDeCabecera
+          secundarias={[
+            { rotulo: "Ver plantillas" },
+            { rotulo: "Importar catálogo" },
+            { rotulo: "Crear producto" },
+          ]}
+        />
       </header>
 
       {visible.aviso ? (

@@ -1,7 +1,6 @@
 import { Plus } from "@calumet/elise-icons";
 import { Badge } from "@calumet/elise-ui/badge";
 import { Button } from "@calumet/elise-ui/button";
-import { ButtonGroup } from "@calumet/elise-ui/button-group";
 import { Clickable } from "@calumet/elise-ui/clickable";
 import { Container } from "@calumet/elise-ui/container";
 import {
@@ -36,6 +35,7 @@ import { Text } from "@calumet/elise-ui/text";
 import { useState } from "react";
 
 import { SinResultados } from "../../components/SinResultados";
+import { AccionesDeCabecera } from "./AccionesDeCabecera";
 import { muestra } from "./muestra";
 
 const PRODUCTOS = [
@@ -87,19 +87,15 @@ const PantallaListado = () => {
         <Text as="h2" size="xl" weight="semibold">
           Productos
         </Text>
-        <ButtonGroup>
-          {/* El primero es del demo, para poder ver el catálogo vacío. */}
+        <AccionesDeCabecera
+          secundarias={[{ rotulo: "Exportar" }, { rotulo: "Importar" }]}
+          solida="Crear producto"
+        >
+          {/* Es del demo, para poder ver el catálogo vacío. */}
           <Button size="sm" variant="ghost" onClick={() => setVacio((v) => !v)}>
             {vacio ? "Devolver los productos" : "Vaciar el catálogo"}
           </Button>
-          <Button size="sm" variant="outline">
-            Exportar
-          </Button>
-          <Button size="sm" variant="outline">
-            Importar
-          </Button>
-          <Button size="sm">Crear producto</Button>
-        </ButtonGroup>
+        </AccionesDeCabecera>
       </InlineStack>
 
       {vacio ? (

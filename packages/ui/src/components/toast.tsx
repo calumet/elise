@@ -31,7 +31,7 @@ export const ToastViewport: React.ForwardRefExoticComponent<
     data-slot="toast-viewport"
     ref={ref}
     className={cn(
-      "fixed top-4 right-4 z-toast flex max-h-screen w-[380px] max-w-[calc(100vw-2rem)] flex-col gap-2 outline-none",
+      "fixed top-4 right-4 z-toast flex max-h-screen w-[380px] max-w-[calc(100vw-var(--spacing)*8)] flex-col gap-2 outline-none",
       className,
     )}
     {...props}

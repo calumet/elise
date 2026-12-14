@@ -18,6 +18,27 @@ un error. Y cuándo una tarea va en un diálogo o en su propia pantalla
 
 ### Cambia
 
+**Las acciones de la cabecera tienen tope.** Una sólida como mucho, ninguna si
+la pantalla solo se lee, y hasta tres en `outline`; las demás, en «Más
+acciones». Por debajo de `sm`, las secundarias pasan a ese menú
+([El marco común](docs/patrones-pantalla.md#1-el-marco-común)).
+
+**Un grupo con su propio guardar pasa a su propia pantalla**, detrás de un menú
+de subpantallas.
+
+**El Inicio ordena sus partes** como su tabla, y el aviso que pide actuar ya no
+se descarta.
+
+**Crear usa la ficha vacía**, sin un diálogo antes, y Eliminar va al final de
+«Más acciones».
+
+**El ancho de una página pública pasa a
+[Patrones del sitio](docs/patrones-sitio.md).** La página suelta que se lee va
+en `reading` y la que se llena en `sm`; antes era `sm` o `md`.
+
+**`Toaster` muestra tres toasts como mucho.** El cuarto saca al más viejo:
+más no caben encima de la `SaveBar` en un móvil.
+
 **El interruptor ya no va con guardar.** Un `Switch` aplica al instante; en un
 grupo que se guarda con la `SaveBar`, la opción va en `Checkbox`
 ([Ajustes](docs/patrones-pantalla.md#5-ajustes)).
@@ -50,7 +71,7 @@ quitan el `top`.
 
 **El toast cabe en una pantalla estrecha.** La base de `ToastViewport` medía
 380px fijos y a 360px se salía 36px. Ahora no pasa del ancho de la pantalla
-menos 16px por lado.
+menos cuatro pasos de espaciado por lado, que siguen la densidad del tema.
 
 **La columna de toasts no se queda con los clics.** Solo cada toast los recibe;
 lo que queda a sus lados se puede pulsar.

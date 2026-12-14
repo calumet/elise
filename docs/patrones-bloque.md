@@ -10,7 +10,9 @@ Las cuatro pantallas que los contienen están en
 
 ## 1. Estado vacío
 
-Aparece donde iban los datos, cuando no hay ninguno.
+Aparece donde iban los datos, cuando no hay ninguno o no se pudieron mostrar.
+Cuando viene de un fallo, el título dice qué pasó en vez de lo que falta, como
+manda [Los estados de una pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
 
 | Parte       | Componente                                      |
 | ----------- | ----------------------------------------------- |

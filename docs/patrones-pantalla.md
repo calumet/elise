@@ -78,11 +78,13 @@ lo que se entiende bajo un solo título. Una pantalla que ponga contenido suelto
 entre secciones pierde el ritmo vertical y deja huérfano lo que no está en
 ninguna.
 
-**Un grupo pasa a su propia pantalla cuando se guarda aparte.** Si sus cambios
-no se guardan con los del resto, deja de ser una sección y queda detrás de un
+**Un grupo pasa a su propia pantalla cuando tiene su propio guardar.** Si sus
+cambios se guardan con una barra propia, aparte de los del resto, deja de ser
+una sección y queda detrás de un
 [Menú de subpantallas](patrones-bloque.md#4-menú-de-subpantallas). Un listado
 dentro de la ficha, como las variantes de un producto, sigue siendo una sección
-mientras se guarde con ella. Cada pantalla sirve a un solo propósito, como pide
+mientras se guarde con ella. Lo que aplica al instante no tiene guardar y se
+queda en la misma pantalla, en su propia sección. Cada pantalla sirve a un solo propósito, como pide
 la guía de apps de Shopify.
 
 **La navegación depende de cuántos destinos hay.** Hasta cinco, en la segunda
@@ -216,7 +218,7 @@ con una sección o con diez, y lleva guardar y descartar a una capa que flota
 abajo sin mover lo que se está editando. No hay botón de guardar al pie: Polaris
 retiró las acciones al pie de la página en favor de su barra. Dentro del marco
 va `AppShellSaveBar`, que la cabecera pinta en el sitio del buscador; cómo se
-conecta está en [Componentes](componentes.md).
+conecta está en [Componentes](componentes.md#la-barra-de-guardado-va-en-la-pantalla).
 
 **El interruptor aplica al instante y nunca va con guardar.** Un `Switch`
 cambia el ajuste en el momento en que se pulsa, sin `SaveBar` que lo confirme.
@@ -243,15 +245,21 @@ otra cosa.
 
 Cualquiera de las cuatro pasa por estos estados, y cada uno tiene su sitio.
 
-**Mientras carga, la forma de la pantalla.** El título y las acciones van con
-su texto real, y donde irán los datos va `Skeleton` con la forma de lo que
+**Mientras carga, la forma de la pantalla.** Lo que la pantalla ya sabe va con
+su texto real: el título fijo, como «Pedidos», y las acciones. Lo que llega con
+los datos va en `Skeleton`, también el título de una ficha, que es el nombre
+del registro; Polaris no pone texto provisional en un título que va a cambiar.
+Donde irán los datos va `Skeleton` con la forma de lo que
 llega: filas para una tabla, bloques para una tarjeta. No hay un spinner a
 pantalla entera, que deja la vista vacía, como pide Polaris. Una carga que
 tarda menos de un segundo no muestra nada, como pide Primer. `Skeleton` lleva
-`aria-busy` y no se anuncia, así que la región que carga lleva un único texto
-oculto que el lector de pantalla lee, como «Cargando pedidos»: Carbon pide
+`aria-busy` y no se anuncia, así que la pantalla lleva un único
+`<span role="status" className="sr-only">` montado desde el principio, al que
+solo se le cambia el texto: «Cargando pedidos» mientras carga, nada al
+terminar. Un texto oculto que aparece de golpe no se anuncia. Carbon pide
 avisar que la aplicación carga, y Primer, un solo anuncio para todos los
-esqueletos.
+esqueletos con un `role="status"` que siempre está. `Table` lo hace así con
+su `loading`.
 
 **Si no carga, el marco se queda.** La cabecera y la navegación siguen en pie,
 y en el sitio del contenido va un `EmptyState` que dice qué pasó y ofrece una
@@ -299,16 +307,19 @@ lleva una página entera adentro.
 
 ## 8. Cómo se revisa
 
-Ninguna de estas reglas tiene todavía una comprobación automática. Se revisan
-a mano sobre la pantalla, y dos se encuentran buscando en el código:
+Ninguna de estas reglas tiene todavía una comprobación automática. La tabla
+recoge las que no se revisan leyendo su propio enunciado: las cuatro primeras
+se encuentran buscando en el código, y las demás se miran sobre la pantalla.
 
-| Regla                                      | Cómo se revisa                                                           |
-| ------------------------------------------ | ------------------------------------------------------------------------ |
-| El interruptor nunca va con guardar        | Un `Switch` en el mismo formulario que una `SaveBar` o `AppShellSaveBar` |
-| Lo instantáneo, en su propia sección       | Un control que guarda solo no comparte `Section` con campos de la barra  |
-| Un error que se resuelve no va en un toast | Cada `toast({ variant: "error" })` dice algo que el usuario no causó     |
-| Sin botón de guardar al pie                | Ningún `type="submit"` visible en una pantalla con `SaveBar`             |
-| Una sólida como mucho                      | La cabecera, a 1280px, tiene un solo `Button` sin `variant`              |
-| Las secundarias en un menú                 | A 360px, la cabecera muestra la sólida y un botón de icono               |
-| Lo que no carga deja el marco              | Con la red cortada, la cabecera y la navegación siguen a la vista        |
-| Salir con cambios pide confirmar           | Con la barra a la vista, pulsar un enlace del menú abre el diálogo       |
+| Regla                                      | Cómo se revisa                                                                                                      |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| El interruptor nunca va con guardar        | Un `Switch` en el mismo formulario que una `SaveBar` o `AppShellSaveBar`                                            |
+| Un error que se resuelve no va en un toast | Cada `toast({ variant: "error" })` dice algo que el usuario no causó                                                |
+| Sin botón de guardar al pie                | Ningún `type="submit"` visible en una pantalla con `SaveBar`                                                        |
+| Lo instantáneo, en su propia sección       | Un control que guarda solo no comparte `Section` con campos de la barra                                             |
+| Una sólida como mucho                      | La cabecera tiene a lo sumo un `Button` sin `variant` o con `variant="solid"`, y ninguno si la pantalla solo se lee |
+| Las secundarias en un menú                 | A 360px, a la vista solo la sólida, si la hay, y las secundarias en un botón de icono                               |
+| Mientras carga                             | Con la red lenta, el lector de pantalla anuncia una vez que carga                                                   |
+| Lo que no carga deja el marco              | Con la red cortada, la cabecera y la navegación siguen a la vista                                                   |
+| Salir con cambios pide confirmar           | Con la barra a la vista, pulsar un enlace del menú abre el diálogo                                                  |
+| El resumen de errores                      | Enviar con dos campos mal deja el foco en el resumen, con dos enlaces                                               |

@@ -59,7 +59,10 @@ export const Toaster = ({ position = "bottom-center" }: ToasterProps): React.JSX
   const closeLabel = useElLabel("close");
 
   React.useEffect(() => {
-    const unsubscribeToast = onToast((toast) => setToasts((current) => [...current, toast]));
+    /* Tres como mucho, como Sonner: más no caben sobre la barra en un móvil. El nuevo saca al más viejo. */
+    const unsubscribeToast = onToast((toast) =>
+      setToasts((current) => [...current, toast].slice(-3)),
+    );
     const unsubscribeDismiss = onDismiss((id) =>
       setToasts((current) => (id ? current.filter((t) => t.id !== id) : current.slice(1))),
     );

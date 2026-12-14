@@ -60,10 +60,8 @@ export function SaveBar(props: SaveBarProps): React.JSX.Element | null {
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(bar);
-    window.addEventListener("resize", measure);
     return () => {
       ro.disconnect();
-      window.removeEventListener("resize", measure);
       root.style.removeProperty("--el-save-bar-alto");
     };
   }, [props.dirty]);
