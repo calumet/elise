@@ -134,7 +134,7 @@ function Carousel({
     <CarouselContext.Provider value={context}>
       <div
         onKeyDownCapture={handleKeyDown}
-        className={cn("relative", className)}
+        className={cn("relative has-[[data-placement=below]]:pb-11", className)}
         role="region"
         aria-roledescription="carousel"
         data-slot="carousel"
@@ -179,9 +179,14 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">): Rea
   );
 }
 
-/* Las dos flechas van juntas abajo a la derecha, dentro de la caja: fuera de ella
-   desbordan el carrusel que ocupa todo el ancho. */
-const CONTROL = "absolute bottom-6 touch-manipulation";
+/* Las dos flechas van juntas abajo a la derecha, nunca por fuera de la caja, que
+   desbordaría el carrusel a todo el ancho. Sobre una foto (`overlay`) van encima;
+   si no, en una fila propia debajo de la pista, que el carrusel reserva, para no
+   tapar la última tarjeta. */
+const placement = (variant: React.ComponentProps<typeof Button>["variant"]) =>
+  variant === "overlay" ? "over" : "below";
+const CONTROL =
+  "absolute touch-manipulation data-[placement=over]:bottom-6 data-[placement=below]:bottom-0";
 
 /** El control que retrocede una diapositiva. */
 function CarouselPrevious({
@@ -196,9 +201,15 @@ function CarouselPrevious({
   return (
     <Button
       data-slot="carousel-previous"
+      data-placement={placement(variant)}
       variant={variant}
       size={size}
-      className={cn(CONTROL, "right-18", orientation === "vertical" && "rotate-90", className)}
+      className={cn(
+        CONTROL,
+        "data-[placement=below]:right-10 data-[placement=over]:right-18",
+        orientation === "vertical" && "rotate-90",
+        className,
+      )}
       disabled={!canScrollPrev}
       onClick={scrollPrev}
       {...props}
@@ -222,9 +233,15 @@ function CarouselNext({
   return (
     <Button
       data-slot="carousel-next"
+      data-placement={placement(variant)}
       variant={variant}
       size={size}
-      className={cn(CONTROL, "right-8", orientation === "vertical" && "rotate-90", className)}
+      className={cn(
+        CONTROL,
+        "data-[placement=below]:right-0 data-[placement=over]:right-8",
+        orientation === "vertical" && "rotate-90",
+        className,
+      )}
       disabled={!canScrollNext}
       onClick={scrollNext}
       {...props}
