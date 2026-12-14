@@ -43,11 +43,17 @@ export type ErrorSummaryProps = Omit<React.ComponentProps<"div">, "title" | "chi
 };
 
 /* El primer control al que se llega con Tab: un input oculto con `tabIndex={-1}`
-   no cuenta, porque el foco quedaría donde no se ve. */
-const firstControl = (group: HTMLElement) =>
-  [...group.querySelectorAll<HTMLElement>("button,input,select,textarea")].find(
-    (el) => el.tabIndex >= 0 && !el.matches(":disabled"),
+   no cuenta, porque el foco quedaría donde no se ve. Un `RadioGroup` sin opción
+   elegida deja todas sus opciones fuera de Tab, y ahí va a la primera. */
+const firstControl = (group: HTMLElement) => {
+  const controls = [...group.querySelectorAll<HTMLElement>("button,input,select,textarea")].filter(
+    (el) => !el.matches(":disabled"),
   );
+  return (
+    controls.find((el) => el.tabIndex >= 0) ??
+    controls.find((el) => el.matches("[role=radio],[role=checkbox]"))
+  );
+};
 
 const focusField = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
   const target = document.getElementById(id);

@@ -350,8 +350,9 @@ lee por `aria-describedby` al llegar al campo, y así tres errores no suenan com
 cuatro alertas seguidas. GOV.UK y Polaris lo hacen igual.
 
 Al enviar, el foco va al resumen: `ErrorSummary` va siempre montado y se enfoca
-una vez por cada valor nuevo de `submitCount`. Con `useZodForm` el contador es
-`formState.submitCount`, y el formulario va con `shouldFocusError: false` para
+una vez por cada valor nuevo de `submitCount`. Con `useZodForm` va
+`FormErrorSummary`, que lee los errores y el contador del formulario y enlaza
+cada error a su `FormField`; el formulario va con `shouldFocusError: false` para
 que react-hook-form no lleve el foco al primer campo. `Form`, que valida con el
 navegador y no llega a enviar, sí lo lleva; el resumen se enfoca después y gana,
 y la pantalla sube su contador en el `onInvalid` del formulario y en cada

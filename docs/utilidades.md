@@ -130,10 +130,42 @@ ya traen su rótulo y su error, como `Checkbox`, `Switch`, `RadioGroup` y
 | `required`    | `boolean`                               | Asterisco y `aria-required`                       |
 | `...`         |                                         | El resto de props de `Field` cuando lleva `label` |
 
-`field` trae `name`, `value`, `onChange`, `onBlur` y `ref`, y con `label` además
-`id`, `aria-describedby`, `aria-invalid` y `aria-required`. `onChange` acepta
+`field` trae `id`, `name`, `value`, `onChange`, `onBlur` y `ref`, y con `label`
+además `aria-describedby`, `aria-invalid` y `aria-required`. Sin `label`, el
+`id` va al control, como `<RadioGroup id={field.id} …>`: es a donde lleva el
+enlace de `FormErrorSummary`. `onChange` acepta
 tanto el evento de un input como el valor suelto, así que sirve para
 `onValueChange` y `onCheckedChange` sin adaptarlo.
+
+### `FormErrorSummary`
+
+El resumen de errores del formulario, arriba de los campos. Lee los errores del
+formulario y enlaza cada uno al control de su `FormField`, en el orden de la
+pantalla, así que ningún campo necesita más que su `name`. Sale tras un envío
+que falló, se enfoca una vez por envío y cuenta también los errores que el
+servidor pone con `setError` dentro del envío. Un error sin campo, el de
+`errors.root`, va en un `Alert` cuando no hay errores de campo. El formulario
+va con `shouldFocusError: false`, para que el foco caiga en el resumen.
+
+```tsx
+const form = useZodForm(schema, { defaultValues, shouldFocusError: false });
+
+<form method="post" onSubmit={onSubmit} noValidate>
+  <FormErrorSummary form={form} rootTitle="No se guardó" />
+  <FormField form={form} name="nombre" label="Nombre">
+    <Input />
+  </FormField>
+</form>;
+```
+
+| Prop          | Tipo                         | Descripción                                                                                 |
+| ------------- | ---------------------------- | ------------------------------------------------------------------------------------------- |
+| `form`        | lo que devuelve `useZodForm` | Requerido                                                                                   |
+| `rootTitle`   | `React.ReactNode`            | Título del `Alert` del error sin campo                                                      |
+| `submitCount` | `number`                     | Los envíos; por defecto `formState.submitCount`, y se suma lo que valida sin `handleSubmit` |
+
+El título dice cuántos errores hay con `forms.errorSummaryOne` y
+`forms.errorSummaryMany`, que reciben `{count}`.
 
 ### API
 

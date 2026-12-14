@@ -3,6 +3,41 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-forms` 0.4.0 y `@calumet/elise-ui` 0.63.1
+
+### Añade
+
+**`FormErrorSummary`.** El resumen de errores de un formulario de `useZodForm`.
+Lee los errores y el contador de envíos del formulario y enlaza cada error al
+control de su `FormField`, en el orden de la pantalla. Hasta ahora había que
+armar la lista de `ErrorSummary` a mano, con un `id` por campo y la lista de
+campos repetida en el mismo orden que la pantalla:
+
+```tsx
+<FormErrorSummary form={form} rootTitle="No se guardó" />
+<FormField form={form} name="tipo" label="Tipo">
+```
+
+Sale tras un envío que falló y se enfoca una vez por envío, también con los
+errores que el servidor pone con `setError` dentro del envío. Un error sin campo,
+el de `errors.root`, va en un `Alert` con `rootTitle` cuando no hay errores de
+campo. Sus textos son `forms.errorSummaryOne` y `forms.errorSummaryMany`, con
+`{count}`. `elise-forms` pide ahora `elise-ui` 0.63.1 o superior.
+
+### Cambia
+
+**`FormField` da siempre un `id` a su control.** Con `label` es el del `Field`,
+como antes. Sin `label`, la función recibe `field.id`, y el control que lo toma
+es a donde lleva el enlace de `FormErrorSummary`, como
+`<RadioGroup id={field.id} …>`.
+
+### Corrige
+
+**`ErrorSummary` enfoca un `RadioGroup` sin opción elegida.** Radix deja todas
+sus opciones fuera de Tab hasta que se elige una, así que el enlace no movía el
+foco. Ahora, si ningún control del grupo está en el orden de Tab, va a la
+primera opción.
+
 ## `@calumet/elise-ui` 0.63.0 y `@calumet/elise-themes` 0.3.0
 
 ### Añade
