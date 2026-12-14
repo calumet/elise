@@ -496,7 +496,7 @@ foco. Cuándo va y cómo se conecta al formulario está en
 
 ```tsx
 <ErrorSummary
-  title={`Hay ${errores.length} errores`}
+  title={`Hay ${errores.length} ${errores.length === 1 ? "error" : "errores"}`}
   errors={errores.map((e) => ({ id: e.campo, message: e.mensaje }))}
   submitCount={form.formState.submitCount}
 />

@@ -103,7 +103,10 @@ export function ErrorSummary({
       {...props}
     >
       <Alert tone="danger">
-        <AlertTitle>{title}</AlertTitle>
+        {/* Encabezado como el `h2` de GOV.UK: se vuelve a él saltando por encabezados. */}
+        <AlertTitle role="heading" aria-level={2}>
+          {title}
+        </AlertTitle>
         <List>
           {errors.map((error) => (
             <ListItem key={error.id}>
