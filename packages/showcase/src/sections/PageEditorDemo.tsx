@@ -122,7 +122,7 @@ const createPage = (): EditorDocument => ({
         { text: "La escuela recibe aspirantes " },
         { text: "dos veces al año", bold: true },
         {
-          text: ". Aquí están las fechas, los requisitos y a quién escribir si tienes dudas.",
+          text: ". Aquí están las fechas, los requisitos y a quién escribir si tiene dudas.",
         },
       ],
     }),
@@ -178,7 +178,7 @@ const createPage = (): EditorDocument => ({
       text(
         "calendario-p",
         "p",
-        "Las fechas pueden cambiar. Revisa esta página antes de inscribirte.",
+        "Las fechas pueden cambiar. Revise esta página antes de inscribirse.",
       ),
     ),
     {
@@ -201,7 +201,7 @@ const createPage = (): EditorDocument => ({
           id: "aviso-p",
           type: "p",
           children: [
-            { text: "¿Dudas sobre el proceso? Escribe a " },
+            { text: "¿Dudas sobre el proceso? Escriba a " },
             {
               id: "aviso-a",
               type: "a",
@@ -327,7 +327,7 @@ const createWorstPage = (): EditorDocument => ({
         text(
           "w-callout-p",
           "p",
-          "Escribe a aleksandra.wisniewska-kowalczyk@northwind-industries-holdings.example.com si tu documento fue expedido fuera de Colombia.",
+          "Escriba a aleksandra.wisniewska-kowalczyk@northwind-industries-holdings.example.com si su documento fue expedido fuera de Colombia.",
         ),
       ],
     },
@@ -784,7 +784,7 @@ const datasetFromUrl = (): Dataset => {
 const DataToggle = ({ value }: { value: Dataset }) => (
   <div className="fixed bottom-4 left-1/2 z-overlay -translate-x-1/2 rounded-md bg-card shadow-lg">
     <SegmentedControl
-      aria-label="Data"
+      aria-label="Datos de muestra"
       value={value}
       onValueChange={(next) => {
         const url = new URL(window.location.href);
@@ -793,10 +793,10 @@ const DataToggle = ({ value }: { value: Dataset }) => (
       }}
     >
       <SegmentedControlItem value="demo">Demo</SegmentedControlItem>
-      <SegmentedControlItem value="worst">Worst case</SegmentedControlItem>
-      <SegmentedControlItem value="empty">Empty</SegmentedControlItem>
-      <SegmentedControlItem value="many">Many</SegmentedControlItem>
-      <SegmentedControlItem value="columns">Columns</SegmentedControlItem>
+      <SegmentedControlItem value="worst">Peor caso</SegmentedControlItem>
+      <SegmentedControlItem value="empty">Vacío</SegmentedControlItem>
+      <SegmentedControlItem value="many">Muchos</SegmentedControlItem>
+      <SegmentedControlItem value="columns">Columnas</SegmentedControlItem>
     </SegmentedControl>
   </div>
 );

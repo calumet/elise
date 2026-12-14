@@ -22,10 +22,10 @@ import { useState } from "react";
 const Confirmacion = () => (
   <AlertDialogContent>
     <AlertDialogHeader>
-      <AlertDialogTitle>¿Estás seguro?</AlertDialogTitle>
+      <AlertDialogTitle>¿Eliminar el archivo?</AlertDialogTitle>
     </AlertDialogHeader>
     <AlertDialogBody>
-      <AlertDialogDescription>Esta acción no se puede deshacer.</AlertDialogDescription>
+      <AlertDialogDescription>Se borra el archivo y no se puede deshacer</AlertDialogDescription>
     </AlertDialogBody>
     <AlertDialogFooter>
       <AlertDialogCancel>Cancelar</AlertDialogCancel>

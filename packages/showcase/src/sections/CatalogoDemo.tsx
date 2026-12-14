@@ -34,8 +34,8 @@ const tecnologias: ComboboxOption[] = [
 const PASOS = [
   { titulo: "Cuenta", descripcion: "Datos de acceso" },
   { titulo: "Organización", descripcion: "Nombre y dominio" },
-  { titulo: "Equipo", descripcion: "Invita a tu gente" },
-  { titulo: "Listo", descripcion: "Revisa y confirma" },
+  { titulo: "Equipo", descripcion: "Invite a su gente" },
+  { titulo: "Listo", descripcion: "Revise y confirme" },
 ];
 
 const BANNER_GUARDADO: StoredFile = {
@@ -104,11 +104,13 @@ const CatalogoDemo = () => {
           <Alert tone="danger" onDismiss={() => setRechazados([])}>
             <AlertTitle>
               {rechazados.length === 1
-                ? "No pudimos agregar 1 archivo"
-                : `No pudimos agregar ${rechazados.length} archivos`}
+                ? "No se pudo agregar 1 archivo"
+                : `No se pudieron agregar ${rechazados.length} archivos`}
             </AlertTitle>
             <AlertDescription>
-              {rechazados.map((r) => `${r.file.name} (${motivo(r)})`).join(". ")}
+              {rechazados.length === 1
+                ? `${rechazados[0].file.name} (${motivo(rechazados[0])})`
+                : rechazados.map((r) => `${r.file.name} (${motivo(r)}).`).join(" ")}
             </AlertDescription>
           </Alert>
         ) : null}
@@ -146,7 +148,7 @@ const CatalogoDemo = () => {
         />
         {imagenRechazada ? (
           <Alert tone="danger" onDismiss={() => setImagenRechazada(undefined)}>
-            <AlertTitle>No pudimos usar esa imagen</AlertTitle>
+            <AlertTitle>No se pudo usar esa imagen</AlertTitle>
             <AlertDescription>
               {imagenRechazada.file.name} ({motivo(imagenRechazada)})
             </AlertDescription>

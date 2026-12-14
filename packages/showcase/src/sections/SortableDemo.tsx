@@ -106,7 +106,7 @@ export default function SortableDemo() {
         />
         <Text size="sm" tone="muted">
           {lastMove
-            ? `${lastMove.id} → ${lastMove.parentId ?? "raíz"}, posición ${lastMove.index}`
+            ? `${lastMove.id} va a ${lastMove.parentId ?? "raíz"}, posición ${lastMove.index}`
             : "Hasta 4 niveles. Inicio no se mueve ni admite hijos."}
         </Text>
       </div>
@@ -121,7 +121,7 @@ export default function SortableDemo() {
           <SheetHeader>
             <SheetTitle>Menú y campos</SheetTitle>
             <SheetDescription>
-              Escape durante un arrastre lo cancela sin cerrar la hoja.
+              Esc durante un arrastre lo cancela sin cerrar la hoja
             </SheetDescription>
           </SheetHeader>
           <SheetBody className="flex flex-col gap-6">

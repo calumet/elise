@@ -56,21 +56,21 @@ const FeedbackDemo = () => {
         <Alert tone="info">
           <AlertTitle>Migración programada</AlertTitle>
           <AlertDescription>
-            El servicio estará en solo lectura el sábado de 02:00 a 04:00.
+            El servicio estará en solo lectura el sábado de 02:00 a 04:00
           </AlertDescription>
         </Alert>
         <Alert tone="success">
           <AlertTitle>Dominio verificado</AlertTitle>
         </Alert>
         <Alert tone="warning">
-          <AlertTitle>Tu plan vence en 5 días</AlertTitle>
-          <AlertDescription>Renueva para no perder los reportes programados.</AlertDescription>
+          <AlertTitle>Su plan vence en 5 días</AlertTitle>
+          <AlertDescription>Renueve para no perder los reportes programados</AlertDescription>
         </Alert>
         {visible ? (
           <Alert tone="danger" onDismiss={() => setVisible(false)}>
-            <AlertTitle>No pudimos procesar el pago</AlertTitle>
+            <AlertTitle>No se pudo procesar el pago</AlertTitle>
             <AlertDescription>
-              La tarjeta terminada en 4242 fue rechazada. Actualízala e intenta de nuevo.
+              La tarjeta terminada en 4242 fue rechazada. Actualícela e inténtelo de nuevo.
             </AlertDescription>
           </Alert>
         ) : (
@@ -108,7 +108,7 @@ const FeedbackDemo = () => {
             </EmptyStateMedia>
             <EmptyStateTitle>Todavía no hay proyectos</EmptyStateTitle>
             <EmptyStateDescription>
-              Crea el primero para empezar a agrupar tableros, tablas y reportes.
+              Cree el primero para empezar a agrupar tableros, tablas y reportes
             </EmptyStateDescription>
             <EmptyStateActions>
               <Button size="sm">Crear proyecto</Button>
@@ -123,9 +123,9 @@ const FeedbackDemo = () => {
             <EmptyStateMedia tone="brand">
               <BellOff />
             </EmptyStateMedia>
-            <EmptyStateTitle>No tienes notificaciones</EmptyStateTitle>
+            <EmptyStateTitle>No tiene notificaciones</EmptyStateTitle>
             <EmptyStateDescription>
-              Cuando haya avisos de tus trámites y tus cursos, aparecerán aquí.
+              Cuando haya avisos de sus trámites y sus cursos, aparecerán aquí
             </EmptyStateDescription>
             <EmptyStateActions>
               <Button size="sm" variant="outline">

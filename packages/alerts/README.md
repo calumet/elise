@@ -28,13 +28,13 @@ import { openAlert } from "@calumet/elise-alerts";
 
 openAlert({
   variant: "confirm",
-  title: "Eliminar el proyecto",
-  description: "Esta acción no se puede deshacer.",
+  title: "¿Eliminar el proyecto?",
+  description: "Se borran sus archivos. No se puede deshacer.",
   confirmLabel: "Eliminar",
   onConfirm: () => borrar(id),
 });
 ```
 
-Las variantes son `confirm`, `info`, `success`, `alert` y `error`. `closeAlert(id)` cierra esa alerta y `closeAlert()` cierra la primera de la cola.
+Las variantes son `confirm`, `info`, `success`, `alert` y `error`. `confirm` exige `confirmLabel` con el verbo del título; las demás cierran con «Cerrar». `closeAlert(id)` cierra esa alerta y `closeAlert()` cierra la primera de la cola.
 
 `onAlert` y `onCloseAlert` suscriben al bus y devuelven la función para desuscribirse.

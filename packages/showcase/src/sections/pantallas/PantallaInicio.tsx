@@ -109,9 +109,9 @@ const PantallaInicio = () => {
 
       {visible.aviso ? (
         <Alert tone="info" onDismiss={() => setVisible({ ...visible, aviso: false })}>
-          <AlertTitle>Llevás 3 de 5 productos del plan gratuito</AlertTitle>
+          <AlertTitle>Lleva 3 de 5 productos del plan gratuito</AlertTitle>
           <p>
-            <Link href="#pantallas">Pase al plan Tienda</Link> para publicar todos los que quiera.
+            <Link href="#pantallas">Pase al plan Tienda</Link> para publicar todos los que quiera
           </p>
         </Alert>
       ) : null}
@@ -242,7 +242,7 @@ const PantallaInicio = () => {
                   columna encoja donde ese ancho ya no cabe. */}
               <div className="flex min-w-0 flex-1 basis-60 flex-col items-start gap-2">
                 <Text as="h3" size="base" weight="semibold">
-                  ¿Listo para publicar tu primer producto?
+                  ¿Listo para publicar su primer producto?
                 </Text>
                 <Text size="sm">
                   Suba una foto a la galería o empiece desde una de las plantillas del catálogo

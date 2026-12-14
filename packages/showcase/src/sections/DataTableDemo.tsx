@@ -71,7 +71,7 @@ const DataTableDemo = () => {
 
   return (
     <div className="space-y-2">
-      <p className="text-sm text-muted-foreground">Tabla con filtros rápidos y exportación.</p>
+      <p className="text-sm text-muted-foreground">Tabla con filtros rápidos y exportación</p>
       <DataTable name="proyectos" columns={columns} data={rows} initialPageSize={5} exportTo />
     </div>
   );

@@ -287,26 +287,25 @@ import { openAlert, closeAlert } from "@calumet/elise-alerts";
 
 // Alerta informativa
 openAlert({
-  title: "Informacion",
-  description: "Tu sesion expirara en 5 minutos.",
+  title: "Sesión por vencer",
+  description: "La sesión se cierra en 5 minutos",
   variant: "info",
 });
 
-// Confirmacion
+// Confirmación: el botón repite el verbo del título
 openAlert({
-  title: "Eliminar archivo",
-  description: "Esta accion no se puede deshacer. ¿Estas seguro?",
+  title: "¿Eliminar «informe.pdf»?",
+  description: "Se borra el archivo. No se puede deshacer.",
   variant: "confirm",
-  confirmLabel: "Si, eliminar",
-  cancelLabel: "Cancelar",
+  confirmLabel: "Eliminar",
   onConfirm: () => eliminarArchivo(),
   onCancel: () => console.log("Cancelado"),
 });
 
 // Alerta de error
 openAlert({
-  title: "Error de conexion",
-  description: "No se pudo contactar al servidor.",
+  title: "Sin conexión",
+  description: "No se pudo contactar al servidor",
   variant: "error",
 });
 ```
@@ -315,11 +314,11 @@ openAlert({
 
 | Variante            | Icono                  | Color           | Comportamiento                                           |
 | ------------------- | ---------------------- | --------------- | -------------------------------------------------------- |
-| `"alert"` (default) | Triángulo exclamación  | `--warning`     | Muestra botón cancelar si hay `onCancel` o `cancelLabel` |
-| `"info"`            | Info circulo           | `--primary`     | Solo botón "Aceptar"                                     |
-| `"error"`           | Cruz circulo           | `--destructive` | Solo botón "Aceptar"                                     |
-| `"confirm"`         | Signo de interrogación | `--primary`     | Siempre muestra "Confirmar" + "Cancelar"                 |
-| `"success"`         | Check circulo          | `--success`     | Solo botón "Aceptar"                                     |
+| `"alert"` (default) | Triángulo exclamación  | `--warning`     | «Cerrar», y «Cancelar» si hay `onCancel` o `cancelLabel` |
+| `"info"`            | Info circulo           | `--primary`     | Solo «Cerrar»                                            |
+| `"error"`           | Cruz circulo           | `--destructive` | Solo «Cerrar»                                            |
+| `"confirm"`         | Signo de interrogación | `--primary`     | `confirmLabel`, obligatorio, y «Cancelar»                |
+| `"success"`         | Check circulo          | `--success`     | Solo «Cerrar»                                            |
 
 ### API `openAlert()`
 
@@ -329,8 +328,8 @@ type AlertOptions = {
   title?: string; // Titulo de la alerta
   description?: string; // Descripcion/cuerpo
   variant?: "alert" | "info" | "error" | "confirm" | "success"; // Default: "alert"
-  confirmLabel?: string; // Texto del boton de confirmacion (default: "Aceptar")
-  cancelLabel?: string; // Texto del boton de cancelar (default: "Cancelar")
+  confirmLabel?: string; // Obligatorio en "confirm": el verbo del título. En las demás, default «Cerrar»
+  cancelLabel?: string; // Texto del boton de cancelar (default: «Cancelar»)
   onConfirm?: () => void; // Callback al confirmar
   onCancel?: () => void; // Callback al cancelar
 };

@@ -44,7 +44,7 @@ const modules = [
   "Tareas",
 ];
 
-const actions = ["Ver", "Crear", "Editar", "Borrar"];
+const actions = ["Ver", "Crear", "Editar", "Eliminar"];
 
 const allPermissions: ChecklistPickerOption[] = modules.flatMap((module) =>
   actions.map((action) => ({
@@ -55,7 +55,7 @@ const allPermissions: ChecklistPickerOption[] = modules.flatMap((module) =>
 );
 
 const includedBy: Record<string, string[]> = {
-  "Agenda.Ver": ["Agenda.Editar", "Agenda.Borrar"],
+  "Agenda.Ver": ["Agenda.Editar", "Agenda.Eliminar"],
 };
 
 const permissions: ChecklistPickerOption[] = allPermissions.map((p) => ({
@@ -119,7 +119,7 @@ const PickerField = ({
         open={open}
         onOpenChange={setOpen}
         title={title}
-        description="Busca por nombre o filtra."
+        description="Busque por nombre o filtre"
         locale="es"
         options={options}
         filters={filters}
@@ -143,9 +143,9 @@ export default function ChecklistPickerDemo() {
           options={schools}
           filters={faculties}
           locked={[{ id: "sistemas", label: "Ingeniería de Sistemas", filter: "ing" }]}
-          empty="Ninguna escuela elegida."
-          description="Las que reciben lo que se publique aquí."
-          note="Las de color vienen de los registros de la universidad y no se retiran aquí."
+          empty="Ninguna escuela elegida"
+          description="Las que reciben lo que se publique aquí"
+          note="Las de color vienen de los registros de la universidad y no se quitan aquí"
         />
       </BlockStack>
       <BlockStack gap={2}>
@@ -157,7 +157,7 @@ export default function ChecklistPickerDemo() {
           title="Escuelas"
           options={schools}
           filters={faculties}
-          empty="Ninguna escuela elegida."
+          empty="Ninguna escuela elegida"
           max={3}
         />
       </BlockStack>
@@ -185,12 +185,12 @@ const PermissionsTable = () => {
         filters={moduleFilters}
         selected={applied}
         title="Permisos del perfil"
-        description="Lo que puede hacer quien tiene el perfil."
+        description="Lo que puede hacer quien tiene el perfil"
         editLabel="Conceder permisos"
         columns={{ option: "Permiso", filter: "Módulo" }}
         empty={{
           title: "Este perfil todavía no concede permisos",
-          description: "Elige qué puede hacer quien lo tenga.",
+          description: "Elija qué puede hacer quien lo tenga",
         }}
         onEdit={() => setOpen(true)}
         onRemove={(id) =>
@@ -201,7 +201,7 @@ const PermissionsTable = () => {
         open={open}
         onOpenChange={setOpen}
         title="Conceder permisos"
-        description="Busca por permiso o por módulo."
+        description="Busque por permiso o por módulo"
         locale="es"
         layout="groups"
         options={permissions}

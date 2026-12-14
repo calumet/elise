@@ -38,14 +38,14 @@ const FormControlsExtraDemo = () => {
           placeholder="Número, cliente o correo"
           value={busqueda}
           onValueChange={setBusqueda}
-          description="El aspa aparece en cuanto hay algo escrito."
+          description="El aspa aparece en cuanto hay algo escrito"
         />
         <SearchField
           label="Buscar en el servidor"
-          placeholder="Escribe y borra una parte"
+          placeholder="Escriba y borre una parte"
           onValueCommit={setConsulta}
           description={
-            consulta ? `Consulta: «${consulta}»` : "Busca tras 300ms, con Intro o al vaciar."
+            consulta ? `Consulta: «${consulta}»` : "Busca tras 300ms, con Enter o al vaciar"
           }
         />
         <TimePicker
@@ -59,7 +59,7 @@ const FormControlsExtraDemo = () => {
           defaultValue="09:30"
           min="08:00"
           max="20:00"
-          description="La misma pieza acotada con min y max a la franja de atención."
+          description="La misma pieza acotada con min y max a la franja de atención"
         />
       </BlockStack>
 
@@ -74,7 +74,7 @@ const FormControlsExtraDemo = () => {
             <SegmentedControlItem value="rejilla">Rejilla</SegmentedControlItem>
           </SegmentedControl>
           <Text size="sm" tone="muted">
-            Vuelve a pulsar la puesta: no se apaga, siempre queda una.
+            Vuelva a pulsar la puesta: no se apaga, siempre queda una
           </Text>
         </BlockStack>
 
@@ -82,9 +82,9 @@ const FormControlsExtraDemo = () => {
           label="Etiquetas"
           value={etiquetas}
           onValueChange={setEtiquetas}
-          placeholder="Escribe y pulsa Intro"
+          placeholder="Escriba y pulse Enter"
           max={6}
-          description="Intro o coma la cierra. Retroceso con el campo vacío quita la última."
+          description="Enter o coma la cierra. Retroceso con el campo vacío quita la última."
         />
 
         <BlockStack gap={2}>
@@ -95,7 +95,7 @@ const FormControlsExtraDemo = () => {
           <Rating value={4} max={5} readOnly size="sm" />
           <Text size="sm" tone="muted">
             La de arriba se puntúa con flechas; la de abajo es solo lectura, así que el teclado ni
-            se para en ella.
+            se para en ella
           </Text>
         </BlockStack>
       </BlockStack>

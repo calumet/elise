@@ -26,12 +26,12 @@ const AccordionCollapsibleDemo = () => {
           <AccordionItem value="item-1">
             <AccordionTrigger>¿Qué incluye Elise UI?</AccordionTrigger>
             <AccordionContent>
-              Wrappers de Radix + Tailwind preset + tokens de diseño y utilidades.
+              Wrappers de Radix + Tailwind preset + tokens de diseño y utilidades
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-2">
             <AccordionTrigger>¿Puedo personalizarlo?</AccordionTrigger>
-            <AccordionContent>Claro, ajusta tokens y preset según tu marca.</AccordionContent>
+            <AccordionContent>Claro, ajuste los tokens y el preset según su marca</AccordionContent>
           </AccordionItem>
         </Accordion>
       </div>
@@ -69,7 +69,7 @@ const AccordionCollapsibleDemo = () => {
           <div className="flex items-center justify-between gap-2">
             <div>
               <p className="text-base font-semibold">Notas rápidas</p>
-              <p className="text-base text-muted-foreground">Expandible con texto auxiliar.</p>
+              <p className="text-base text-muted-foreground">Expandible con texto auxiliar</p>
             </div>
             <CollapsibleTrigger asChild>
               <Button size="sm" variant="outline">
@@ -79,7 +79,7 @@ const AccordionCollapsibleDemo = () => {
           </div>
           <CollapsibleContent className="pt-3 text-base text-muted-foreground">
             <Separator className="mb-3" />
-            Este bloque muestra cómo el Collapsible guarda el espacio y añade contenido dinámico.
+            Este bloque muestra cómo el Collapsible guarda el espacio y agrega contenido dinámico
           </CollapsibleContent>
         </Collapsible>
       </div>

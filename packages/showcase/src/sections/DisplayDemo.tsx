@@ -68,7 +68,7 @@ const DisplayDemo = () => {
             ))}
           </AvatarGroup>
           <Text size="sm" tone="muted">
-            Seis personas, cuatro caras y el resto en una ficha.
+            Seis personas, cuatro caras y el resto en una ficha
           </Text>
         </BlockStack>
 
@@ -118,11 +118,11 @@ const DisplayDemo = () => {
           </Text>
           <Timeline>
             <TimelineItem time="Hoy, 09:12" title="Pedido entregado" tone="success">
-              Firmado por A. Ruiz.
+              Firmado por A. Ruiz
             </TimelineItem>
             <TimelineItem time="Ayer, 18:40" title="En reparto" tone="info" />
             <TimelineItem time="12 mar, 11:02" title="Incidencia en aduana" tone="warning">
-              Retenido 6 horas por revisión documental.
+              Retenido 6 horas por revisión documental
             </TimelineItem>
             <TimelineItem time="10 mar, 08:30" title="Pedido creado" />
           </Timeline>
@@ -146,8 +146,8 @@ const DisplayDemo = () => {
             </TreeItem>
           </Tree>
           <Text size="sm" tone="muted">
-            Entra con el tabulador una sola vez y muévete con las flechas: derecha abre o baja,
-            izquierda cierra o sube al padre.
+            Entre con el tabulador una sola vez y muévase con las flechas: derecha abre o baja,
+            izquierda cierra o sube al padre
           </Text>
         </BlockStack>
       </BlockStack>

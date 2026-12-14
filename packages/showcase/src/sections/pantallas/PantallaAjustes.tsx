@@ -218,7 +218,7 @@ const PantallaAjustes = () => {
       <Section heading="Disponibilidad">
         <Switch
           label="Recibir pedidos"
-          description="Con la tienda cerrada, los clientes ven el catálogo pero no pueden comprar."
+          description="Con la tienda cerrada, los clientes ven el catálogo pero no pueden comprar"
           checked={abierta}
           onCheckedChange={setAbierta}
         />

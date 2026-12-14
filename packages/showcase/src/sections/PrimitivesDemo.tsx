@@ -53,7 +53,7 @@ const PrimitivesDemo = () => (
       </Heading>
       <Text size="xs" tone="muted">
         `size="3xl" mdSize="6xl"`: 30px en móvil y 60px desde md, con el espaciado entre letras que
-        trae cada tamaño.
+        trae cada tamaño
       </Text>
     </BlockStack>
 
@@ -74,7 +74,7 @@ const PrimitivesDemo = () => (
       </InlineStack>
       <Text size="xs" tone="muted">
         A la derecha, <Code>tabular</Code>: el 1 ocupa lo mismo que el 0 y las horas quedan en
-        columna.
+        columna
       </Text>
     </BlockStack>
 
@@ -94,7 +94,7 @@ const PrimitivesDemo = () => (
       </BlockStack>
       <Text size="xs" tone="muted">
         Sale en <code>--font-display</code>, que cae en <code>--font-sans</code> mientras el tema no
-        empareje dos familias.
+        empareje dos familias
       </Text>
     </BlockStack>
 
@@ -177,7 +177,7 @@ const PrimitivesDemo = () => (
             </InlineStack>
             <Separator />
             <Text size="sm" tone="muted">
-              El separador respeta el padding y no llega a los bordes.
+              El separador respeta el padding y no llega a los bordes
             </Text>
           </BlockStack>
         </Box>
@@ -193,7 +193,7 @@ const PrimitivesDemo = () => (
               <Separator />
             </Bleed>
             <Text size="sm" tone="muted">
-              El separador llega de borde a borde sin sacarle el padding a la Box.
+              El separador llega de borde a borde sin sacarle el padding a la Box
             </Text>
           </BlockStack>
         </Box>
@@ -272,12 +272,12 @@ const PrimitivesDemo = () => (
             <Link href="https://developer.mozilla.org/es/docs/Web/HTML/Element/a" target="_blank">
               otra pestaña
             </Link>{" "}
-            añade su <Code>rel</Code> solo.
+            agrega su <Code>rel</Code> solo.
           </Text>
           <Text size="base">
             <Code>Code</Code> marca un identificador dentro de la frase, como{" "}
             <Code>listSlot=&quot;primary&quot;</Code>, y no se confunde con una tecla: para eso está{" "}
-            <Kbd>Ctrl</Kbd> <Kbd>K</Kbd>, que va en relieve.
+            <Kbd>Ctrl</Kbd> <Kbd>K</Kbd>, que va en relieve
           </Text>
         </BlockStack>
       </Box>
@@ -290,7 +290,7 @@ const PrimitivesDemo = () => (
       <Box padding={4} background="card" border radius="xl">
         <BlockStack gap={3}>
           <Text size="base">
-            El contenedor <Code>coma_test1</Code> no responde.
+            El contenedor <Code>coma_test1</Code> no responde
           </Text>
           <BlockStack gap={1}>
             <Text size="2xs" tone="muted">

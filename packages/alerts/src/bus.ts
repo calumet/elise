@@ -4,21 +4,30 @@
  */
 export type AlertVariant = "alert" | "info" | "error" | "confirm" | "success";
 
-/** Lo que recibe {@link openAlert} para armar una alerta. */
-export type AlertOptions = {
+type AlertBase = {
   /** Identificador propio. Sin esto se genera uno. */
   id?: string;
   title?: string;
   description?: string;
-  /** Rótulo del botón de confirmar. Por defecto `"Aceptar"`. */
-  confirmLabel?: string;
-  /** Rótulo del botón de cancelar. Por defecto `"Cancelar"`. */
+  /** Rótulo del botón de cancelar. Por defecto, «Cancelar» en el idioma activo. */
   cancelLabel?: string;
   onConfirm?: () => void;
   onCancel?: () => void;
-  /** Por defecto `"alert"`. */
-  variant?: AlertVariant;
 };
+
+/**
+ * Lo que recibe {@link openAlert} para armar una alerta. Una confirmación
+ * exige `confirmLabel`: el botón repite el verbo del título, como «Eliminar»,
+ * y no hay uno genérico que valga. Las demás cierran con «Cerrar».
+ */
+export type AlertOptions =
+  | (AlertBase & { variant: "confirm"; confirmLabel: string })
+  | (AlertBase & {
+      /** Por defecto `"alert"`. */
+      variant?: Exclude<AlertVariant, "confirm">;
+      /** Rótulo del botón que cierra. Por defecto, «Cerrar» en el idioma activo. */
+      confirmLabel?: string;
+    });
 
 /** Lo que llega a los suscriptores de {@link onAlert}, ya con id y variante resueltos. */
 export type AlertEvent = AlertOptions & { id: string; variant: AlertVariant };
@@ -42,20 +51,16 @@ const genId = () =>
  * ```ts
  * openAlert({
  *   variant: "confirm",
- *   title: "Eliminar el proyecto",
+ *   title: "¿Eliminar el proyecto?",
+ *   confirmLabel: "Eliminar",
  *   onConfirm: () => borrar(id),
  * });
  * ```
  */
 export const openAlert = (options: AlertOptions): string => {
   const id = options.id ?? genId();
-  const payload: AlertEvent = {
-    variant: "alert",
-    confirmLabel: "Aceptar",
-    cancelLabel: "Cancelar",
-    ...options,
-    id,
-  };
+  /* Sin rótulos por defecto aquí: los pone `AlertHost` en el idioma activo. */
+  const payload: AlertEvent = { variant: "alert", ...options, id };
   alertListeners.forEach((listener) => listener(payload));
   return id;
 };

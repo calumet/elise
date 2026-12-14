@@ -133,7 +133,7 @@ const freezeMotion = (page) =>
    atributo y lo reescribe en su siguiente render, con lo cual forzar la clase en
    <html> deja la página a medio camino entre los dos temas. */
 const switchToDarkTheme = async (page) => {
-  const toggle = page.getByRole("button", { name: /^dark$/i }).first();
+  const toggle = page.getByRole("button", { name: /^oscuro$/i }).first();
   if (await toggle.count()) {
     await toggle.click();
   } else {

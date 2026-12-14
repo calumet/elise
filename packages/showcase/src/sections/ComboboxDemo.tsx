@@ -1,5 +1,6 @@
 import { Badge } from "@calumet/elise-ui/badge";
 import { Button } from "@calumet/elise-ui/button";
+import { Code } from "@calumet/elise-ui/code";
 import {
   Combobox,
   ComboboxContent,
@@ -106,7 +107,7 @@ const BusquedaAsincrona = () => {
       </ComboboxTrigger>
       {/* shouldFilter={false}: la lista ya viene filtrada de afuera */}
       <ComboboxContent shouldFilter={false}>
-        <ComboboxInput value={texto} onValueChange={setTexto} placeholder="Escribe para buscar…" />
+        <ComboboxInput value={texto} onValueChange={setTexto} placeholder="Buscar paquete…" />
         <ComboboxList>
           {cargando ? (
             <ComboboxLoading />
@@ -145,7 +146,7 @@ const ComboboxDemo = () => {
           ComboboxField, array de opciones
         </Text>
         <Text size="xs" tone="muted">
-          El envoltorio para el caso común, construido sobre las partes.
+          El envoltorio para el caso común, construido sobre las partes
         </Text>
       </BlockStack>
 
@@ -161,7 +162,7 @@ const ComboboxDemo = () => {
             searchPlaceholder="Buscar país…"
           />
           <Text size="xs" tone="muted">
-            Busca por nombre o por capital: "bogota" y "cdmx" también encuentran.
+            Busque por nombre o por capital: «bogota» y «cdmx» también encuentran
           </Text>
         </BlockStack>
 
@@ -176,7 +177,7 @@ const ComboboxDemo = () => {
             emptyMessage="Ningún equipo coincide"
           />
           <Text size="xs" tone="muted">
-            Con opciones agrupadas.
+            Con opciones agrupadas
           </Text>
         </BlockStack>
 
@@ -190,7 +191,7 @@ const ComboboxDemo = () => {
             searchPlaceholder="Buscar rama…"
           />
           <Text size="xs" tone="muted">
-            Con `level` por opción: la lista aplanada conserva la forma del árbol.
+            Con <Code>level</Code> por opción: la lista aplanada conserva la forma del árbol
           </Text>
         </BlockStack>
       </BlockStack>
@@ -218,7 +219,7 @@ const ComboboxDemo = () => {
             </ComboboxContent>
           </Combobox>
           <Text size="xs" tone="muted">
-            Con `width="auto"`, el ancho fijo va en el disparador y no en un envoltorio.
+            Con <Code>width="auto"</Code>, el ancho fijo va en el disparador y no en un envoltorio
           </Text>
         </InlineStack>
       </BlockStack>
@@ -252,7 +253,7 @@ const ComboboxDemo = () => {
                   options={MENU}
                   value={destino}
                   onValueChange={setDestino}
-                  placeholder="Elegir destino…"
+                  placeholder="Elegir destino"
                   searchPlaceholder="Buscar rama…"
                 />
               </BlockStack>
@@ -266,7 +267,7 @@ const ComboboxDemo = () => {
           Combobox en partes componibles
         </Text>
         <Text size="xs" tone="muted">
-          Filtrado externo con retardo simulado, fila de carga y una acción al pie de la lista.
+          Filtrado externo con retardo simulado, fila de carga y una acción al pie de la lista
         </Text>
       </BlockStack>
       <div className="max-w-sm">

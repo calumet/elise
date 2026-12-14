@@ -9,7 +9,7 @@ const MediaCardDemo = () => {
       <Card>
         <CardHeader>
           <CardTitle>Avatar simple</CardTitle>
-          <CardDescription>Avatar con fallback iniciales.</CardDescription>
+          <CardDescription>Avatar con fallback iniciales</CardDescription>
         </CardHeader>
         <CardContent className="flex items-center gap-3">
           <Avatar>
@@ -25,7 +25,7 @@ const MediaCardDemo = () => {
       <Card>
         <CardHeader>
           <CardTitle>Aspect Ratio</CardTitle>
-          <CardDescription>Contenedor 16:9 con placeholder.</CardDescription>
+          <CardDescription>Contenedor 16:9 con placeholder</CardDescription>
         </CardHeader>
         <CardContent className="space-y-2">
           <Label className="text-sm text-muted-foreground">Preview</Label>

@@ -50,7 +50,7 @@ const MenusSelectDemo = () => {
   return (
     <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
       <div className="space-y-2 rounded-sm">
-        <p className="text-sm font-semibold text-foreground">Menubar con submenus</p>
+        <p className="text-sm font-semibold text-foreground">Menubar con submenús</p>
         <Menubar>
           <MenubarMenu>
             <MenubarTrigger>Archivo</MenubarTrigger>
@@ -119,12 +119,12 @@ const MenusSelectDemo = () => {
         <p className="text-sm font-semibold text-foreground">Select</p>
         <Select defaultValue="op1">
           <SelectTrigger className="w-full">
-            <SelectValue placeholder="Selecciona una opcion" />
+            <SelectValue placeholder="Elija una opción" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="op1">Opcion 1</SelectItem>
-            <SelectItem value="op2">Opcion 2</SelectItem>
-            <SelectItem value="op3">Opcion 3</SelectItem>
+            <SelectItem value="op1">Opción 1</SelectItem>
+            <SelectItem value="op2">Opción 2</SelectItem>
+            <SelectItem value="op3">Opción 3</SelectItem>
           </SelectContent>
         </Select>
         <Select defaultValue="es">
@@ -143,11 +143,11 @@ const MenusSelectDemo = () => {
         <ContextMenu>
           <ContextMenuTrigger asChild>
             <div className="flex h-24 w-full items-center justify-center border border-dashed border-border">
-              <p className="text-sm text-muted-foreground">Clic derecho aqui</p>
+              <p className="text-sm text-muted-foreground">Clic derecho aquí</p>
             </div>
           </ContextMenuTrigger>
           <ContextMenuContent>
-            <ContextMenuItem>Accion rapida</ContextMenuItem>
+            <ContextMenuItem>Acción rápida</ContextMenuItem>
             <ContextMenuItem>Duplicar</ContextMenuItem>
             <ContextMenuItem>Eliminar</ContextMenuItem>
             <ContextMenuSeparator />
@@ -163,7 +163,7 @@ const MenusSelectDemo = () => {
       </div>
 
       <div className="space-y-2 rounded-sm lg:col-span-2">
-        <p className="text-sm font-semibold text-foreground">Dropdown Menu con opcion excluyente</p>
+        <p className="text-sm font-semibold text-foreground">Dropdown Menu con opción excluyente</p>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">Perfil: {radio}</Button>

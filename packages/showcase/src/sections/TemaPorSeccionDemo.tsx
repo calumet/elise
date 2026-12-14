@@ -110,7 +110,7 @@ const Disparadores = (): React.JSX.Element => (
       <DialogContent aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle>Con el tema de la sección</DialogTitle>
-          <DialogDescription>El panel sale tintado.</DialogDescription>
+          <DialogDescription>El panel sale tintado</DialogDescription>
         </DialogHeader>
       </DialogContent>
     </Dialog>
@@ -126,10 +126,10 @@ const Disparadores = (): React.JSX.Element => (
           <AlertDialogTitle>Con el tema de la sección</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogBody>
-          <AlertDialogDescription>El panel sale tintado.</AlertDialogDescription>
+          <AlertDialogDescription>El panel sale tintado</AlertDialogDescription>
         </AlertDialogBody>
         <AlertDialogFooter>
-          <AlertDialogAction>Vale</AlertDialogAction>
+          <AlertDialogAction>Cerrar</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -153,12 +153,12 @@ const Disparadores = (): React.JSX.Element => (
           Popover
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="text-sm">El panel sale tintado.</PopoverContent>
+      <PopoverContent className="text-sm">El panel sale tintado</PopoverContent>
     </Popover>
 
     <Select>
       <SelectTrigger size="sm" className="w-36">
-        <SelectValue placeholder="Select" />
+        <SelectValue placeholder="Elegir" />
       </SelectTrigger>
       <SelectContent>
         <SelectItem value="uno">Uno</SelectItem>
@@ -173,7 +173,7 @@ const Disparadores = (): React.JSX.Element => (
             Tooltip
           </Button>
         </TooltipTrigger>
-        <TooltipContent>El panel sale tintado.</TooltipContent>
+        <TooltipContent>El panel sale tintado</TooltipContent>
       </Tooltip>
     </TooltipProvider>
 
@@ -233,7 +233,7 @@ const ConApplyTheme = (): React.JSX.Element => {
   return (
     <ThemeScope ref={caja} className={CAJA}>
       <Text size="sm" tone="muted" className="mb-3 block">
-        Tema escrito con <code>applyTheme</code> sobre el elemento.
+        Tema escrito con <code>applyTheme</code> sobre el elemento
       </Text>
       <Disparadores />
     </ThemeScope>
@@ -257,7 +257,7 @@ const TemaPorSeccionDemo = (): React.JSX.Element => (
 
     <ThemeScope style={EN_VARIABLES} className={CAJA}>
       <Text size="sm" tone="muted" className="mb-3 block">
-        Tema en variables en línea, como un color de marca que sale de la base de datos.
+        Tema en variables en línea, como un color de marca que sale de la base de datos
       </Text>
       <Disparadores />
     </ThemeScope>

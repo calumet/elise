@@ -8,17 +8,17 @@ const FILAS = [
   {
     icono: Truck,
     titulo: "Envíos y entregas",
-    detalle: "Métodos, tarifas, zonas y preparación de pedidos.",
+    detalle: "Métodos, tarifas, zonas y preparación de pedidos",
   },
   {
     icono: Package,
     titulo: "Productos y catálogo",
-    detalle: "Valores por defecto y cómo se muestran en la tienda.",
+    detalle: "Valores por defecto y cómo se muestran en la tienda",
   },
   {
     icono: Users,
     titulo: "Clientes",
-    detalle: "Cuentas, direcciones guardadas y consentimiento de marketing.",
+    detalle: "Cuentas, direcciones guardadas y consentimiento de marketing",
   },
 ];
 
@@ -90,7 +90,7 @@ const ClickableDemo = () => {
       </div>
 
       <Text size="sm" tone="muted">
-        {ultima ? `Pulsaste «${ultima}».` : "Ninguna tarjeta pulsada todavía."}
+        {ultima ? `Pulsó «${ultima}»` : "Ninguna tarjeta pulsada todavía"}
       </Text>
     </div>
   );

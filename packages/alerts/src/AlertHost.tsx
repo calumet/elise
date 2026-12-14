@@ -43,7 +43,6 @@ export const AlertHost: React.FC = () => {
   const current = queue[0];
 
   const labelCancel = useElLabel("cancel");
-  const labelConfirm = useElLabel("confirm");
   const labelOk = useElLabel("ok");
 
   React.useEffect(() => {
@@ -112,7 +111,7 @@ export const AlertHost: React.FC = () => {
               closeAlert(current.id);
             }}
           >
-            {current.confirmLabel ?? (current.variant === "confirm" ? labelConfirm : labelOk)}
+            {current.confirmLabel ?? labelOk}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

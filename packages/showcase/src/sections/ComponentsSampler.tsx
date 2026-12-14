@@ -33,7 +33,7 @@ const ComponentsSampler = () => {
         </TabsList>
         {FACULTADES.map((facultad) => (
           <TabsContent key={facultad} value={facultad} padding="none">
-            <p className="text-sm text-muted-foreground">Escuelas de {facultad.toLowerCase()}.</p>
+            <p className="text-sm text-muted-foreground">Escuelas de {facultad.toLowerCase()}</p>
           </TabsContent>
         ))}
       </Tabs>
@@ -49,7 +49,7 @@ const ComponentsSampler = () => {
           </TabsList>
           {DIAS.map((dia) => (
             <TabsContent key={dia} value={dia} padding="none">
-              <p className="text-sm text-muted-foreground">Clases del {dia.toLowerCase()}.</p>
+              <p className="text-sm text-muted-foreground">Clases del {dia.toLowerCase()}</p>
             </TabsContent>
           ))}
         </Tabs>
@@ -66,12 +66,12 @@ const ComponentsSampler = () => {
       </div>
       <Tabs defaultValue="overview">
         <TabsList className="w-full justify-start">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="details">Details</TabsTrigger>
+          <TabsTrigger value="overview">Resumen</TabsTrigger>
+          <TabsTrigger value="details">Detalles</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           <p className="text-sm text-muted-foreground">
-            Este sampler muestra Tabs, Progress y toggles usando los wrappers del design system.
+            Este sampler muestra Tabs, Progress y toggles usando los wrappers del design system
           </p>
         </TabsContent>
         <TabsContent value="details">

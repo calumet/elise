@@ -23,9 +23,9 @@ const GruposDemo = () => {
   return (
     <div className="flex flex-col gap-6">
       <CheckboxGroup
-        label="Qué te avisamos por correo"
-        description="Los avisos de cobro no se pueden apagar."
-        error={marcados.length === 0 ? "Elegí al menos un aviso." : undefined}
+        label="Qué avisos le llegan por correo"
+        description="Los avisos de cobro no se pueden apagar"
+        error={marcados.length === 0 ? "Elija al menos un aviso" : undefined}
       >
         {AVISOS.map((aviso) => (
           <Checkbox
@@ -89,9 +89,9 @@ const GruposDemo = () => {
             Lista numerada
           </Text>
           <List variant="numbered">
-            <ListItem>Elegí los productos.</ListItem>
-            <ListItem>Confirmá la dirección.</ListItem>
-            <ListItem>Pagá.</ListItem>
+            <ListItem>Elija los productos.</ListItem>
+            <ListItem>Confirme la dirección.</ListItem>
+            <ListItem>Pague.</ListItem>
           </List>
         </div>
       </div>

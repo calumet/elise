@@ -7,10 +7,10 @@ import { Textarea } from "@calumet/elise-ui/textarea";
 import { useState } from "react";
 
 const schema = z.object({
-  name: z.string().min(2, "Nombre es requerido (mínimo 2 caracteres)"),
-  email: z.email("Email inválido"),
-  message: z.string().min(4, "Mensaje es requerido"),
-  agree: z.boolean().refine((val) => val === true, { message: "Debes aceptar los términos." }),
+  name: z.string().min(2, "Escriba su nombre"),
+  email: z.email("Escriba el correo completo, como ada@elise.dev"),
+  message: z.string().min(4, "Escriba el mensaje"),
+  agree: z.boolean().refine((val) => val === true, { message: "Acepte los términos para enviar" }),
 });
 
 const ContactForm = () => {
@@ -26,31 +26,26 @@ const ContactForm = () => {
   });
 
   const onSubmit = form.handleSubmit(() => {
-    setSuccess("Enviado. Gracias por contactarnos.");
+    setSuccess("Mensaje enviado");
   });
 
   return (
     <form method="post" onSubmit={onSubmit} noValidate className="w-full max-w-lg space-y-4">
       <FormRow>
-        <FormField form={form} name="name" label="Nombre" description="Tu nombre completo.">
+        <FormField form={form} name="name" label="Nombre" description="Su nombre completo">
           <Input placeholder="Ada Lovelace" />
         </FormField>
-        <FormField form={form} name="email" label="Email">
+        <FormField form={form} name="email" label="Correo">
           <Input type="email" placeholder="ada@elise.dev" />
         </FormField>
       </FormRow>
-      <FormField
-        form={form}
-        name="message"
-        label="Mensaje"
-        description="Detalla tu solicitud para que podamos ayudarte."
-      >
-        <Textarea placeholder="Cuéntanos tu idea..." />
+      <FormField form={form} name="message" label="Mensaje" description="Detalle su solicitud">
+        <Textarea placeholder="Cuente su idea" />
       </FormField>
       <FormField form={form} name="agree">
         {(field, { error }) => (
           <Checkbox
-            label="Acepto los términos y políticas."
+            label="Acepto los términos y políticas"
             checked={field.value}
             onCheckedChange={field.onChange}
             error={error}

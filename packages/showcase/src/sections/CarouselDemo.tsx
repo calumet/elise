@@ -13,12 +13,12 @@ import { Text } from "@calumet/elise-ui/text";
 const banners: { title: string; detail: string; photo: string; side?: "start" }[] = [
   {
     title: "Legado EISI",
-    detail: "Cincuenta años formando ingenieros de sistemas.",
+    detail: "Cincuenta años formando ingenieros de sistemas",
     photo: "bg-[linear-gradient(135deg,#f5efe3,#d9c7a7_45%,#a8b8c8)]",
   },
   {
     title: "Admisiones 2027",
-    detail: "Inscripciones abiertas hasta el 30 de noviembre.",
+    detail: "Inscripciones abiertas hasta el 30 de noviembre",
     photo: "bg-[linear-gradient(160deg,#fdfdfd,#c9d6df_50%,#e8dccb)]",
     side: "start",
   },

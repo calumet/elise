@@ -3,7 +3,7 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
-## `@calumet/elise-toasts` 0.6.0 y `@calumet/elise-ui` 0.61.0
+## `@calumet/elise-toasts` 0.6.0, `@calumet/elise-ui` 0.61.0 y `@calumet/elise-alerts` 0.5.0
 
 ### Añade
 
@@ -65,9 +65,9 @@ caben encima de la `SaveBar` en un móvil.
 **`elise-toasts` pide `elise-ui` 0.61.0 o posterior.** Lee la franja que
 publica la `SaveBar` y el ancho de `ToastViewport`, que llegan en esa versión.
 
-`elise-alerts` 0.4.7, `elise-blocks` 0.7.8, `elise-editor` 0.3.3,
-`elise-forms` 0.3.13, `elise-tables` 0.10.8 y `elise-themes` 0.2.3 se
-republican para que JSR los publique contra `elise-ui` 0.61.0. No cambian.
+`elise-blocks` 0.7.8, `elise-editor` 0.3.3, `elise-forms` 0.3.13,
+`elise-tables` 0.10.8 y `elise-themes` 0.2.3 se republican contra `elise-ui`
+0.61.0, con los textos de abajo.
 
 **El interruptor ya no va con guardar.** Un `Switch` aplica al instante; en un
 grupo que se guarda con la `SaveBar`, la opción va en `Checkbox`
@@ -84,9 +84,13 @@ botón al pie; ahora no lo lleva.
 `Alert` sobre el formulario. El toast `error` queda para lo que el usuario no
 causó, como perder la conexión.
 
-**La confirmación de descartar trata de usted.** Decía «Lo que editaste se
-pierde»; ahora dice «Lo que editó se pierde», como pide
-[Textos de interfaz](docs/textos.md#1-trato).
+**Los textos de los paquetes siguen [Textos de interfaz](docs/textos.md).**
+Tratan de usted: «Lo que editó se pierde», «Arrastre archivos o haga clic para
+elegir», «Escriba / y elija Imagen». Usan la palabra de cada acción: «Elegir…»
+y «Elegir fecha» en vez de «Seleccionar», «Vaciar la selección» en vez de
+«Limpiar selección», «Quitar» en vez de «Retirar». Y una ayuda o un anuncio de
+una sola oración va sin punto. Cambian en `elise-ui`, `elise-editor`,
+`elise-blocks` y `elise-tables`.
 
 ### Rompe
 
@@ -96,7 +100,16 @@ no dejaba pulsarlas. Ahora el valor por defecto es `bottom-center`, como el
 toast de React Spectrum; el de Polaris React también salía abajo. Quien quiera
 la esquina de antes pasa `position="top-right"`.
 
+**`openAlert` con `variant: "confirm"` exige `confirmLabel`.** El botón
+repite el verbo del título, como «Eliminar», y no hay uno genérico que valga:
+el «Confirmar» de antes es lo que [Textos de interfaz](docs/textos.md#6-confirmaciones)
+prohíbe. Las demás variantes cierran con «Cerrar», que antes era «Aceptar».
+
 ### Corrige
+
+**`openAlert` respeta el idioma activo.** Fijaba «Aceptar» y «Cancelar» en
+español antes de llegar a `AlertHost`, que nunca usaba su traducción. Por lo
+mismo, toda alerta `alert` mostraba «Cancelar» aunque no tuviera `onCancel`.
 
 **Las posiciones de abajo salían arriba.** La base de `ToastViewport` fija
 `top-4`, y `bottom-left` y `bottom-right` le sumaban `bottom-4` sin quitarlo:

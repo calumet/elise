@@ -47,8 +47,8 @@ const VaciosDemo = () => {
           {vaciado ? "Devolver los pedidos" : "Vaciar la lista"}
         </Button>
         <Text size="sm" tone="muted">
-          Vaciá la lista para ver el cartel que ocupa el lugar de la tabla entera, o escribí un
-          nombre que no exista para ver el que va dentro del marco, con el filtro en pie.
+          Vacíe la lista para ver el cartel que ocupa el lugar de la tabla entera, o escriba un
+          nombre que no exista para ver el que va dentro del marco, con el filtro en pie
         </Text>
       </div>
 
@@ -62,7 +62,7 @@ const VaciosDemo = () => {
             </EmptyStateMedia>
             <EmptyStateTitle>Todavía no hay pedidos</EmptyStateTitle>
             <EmptyStateDescription>
-              Cuando alguien compre, el pedido aparece acá.
+              Cuando alguien compre, el pedido aparece acá
             </EmptyStateDescription>
             <EmptyStateActions>
               <Button size="sm">Crear pedido</Button>
