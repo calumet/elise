@@ -104,6 +104,8 @@ const marca = DECISIONS.find((decision) => decision.id === "brand");
 <DecisionControl decision={marca} value={tema} onChange={setTema} />;
 ```
 
+El control ocupa el ancho de su padre y reparte sus opciones según ese ancho, no según su contenido. Donde el padre toma su ancho del contenido (un popover o un posicionado con `w-auto`, `w-fit`, `inline-block`, `float` o una pista `auto` de un grid), su caja mide 0 y el contenido se sale: dale un ancho al padre.
+
 Los controles usan componentes de `@calumet/elise-ui`, así que hay que importar también su hoja:
 
 ```css

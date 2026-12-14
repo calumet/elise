@@ -57,7 +57,10 @@ export type ColorDecision = Common & {
 export type ChoiceDecision = Common & {
   kind: "choice";
   options: readonly ChoiceOption[];
-  /** Cuántas caben por fila. Por defecto, todas. */
+  /**
+   * Cuántas van por fila cuando caben, de 2 a 6; en un contenedor estrecho bajan a 3, 2 o 1. Fuera
+   * de ese rango van siempre tantas como diga. Por defecto, todas.
+   */
   columns?: number;
 };
 
