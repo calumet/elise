@@ -205,8 +205,9 @@ escribe «no ejecutado: plugin no disponible» en la cobertura.
 
 Para cada primitiva nueva o cambio de API, busca cómo lo resuelven al menos
 dos de estos. Empieza por los que Elise declara en `docs/referencias.md`:
-Radix Primitives, que es su base, y Polaris, que consulta para los tokens y
-la división de componentes. Sigue con React Aria y Spectrum, Primer, Carbon y
+Radix Primitives, que es su base, Polaris, que consulta para los tokens y la
+división de componentes, y Astryx, que consulta para el alcance del catálogo
+(su sitio no abría el 2026-12-13). Sigue con React Aria y Spectrum, Primer, Carbon y
 GOV.UK Frontend. Lee su documentación o su
 código, no lo recuerdes: nombres de props, partes del compuesto, valores por
 defecto, comportamiento con teclado y lector de pantalla.
@@ -224,7 +225,8 @@ hallazgo afirma?
 En **`normal`**, antes de escribir cada hallazgo abre el archivo en la línea y
 la fuente citada, y comprueba las dos cosas. Si la fuente es externa, ábrela:
 una cita de memoria no vale. Estás validando algo que encontraste tú, así que
-la duda pesa más: ante ella, DESCARTADO.
+la duda pesa más: si abriste el código y la fuente y dudas, DESCARTADO. Si
+no pudiste abrir uno de los dos, DUDOSO.
 
 En **`ultra`**, manda cada candidato a un subagente verificador **distinto del
 que lo encontró**, en paralelo. Instrucción literal del verificador:
@@ -236,8 +238,9 @@ que lo encontró**, en paralelo. Instrucción literal del verificador:
 > fuente es la comparación con otro proyecto, comprueba que ese proyecto lo
 > hace así y que la consecuencia que se alega para Elise es real; busca en el
 > código, la doc y el PR una razón escrita para la diferencia. Responde
-> CONFIRMADO, DESCARTADO o DUDOSO, con la cita de las comprobaciones. Ante la
-> duda, DESCARTADO.
+> CONFIRMADO, DESCARTADO o DUDOSO, con la cita de las comprobaciones. Si
+> abriste el código y la fuente y dudas, DESCARTADO. DUDOSO es solo para
+> cuando no pudiste abrir uno de los dos.
 
 Al informe entran los CONFIRMADO. Los DUDOSO van en una lista aparte, con la
 duda explícita. Los DESCARTADO se cuentan y no se detallan.

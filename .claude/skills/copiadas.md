@@ -24,7 +24,7 @@ la raíz del repositorio, con el commit nuevo en `SHA`:
 git clone https://github.com/emilkowalski/skills /tmp/emil && git -C /tmp/emil checkout "$SHA"
 for d in .claude/skills/*/; do
   s="$(basename "$d")"
-  [ -d "/tmp/emil/skills/$s" ] || continue
+  [ "$s" = revisar-pr-elise ] && continue
   rm -rf "$d" && cp -R "/tmp/emil/skills/$s" .claude/skills/ && cp /tmp/emil/LICENSE "$d"
 done
 ```

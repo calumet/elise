@@ -2,7 +2,8 @@
 
 Cada eje dice a qué clases de cambio aplica (fase 1 de `SKILL.md`), qué se
 pregunta, dónde lo dice Elise y qué sistemas de diseño piden lo mismo. Las URL
-se leyeron el 2026-12-13. Antes de citar una, ábrela,
+se leyeron el 2026-12-13. Las de Polaris son de su repositorio archivado el
+2026-09-11: valen como precedente, no como práctica vigente. Antes de citar una, ábrela,
 porque la regla 1 pide el pasaje y no el recuerdo.
 
 Dos ejes quedan fuera mientras Elise no los necesite: el presupuesto de tamaño
@@ -105,7 +106,7 @@ system.
 - Carbon pide contraste de 4.5:1 y pruebas manuales con lectores de pantalla:
   https://carbondesignsystem.com/contributing/component-checklist/
 - Polaris prueba los roles ARIA en VoiceOver y NVDA antes de ponerlos:
-  https://github.com/Shopify/polaris/blob/main/documentation/Accessibility.md
+  https://github.com/Shopify/polaris-react-archive/blob/main/documentation/Accessibility.md
 - React Aria documenta su criterio de calidad por dispositivo y lector:
   https://react-aria.adobe.com/quality
 
@@ -140,7 +141,7 @@ cambiada, corrección, e infraestructura cuando cambia lo que se publica
 - Primer pide en la plantilla de PR la estrategia de despliegue en los
   consumidores: https://github.com/primer/react/blob/main/.github/pull_request_template.md
 - Polaris deprecia con aviso previo, migración y guía de actualización:
-  https://github.com/Shopify/polaris/blob/main/documentation/Deprecation%20guidelines.md
+  https://github.com/Shopify/polaris-react-archive/blob/main/documentation/Deprecation%20guidelines.md
 - Primer marca lo deprecado con `@deprecated` y una regla de lint, no con avisos
   en consola:
   https://github.com/primer/react/blob/main/contributor-docs/adrs/adr-019-deprecating-props.md
@@ -188,6 +189,8 @@ cambiada.
 - ¿Tiene ejemplo en la vitrina, con los estados que importan?
 - ¿Un componente nuevo está en el barrel de `packages/ui/src/components/index.ts`?
 - ¿Los textos que ve el usuario cumplen `textos.md`?
+- Una norma o una skill nueva, ¿queda escrita o enlazada en el documento que
+  la gobierna (`linter.md`, `reglas-ui.md`, `copiadas.md`)?
 
 **Elise:** `CONTRIBUTING.md` # Pull Requests; `componentes.md`;
 `utilidades.md`.
@@ -197,7 +200,7 @@ cambiada.
 - Carbon pide documentación extensa en Storybook y en su sitio:
   https://carbondesignsystem.com/contributing/component-checklist/
 - Polaris pide actualizar la documentación del componente en su plantilla de
-  PR: https://github.com/Shopify/polaris/blob/main/.github/PULL_REQUEST_TEMPLATE.md
+  PR: https://github.com/Shopify/polaris-react-archive/blob/main/.github/PULL_REQUEST_TEMPLATE.md
 
 ## 8. Comportamiento en pantalla y casos extremos
 
@@ -221,4 +224,4 @@ se ven en pantalla.
 - Carbon pide en la plantilla de PR pruebas que cubran el cambio:
   https://github.com/carbon-design-system/carbon/blob/main/.github/PULL_REQUEST_TEMPLATE.md
 - Polaris pide probar en varios navegadores y la accesibilidad en la plantilla
-  de PR: https://github.com/Shopify/polaris/blob/main/.github/PULL_REQUEST_TEMPLATE.md
+  de PR: https://github.com/Shopify/polaris-react-archive/blob/main/.github/PULL_REQUEST_TEMPLATE.md
