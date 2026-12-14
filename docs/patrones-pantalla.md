@@ -224,6 +224,17 @@ Si el grupo se guarda con la barra, la opción va en `Checkbox`. Así lo piden
 Polaris y Primer, y Carbon lo desaconseja: mezclar los dos deja sin saber
 cuándo se aplicó el cambio.
 
+**Lo que aplica al instante va en su propia sección.** Un `Switch`, un orden
+que se arrastra o cualquier control que guarda solo no comparte `Section` con
+campos que esperan la barra. Primer lo pide así: un mismo formulario nunca
+mezcla las dos formas de guardar. La barra que aparece o no aparece es lo que le
+dice al usuario cuál de las dos tocó, sin texto que lo explique.
+
+**Un cambio instantáneo que no se ve se confirma.** Si el control ya muestra el
+cambio, como un interruptor que se mueve o una fila que cambia de lugar, no
+lleva nada más. Si el efecto queda fuera de la pantalla, Primer pide confirmar
+que se aplicó; acá se confirma con un toast, como guardar.
+
 **Lo que destruye va al final y aparte.** Restablecer o borrar la cuenta en la
 misma sección que el nombre de la tienda invita a pulsarlo mientras se edita
 otra cosa.
@@ -294,6 +305,7 @@ a mano sobre la pantalla, y dos se encuentran buscando en el código:
 | Regla                                      | Cómo se revisa                                                           |
 | ------------------------------------------ | ------------------------------------------------------------------------ |
 | El interruptor nunca va con guardar        | Un `Switch` en el mismo formulario que una `SaveBar` o `AppShellSaveBar` |
+| Lo instantáneo, en su propia sección       | Un control que guarda solo no comparte `Section` con campos de la barra  |
 | Un error que se resuelve no va en un toast | Cada `toast({ variant: "error" })` dice algo que el usuario no causó     |
 | Sin botón de guardar al pie                | Ningún `type="submit"` visible en una pantalla con `SaveBar`             |
 | Una sólida como mucho                      | La cabecera, a 1280px, tiene un solo `Button` sin `variant`              |

@@ -22,6 +22,10 @@ un error. Y cuándo una tarea va en un diálogo o en su propia pantalla
 grupo que se guarda con la `SaveBar`, la opción va en `Checkbox`
 ([Ajustes](docs/patrones-pantalla.md#5-ajustes)).
 
+**Lo que aplica al instante va en su propia sección.** No comparte `Section`
+con campos que esperan la `SaveBar`, y si su efecto no se ve se confirma con un
+toast.
+
 **La `SaveBar` es la única forma de guardar.** Antes la norma dejaba además un
 botón al pie; ahora no lo lleva.
 
