@@ -17,7 +17,8 @@ export default defineConfig(
       "**/.next/**",
       // Fallan a propósito; los comprueba `check:linter`.
       "packages/linter/casos/**",
-      // Copiadas sin modificar de emilkowalski/skills.
+      // Las skills copiadas de emilkowalski/skills traen scripts que no se
+      // tocan; la propia, revisar-pr-elise, es solo Markdown.
       ".claude/**",
     ],
     overrides: [

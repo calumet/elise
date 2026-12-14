@@ -190,6 +190,8 @@ Usa mensajes claros y descriptivos con [Conventional Commits](https://www.conven
   - `patch` para correcciones (`0.1.0 -> 0.1.1`)
   - `minor` para features retrocompatibles (`0.1.x -> 0.2.0`)
   - `major` para cambios incompatibles
+  - En `0.x`, un cambio incompatible sube el `minor` (`0.58.x -> 0.59.0`) y se
+    cuenta bajo `### Rompe` en el `CHANGELOG.md`. Nunca va en un `patch`.
 - Un paquete que usa `elise-ui` lo declara como peer con `">=0.39.0 <1.0.0"`, y
   como `devDependency` con `workspace:*`; nunca en `dependencies` ni con
   `workspace:^`. En `0.x`, `^0.39.0` no admite la `0.40.0`, así que cada minor de
