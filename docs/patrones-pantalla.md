@@ -2,7 +2,9 @@
 
 Un panel de administración tiene cuatro clases de pantalla. Cada una se
 reconoce por lo que el usuario viene a hacer, y todo lo demás que aparece en
-ella es un bloque de [Patrones de bloque](patrones-bloque.md).
+ella es un bloque de [Patrones de bloque](patrones-bloque.md). Las páginas de un
+sitio público, que no viven dentro de `AppShellMain`, están en
+[Patrones del sitio](patrones-sitio.md).
 
 Ninguna de las cuatro es un componente. Son composiciones del catálogo, y por
 eso se documentan acá en vez de exportarse. Un componente-pantalla obliga a
@@ -43,13 +45,29 @@ Las cuatro comparten el mismo esqueleto.
 | Título                 | `Text as="h1"`, uno por documento. El tamaño va aparte de la semántica                     |
 | Ancho                  | Sale de `Container`. La pantalla no declara `max-w-*`                                      |
 | Margen lateral         | Lo pone `AppShellMain`. `Container` no suma el suyo ahí dentro: no pases `gutter={false}`  |
-| Acciones               | Una sólida como mucho. El resto en `outline`                                               |
+| Acciones               | Una sólida como mucho y hasta tres en `outline`. Las demás, en «Más acciones»              |
 | `flex-wrap` y `gap-y`  | Sin envolver, tres botones piden 302px y a 360px de pantalla se salen de la banda de 228px |
 | `min-w-0` en el título | Sin él, un título largo empuja las acciones fuera del contenedor                           |
 
-El contenido de las cuatro se reparte en `Section`, una por grupo. Una pantalla
-que ponga contenido suelto entre secciones pierde el ritmo vertical y deja
-huérfano lo que no está en ninguna.
+**La acción sólida es la tarea a la que se viene.** Crear en un listado,
+guardar en un formulario. Una pantalla que solo se lee, sin una tarea única, no
+lleva ninguna sólida: todas sus acciones van en `outline`. El tope de una
+sólida y tres secundarias es el de la página de Polaris.
+
+**En estrecho, las secundarias se juntan en un menú.** Por debajo de 640px
+queda a la vista la sólida, y las demás pasan a un único `DropdownMenu` abierto
+desde un botón de icono. Polaris las enrolla igual en pantallas estrechas, y
+Primer manda la acción del final a un botón de desborde.
+
+El contenido de las cuatro se reparte en `Section`, una por grupo. Un grupo es
+lo que se entiende bajo un solo título. Una pantalla que ponga contenido suelto
+entre secciones pierde el ritmo vertical y deja huérfano lo que no está en
+ninguna.
+
+**Un grupo pasa a su propia pantalla cuando tiene su propia tarea.** Si trae su
+propio listado o se guarda aparte del resto, deja de ser una sección y queda
+detrás de un [Menú de subpantallas](patrones-bloque.md#4-menú-de-subpantallas).
+Cada pantalla sirve a un solo propósito, como pide la navegación de Polaris.
 
 **La navegación depende de cuántos destinos hay.** Hasta cinco, en la segunda
 fila de la cabecera con `AppShellHeaderNav`; desde seis, en la barra lateral con
@@ -62,42 +80,28 @@ son ninguna de las cuatro, porque el usuario no viene a recorrerlas sino a
 trabajar dentro. Ahí no hay `Container` que tope el ancho, las franjas van de
 canto a canto y lo que se desplaza es cada panel.
 
-### Una página pública
-
-La cabecera de la página, con el título, tiene el mismo ancho y la misma
-alineación en todas. Lo que cambia es el contenido, según de dónde cuelga la
-página:
-
-| Página                                                      | Contenido                                                  |
-| ----------------------------------------------------------- | ---------------------------------------------------------- |
-| Cuelga del menú del sitio: un texto, un catálogo, una ficha | `<Container size="reading" align="start">`, bajo el título |
-| Suelta o personal: una noticia, un aviso, los datos de uno  | `Container` `sm` o `md`, centrado                          |
-| De datos: una tabla, un calendario, una rejilla             | El ancho entero                                            |
-
-En una página que cuelga del menú importa dónde está uno, y la lectura arranca
-en el borde del título; un índice de la sección va a su izquierda y lo que
-acompaña, a su derecha. A una página suelta se llega desde una lista o un aviso,
-no recorriendo el sitio, y se lee sola en el centro. Por lo mismo, solo la que
-cuelga del menú lleva migas: empiezan en la portada y terminan en la página de
-arriba, porque el título ya nombra la actual.
-
 ## 2. Inicio
 
 El usuario viene a enterarse del estado general y a seguir a otra pantalla.
 
 | Parte                | Bloque                                                                    |
 | -------------------- | ------------------------------------------------------------------------- |
-| Algo que atender ya  | `Alert` descartable, encima de todas las secciones                        |
+| Algo que atender ya  | `Alert`, encima de todas las secciones                                    |
 | Números del negocio  | [Tarjeta de métricas](patrones-bloque.md#5-tarjeta-de-métricas)           |
 | Qué falta configurar | [Guía de puesta en marcha](patrones-bloque.md#8-guía-de-puesta-en-marcha) |
 | Algo que ofrecer     | [Tarjeta de anuncio](patrones-bloque.md#6-tarjeta-de-anuncio)             |
 | Ayuda                | [Pie de ayuda](patrones-bloque.md#9-pie-de-ayuda)                         |
 
+**Ninguna parte es obligatoria, y las que estén van en el orden de la tabla.**
+Un inicio sin nada que configurar no lleva la guía.
+
 **Es la única pantalla sin título propio.** El nombre de la aplicación ya está
 en la barra, y repetirlo como encabezado gasta el primer renglón.
 
-**El aviso va arriba y se puede descartar.** Un aviso permanente en el inicio
-deja de leerse a la tercera visita.
+**El aviso se descarta, salvo que pida actuar.** Un aviso permanente en el
+inicio deja de leerse a la tercera visita, así que lleva `onDismiss`. El que
+pide una acción para que algo siga funcionando no lo lleva y se queda hasta que
+se resuelve, como el banner de Polaris.
 
 ## 3. Listado
 
@@ -114,37 +118,12 @@ El usuario viene a encontrar un registro entre muchos.
 estado vacío ocupa el lugar de la tabla entera, porque no hay filtros que
 preservar. Con filtros puestos que no devuelven nada, el aviso va dentro del
 marco y debajo de la barra de filtros, ya que la salida es quitar el filtro y
-para eso tiene que seguir a la vista.
-
-El segundo caso va en un `TableEmpty`, que ocupa el sitio de las filas y deja la
-barra en pie. Se declara al lado del cuerpo y sale cuando `empty` lo dice; con
-eso la franja de paginar desaparece, ya que sin filas no hay páginas.
-
-```tsx
-<Table
-  empty={filas.length === 0}
-  filters={<SearchField … value={escrito} onValueChange={setEscrito} onValueCommit={buscar} />}
->
-  <TableHeader>…</TableHeader>
-  <TableBody>…</TableBody>
-  <TableEmpty>
-    <EmptyState size="sm">…</EmptyState>
-  </TableEmpty>
-</Table>
-```
-
-**El buscador consulta solo.** Con las filas en memoria basta con
-`onValueChange`. Si cada búsqueda va al servidor, `onValueCommit` la lanza tras
-una pausa al escribir, con Intro o al vaciar, sin que la pantalla monte un
-formulario ni su propio temporizador.
-
-**La tabla decide entre tabla y lista.** `Table` con `variant="auto"` pasa a
-lista por debajo de 490px, donde tres columnas ya no caben sin partir el texto
-por letras.
+para eso tiene que seguir a la vista. Cómo se arma el segundo está en
+[Tabla de índice](patrones-bloque.md#2-tabla-de-índice).
 
 ## 4. Ficha
 
-El usuario viene a leer o editar un registro concreto.
+El usuario viene a crear, leer o editar un registro concreto.
 
 | Parte             | Componente                                  |
 | ----------------- | ------------------------------------------- |
@@ -179,12 +158,22 @@ pide [Maquetar y escribir texto](reglas-ui.md#17-maquetar-y-escribir-texto):
 `minmax(0, 1fr)` en la pista principal, ya que una pista `1fr` no baja de su
 contenido y una tabla ancha empuja la columna de apoyo fuera de la pantalla.
 
+**Crear usa la misma ficha, vacía.** Quien crea un registro aprende ahí cómo se
+ve y dónde se edita después. No hay un paso intermedio en un diálogo antes de
+llegar a ella: lo que se configuraría ahí va en la ficha recién creada, como
+pide Polaris. El título dice qué se crea, como «Pedido nuevo», y tras guardar la
+pantalla queda en la ficha del registro, ya con su nombre.
+
+**Se guarda como los ajustes.** Una ficha que se edita sigue las reglas de
+guardar de [Ajustes](#5-ajustes): `SaveBar` mientras haya cambios, sin botón al
+pie, y el interruptor solo donde aplica al instante.
+
 **Eliminar pasa por `AlertDialog`.** Destruye un registro y no hay deshacer.
-Lo que actúa sobre el registro entero (duplicar, archivar, eliminar) va en la
-fila del título, alineado a la derecha: las acciones frecuentes como botones y
-el resto en «Más acciones». Eliminar va al final de ese menú, en `danger`. No
-lleva sección de peligro al final: eso es de los [Ajustes](#5-ajustes). Desde
-el listado, eliminar es una acción en lote sobre la selección
+Lo que actúa sobre el registro entero (duplicar, archivar, eliminar) va en las
+acciones de la cabecera, con el tope del [marco](#1-el-marco-común). Eliminar va
+al final de «Más acciones», en `danger`. No lleva sección de peligro al final:
+eso es de los [Ajustes](#5-ajustes). Desde el listado, eliminar es una acción
+en lote sobre la selección
 ([Tabla de índice](patrones-bloque.md#2-tabla-de-índice)).
 
 ## 5. Ajustes
@@ -195,28 +184,72 @@ El usuario viene a cambiar algo que ya estaba configurado.
 | --------------------- | ----------------------------------------------------------------- |
 | Cada grupo            | `Section` con su `heading`                                        |
 | Explicación del grupo | Un `Text` con `tone="muted"` dentro                               |
-| Controles             | `Field`, `Switch`, `CheckboxGroup`, `Select`                      |
+| Controles             | `Field`, `Checkbox`, `CheckboxGroup`, `Select`                    |
 | Ir a un subajuste     | [Menú de subpantallas](patrones-bloque.md#4-menú-de-subpantallas) |
 | Acciones destructivas | Su propia sección, al final (borrar la cuenta o el espacio)       |
-| Cambios sin guardar   | `SaveBar`, flotando abajo mientras haya sin guardar               |
+| Cambios sin guardar   | `SaveBar`, la única forma de guardar                              |
 
 **El ancho baja a `sm`.** Una pantalla de ajustes es una columna de
 formularios, y a los 1152px de `lg` los campos quedan más anchos que cualquier
 valor que se escriba en ellos. Los 672px de `sm` son la medida más cercana a la
 que usa la referencia, 662px.
 
-**Un interruptor no necesita botón de guardar.** El resto de los controles sí,
-y el botón vive al pie de la pantalla, no dentro de cada grupo.
+**Se guarda con `SaveBar`, y solo con ella.** Aparece en cuanto hay un cambio,
+con una sección o con diez, y lleva guardar y descartar a una capa que flota
+abajo sin mover lo que se está editando. No hay botón de guardar al pie: Polaris
+retiró las acciones al pie de la página en favor de su barra. Dentro del marco
+va `AppShellSaveBar`, que la cabecera pinta en el sitio del buscador; cómo se
+conecta está en [Componentes](componentes.md).
 
-**Con varias secciones, el pie no alcanza.** A los cinco grupos queda varias
-pantallas por debajo del primer campo, así que quien cambia algo arriba pierde
-de vista el único control que lo aplica y nada le dice que sigue sin guardarse.
-Ahí entra `SaveBar`, que aparece mientras haya cambios y se lleva el guardar y
-el descartar a una capa que flota abajo, sin mover lo que se está editando.
-Dentro del marco va `AppShellSaveBar`: se escribe en la pantalla y la cabecera
-la pinta en el sitio del buscador. El botón del pie se
-queda: la barra avisa, no lo sustituye.
+**El interruptor aplica al instante y nunca va con guardar.** Un `Switch`
+cambia el ajuste en el momento en que se pulsa, sin `SaveBar` que lo confirme.
+Si el grupo se guarda con la barra, la opción va en `Checkbox`. Así lo piden
+Polaris, Primer y Carbon: mezclar los dos deja sin saber cuándo se aplicó el
+cambio.
 
 **Lo que destruye va al final y aparte.** Restablecer o borrar la cuenta en la
 misma sección que el nombre de la tienda invita a pulsarlo mientras se edita
 otra cosa.
+
+## 6. Los estados de una pantalla
+
+Cualquiera de las cuatro pasa por estos estados, y cada uno tiene su sitio.
+
+**Mientras carga, la forma de la pantalla.** El título y las acciones van con
+su texto real, y donde irán los datos va `Skeleton` con la forma de lo que
+llega: filas para una tabla, bloques para una tarjeta. No hay un spinner a
+pantalla entera, que deja la vista vacía, como piden Polaris y Carbon. Una
+carga que tarda menos de un segundo no muestra nada, como pide Primer.
+
+**Si no carga, el marco se queda.** La cabecera y la navegación siguen en pie,
+y en el sitio del contenido va un `EmptyState` que dice qué pasó y ofrece una
+salida. Ninguno muestra códigos como 404 o 403, como pide GOV.UK:
+
+| Qué pasó                  | El título dice                   | La salida         |
+| ------------------------- | -------------------------------- | ----------------- |
+| Falló al traer los datos  | Que no se pudo cargar            | Reintentar        |
+| El registro no existe     | Que no se encontró               | Volver al listado |
+| No tiene permiso para ver | Que no tiene acceso a esta vista | Volver al inicio  |
+
+**Salir con cambios pide confirmar.** Mientras la `SaveBar` está a la vista,
+navegar a otra pantalla abre un `AlertDialog` que ofrece descartar o seguir
+editando. `retain` cubre cerrar la pestaña; la navegación interna la conecta la
+pantalla con su enrutador leyendo el mismo `dirty`. Es lo que hace la barra de
+guardado de Shopify, que deja al usuario en la página.
+
+**Guardar bien se confirma con un toast.** De tres palabras como mucho, como
+«Pedido guardado», y abajo al centro, lejos de la cabecera. Un error nunca va
+en un toast, porque se va solo antes de que se pueda leer.
+
+**Un error de formulario se avisa dos veces.** Arriba del formulario va un
+`Alert` en `danger` con la lista de lo que falló, cada punto enlazado a su
+campo, y recibe el foco. Cada campo lleva además su `InlineError`. El resumen
+va siempre, aunque falle un solo campo, como pide GOV.UK.
+
+## 7. Diálogo o pantalla
+
+**Un diálogo es para una decisión o una tarea corta.** Confirmar, elegir una
+opción, escribir un nombre. Un formulario de más de unos pocos campos, o uno
+que necesita ver el resto de la página para llenarse, va en su propia pantalla.
+Polaris, Primer y Carbon coinciden: un diálogo no lleva una página entera
+adentro.

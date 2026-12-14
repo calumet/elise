@@ -2,6 +2,7 @@ import { ChevronLeft, X } from "@calumet/elise-icons";
 import { Badge } from "@calumet/elise-ui/badge";
 import { Button } from "@calumet/elise-ui/button";
 import { ButtonGroup } from "@calumet/elise-ui/button-group";
+import { Checkbox } from "@calumet/elise-ui/checkbox";
 import { Container } from "@calumet/elise-ui/container";
 import { Field } from "@calumet/elise-ui/field";
 import { Image } from "@calumet/elise-ui/image";
@@ -19,7 +20,6 @@ import {
   SelectValue,
 } from "@calumet/elise-ui/select";
 import { InlineStack } from "@calumet/elise-ui/stack";
-import { Switch } from "@calumet/elise-ui/switch";
 import {
   Table,
   TableBody,
@@ -183,7 +183,7 @@ const PantallaFicha = () => (
               min={0}
               suffix="bolsas"
             />
-            <Switch
+            <Checkbox
               label="Vender sin stock"
               description="Permite comprar aunque el stock esté en cero."
             />
