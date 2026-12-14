@@ -31,7 +31,9 @@ export type LinkProps = React.ComponentProps<"a"> & {
    *   diciendo que se puede pulsar.
    * - `muted`: el tono apagado de su superficie, que pasa al principal al
    *   apuntarlo. Para una lista o un pie donde todo es enlace.
-   * - `critical`: lleva a algo que destruye o que ya falló.
+   * - `critical`: lleva a algo que destruye o que ya falló. Al apuntarlo
+   *   engrosa el subrayado y no cambia de color: el rojo sólido es un relleno y
+   *   no llega a 4.5:1 como texto.
    */
   tone?: "auto" | "neutral" | "muted" | "critical";
 
@@ -60,8 +62,7 @@ const tones: Record<NonNullable<LinkProps["tone"]>, string> = {
   auto: "text-link hover:text-link-hover active:text-link-active",
   neutral: "text-inherit",
   muted: "text-muted-foreground hover:text-foreground",
-  critical:
-    "text-destructive-subtle-foreground hover:text-destructive-hover active:text-destructive-active",
+  critical: "text-destructive-subtle-foreground hover:decoration-2",
 };
 
 const weights: Record<NonNullable<LinkProps["weight"]>, string> = {

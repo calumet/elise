@@ -4,16 +4,19 @@
  * Sale cuando un envío falla en dos campos o más, como en Polaris: el foco viene
  * aquí, quien usa lector de pantalla oye la lista entera y quien mira ve un solo
  * sitio con todo lo que falta. Con un solo error no sale y el foco va al campo,
- * que ya dice qué falta. Lo que se decide al enviar se mantiene: si quedan dos y
- * se corrige uno, el resumen sigue con el que falta.
+ * que ya dice qué falta. Si ese campo no está en la pantalla, sale el resumen.
+ * Si el foco ya estaba en él, como al pulsar Intro dentro, el error se anuncia
+ * en una región viva oculta, porque enfocarlo otra vez no dice nada. Lo que se
+ * decide al enviar se mantiene: si quedan dos y se corrige uno, el resumen
+ * sigue con el que falta.
  *
  * El foco va al contenedor y el rol de alerta lo pone el `Alert` de adentro:
  * con el rol en el elemento enfocado, JAWS leía solo el título. GOV.UK separó
  * los dos por eso.
  *
- * El anillo sale solo si el foco llegó con el teclado, como el `Banner` de
- * Polaris: tras pulsar «Enviar» con el ratón sobraría. Los enlaces van en el
- * tono crítico del aviso, no en el azul de enlace sobre el rojo.
+ * El anillo va con `focus-visible`, como pide la norma de foco de Elise. Los
+ * enlaces van en el tono crítico del aviso, no en el azul de enlace sobre el
+ * rojo.
  *
  * Cada enlace lleva a su campo, o a su grupo con el `id` del grupo. Sube a la
  * vista el rótulo del campo o del grupo, y después enfoca el control sin
@@ -41,7 +44,8 @@ export type ErrorSummaryProps = Omit<React.ComponentProps<"div">, "title" | "chi
   title: React.ReactNode;
   errors: readonly ErrorSummaryItem[];
   /**
-   * Cada cambio lleva el foco al resumen. Con react-hook-form es
+   * Cada valor nuevo decide si el resumen sale y adónde va el foco; puede
+   * volver a cero, como con `reset`. Con react-hook-form es
    * `formState.submitCount`, y el formulario va con `shouldFocusError: false`.
    */
   submitCount: number;
@@ -86,8 +90,8 @@ const followLink = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) 
 };
 
 /**
- * El resumen de errores. Va siempre montado: sin errores no dibuja nada, y así
- * recuerda a qué envío ya le dio el foco.
+ * El resumen de errores. Va siempre montado: sin resumen deja solo su región
+ * viva, y así recuerda a qué envío ya le dio el foco.
  */
 export function ErrorSummary({
   title,
@@ -104,9 +108,21 @@ export function ErrorSummary({
   /* Se decide una vez por envío, con los primeros errores que llegan, también si
      los del servidor llegan después; los que aparecen al corregir un campo no le
      quitan el foco a quien escribe. */
-  const [attempt, setAttempt] = React.useState({ count: 0, field: "", show: false });
-  if (hasErrors && submitCount > attempt.count) {
-    setAttempt({ count: submitCount, field: errors[0]?.id ?? "", show: errors.length > 1 });
+  const [attempt, setAttempt] = React.useState({
+    count: 0,
+    field: "",
+    show: false,
+    announce: false,
+  });
+  if (hasErrors && submitCount !== attempt.count) {
+    const field = errors[0]?.id ?? "";
+    const show = errors.length > 1 || document.getElementById(field) === null;
+    setAttempt({
+      count: submitCount,
+      field,
+      show,
+      announce: !show && document.activeElement?.id === field,
+    });
   }
 
   /* Corre después de pintar, así que gana al foco que `Form` deja en el primer
@@ -117,7 +133,14 @@ export function ErrorSummary({
     else focusField(attempt.field);
   }, [attempt]);
 
-  if (!hasErrors || !attempt.show) return null;
+  if (!hasErrors || !attempt.show) {
+    const single = attempt.announce ? errors.find((error) => error.id === attempt.field) : null;
+    return (
+      <div role="status" className="sr-only" data-slot="error-summary-status">
+        {single?.message}
+      </div>
+    );
+  }
 
   return (
     <div

@@ -337,18 +337,19 @@ lo escrito, la barra sigue a la vista y arriba del formulario va un `Alert` en
 `danger` que dice qué pasó y se queda hasta que se resuelve. El toast `error`
 queda para lo que no causó el usuario y no tiene que resolver ahí, como «Sin
 conexión». Polaris reparte igual su banner y su toast. Si el servidor rechaza
-campos concretos, manda el resumen de errores de
-abajo, que ya dice qué pasó; el `Alert` de fallo es para cuando no hay campo
-que señalar. Nunca van los dos.
+campos concretos, mandan los errores de campo de abajo: el resumen si son dos o
+más, y si es uno, el error en su campo. El `Alert` de fallo es para cuando no
+hay campo que señalar. Nunca van los dos.
 
 **Un error de formulario se avisa en su campo.** Cada campo con error lleva su
 `InlineError`. Si el envío falla en dos campos o más, arriba del formulario va
 además un `ErrorSummary` con la lista de lo que hay que hacer, cada punto
 enlazado a su campo, y el título dice cuántos cambios faltan: «Para continuar,
 haga 2 cambios», no «Hay 2 errores». Con un solo error no hay resumen: el foco va
-al campo, que ya dice qué falta, y un aviso arriba repetiría lo mismo. Así lo
-hace Polaris; GOV.UK pone el resumen siempre, pero sus formularios son largos y
-de una pregunta por página. Al enviar solo se anuncia el resumen: el
+al campo, que ya dice qué falta, y un aviso arriba repetiría lo mismo. Elise
+sigue a Polaris; GOV.UK, en cambio, pone el resumen siempre. Si el foco ya
+estaba en ese campo, el error se anuncia en una región viva oculta, y si el
+campo no está en la pantalla, sale el resumen. Al enviar solo se anuncia el resumen: el
 `InlineError` de un campo no es región viva y se lee por `aria-describedby` al
 llegar al campo, y así tres errores no suenan como cuatro alertas seguidas.
 
@@ -405,5 +406,5 @@ encuentran buscando en él, y las demás se miran sobre la pantalla.
 | Crear usa la ficha                         | Crear abre el mismo sitio donde se editan los datos: la ficha vacía o, si son una tarea corta, el diálogo      |
 | Las acciones mientras carga                | Con la red lenta, las acciones sobre el registro están en `Skeleton` y la de crear está activa                 |
 | El título del toast                        | Cada `toast()` lleva un `title` de tres palabras como mucho y una `description`                                |
-| El resumen o el `Alert` de fallo           | Con un error de servidor sobre campos, la pantalla muestra el resumen y no el `Alert` de fallo                 |
+| El resumen o el `Alert` de fallo           | Con errores de servidor sobre dos campos, la pantalla muestra el resumen y no el `Alert` de fallo              |
 | Diálogo o pantalla                         | A 1280 por 800, el cuerpo de un `DialogContent size="lg"` no se desplaza                                       |

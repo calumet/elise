@@ -12,6 +12,12 @@ export type FormErrorSummaryProps<
   TTransformedValues = TFieldValues,
 > = {
   form: UseFormReturn<TFieldValues, unknown, TTransformedValues>;
+  /**
+   * El título del resumen según los cambios que faltan, para nombrar la acción
+   * del formulario, como «Para guardar, haga 2 cambios». Por defecto,
+   * `forms.errorSummary` y `forms.errorSummaryOne`.
+   */
+  title?: (count: number) => React.ReactNode;
   /** El título del aviso de un fallo sin campo que señalar, el de `errors.root`. */
   rootTitle?: React.ReactNode;
   /**
@@ -45,7 +51,8 @@ const byPosition = (a: Element | null, b: Element | null): number => {
 /**
  * El resumen de errores de un formulario de `useZodForm`, arriba de los campos.
  * Lee los errores del formulario y enlaza cada uno al control de su `FormField`,
- * en el orden de la pantalla: cada campo no necesita más que su `name`. Sale tras
+ * en el orden de la pantalla. Un campo con `label` no necesita más que su
+ * `name`; uno sin `label` pasa `id={field.id}` a su control. Sale tras
  * un envío que falló en dos campos o más y se enfoca una vez por envío; con uno
  * solo, el foco va a ese campo. El formulario va con
  * `shouldFocusError: false`. Un error sin campo, el de `errors.root`, va en un
@@ -65,6 +72,7 @@ export function FormErrorSummary<
   TTransformedValues = TFieldValues,
 >({
   form,
+  title,
   rootTitle,
   submitCount,
 }: FormErrorSummaryProps<TFieldValues, TTransformedValues>): React.JSX.Element {
@@ -91,14 +99,18 @@ export function FormErrorSummary<
         .sort((a, b) => byPosition(a.element, b.element))
         .map(({ item }) => item)
     : [];
-  const title = useElLabel(items.length === 1 ? "errorSummaryOne" : "errorSummaryMany", {
+  const defaultTitle = useElLabel(items.length === 1 ? "errorSummaryOne" : "errorSummary", {
     count: items.length,
   });
   const rootMessage = formErrors.root?.message;
 
   return (
     <>
-      <ErrorSummary title={title} errors={items} submitCount={seen.failed} />
+      <ErrorSummary
+        title={title ? title(items.length) : defaultTitle}
+        errors={items}
+        submitCount={seen.failed}
+      />
       {rootMessage && linked.length === 0 ? (
         <Alert tone="danger">
           {rootTitle ? <AlertTitle>{rootTitle}</AlertTitle> : null}

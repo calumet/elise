@@ -7,7 +7,7 @@ Plataforma frontend de Calumet: design system (Radix UI primitives + [Tailwind C
 | Paquete                                    | Descripción                                                                       |
 | ------------------------------------------ | --------------------------------------------------------------------------------- |
 | [`@calumet/elise-ui`](packages/ui)         | Librería principal con 58 componentes accesibles                                  |
-| [`@calumet/elise-forms`](packages/forms)   | `useZodForm` y `FormField` (react-hook-form + Zod)                                |
+| [`@calumet/elise-forms`](packages/forms)   | `useZodForm`, `FormField` y `FormErrorSummary` (react-hook-form + Zod)            |
 | [`@calumet/elise-tables`](packages/tables) | `DataTable` con filtros, ordenamiento, paginación y export (TanStack React Table) |
 | [`@calumet/elise-editor`](packages/editor) | Editor de texto y de bloques sobre Plate, con render a HTML                       |
 | [`@calumet/elise-toasts`](packages/toasts) | Sistema de toasts (event bus + `Toaster`)                                         |

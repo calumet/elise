@@ -18,7 +18,7 @@ const schema = z.object({
   name: z.string().min(2, "Escriba su nombre"),
   email: z.email("Escriba el correo completo, como ada@elise.dev"),
   topic: z.string().min(1, "Elija el tema"),
-  channel: z.string().min(1, "Elija cómo le respondemos"),
+  channel: z.string().min(1, "Elija cómo prefiere la respuesta"),
   message: z.string().min(4, "Escriba el mensaje"),
   agree: z.boolean().refine((val) => val === true, { message: "Acepte los términos para enviar" }),
 });
@@ -66,7 +66,11 @@ const ContactForm = () => {
       <FormField form={form} name="topic" label="Tema">
         {(field) => (
           <Select value={field.value} onValueChange={field.onChange}>
-            <SelectTrigger id={field.id} aria-invalid={field["aria-invalid"]}>
+            <SelectTrigger
+              id={field.id}
+              aria-invalid={field["aria-invalid"]}
+              aria-describedby={field["aria-describedby"]}
+            >
               <SelectValue placeholder="Elegir tema" />
             </SelectTrigger>
             <SelectContent>
@@ -80,7 +84,7 @@ const ContactForm = () => {
         {(field, { error }) => (
           <RadioGroup
             id={field.id}
-            label="Cómo le respondemos"
+            label="Cómo prefiere la respuesta"
             value={field.value}
             onValueChange={field.onChange}
             error={error}

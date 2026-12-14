@@ -495,12 +495,13 @@ que cada una quiere ser dueña del estado.
 El resumen de errores que va arriba del formulario, con un enlace por campo.
 Recibe `errors` como `{ id, message }`, con el `id` del control. Con cada
 valor nuevo de `submitCount` decide: con dos errores o más sale y se enfoca;
-con uno no sale y enfoca ese campo. Lo decidido se mantiene hasta el envío
-siguiente. Cada enlace sube a la vista el
+con uno no sale y enfoca ese campo, salvo que no esté en la página, y si el
+foco ya estaba en él lo anuncia en una región viva oculta. Lo decidido se
+mantiene hasta el envío siguiente. Cada enlace sube a la vista el
 rótulo del campo o del grupo, y enfoca el control sin desplazar; para un
 `CheckboxGroup` o un `RadioGroup` se pasa el `id` del grupo. Va siempre
-montado: sin errores no dibuja nada, y así recuerda a qué envío ya le dio el
-foco. Con `useZodForm` va `FormErrorSummary` de `@calumet/elise-forms`, que
+montado: sin resumen deja solo esa región viva, y así recuerda a qué envío ya
+le dio el foco. Con `useZodForm` va `FormErrorSummary` de `@calumet/elise-forms`, que
 arma la lista sola. Cuándo va y cómo se conecta al formulario está en
 [Patrones de pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
 

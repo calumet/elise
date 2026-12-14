@@ -3,7 +3,19 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
-## `@calumet/elise-forms` 0.4.0 y `@calumet/elise-ui` 0.63.1
+## `@calumet/elise-ui` 0.64.0 y `@calumet/elise-forms` 0.4.0
+
+### Rompe
+
+**`ErrorSummary` sale con dos errores o más.** Antes salía siempre, aunque
+fallara un solo campo. Ahora, con uno solo, no sale y el foco va al campo, que ya
+dice qué falta, como en Polaris. Si ese campo no está en la página, sale el
+resumen; si el foco ya estaba en él, como al pulsar Intro dentro, el error se
+anuncia en una región viva oculta. Lo que se decide al enviar se mantiene hasta
+el envío siguiente, y un `submitCount` que vuelve a cero, como con `reset`,
+cuenta como envío nuevo. La norma de
+[Patrones de pantalla](docs/patrones-pantalla.md#6-los-estados-de-una-pantalla)
+cambia con él.
 
 ### Añade
 
@@ -18,31 +30,38 @@ campos repetida en el mismo orden que la pantalla:
 <FormField form={form} name="tipo" label="Tipo">
 ```
 
-Sale tras un envío que falló y se enfoca una vez por envío, también con los
-errores que el servidor pone con `setError` dentro del envío. Un error sin campo,
-el de `errors.root`, va en un `Alert` con `rootTitle` cuando no hay errores de
-campo. Sus textos son `forms.errorSummaryOne` y `forms.errorSummaryMany`, con
-`{count}`. `elise-forms` pide ahora `elise-ui` 0.63.1 o superior.
+Se enfoca una vez por envío, también con los errores que el servidor pone con
+`setError` dentro del envío. Un error sin campo, el de `errors.root`, va en un
+`Alert` con `rootTitle` cuando no hay errores de campo. Su título sale de
+`forms.errorSummary` y `forms.errorSummaryOne`, o de `title`, que recibe la
+cuenta y nombra la acción: «Para guardar, haga 2 cambios». `elise-forms` pide
+ahora `elise-ui` 0.64.0 o superior.
 
 ### Cambia
+
+**El título del resumen dice qué hacer.** «Para continuar, haga 2 cambios», no
+«Hay 2 errores», como pide la guía de mensajes de error de Polaris. Quien arma
+`ErrorSummary` a mano con «Hay N errores» reescribe su `title`.
 
 **`FormField` da siempre un `id` a su control.** Con `label` es el del `Field`,
 como antes. Sin `label`, la función recibe `field.id`, y el control que lo toma
 es a donde lleva el enlace de `FormErrorSummary`, como
-`<RadioGroup id={field.id} …>`.
+`<RadioGroup id={field.id} …>`. Sin él, el enlace apunta a un `id` que no está
+en la página.
+
+**El resumen y sus enlaces.** El anillo de `ErrorSummary` va con
+`focus-visible`, como pide la norma de foco. Sus enlaces pasan del azul de
+enlace al tono crítico del aviso.
+
+**`Link` con `tone="critical"` no cambia de color al apuntarlo.** Engrosa el
+subrayado. Pasaba al rojo sólido, que es un relleno y en oscuro no llegaba a
+4.5:1 como texto.
+
+`elise-alerts` 0.5.3, `elise-blocks` 0.7.11, `elise-editor` 0.3.6,
+`elise-tables` 0.10.11, `elise-themes` 0.3.1 y `elise-toasts` 0.6.3 se republican para que JSR los publique contra
+`elise-ui` 0.64.0. No cambian.
 
 ### Corrige
-
-**`ErrorSummary` sale con dos errores o más.** Con uno solo no sale y el foco va
-al campo, que ya dice qué falta, como en Polaris. Lo que se decide al enviar se
-mantiene hasta el envío siguiente. Los títulos de `FormErrorSummary` dicen qué
-hacer: «Para continuar, haga 2 cambios».
-
-**El anillo de `ErrorSummary` sale solo con el teclado.** Tras pulsar «Enviar»
-con el ratón, el foco llega igual al resumen, pero sin el anillo azul alrededor
-del aviso; con Intro sí sale, como el `Banner` de Polaris. Los enlaces pasan del
-azul de enlace al tono crítico del aviso, que en oscuro se leía mal sobre el
-rojo.
 
 **`ErrorSummary` enfoca un `RadioGroup` sin opción elegida.** Radix deja todas
 sus opciones fuera de Tab hasta que se elige una, así que el enlace no movía el

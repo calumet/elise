@@ -45,7 +45,7 @@
     "zod": "^4.6.5"
   },
   "peerDependencies": {
-    "@calumet/elise-ui": ">=0.63.1 <1.0.0",
+    "@calumet/elise-ui": ">=0.64.0 <1.0.0",
     "react": "^19.0.0",
     "react-hook-form": "^7.55.0",
     "typescript": ">=5.0.0",
