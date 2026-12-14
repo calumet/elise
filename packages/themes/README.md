@@ -104,7 +104,7 @@ const marca = DECISIONS.find((decision) => decision.id === "brand");
 <DecisionControl decision={marca} value={tema} onChange={setTema} />;
 ```
 
-El control reparte sus opciones según el ancho que le da su padre, no según su contenido. En una fila flex sin ancho o en un `inline-block` su caja mide 0 y el contenido se sale: dale un padre con ancho.
+El control ocupa el ancho de su padre y reparte sus opciones según ese ancho, no según su contenido. Dentro de un `inline-block` su caja mide 0 y el contenido se sale: dale un padre con ancho.
 
 Los controles usan componentes de `@calumet/elise-ui`, así que hay que importar también su hoja:
 

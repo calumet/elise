@@ -260,17 +260,14 @@ const Choice = ({
   }
 
   const columns = decision.columns ?? decision.options.length;
+  const layout = COLUMNS_BY_WIDTH[columns];
 
   return (
-    <div className="@container flex flex-col gap-3">
+    <div className="@container flex w-full flex-col gap-3">
       <Head decision={decision} />
       <div
-        className={`grid gap-2 ${COLUMNS_BY_WIDTH[columns] ?? ""}`}
-        style={
-          COLUMNS_BY_WIDTH[columns]
-            ? undefined
-            : { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }
-        }
+        className={`grid gap-2 ${layout ?? ""}`}
+        style={layout ? undefined : { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
       >
         {decision.options.map((option) => {
           const selected = option.id === chosen;
