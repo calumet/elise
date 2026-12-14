@@ -47,7 +47,10 @@ export function SaveBar(props: SaveBarProps): React.JSX.Element | null {
   if (!props.dirty) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-sticky px-4">
+    <div
+      data-save-bar="floating"
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-sticky px-4"
+    >
       <Container size="xs" gutter={false} className="pointer-events-auto">
         <SaveBarFrame floating {...props} />
       </Container>

@@ -14,11 +14,11 @@ import * as React from "react";
 import { dismiss, onDismiss, onToast, type ToastEvent } from "./bus";
 import { useElLabel } from "./i18n";
 
-type Position = "top-left" | "top-right" | "bottom-left" | "bottom-right";
+type Position = "bottom-center" | "top-left" | "top-right" | "bottom-left" | "bottom-right";
 
 /** Props de {@link Toaster}. */
 export type ToasterProps = {
-  /** Esquina donde se apilan los toasts. Por defecto `"top-right"`. */
+  /** Dónde se apilan los toasts. Por defecto `"bottom-center"`, lejos de la cabecera y sus acciones. */
   position?: Position;
 };
 
@@ -30,17 +30,23 @@ const iconColor = {
   success: "var(--success-subtle-foreground)",
 };
 
+/* Abajo, el toast sube por encima de una `SaveBar` flotante para no taparle los botones. */
+const ABOVE_SAVE_BAR =
+  "[body:has([data-save-bar=floating])_&]:bottom-20 max-sm:[body:has([data-save-bar=floating])_&]:bottom-28";
+
 const viewportPosition = (position: Position) => {
   switch (position) {
+    case "top-right":
+      return "right-4 top-4";
     case "top-left":
       return "left-4 top-4";
     case "bottom-left":
-      return "left-4 bottom-4";
+      return `left-4 right-auto top-auto bottom-4 ${ABOVE_SAVE_BAR}`;
     case "bottom-right":
-      return "right-4 bottom-4";
-    case "top-right":
+      return `right-4 top-auto bottom-4 ${ABOVE_SAVE_BAR}`;
+    case "bottom-center":
     default:
-      return "right-4 top-4";
+      return `inset-x-4 top-auto bottom-4 w-auto items-center ${ABOVE_SAVE_BAR}`;
   }
 };
 
@@ -48,7 +54,7 @@ const viewportPosition = (position: Position) => {
  * Escucha el bus y dibuja los toasts. Se monta una sola vez, en la raíz de la
  * app; sin él, `toast()` no muestra nada.
  */
-export const Toaster = ({ position = "top-right" }: ToasterProps): React.JSX.Element => {
+export const Toaster = ({ position = "bottom-center" }: ToasterProps): React.JSX.Element => {
   const [toasts, setToasts] = React.useState<ToastEvent[]>([]);
   const closeLabel = useElLabel("close");
 

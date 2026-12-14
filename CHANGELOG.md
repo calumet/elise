@@ -3,6 +3,29 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-toasts` 0.6.0 y `@calumet/elise-ui` 0.60.1
+
+### Rompe
+
+**`Toaster` sale por defecto abajo al centro.** Antes salía en `top-right`,
+encima del menú de la cuenta y de las acciones de la cabecera, y mientras
+duraba no dejaba pulsarlas. Ahora el valor por defecto es `bottom-center`, como
+el toast de Polaris y el de React Spectrum. Quien quiera la esquina de antes
+pasa `position="top-right"`.
+
+### Corrige
+
+**Las posiciones de abajo salían arriba.** La base de `ToastViewport` fija
+`top-4` y un ancho de 380px, y `bottom-left` y `bottom-right` le sumaban
+`bottom-4` sin quitar el `top-4`: la columna de toasts ocupaba el alto entero y
+el primero aparecía arriba. Ahora quitan el `top`, y `bottom-center` quita
+además el ancho fijo, que a 390px se salía de la pantalla.
+
+**Abajo, el toast no tapa la `SaveBar`.** `SaveBar` marca su capa flotante con
+`data-save-bar="floating"`, y mientras está a la vista los toasts de abajo suben
+por encima de ella, a 20px de su borde. Con un `elise-ui` anterior a la 0.60.1
+la marca no existe y el toast se queda abajo.
+
 ## `@calumet/elise-themes` 0.2.2
 
 ### Corrige

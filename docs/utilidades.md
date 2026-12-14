@@ -171,7 +171,7 @@ import { Toaster } from "@calumet/elise-toasts";
 function App() {
   return (
     <>
-      <Toaster position="top-right" />
+      <Toaster />
       {/* Tu app */}
     </>
   );
@@ -234,12 +234,16 @@ type ToastOptions = {
 
 ### Posiciones del Toaster
 
-| Valor                   | Ubicación             |
-| ----------------------- | --------------------- |
-| `"top-right"` (default) | Arriba a la derecha   |
-| `"top-left"`            | Arriba a la izquierda |
-| `"bottom-right"`        | Abajo a la derecha    |
-| `"bottom-left"`         | Abajo a la izquierda  |
+| Valor                       | Ubicación             |
+| --------------------------- | --------------------- |
+| `"bottom-center"` (default) | Abajo al centro       |
+| `"bottom-right"`            | Abajo a la derecha    |
+| `"bottom-left"`             | Abajo a la izquierda  |
+| `"top-right"`               | Arriba a la derecha   |
+| `"top-left"`                | Arriba a la izquierda |
+
+Abajo al centro queda lejos de la cabecera y sus acciones. Las tres de abajo
+suben por encima de una `SaveBar` flotante mientras está a la vista.
 
 ---
 

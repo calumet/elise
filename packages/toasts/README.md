@@ -18,7 +18,7 @@ Requiere React 19 y `@calumet/elise-ui`. La configuración del registro de GitHu
 ```tsx
 import { Toaster } from "@calumet/elise-toasts";
 
-<Toaster position="bottom-right" />;
+<Toaster />;
 ```
 
 Desde ahí, cualquier módulo puede lanzar uno. `toast()` devuelve el id, que sirve para cerrarlo antes de tiempo con `dismiss(id)`. Sin argumento, `dismiss()` cierra el más viejo de la cola.
