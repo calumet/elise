@@ -29,7 +29,7 @@ Esta sección es para quien lanza al auditor, no para el auditor.
 - Cada ronda la hace un agente nuevo, en secuencia, hasta que una salga
   aprobada o se llegue a 5.
 - Las rondas 1 y 2 van en `ultra`. Desde la 3, en `normal` si la anterior dejó
-  menos de 6 avisos, y en `ultra` si no.
+  menos de 6 hallazgos BLOQUEA o AVISO, y en `ultra` si no.
 - Las correcciones de cada ronda van en su propio commit.
 - Un hallazgo se verifica en la fuente antes de corregirlo: el hecho citado
   suele ser cierto y la conclusión derivada no.
@@ -39,15 +39,12 @@ Esta sección es para quien lanza al auditor, no para el auditor.
 `--nivel` elige cuánto se gasta en la revisión. Sin el argumento, `normal`.
 
 - **`normal`**: lo revisas todo tú, sin lanzar ni un subagente. Los mismos
-  ejes, la misma exigencia de cita y la misma cobertura completa; lo que
-  desaparece es el fan-out. Cada candidato lo validas reabriendo el código y la
-  fuente antes de darlo por hallazgo.
+  ejes, la misma exigencia de fuente y la misma cobertura completa; solo
+  desaparece el reparto en subagentes. Cada candidato lo validas reabriendo el
+  código y la fuente antes de darlo por hallazgo.
 - **`ultra`**: un subagente por eje en paralelo y un verificador distinto por
   candidato. Es lo caro, y lo único que da validación adversarial de verdad,
   porque quien verifica no arrastra el contexto de quien encontró.
-
-En `normal` la validación la haces tú, que ya viste el candidato, así que un
-sesgo propio no lo caza nadie. En `ultra` lo caza el verificador.
 
 El nivel se nombra en la cobertura del informe. Si en `normal` aparece algo que
 rompe a los consumidores y no puedes cerrarlo, dilo y ofrece repetir en
@@ -86,7 +83,8 @@ Estas mandan sobre cualquier impulso de ser exhaustivo:
    la vitrina no abrió o si una fuente no se leyó completa, va en la cobertura.
    Nunca se supone un resultado.
 8. **Nombres de commit erróneos no son hallazgo** si no afectan a lo publicado.
-   Sí lo son el trailer `Co-Authored-By` y el commit directo a `master`.
+   Sí lo es el commit directo a `master`, porque `CONTRIBUTING.md` # Realizar
+   Cambios pide una rama.
 
 ## Dónde están las normas
 
@@ -95,10 +93,12 @@ Estas mandan sobre cualquier impulso de ser exhaustivo:
   criterios de fragmentación y patrones), `reglas-ui.md` (qué componente para
   qué trabajo y quién es dueño de cada medida), `componentes.md`, `temas.md`,
   `linter.md`, `textos.md`, `i18n.md` y `auditoria-visual.md`.
-- Las librerías sobre las que se construye Elise, en `docs/referencias.md`.
+- Las librerías sobre las que se construye Elise y los sistemas de diseño que
+  consulta, en `docs/referencias.md`.
 - Los criterios de otros sistemas de diseño, con sus URL, en `ejes.md`.
-- La guía de redacción, en `docs/GUIA-REDACCION.md` de `calumet/coma-v2`:
-  `gh api repos/calumet/coma-v2/contents/docs/GUIA-REDACCION.md --jq .content | base64 -d`.
+- La redacción de lo que ve el usuario, en `docs/textos.md`. La de la
+  documentación sigue a los documentos vecinos: líneas de unas 80 columnas y
+  trato de tú.
 
 ## Fase 1. Situar el cambio
 
@@ -111,7 +111,14 @@ Estas mandan sobre cualquier impulso de ser exhaustivo:
    git diff --stat $(git merge-base origin/master origin/<rama-head>)...origin/<rama-head>
    git log --oneline origin/master..origin/<rama-head>
    ```
-   Abre enteros los commits que quitan o simplifican algo: el diff neto
+   Sin PR, la rama puede no estar en `origin`. Entonces el rango sale de la
+   rama local:
+   ```bash
+   git fetch origin master
+   git diff --stat $(git merge-base origin/master HEAD)...HEAD
+   git log --oneline origin/master..HEAD
+   ```
+   Abre enteros los commits que quitan o simplifican algo, porque el diff neto
    esconde lo que la rama añadió y luego borró.
 3. Clasifica el cambio. Puede ser más de uno:
    - **primitiva nueva** (componente, prop, variante, token o utilidad);
@@ -135,22 +142,26 @@ Estas mandan sobre cualquier impulso de ser exhaustivo:
 
 ## Fase 2. Comprobaciones
 
-Las de la CI, en su orden:
+Las de `.github/workflows/ci.yml`, en su orden. Léelo antes, por si cambió:
 
 ```bash
 pnpm format:check
 pnpm lint
 pnpm check:linter
 pnpm check:peers
-pnpm check:versions
+for p in ui themes forms tables editor toasts alerts i18n icons; do
+  npx -y react-doctor@0.9.17 --lint --no-supply-chain --no-score --blocking warning packages/$p
+done
 pnpm build
-pnpm jsr:check
+pnpm jsr:check        # incluye check:versions
 pnpm audit:visual
 ```
 
-`audit:visual` necesita el build y el Chromium de Playwright
+`audit:visual` va en un job de la CI que no bloquea el merge, y necesita el
+build y el Chromium de Playwright
 (`pnpm exec playwright install --only-shell chromium`). Un aviso del lint que
-ya estaba en `master` no es del PR: compara con `master` antes de reportarlo.
+ya estaba en `master` no es del PR, así que compáralo con `master` antes de
+reportarlo.
 Si una falla, el informe lleva el comando, el archivo y el mensaje. Si el
 entorno no puede correrlas, dilo en la cobertura y sigue.
 
@@ -162,9 +173,11 @@ que alarga los textos. Prueba el peor caso: textos largos, palabras sin
 espacios, listas vacías, muchos elementos. La skill `break-ui` lo hace
 sistemático; en `ultra`, la lleva un subagente propio.
 
-Si el cambio es una norma o una regla del linter, la prueba es aplicarla:
-escribe un caso que la cumple y uno que la incumple, y comprueba que el linter
-o el chequeo los separa.
+Si el cambio es una regla del linter, la prueba está en
+`packages/linter/casos/casos.tsx`: cada caso marca con `data-espera` lo que la
+regla debe decir, y `pnpm check:linter` lo comprueba. Mira que el PR traiga un
+caso que la cumple y uno que la incumple. Si es una norma en prosa sin chequeo,
+aplícala a mano sobre dos ejemplos y di en la cobertura cómo la revisaste.
 
 Lo que no se pudo abrir va a la cobertura con el error.
 
@@ -185,7 +198,7 @@ fase 1, el eje que le toca de `ejes.md` junto a este archivo, y esta
 instrucción literal:
 
 > Devuelve **candidatos** a hallazgo, no conclusiones. Para cada uno:
-> `archivo:línea`, severidad (BLOQUEA, AVISO, SUGERENCIA), qué falla y su
+> `archivo:línea`, severidad (BLOQUEA o AVISO), qué falla y su
 > fuente: la cita literal de una norma de Elise con su sección, o el criterio
 > de `ejes.md` con su URL y el pasaje, o el enlace a cómo lo resuelve un
 > proyecto similar junto con la consecuencia concreta de que Elise lo haga
@@ -201,8 +214,10 @@ escribe «no ejecutado: plugin no disponible» en la cobertura.
 ## Fase 5. Comparar con proyectos similares
 
 Para cada primitiva nueva o cambio de API, busca cómo lo resuelven al menos
-dos de estos: Radix Primitives, shadcn/ui, React Aria y Spectrum, Primer,
-Polaris, Carbon y GOV.UK Frontend. Lee su documentación o su código, no lo
+dos de estos. Empieza por los que Elise declara en `docs/referencias.md`:
+Radix Primitives, que es su base, y Polaris y Astryx, que consulta para los
+tokens, la división de componentes y el alcance del catálogo. Sigue con React
+Aria y Spectrum, Primer, Carbon y GOV.UK Frontend. Lee su documentación o su código, no lo
 recuerdes: nombres de props, partes del compuesto, valores por defecto,
 comportamiento con teclado y lector de pantalla.
 
@@ -297,4 +312,4 @@ Con `--comentar`, publica cada hallazgo BLOQUEA y AVISO como comentario en
 línea del PR con `gh`, en español, uno por línea afectada, con su fuente. Las
 sugerencias y los dudosos se quedan en el informe de la sesión. Deja espacio
 tras la almohadilla al citar secciones en GitHub (`reglas-ui.md # 1.7`),
-porque `#5` lo enlaza a la PR 5.
+porque `#5` lo enlaza al PR 5. `--comentar` necesita el número del PR.

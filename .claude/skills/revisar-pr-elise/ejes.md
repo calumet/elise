@@ -2,8 +2,8 @@
 
 Cada eje dice a qué clases de cambio aplica (fase 1 de `SKILL.md`), qué se
 pregunta, dónde lo dice Elise y qué sistemas de diseño piden lo mismo. Las URL
-se leyeron el 2026-12-13. Antes de citar una, ábrela: la regla 1 pide el
-pasaje, no el recuerdo.
+se leyeron el 2026-12-13. Antes de citar una, ábrela, porque la regla 1 pide
+el pasaje y no el recuerdo.
 
 Dos ejes quedan fuera mientras Elise no los necesite: el presupuesto de tamaño
 del paquete y la escritura de derecha a izquierda. Si un cambio los toca de
@@ -11,7 +11,7 @@ lleno, nómbralo en la cobertura.
 
 ## 1. Necesidad y evidencia
 
-**Aplica a:** primitiva nueva, norma nueva.
+**Aplica a:** primitiva nueva, norma nueva o cambiada.
 
 - ¿Lo pide más de un caso? Una primitiva que sirve a una sola pantalla de un
   solo consumidor es una pieza de ese consumidor, no de Elise.
@@ -22,9 +22,12 @@ lleno, nómbralo en la cobertura.
 - En un paquete nuevo, ¿cumple los criterios de fragmentación?
 
 **Elise:** `arquitectura.md` # Criterios de fragmentación de paquetes;
-`reglas-ui.md` # 1 y # 3.
+`reglas-ui.md` # 1 y # 3; `plan.md`, que dice qué entra al catálogo.
 
 **Referentes:**
+
+- Astryx es el sistema que Elise consulta para el alcance del catálogo
+  (`docs/referencias.md` # Design systems de referencia): https://astryx.meta.com/
 
 - GOV.UK pide que lo propuesto sea útil para muchos servicios y que no exista
   ya: criterios *Useful* y *Unique* en
@@ -58,8 +61,10 @@ lleno, nómbralo en la cobertura.
   https://github.com/primer/react/blob/main/contributor-docs/adrs/adr-026-parts-based-composition.md
 - Carbon tiene principios de API en su lista de comprobación:
   https://carbondesignsystem.com/contributing/component-checklist/
-- Radix Primitives y shadcn/ui son la base de Elise: lo que difiera de ellos
-  sin razón escrita es candidato (`docs/referencias.md`).
+- Radix Primitives es la base de los componentes de Elise
+  (`docs/referencias.md` # Core), y Polaris su referente para el primitivo
+  componible con envoltorio opinado. Una diferencia con ellos es candidata
+  cuando cumple la regla 3 de `SKILL.md`.
 
 ## 3. Tokens, temas y medidas
 
@@ -86,8 +91,7 @@ system.
 
 ## 4. Accesibilidad
 
-**Aplica a:** primitiva nueva, cambio de una existente, corrección que toca
-roles, foco o teclado.
+**Aplica a:** primitiva nueva, cambio de una existente, corrección.
 
 - ¿Roles y atributos ARIA puestos por Radix o justificados, y no inventados?
 - ¿Se maneja con teclado: foco visible, orden, Escape, flechas donde el patrón
@@ -108,11 +112,13 @@ roles, foco o teclado.
 
 ## 5. Impacto en los consumidores
 
-**Aplica a:** toda clase menos infraestructura que no publica.
+**Aplica a:** primitiva nueva, cambio de una existente, norma nueva o
+cambiada, corrección.
 
-- ¿El salto de versión corresponde a lo que cambia? Un cambio de API que
-  rompe no puede ir en un parche. En `0.x`, Elise sube el minor para lo que
-  añade y el parche para lo que corrige: compara con `CONTRIBUTING.md`.
+- ¿El salto de versión corresponde a lo que cambia? En `0.x`, lo que corrige
+  sube el parche, y lo que añade o rompe sube el minor. Lo que rompe se cuenta
+  además bajo `### Rompe` en el `CHANGELOG.md`, como en la 0.59.0 de
+  `elise-ui`. Un cambio que rompe nunca va en un parche.
 - ¿`package.json` y `deno.json` dicen la misma versión? ¿Suben los paquetes
   que la política obliga a subir junto con `elise-ui`?
 - ¿El `CHANGELOG.md` cuenta qué cambia para quien consume, y qué debe hacer?
@@ -171,13 +177,14 @@ como código:
 
 ## 7. Documentación y vitrina
 
-**Aplica a:** primitiva nueva, cambio de una existente, norma nueva.
+**Aplica a:** primitiva nueva, cambio de una existente, norma nueva o
+cambiada.
 
 - ¿Está en `componentes.md` o en el documento del paquete, con cuándo usarlo
   y cuándo no?
 - ¿Tiene ejemplo en la vitrina, con los estados que importan?
 - ¿Un componente nuevo está en el barrel de `packages/ui/src/components/index.ts`?
-- ¿La redacción cumple la guía de redacción de `coma-v2`?
+- ¿Los textos que ve el usuario cumplen `textos.md`?
 
 **Elise:** `CONTRIBUTING.md` # Pull Requests; `componentes.md`;
 `utilidades.md`.
@@ -191,7 +198,8 @@ como código:
 
 ## 8. Comportamiento en pantalla y casos extremos
 
-**Aplica a:** todo lo que se ve.
+**Aplica a:** primitiva nueva, cambio de una existente y corrección, cuando
+se ven en pantalla.
 
 - A 360px, ¿cabe? Un texto o un rótulo que se sale de su caja es hallazgo.
 - Con textos largos, palabras sin espacios, español, listas vacías y muchos

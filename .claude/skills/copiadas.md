@@ -1,6 +1,6 @@
 # Skills copiadas
 
-Las skills de esta carpeta vienen de
+Las skills de esta lista vienen de
 [emilkowalski/skills](https://github.com/emilkowalski/skills), commit
 `1251a9da920a3bb161f5210fa812c0d5e3405712`, con licencia MIT. Cada carpeta
 lleva su `LICENSE`.
@@ -15,6 +15,8 @@ lleva su `LICENSE`.
   es [Reglas de interfaz](../../docs/reglas-ui.md) o un chequeo del linter, no
   `DESIGN.md`.
 
+`revisar-pr-elise` es propia de Elise y no se toca al actualizar.
+
 Se copian sin modificar, para que actualizarlas sea volver a copiarlas. Desde
 la raíz del repositorio, con el commit nuevo en `SHA`:
 
@@ -22,6 +24,7 @@ la raíz del repositorio, con el commit nuevo en `SHA`:
 git clone https://github.com/emilkowalski/skills /tmp/emil && git -C /tmp/emil checkout "$SHA"
 for d in .claude/skills/*/; do
   s="$(basename "$d")"
+  [ -d "/tmp/emil/skills/$s" ] || continue
   rm -rf "$d" && cp -R "/tmp/emil/skills/$s" .claude/skills/ && cp /tmp/emil/LICENSE "$d"
 done
 ```
