@@ -42,6 +42,13 @@ export type ErrorSummaryProps = Omit<React.ComponentProps<"div">, "title" | "chi
   submitCount: number;
 };
 
+/* El primer control al que se llega con Tab: un input oculto con `tabIndex={-1}`
+   no cuenta, porque el foco quedaría donde no se ve. */
+const firstControl = (group: HTMLElement) =>
+  [...group.querySelectorAll<HTMLElement>("button,input,select,textarea")].find(
+    (el) => el.tabIndex >= 0 && !el.matches(":disabled"),
+  );
+
 const focusField = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
   const target = document.getElementById(id);
   if (!target) return;
@@ -50,8 +57,7 @@ const focusField = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) 
      `aria-labelledby`; el foco va a la opción marcada o a la primera. */
   const isGroup = target.matches("[role=group],[role=radiogroup]");
   const control = isGroup
-    ? (target.querySelector<HTMLElement>("[data-state=checked]") ??
-      target.querySelector<HTMLElement>("button,input"))
+    ? (target.querySelector<HTMLElement>("[data-state=checked]") ?? firstControl(target))
     : target;
   const labelledBy = isGroup ? target.getAttribute("aria-labelledby") : null;
   const label =

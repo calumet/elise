@@ -3,6 +3,46 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.63.0 y `@calumet/elise-themes` 0.3.0
+
+### Añade
+
+**`ComboboxEmpty` recibe lo escrito.** Como `children` acepta una función
+`(query) => ReactNode`, y `emptyMessage` de `ComboboxField` y
+`MultiComboboxField` acepta lo mismo. La norma pide que una búsqueda sin
+resultados diga qué se buscó
+([Patrones de bloque](docs/patrones-bloque.md#1-estado-vacío)), y hasta ahora
+el texto no tenía cómo saberlo:
+
+```tsx
+<MultiComboboxField emptyMessage={(query) => `Ningún valor coincide con «${query}»`} … />
+```
+
+### Cambia
+
+**El vacío por defecto del combobox nombra lo escrito.** `ui.comboboxEmpty`
+pasa de «Sin resultados» a «Nada coincide con «{query}»», y sin nada escrito
+sale la clave nueva `ui.comboboxNoOptions`, «No hay opciones». Quien tradujo
+`ui.comboboxEmpty` en su catálogo conserva su texto, que ahora recibe
+`{query}`.
+
+**Las listas con buscador de `elise-themes` nombran lo escrito.**
+`themes.list.empty` pasa de «Nothing matches» a «Nothing matches “{query}”».
+`elise-themes` pide ahora `elise-ui` 0.63.0 o superior.
+
+`elise-alerts` 0.5.2, `elise-blocks` 0.7.10, `elise-editor` 0.3.5,
+`elise-forms` 0.3.15, `elise-tables` 0.10.10 y `elise-toasts` 0.6.2 se
+republican para que JSR los publique contra `elise-ui` 0.63.0. No cambian.
+
+### Corrige
+
+**El foco no cae en el `input` oculto de `FileUpload`.** El campo de archivo
+era una parada de Tab invisible antes del botón «Elegir archivos», y un enlace
+de `ErrorSummary` a un `ImageUpload` vacío dejaba el foco ahí, donde no se ve.
+Ahora el `input` va fuera del orden de Tab, como ya iba en `ImageUpload` con
+imagen, y el botón es el único camino del teclado. `ErrorSummary`, al saltar a
+un grupo, enfoca su primer control al que se llega con Tab.
+
 ## `@calumet/elise-ui` 0.62.0 y `@calumet/elise-blocks` 0.7.9
 
 ### Añade

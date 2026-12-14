@@ -534,20 +534,20 @@ const paises: ComboboxOption[] = [
 <ComboboxField options={paises} value={pais} onValueChange={setPais} clearable />;
 ```
 
-| Prop                | Tipo                      | Default | Descripción                                |
-| ------------------- | ------------------------- | ------- | ------------------------------------------ |
-| `options`           | `ComboboxOption[]`        | —       | Requerido                                  |
-| `value`             | `string`                  | —       | Modo controlado                            |
-| `defaultValue`      | `string`                  | —       | Modo no controlado                         |
-| `onValueChange`     | `(value: string) => void` | —       | —                                          |
-| `placeholder`       | `string`                  | i18n    | Texto del disparador sin selección         |
-| `searchPlaceholder` | `string`                  | i18n    | —                                          |
-| `emptyMessage`      | `string`                  | i18n    | —                                          |
-| `clearable`         | `boolean`                 | `false` | Muestra una X para volver a sin valor      |
-| `size`              | `"sm" \| "md" \| "lg"`    | `"md"`  | —                                          |
-| `modal`             | `boolean`                 | —       | El panel lleva su propio bloqueo de scroll |
-| `name`              | `string`                  | —       | Emite un input oculto para forms nativos   |
-| `disabled`          | `boolean`                 | —       | —                                          |
+| Prop                | Tipo                                | Default | Descripción                                |
+| ------------------- | ----------------------------------- | ------- | ------------------------------------------ |
+| `options`           | `ComboboxOption[]`                  | —       | Requerido                                  |
+| `value`             | `string`                            | —       | Modo controlado                            |
+| `defaultValue`      | `string`                            | —       | Modo no controlado                         |
+| `onValueChange`     | `(value: string) => void`           | —       | —                                          |
+| `placeholder`       | `string`                            | i18n    | Texto del disparador sin selección         |
+| `searchPlaceholder` | `string`                            | i18n    | —                                          |
+| `emptyMessage`      | `ReactNode \| (query) => ReactNode` | i18n    | Como función recibe lo escrito             |
+| `clearable`         | `boolean`                           | `false` | Muestra una X para volver a sin valor      |
+| `size`              | `"sm" \| "md" \| "lg"`              | `"md"`  | —                                          |
+| `modal`             | `boolean`                           | —       | El panel lleva su propio bloqueo de scroll |
+| `name`              | `string`                            | —       | Emite un input oculto para forms nativos   |
+| `disabled`          | `boolean`                           | —       | —                                          |
 
 `ComboboxOption` acepta `value`, `label`, `description`, `disabled`, `group`
 (agrupa bajo un encabezado), `level` y `keywords`. Con `keywords` se suman
@@ -593,7 +593,7 @@ Para carga asíncrona, secciones a medida o acciones dentro de la lista:
         <ComboboxLoading />
       ) : (
         <>
-          <ComboboxEmpty>Ningun paquete coincide</ComboboxEmpty>
+          <ComboboxEmpty>{(query) => `Ningún paquete coincide con «${query}»`}</ComboboxEmpty>
           {resultados.map((p) => (
             <ComboboxItem key={p} value={p}>
               {p}
@@ -610,19 +610,19 @@ Para carga asíncrona, secciones a medida o acciones dentro de la lista:
 </Combobox>
 ```
 
-| Parte               | Propósito                                                        |
-| ------------------- | ---------------------------------------------------------------- |
-| `Combobox`          | Raíz: valor, apertura y `Popover`. `closeOnSelect` para múltiple |
-| `ComboboxTrigger`   | Botón disparador. `size`, y `onClear` para la X                  |
-| `ComboboxValue`     | Texto del disparador; cae en `placeholder` si no recibe children |
-| `ComboboxContent`   | Panel + `Command`. `shouldFilter={false}` desactiva el filtrado  |
-| `ComboboxInput`     | Campo de búsqueda                                                |
-| `ComboboxList`      | Contenedor desplazable                                           |
-| `ComboboxEmpty`     | Mensaje de "sin resultados"                                      |
-| `ComboboxGroup`     | Sección con encabezado                                           |
-| `ComboboxItem`      | Opción. `keywords`, e `icon` para items que son acciones         |
-| `ComboboxSeparator` | Divisor                                                          |
-| `ComboboxLoading`   | Fila con spinner                                                 |
+| Parte               | Propósito                                                             |
+| ------------------- | --------------------------------------------------------------------- |
+| `Combobox`          | Raíz: valor, apertura y `Popover`. `closeOnSelect` para múltiple      |
+| `ComboboxTrigger`   | Botón disparador. `size`, y `onClear` para la X                       |
+| `ComboboxValue`     | Texto del disparador; cae en `placeholder` si no recibe children      |
+| `ComboboxContent`   | Panel + `Command`. `shouldFilter={false}` desactiva el filtrado       |
+| `ComboboxInput`     | Campo de búsqueda                                                     |
+| `ComboboxList`      | Contenedor desplazable                                                |
+| `ComboboxEmpty`     | Sin resultados. Por defecto nombra lo escrito; como función lo recibe |
+| `ComboboxGroup`     | Sección con encabezado                                                |
+| `ComboboxItem`      | Opción. `keywords`, e `icon` para items que son acciones              |
+| `ComboboxSeparator` | Divisor                                                               |
+| `ComboboxLoading`   | Fila con spinner                                                      |
 
 > `ComboboxValue` no adivina la etiqueta a partir del valor, porque los items
 > viven dentro del panel y se desmontan al cerrarlo. Quien compone es dueño de
