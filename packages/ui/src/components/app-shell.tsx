@@ -1056,7 +1056,7 @@ function NavGuide({ variant }: { variant: Guide | "stub" }) {
 type GroupContextValue = {
   listId: string;
   isOpen: boolean;
-  toggle: () => void;
+  toggle: (childActive?: boolean) => void;
 };
 
 const GroupContext = React.createContext<GroupContextValue | null>(null);
@@ -1102,11 +1102,17 @@ function AppShellNavGroup({
   const controlled = open !== undefined;
   const isOpen = controlled ? open : internal;
 
-  const toggle = React.useCallback(() => {
-    const next = !isOpen;
-    if (!controlled) setInternal(next);
-    onOpenChange?.(next);
-  }, [isOpen, controlled, onOpenChange]);
+  /* Con una hija activa el padre suele llevar a una de ellas: plegar escondería
+     justo la página a la que se va y dejaría la guía sin rama. */
+  const toggle = React.useCallback(
+    (childActive?: boolean) => {
+      if (childActive && isOpen) return;
+      const next = !isOpen;
+      if (!controlled) setInternal(next);
+      onOpenChange?.(next);
+    },
+    [isOpen, controlled, onOpenChange],
+  );
 
   const ctx = React.useMemo(() => ({ listId, isOpen, toggle }), [listId, isOpen, toggle]);
 
@@ -1309,9 +1315,7 @@ function AppShellNavItem({
         aria-expanded={group ? group.isOpen : undefined}
         aria-controls={group ? group.listId : undefined}
         onClick={(e) => {
-          /* Con una hija activa el padre suele llevar a una de ellas: plegar
-             escondería justo la página a la que se va y dejaría la guía sin rama. */
-          if (!(childActive && group?.isOpen)) group?.toggle();
+          group?.toggle(childActive);
           onClick?.(e);
         }}
         className={cn(
@@ -1327,7 +1331,7 @@ function AppShellNavItem({
         )}
         {...props}
       >
-        {childActive && (!group || group.isOpen) ? <NavGuide variant="stub" /> : null}
+        {childActive && group?.isOpen !== false ? <NavGuide variant="stub" /> : null}
         {glyph ? (
           <span
             aria-hidden="true"
