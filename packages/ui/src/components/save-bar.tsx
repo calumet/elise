@@ -18,12 +18,10 @@ const visibles: HTMLElement[] = [];
 const publish = () => {
   const root = document.documentElement;
   const bar = visibles[visibles.length - 1];
+  const box = bar?.getBoundingClientRect();
   /* Una barra dentro de algo oculto mide 0 y no ocupa sitio abajo. */
-  if (bar && bar.getBoundingClientRect().height > 0) {
-    root.style.setProperty(
-      "--el-save-bar-franja",
-      `${window.innerHeight - bar.getBoundingClientRect().top}px`,
-    );
+  if (box && box.height > 0) {
+    root.style.setProperty("--el-save-bar-franja", `${window.innerHeight - box.top}px`);
   } else {
     root.style.removeProperty("--el-save-bar-franja");
   }

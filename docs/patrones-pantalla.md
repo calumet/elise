@@ -346,12 +346,13 @@ solo se anuncia el resumen: el `InlineError` de un campo no es región viva y se
 lee por `aria-describedby` al llegar al campo, y así tres errores no suenan como
 cuatro alertas seguidas. GOV.UK y Polaris lo hacen igual.
 
-Al enviar, el foco va al resumen: `ErrorSummary` se enfoca cada vez que cambia
-su `submitCount`, después de que el formulario haya dejado el foco en el primer
-campo. Con `useZodForm` el contador es `formState.submitCount`, y el formulario
-va con `shouldFocusError: false` para no mover el foco dos veces. Con `Form`,
-que valida con el navegador y no llega a enviar, la pantalla sube su contador en
-el `onInvalid` del formulario y en cada respuesta del servidor con errores.
+Al enviar, el foco va al resumen: `ErrorSummary` va siempre montado y se enfoca
+una vez por cada valor nuevo de `submitCount`. Con `useZodForm` el contador es
+`formState.submitCount`, y el formulario va con `shouldFocusError: false` para
+que react-hook-form no lleve el foco al primer campo. `Form`, que valida con el
+navegador y no llega a enviar, sí lo lleva; el resumen se enfoca después y gana,
+y la pantalla sube su contador en el `onInvalid` del formulario y en cada
+respuesta del servidor con errores.
 
 ## 7. Diálogo o pantalla
 
@@ -381,7 +382,7 @@ encuentran buscando en él, y las demás se miran sobre la pantalla.
 | El título de crear                         | La ficha vacía dice qué se crea, como «Pedido nuevo», y tras guardar muestra el nombre del registro            |
 | Lo instantáneo que no se ve                | Un control instantáneo cuyo efecto queda fuera de la vista lanza un toast al aplicarse                         |
 | Sin código de error                        | Ningún `EmptyState` de fallo muestra un código, y su título y su salida siguen la tabla de # 6                 |
-| El interruptor nunca va con guardar        | Un `Switch` cuyo valor guarda la barra                                                                         |
+| El interruptor nunca va con guardar        | Ningún `Switch` guarda su valor con la barra                                                                   |
 | Un error que se resuelve no va en un toast | Cada `toast({ variant: "error" })` dice algo que el usuario no causó                                           |
 | Sin botón de guardar al pie                | Ningún `Button` de «Guardar» ni `type="submit"` fuera de la barra en una pantalla con `SaveBar`                |
 | Lo instantáneo, en su propia sección       | Un control que guarda solo no comparte `Section` con campos de la barra                                        |

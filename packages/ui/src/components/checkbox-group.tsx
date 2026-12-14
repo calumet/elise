@@ -100,6 +100,7 @@ function CheckboxGroup({
 
       <div
         data-slot="checkbox-group"
+        id={id}
         role="group"
         aria-labelledby={labelId}
         aria-describedby={control["aria-describedby"]}

@@ -117,6 +117,7 @@ function RadioGroup({
       <GroupCtx.Provider value={context}>
         <RadioGroupPrimitive.Root
           data-slot="radio-group"
+          id={id}
           aria-labelledby={labelId}
           aria-describedby={control["aria-describedby"]}
           aria-invalid={control["aria-invalid"]}

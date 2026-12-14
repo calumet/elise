@@ -487,9 +487,11 @@ que cada una quiere ser dueña del estado.
 
 El resumen de errores que va arriba del formulario, con un enlace por campo.
 Recibe `errors` como `{ id, message }`, con el `id` del control, y se enfoca
-cada vez que cambia `submitCount`. Cada enlace sube a la vista el rótulo del
-campo, o la leyenda de su grupo, y enfoca el control sin desplazar. Sin errores
-no dibuja nada. Cuándo va y cómo se conecta al formulario está en
+una vez por cada valor nuevo de `submitCount`. Cada enlace sube a la vista el
+rótulo del campo o del grupo, y enfoca el control sin desplazar; para un
+`CheckboxGroup` o un `RadioGroup` se pasa el `id` del grupo. Va siempre
+montado: sin errores no dibuja nada, y así recuerda a qué envío ya le dio el
+foco. Cuándo va y cómo se conecta al formulario está en
 [Patrones de pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
 
 ```tsx

@@ -10,10 +10,11 @@
  * con el rol en el elemento enfocado, JAWS leía solo el título. GOV.UK separó
  * los dos por eso.
  *
- * Cada enlace lleva a su campo. Sube a la vista el rótulo, o la leyenda de un
- * grupo, y después enfoca el control sin desplazar: si el navegador desplaza
- * solo hasta el control, el rótulo queda fuera de la pantalla y NVDA anuncia
- * solo el tipo de campo. Sin JavaScript, el enlace es un ancla normal.
+ * Cada enlace lleva a su campo, o a su grupo con el `id` del grupo. Sube a la
+ * vista el rótulo del campo o del grupo, y después enfoca el control sin
+ * desplazar: si el navegador desplaza solo hasta el control, el rótulo queda
+ * fuera de la pantalla y NVDA anuncia solo el tipo de campo. Sin JavaScript, el
+ * enlace es un ancla normal.
  *
  * @module
  */
@@ -42,18 +43,30 @@ export type ErrorSummaryProps = Omit<React.ComponentProps<"div">, "title" | "chi
 };
 
 const focusField = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
-  const control = document.getElementById(id);
-  if (!control) return;
+  const target = document.getElementById(id);
+  if (!target) return;
   event.preventDefault();
+  /* Un grupo de Elise lleva el id en su contenedor y el rótulo por
+     `aria-labelledby`; el foco va a la opción marcada o a la primera. */
+  const isGroup = target.matches("[role=group],[role=radiogroup]");
+  const control = isGroup
+    ? (target.querySelector<HTMLElement>("[data-state=checked]") ??
+      target.querySelector<HTMLElement>("button,input"))
+    : target;
+  const labelledBy = isGroup ? target.getAttribute("aria-labelledby") : null;
   const label =
-    control.closest("fieldset")?.querySelector("legend") ??
+    (labelledBy ? document.getElementById(labelledBy) : null) ??
+    target.closest("fieldset")?.querySelector("legend") ??
     document.querySelector(`label[for="${CSS.escape(id)}"]`) ??
-    control;
+    target;
   label.scrollIntoView({ block: "start" });
-  control.focus({ preventScroll: true });
+  control?.focus({ preventScroll: true });
 };
 
-/** El resumen de errores. Sin errores no dibuja nada. */
+/**
+ * El resumen de errores. Va siempre montado: sin errores no dibuja nada, y así
+ * recuerda a qué envío ya le dio el foco.
+ */
 export function ErrorSummary({
   title,
   errors,
@@ -68,7 +81,7 @@ export function ErrorSummary({
 
   /* Una vez por envío, también si los errores del servidor llegan después; los
      que aparecen al corregir un campo no le quitan el foco a quien escribe. Corre
-     después de pintar, así que gana al foco que el formulario deja en el campo. */
+     después de pintar, así que gana al foco que `Form` deja en el primer campo. */
   const focusedFor = React.useRef(0);
   React.useEffect(() => {
     if (!hasErrors || submitCount <= focusedFor.current) return;
