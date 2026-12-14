@@ -49,9 +49,10 @@ fila del padre deja de anunciarse como desplegable: no lleva `aria-expanded` ni
 `aria-controls`, porque no pliega. La guía del padre se dibuja solo con el grupo
 abierto.
 
-**La casilla y el radio dibujan su borde a 3:1.** Usaban `--border-strong`, que
-da 1.5:1 contra la tarjeta, y el contorno es lo único que muestra el control
-sin marcar (WCAG 1.4.11). Ahora usan `--track`, el mismo del interruptor y el
+**La casilla, el radio y las estrellas de `Rating` dibujan su contorno a 3:1.**
+Usaban `--border-strong`, que da 1.5:1 contra la tarjeta, y el contorno es lo
+único que muestra la casilla y el radio sin marcar o la estrella sin llenar
+(WCAG 1.4.11). Ahora usan `--track`, el mismo del interruptor y el
 deslizador: 3.11:1 en claro y 3.60:1 en oscuro. El radio de la casilla no pasa
 del del tema por defecto, 6px; con un tema más redondo se leía como un radio.
 

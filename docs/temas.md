@@ -83,7 +83,7 @@ también el tinte.
 | `--input` | `border-input` | Bordes de campos de entrada |
 | `--ring` | `ring-ring` | Anillo de focus |
 | `--state-hover` | `bg-state-hover` | Velo al apuntar, sobre cualquier superficie |
-| `--track` | `bg-track`, `border-track` | Carril de un interruptor o un deslizador, y contorno de casilla y radio |
+| `--track` | `bg-track`, `border-track`, `text-track` | Carril de un interruptor o un deslizador, contorno de casilla y radio, y estrella sin llenar de `Rating` |
 | `--success` | `bg-success` | Relleno de éxito |
 | `--warning` | `bg-warning` | Relleno de advertencia |
 | `--info` | `bg-info` | Relleno de información |
