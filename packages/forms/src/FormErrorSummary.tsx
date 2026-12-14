@@ -17,7 +17,7 @@ export type FormErrorSummaryProps<
    * del formulario, como «Para guardar, haga 2 cambios». Por defecto,
    * `forms.errorSummary` y `forms.errorSummaryOne`.
    */
-  title?: (count: number) => React.ReactNode;
+  title?: React.ReactNode | ((count: number) => React.ReactNode);
   /** El título del aviso de un fallo sin campo que señalar, el de `errors.root`. */
   rootTitle?: React.ReactNode;
   /**
@@ -34,11 +34,12 @@ const isFieldError = (value: object): value is FieldError =>
   typeof (value as FieldError).type === "string";
 
 /* Los errores de campo con su nombre, también los de un objeto o una lista
-   anidados. El `root` de arriba es el fallo sin campo y va aparte. */
+   anidados. El `root` de arriba es el fallo sin campo y va aparte; el de una
+   lista, como `items.root`, es el de la lista entera y lleva su nombre. */
 const fieldErrors = (errors: FieldErrors, path = ""): [string, FieldError][] =>
   Object.entries(errors).flatMap(([key, value]) => {
     if ((!path && key === "root") || !value || typeof value !== "object") return [];
-    const name = path ? `${path}.${key}` : key;
+    const name = !path ? key : key === "root" ? path : `${path}.${key}`;
     return isFieldError(value) ? [[name, value]] : fieldErrors(value as FieldErrors, name);
   });
 
@@ -107,7 +108,7 @@ export function FormErrorSummary<
   return (
     <>
       <ErrorSummary
-        title={title ? title(items.length) : defaultTitle}
+        title={typeof title === "function" ? title(items.length) : (title ?? defaultTitle)}
         errors={items}
         submitCount={seen.failed}
       />

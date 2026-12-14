@@ -1,12 +1,13 @@
 /**
  * El resumen de errores de un formulario, arriba de los campos.
  *
- * Sale cuando un envío falla en dos campos o más, como en Polaris: el foco viene
+ * Sale cuando un envío falla en dos campos o más: el foco viene
  * aquí, quien usa lector de pantalla oye la lista entera y quien mira ve un solo
  * sitio con todo lo que falta. Con un solo error no sale y el foco va al campo,
  * que ya dice qué falta. Si ese campo no está en la pantalla, sale el resumen.
  * Si el foco ya estaba en él, como al pulsar Intro dentro, el error se anuncia
- * en una región viva oculta, porque enfocarlo otra vez no dice nada. Lo que se
+ * en una región viva oculta, siempre montada, porque enfocarlo otra vez no dice
+ * nada. Lo que se
  * decide al enviar se mantiene: si quedan dos y se corrige uno, el resumen
  * sigue con el que falta.
  *
@@ -21,8 +22,7 @@
  * Cada enlace lleva a su campo, o a su grupo con el `id` del grupo. Sube a la
  * vista el rótulo del campo o del grupo, y después enfoca el control sin
  * desplazar: si el navegador desplaza solo hasta el control, el rótulo queda
- * fuera de la pantalla y NVDA anuncia solo el tipo de campo. Sin JavaScript, el
- * enlace es un ancla normal.
+ * fuera de la pantalla y NVDA anuncia solo el tipo de campo.
  *
  * @module
  */
@@ -100,7 +100,7 @@ export function ErrorSummary({
   className,
   ref,
   ...props
-}: ErrorSummaryProps): React.JSX.Element | null {
+}: ErrorSummaryProps): React.JSX.Element {
   const inner = React.useRef<HTMLDivElement>(null);
   React.useImperativeHandle(ref, () => inner.current as HTMLDivElement);
   const hasErrors = errors.length > 0;
@@ -108,21 +108,25 @@ export function ErrorSummary({
   /* Se decide una vez por envío, con los primeros errores que llegan, también si
      los del servidor llegan después; los que aparecen al corregir un campo no le
      quitan el foco a quien escribe. */
-  const [attempt, setAttempt] = React.useState({
-    count: 0,
-    field: "",
-    show: false,
-    announce: false,
-  });
-  if (hasErrors && submitCount !== attempt.count) {
-    const field = errors[0]?.id ?? "";
+  const [attempt, setAttempt] = React.useState<{
+    count: number;
+    field: string;
+    show: boolean;
+    announce: React.ReactNode;
+  }>({ count: 0, field: "", show: false, announce: null });
+  if (hasErrors && submitCount !== attempt.count && typeof document !== "undefined") {
+    const first = errors[0];
+    const field = first?.id ?? "";
     const show = errors.length > 1 || document.getElementById(field) === null;
     setAttempt({
       count: submitCount,
       field,
       show,
-      announce: !show && document.activeElement?.id === field,
+      announce: !show && document.activeElement?.id === field ? first?.message : null,
     });
+  } else if (!hasErrors && submitCount < attempt.count) {
+    /* Un `reset` devuelve el contador a cero: el envío siguiente es nuevo. */
+    setAttempt({ count: submitCount, field: "", show: false, announce: null });
   }
 
   /* Corre después de pintar, así que gana al foco que `Form` deja en el primer
@@ -133,41 +137,46 @@ export function ErrorSummary({
     else focusField(attempt.field);
   }, [attempt]);
 
-  if (!hasErrors || !attempt.show) {
-    const single = attempt.announce ? errors.find((error) => error.id === attempt.field) : null;
-    return (
-      <div role="status" className="sr-only" data-slot="error-summary-status">
-        {single?.message}
-      </div>
-    );
-  }
+  /* Montada desde el principio: una región que nace con el texto puesto no se
+     anuncia. Cada envío inserta un nodo nuevo, así que el mismo error se vuelve
+     a anunciar al enviar otra vez y no al escribir. */
+  const status = (
+    <div role="status" className="sr-only" data-slot="error-summary-status">
+      {attempt.announce ? <span key={attempt.count}>{attempt.announce}</span> : null}
+    </div>
+  );
+
+  if (!hasErrors || !attempt.show) return status;
 
   return (
-    <div
-      ref={inner}
-      tabIndex={-1}
-      data-slot="error-summary"
-      className={cn(
-        "rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        className,
-      )}
-      {...props}
-    >
-      <Alert tone="danger">
-        {/* Encabezado como el `h2` de GOV.UK: se vuelve a él saltando por encabezados. */}
-        <AlertTitle role="heading" aria-level={2}>
-          {title}
-        </AlertTitle>
-        <List>
-          {errors.map((error) => (
-            <ListItem key={error.id}>
-              <Link href={`#${error.id}`} tone="critical" onClick={followLink(error.id)}>
-                {error.message}
-              </Link>
-            </ListItem>
-          ))}
-        </List>
-      </Alert>
-    </div>
+    <>
+      {status}
+      <div
+        ref={inner}
+        tabIndex={-1}
+        data-slot="error-summary"
+        className={cn(
+          "rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          className,
+        )}
+        {...props}
+      >
+        <Alert tone="danger">
+          {/* Encabezado como el `h2` de GOV.UK: se vuelve a él saltando por encabezados. */}
+          <AlertTitle role="heading" aria-level={2}>
+            {title}
+          </AlertTitle>
+          <List>
+            {errors.map((error) => (
+              <ListItem key={error.id}>
+                <Link href={`#${error.id}`} tone="critical" onClick={followLink(error.id)}>
+                  {error.message}
+                </Link>
+              </ListItem>
+            ))}
+          </List>
+        </Alert>
+      </div>
+    </>
   );
 }

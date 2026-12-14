@@ -11,6 +11,7 @@ import {
 import { fieldIdsOf } from "./field-ids";
 
 export type FormFieldBinding<TValue = unknown> = Partial<FieldControlProps> & {
+  id: string;
   name: string;
   value: TValue;
   onChange: (value: unknown) => void;
@@ -78,6 +79,7 @@ export function FormField<
   const render = (control?: FieldControlProps): React.ReactNode => {
     const binding = {
       ...control,
+      id,
       name: field.name,
       value: field.value,
       onChange: field.onChange,

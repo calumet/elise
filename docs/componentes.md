@@ -477,8 +477,9 @@ La función recibe `id`, `aria-describedby`, `aria-invalid` y `aria-required` ya
 calculados. Cuando hay ayuda y error a la vez, `aria-describedby` apunta a los
 dos, porque la ayuda hace falta sobre todo en el momento en que algo sale mal. El
 párrafo de error no es región viva: se lee al llegar al campo, y al enviar lo
-anuncia el resumen de errores. Si interrumpiera, un envío con varios errores
-pisaría al resumen con un anuncio por campo.
+anuncia el resumen de errores o, con un solo error, el foco que llega al campo.
+Si interrumpiera, un envío con varios errores pisaría al resumen con un anuncio
+por campo.
 
 `Field` no conoce react-hook-form ni Radix Form. Recibe `error` ya resuelto, así
 que sirve igual con `useZodForm`, con estado propio o sin librería. Con

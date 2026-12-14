@@ -144,8 +144,8 @@ formulario y enlaza cada uno al control de su `FormField`, en el orden de la
 pantalla. Un campo con `label` no necesita más que su `name`; uno sin `label`
 pasa `id={field.id}` a su control, y si no, su enlace apunta a un `id` que no
 está en la página. Sale tras un envío
-que falló en dos campos o más, se enfoca una vez por envío, y con un solo error
-enfoca ese campo sin salir. Cuenta también los errores que el
+que falló en dos campos o más y se enfoca una vez por envío. Con un solo error
+enfoca ese campo y no sale, salvo que el campo no esté en la página. Cuenta también los errores que el
 servidor pone con `setError` dentro del envío. Un error sin campo, el de
 `errors.root`, va en un `Alert` cuando no hay errores de campo. El formulario
 va con `shouldFocusError: false`, para que el foco caiga en el resumen.
@@ -161,12 +161,12 @@ const form = useZodForm(schema, { defaultValues, shouldFocusError: false });
 </form>;
 ```
 
-| Prop          | Tipo                                 | Descripción                                                                                 |
-| ------------- | ------------------------------------ | ------------------------------------------------------------------------------------------- |
-| `form`        | lo que devuelve `useZodForm`         | Requerido                                                                                   |
-| `title`       | `(count: number) => React.ReactNode` | El título según los cambios que faltan, como «Para guardar, haga 2 cambios»                 |
-| `rootTitle`   | `React.ReactNode`                    | Título del `Alert` del error sin campo                                                      |
-| `submitCount` | `number`                             | Los envíos; por defecto `formState.submitCount`, y se suma lo que valida sin `handleSubmit` |
+| Prop          | Tipo                                                      | Descripción                                                                                 |
+| ------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `form`        | lo que devuelve `useZodForm`                              | Requerido                                                                                   |
+| `title`       | `React.ReactNode \| ((count: number) => React.ReactNode)` | El título, o una función de los cambios que faltan, como «Para guardar, haga 2 cambios»     |
+| `rootTitle`   | `React.ReactNode`                                         | Título del `Alert` del error sin campo                                                      |
+| `submitCount` | `number`                                                  | Los envíos; por defecto `formState.submitCount`, y se suma lo que valida sin `handleSubmit` |
 
 Sin `title`, el título dice cuántos cambios faltan, «Para continuar, haga 2
 cambios», con `forms.errorSummary` y `forms.errorSummaryOne`. El primero recibe

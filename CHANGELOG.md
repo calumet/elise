@@ -9,11 +9,13 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 
 **`ErrorSummary` sale con dos errores o más.** Antes salía siempre, aunque
 fallara un solo campo. Ahora, con uno solo, no sale y el foco va al campo, que ya
-dice qué falta, como en Polaris. Si ese campo no está en la página, sale el
+dice qué falta. Si ese campo no está en la página, sale el
 resumen; si el foco ya estaba en él, como al pulsar Intro dentro, el error se
 anuncia en una región viva oculta. Lo que se decide al enviar se mantiene hasta
 el envío siguiente, y un `submitCount` que vuelve a cero, como con `reset`,
-cuenta como envío nuevo. La norma de
+cuenta como envío nuevo. También deja de salir sin un valor nuevo de
+`submitCount`: unos errores precargados con el contador en cero ya no se ven.
+Monta siempre un `<div role="status">` oculto, el de ese anuncio. La norma de
 [Patrones de pantalla](docs/patrones-pantalla.md#6-los-estados-de-una-pantalla)
 cambia con él.
 
@@ -33,8 +35,8 @@ campos repetida en el mismo orden que la pantalla:
 Se enfoca una vez por envío, también con los errores que el servidor pone con
 `setError` dentro del envío. Un error sin campo, el de `errors.root`, va en un
 `Alert` con `rootTitle` cuando no hay errores de campo. Su título sale de
-`forms.errorSummary` y `forms.errorSummaryOne`, o de `title`, que recibe la
-cuenta y nombra la acción: «Para guardar, haga 2 cambios». `elise-forms` pide
+`forms.errorSummary` y `forms.errorSummaryOne`, o de `title`, que puede ser una
+función de la cuenta para nombrar la acción: «Para guardar, haga 2 cambios». `elise-forms` pide
 ahora `elise-ui` 0.64.0 o superior.
 
 ### Cambia
@@ -58,8 +60,8 @@ subrayado. Pasaba al rojo sólido, que es un relleno y en oscuro no llegaba a
 4.5:1 como texto.
 
 `elise-alerts` 0.5.3, `elise-blocks` 0.7.11, `elise-editor` 0.3.6,
-`elise-tables` 0.10.11, `elise-themes` 0.3.1 y `elise-toasts` 0.6.3 se republican para que JSR los publique contra
-`elise-ui` 0.64.0. No cambian.
+`elise-tables` 0.10.11, `elise-themes` 0.3.1 y `elise-toasts` 0.6.3 se
+republican para que JSR los publique contra `elise-ui` 0.64.0. No cambian.
 
 ### Corrige
 
