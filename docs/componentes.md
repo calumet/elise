@@ -320,6 +320,7 @@ Acepta lo mismo que `Text` menos `as`, `truncate` y `lines`. `weight` sale en
 | TimePicker                                                    | `@calumet/elise-ui/time-picker`       | —                                                                               |
 | NumberField                                                   | `@calumet/elise-ui/number-field`      | —                                                                               |
 | SearchField                                                   | `@calumet/elise-ui/search-field`      | —                                                                               |
+| fold                                                          | `@calumet/elise-ui/search`            | —                                                                               |
 | TagInput                                                      | `@calumet/elise-ui/tag-input`         | —                                                                               |
 | Rating                                                        | `@calumet/elise-ui/rating`            | —                                                                               |
 | SegmentedControl, SegmentedControlItem                        | `@calumet/elise-ui/segmented-control` | [ToggleGroup](https://www.radix-ui.com/primitives/docs/components/toggle-group) |
@@ -421,6 +422,12 @@ comparten la misma capa de campo que `Field`: `label`, `labelHidden`,
   `onValueCommit` avisa de la búsqueda que toca hacer, sin espacios en los
   extremos: 300ms después de la última tecla (`commitDelay`), o al instante con
   Intro o al vaciarlo. No repite el texto que ya avisó.
+- **`fold`.** No es un componente: es la comparación de las búsquedas de
+  Elise, que ignora mayúsculas y tildes. `Command`, los combobox,
+  `DataTable` y `ChecklistPicker` ya la usan por dentro. Quien filtra sus
+  propios datos en memoria con un `SearchField` pliega los dos lados con ella
+  para buscar igual: `fold(nombre, locale).includes(fold(texto.trim(), locale))`.
+  Una búsqueda que la hace el servidor no la necesita.
 - **`TagInput`.** Intro o coma cierra una etiqueta; Retroceso con el campo vacío
   quita la última. Cada etiqueta es un `Chip`.
 - **`Rating`.** Se puntúa con las flechas. Con `readOnly` sale del tabulador.
@@ -534,20 +541,20 @@ const paises: ComboboxOption[] = [
 <ComboboxField options={paises} value={pais} onValueChange={setPais} clearable />;
 ```
 
-| Prop                | Tipo                      | Default | Descripción                                |
-| ------------------- | ------------------------- | ------- | ------------------------------------------ |
-| `options`           | `ComboboxOption[]`        | —       | Requerido                                  |
-| `value`             | `string`                  | —       | Modo controlado                            |
-| `defaultValue`      | `string`                  | —       | Modo no controlado                         |
-| `onValueChange`     | `(value: string) => void` | —       | —                                          |
-| `placeholder`       | `string`                  | i18n    | Texto del disparador sin selección         |
-| `searchPlaceholder` | `string`                  | i18n    | —                                          |
-| `emptyMessage`      | `string`                  | i18n    | —                                          |
-| `clearable`         | `boolean`                 | `false` | Muestra una X para volver a sin valor      |
-| `size`              | `"sm" \| "md" \| "lg"`    | `"md"`  | —                                          |
-| `modal`             | `boolean`                 | —       | El panel lleva su propio bloqueo de scroll |
-| `name`              | `string`                  | —       | Emite un input oculto para forms nativos   |
-| `disabled`          | `boolean`                 | —       | —                                          |
+| Prop                | Tipo                                | Default | Descripción                                |
+| ------------------- | ----------------------------------- | ------- | ------------------------------------------ |
+| `options`           | `ComboboxOption[]`                  | —       | Requerido                                  |
+| `value`             | `string`                            | —       | Modo controlado                            |
+| `defaultValue`      | `string`                            | —       | Modo no controlado                         |
+| `onValueChange`     | `(value: string) => void`           | —       | —                                          |
+| `placeholder`       | `string`                            | i18n    | Texto del disparador sin selección         |
+| `searchPlaceholder` | `string`                            | i18n    | —                                          |
+| `emptyMessage`      | `ReactNode \| (query) => ReactNode` | i18n    | Como función recibe lo escrito             |
+| `clearable`         | `boolean`                           | `false` | Muestra una X para volver a sin valor      |
+| `size`              | `"sm" \| "md" \| "lg"`              | `"md"`  | —                                          |
+| `modal`             | `boolean`                           | —       | El panel lleva su propio bloqueo de scroll |
+| `name`              | `string`                            | —       | Emite un input oculto para forms nativos   |
+| `disabled`          | `boolean`                           | —       | —                                          |
 
 `ComboboxOption` acepta `value`, `label`, `description`, `disabled`, `group`
 (agrupa bajo un encabezado), `level` y `keywords`. Con `keywords` se suman
@@ -593,7 +600,7 @@ Para carga asíncrona, secciones a medida o acciones dentro de la lista:
         <ComboboxLoading />
       ) : (
         <>
-          <ComboboxEmpty>Ningun paquete coincide</ComboboxEmpty>
+          <ComboboxEmpty>{(query) => `Ningún paquete coincide con «${query}»`}</ComboboxEmpty>
           {resultados.map((p) => (
             <ComboboxItem key={p} value={p}>
               {p}
@@ -610,19 +617,19 @@ Para carga asíncrona, secciones a medida o acciones dentro de la lista:
 </Combobox>
 ```
 
-| Parte               | Propósito                                                        |
-| ------------------- | ---------------------------------------------------------------- |
-| `Combobox`          | Raíz: valor, apertura y `Popover`. `closeOnSelect` para múltiple |
-| `ComboboxTrigger`   | Botón disparador. `size`, y `onClear` para la X                  |
-| `ComboboxValue`     | Texto del disparador; cae en `placeholder` si no recibe children |
-| `ComboboxContent`   | Panel + `Command`. `shouldFilter={false}` desactiva el filtrado  |
-| `ComboboxInput`     | Campo de búsqueda                                                |
-| `ComboboxList`      | Contenedor desplazable                                           |
-| `ComboboxEmpty`     | Mensaje de "sin resultados"                                      |
-| `ComboboxGroup`     | Sección con encabezado                                           |
-| `ComboboxItem`      | Opción. `keywords`, e `icon` para items que son acciones         |
-| `ComboboxSeparator` | Divisor                                                          |
-| `ComboboxLoading`   | Fila con spinner                                                 |
+| Parte               | Propósito                                                             |
+| ------------------- | --------------------------------------------------------------------- |
+| `Combobox`          | Raíz: valor, apertura y `Popover`. `closeOnSelect` para múltiple      |
+| `ComboboxTrigger`   | Botón disparador. `size`, y `onClear` para la X                       |
+| `ComboboxValue`     | Texto del disparador; cae en `placeholder` si no recibe children      |
+| `ComboboxContent`   | Panel + `Command`. `shouldFilter={false}` desactiva el filtrado       |
+| `ComboboxInput`     | Campo de búsqueda                                                     |
+| `ComboboxList`      | Contenedor desplazable                                                |
+| `ComboboxEmpty`     | Sin resultados. Por defecto nombra lo escrito; como función lo recibe |
+| `ComboboxGroup`     | Sección con encabezado                                                |
+| `ComboboxItem`      | Opción. `keywords`, e `icon` para items que son acciones              |
+| `ComboboxSeparator` | Divisor                                                               |
+| `ComboboxLoading`   | Fila con spinner                                                      |
 
 > `ComboboxValue` no adivina la etiqueta a partir del valor, porque los items
 > viven dentro del panel y se desmontan al cerrarlo. Quien compone es dueño de
@@ -1199,6 +1206,10 @@ Un carrusel de tarjetas o de logos sobre fondo liso deja los controles en
 | ToggleGroup, ToggleGroupItem                                                                  | `@calumet/elise-ui/toggle-group` | [ToggleGroup](https://www.radix-ui.com/primitives/docs/components/toggle-group)  |
 | Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem, ToolbarLink  | `@calumet/elise-ui/toolbar`      | [Toolbar](https://www.radix-ui.com/primitives/docs/components/toolbar)           |
 | Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator | `@calumet/elise-ui/command`      | [cmdk](https://cmdk.paco.me/)                                                    |
+
+`Command` filtra con la puntuación de cmdk sobre el texto plegado con `fold`,
+así que «Mexico» encuentra «México». `filter` la reemplaza, y
+`shouldFilter={false}` la apaga cuando los resultados llegan ya filtrados.
 
 `CommandInput` es por defecto la fila de arriba de un panel, con su raya debajo.
 Cuando el campo está fuera del panel y los resultados caen debajo, como el

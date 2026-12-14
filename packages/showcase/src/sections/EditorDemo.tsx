@@ -3,6 +3,7 @@ import type { EditorDocument, EditorNode } from "@calumet/elise-editor";
 import { EditorContent } from "@calumet/elise-editor/render";
 import { Box } from "@calumet/elise-ui/box";
 import { Grid } from "@calumet/elise-ui/grid";
+import { fold } from "@calumet/elise-ui/search";
 import { Separator } from "@calumet/elise-ui/separator";
 import { BlockStack } from "@calumet/elise-ui/stack";
 import { Text } from "@calumet/elise-ui/text";
@@ -17,7 +18,7 @@ const PAGINAS = [
 ];
 
 const buscarPaginas = async (consulta: string) =>
-  PAGINAS.filter((pagina) => pagina.label.toLowerCase().includes(consulta.trim().toLowerCase()));
+  PAGINAS.filter((pagina) => fold(pagina.label).includes(fold(consulta.trim())));
 
 const subirImagen = (archivo: File) =>
   Promise.resolve({ src: "/editor/aula.svg", alt: archivo.name.replace(/\.[^.]+$/, "") });

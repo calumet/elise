@@ -280,6 +280,12 @@ produce el defecto que ya evitan.
 | Que un botón no se encoja ni parta su rótulo | `Button`, que trae `shrink-0` y `whitespace-nowrap`             |
 | Repartir las pestañas a lo ancho de la fila  | `TabsList` con `fill`                                           |
 | El relleno de un panel                       | `padding` en `Box`, `Section`, `PopoverContent` y `TabsContent` |
+| Buscar sin mayúsculas ni tildes              | `Command`, los combobox, `DataTable` y `ChecklistPicker`        |
+
+Una búsqueda ignora mayúsculas y tildes: quien escribe «Mexico» o «alvarez»
+espera encontrar «México» y «Álvarez». Una lista que se filtra en memoria fuera
+de esos componentes compara con `fold` de `@calumet/elise-ui/search`, no con
+`toLowerCase().includes`, que deja fuera lo que lleva tilde.
 
 Un campo escrito a mano con un `<label>` suelto pierde el `aria-describedby`,
 así que el lector de pantalla no anuncia ni la ayuda ni el error.

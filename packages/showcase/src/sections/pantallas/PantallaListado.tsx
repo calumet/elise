@@ -13,7 +13,8 @@ import {
 import { Heading } from "@calumet/elise-ui/heading";
 import { Image } from "@calumet/elise-ui/image";
 import { Link } from "@calumet/elise-ui/link";
-import { SearchField, fold } from "@calumet/elise-ui/search-field";
+import { fold } from "@calumet/elise-ui/search";
+import { SearchField } from "@calumet/elise-ui/search-field";
 import { Section } from "@calumet/elise-ui/section";
 import {
   Select,

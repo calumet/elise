@@ -9,7 +9,8 @@
 import { Box } from "@calumet/elise-ui/box";
 import { Checkbox } from "@calumet/elise-ui/checkbox";
 import { DIALOG_BODY } from "@calumet/elise-ui/dialog";
-import { SearchField, fold } from "@calumet/elise-ui/search-field";
+import { fold } from "@calumet/elise-ui/search";
+import { SearchField } from "@calumet/elise-ui/search-field";
 import { BlockStack } from "@calumet/elise-ui/stack";
 import { Tabs, TabsList, TabsTrigger } from "@calumet/elise-ui/tabs";
 import { Text } from "@calumet/elise-ui/text";

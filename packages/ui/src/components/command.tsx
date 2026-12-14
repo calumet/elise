@@ -5,22 +5,33 @@
  */
 
 import { Search } from "@calumet/elise-icons";
-import { Command as CommandPrimitive } from "cmdk";
+import { Command as CommandPrimitive, defaultFilter } from "cmdk";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./dialog";
 import { FIELD_BOX_COMPOSITE, FIELD_SIZES, type FieldSize } from "./input";
+import { fold } from "./search";
 
 /** Raíz de la paleta de comandos. Filtra y recorre con el teclado. */
+/* La puntuación es la de cmdk, sobre los dos lados plegados: «Mexico» encuentra «México». */
+const foldedFilter = (value: string, search: string, keywords?: string[]): number =>
+  defaultFilter(
+    fold(value),
+    fold(search),
+    keywords?.map((keyword) => fold(keyword)),
+  );
+
 function Command({
   className,
+  filter = foldedFilter,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive>): React.JSX.Element {
   return (
     <CommandPrimitive
       data-slot="command"
+      filter={filter}
       className={cn(
         /* Con `rounded-[inherit]` el fondo sigue el radio del contenedor que lo
            envuelve. Sin eso pinta un rectángulo recto que desborda las esquinas

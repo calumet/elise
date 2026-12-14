@@ -23,12 +23,14 @@ import {
 } from "@calumet/elise-ui/combobox";
 import { Input } from "@calumet/elise-ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@calumet/elise-ui/popover";
+import { fold } from "@calumet/elise-ui/search";
 import { Slider } from "@calumet/elise-ui/slider";
 import * as React from "react";
 
 import { nameOf, noteOf, OWNED, TOKEN_GROUPS } from "./catalog";
 import { contrast, parse, toHex } from "./color";
 import { useLabel } from "./i18n";
+import { NoMatch } from "./no-match";
 import { sheetOf } from "./sheet";
 import type { EliseTheme } from "./theme";
 import {
@@ -39,6 +41,8 @@ import {
   type TokenKind,
 } from "./tokens.generated";
 import { formatShadow, formatSize, linkedTo, parseShadow, parseSize, type Shadow } from "./values";
+
+const matches = (text: string, needle: string): boolean => fold(text).includes(needle);
 
 /** Props de {@link ThemeTokenEditor}. */
 export type ThemeTokenEditorProps = {
@@ -218,7 +222,6 @@ const Shadows = ({ name, current, write }: { name: EliseVar; current: string; wr
 
 const Family = ({ current, write }: { current: string; write: Write }) => {
   const search = useLabel("list.search", "Type to search");
-  const empty = useLabel("list.empty", "Nothing matches");
   const chosen = FONT_FAMILIES.find((family) => current.includes(family.label));
 
   return (
@@ -237,7 +240,7 @@ const Family = ({ current, write }: { current: string; write: Write }) => {
       <ComboboxContent>
         <ComboboxInput placeholder={search} />
         <ComboboxList>
-          <ComboboxEmpty>{empty}</ComboboxEmpty>
+          <ComboboxEmpty>{(query) => <NoMatch query={query} />}</ComboboxEmpty>
           {FONT_FAMILIES.map((family) => (
             <ComboboxItem key={family.id} value={family.id} keywords={[family.label]}>
               <span style={{ fontFamily: family.stack }}>{family.label}</span>
@@ -344,14 +347,14 @@ export const ThemeTokenEditor = ({
         ? [{ id: "extra", label: mine, description: mineNote, tokens: extra }]
         : []),
     ];
-    const needle = query.trim().toLowerCase();
+    const needle = fold(query.trim());
     if (!needle) return all;
     return all
       .map((group) => ({
         ...group,
         /* También por el nombre de la variable, aunque no se enseñe. */
         tokens: group.tokens.filter(
-          (token) => token.name.includes(needle) || token.label.toLowerCase().includes(needle),
+          (token) => matches(token.name, needle) || matches(token.label, needle),
         ),
       }))
       .filter((group) => group.tokens.length > 0);

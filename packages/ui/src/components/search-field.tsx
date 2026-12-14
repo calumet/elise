@@ -26,13 +26,8 @@ import { useElLabel } from "@/lib/i18n";
 import { Field } from "./field";
 import { FIELD_BOX_COMPOSITE, BARE_FIELD, INVALID_FIELD } from "./input";
 
-/**
- * Pliega un texto para compararlo en una búsqueda: sin tildes ni mayúsculas,
- * así «Álvarez» y «alvarez» coinciden. Se pliegan los dos lados, el texto y lo
- * buscado.
- */
-export const fold = (text: string, locale?: string): string =>
-  text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase(locale);
+/* `fold` vive en `@calumet/elise-ui/search`; se reexporta aquí para quien lo importaba de este módulo. */
+export { fold } from "./search";
 
 /** Props de {@link SearchField}. */
 export type SearchFieldProps = {

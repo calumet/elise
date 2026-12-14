@@ -35,6 +35,7 @@ export * from "./avatar-group";
 export * from "./timeline";
 export * from "./tree";
 export * from "./number-field";
+export * from "./search";
 export * from "./search-field";
 export * from "./segmented-control";
 export * from "./tag-input";

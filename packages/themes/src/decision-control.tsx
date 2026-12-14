@@ -27,6 +27,7 @@ import * as React from "react";
 import { format, parse, toHex } from "./color";
 import { set, type ChoiceDecision, type ColorDecision, type Decision } from "./decisions";
 import { useLabel } from "./i18n";
+import { NoMatch } from "./no-match";
 import { sheetOf } from "./sheet";
 import type { EliseTheme } from "./theme";
 import { lightTheme, type EliseVar } from "./tokens.generated";
@@ -216,7 +217,6 @@ const FromList = ({
   const chosen = decision.read(value);
   const current = decision.options.find((option) => option.id === chosen);
   const search = useLabel("list.search", "Type to search");
-  const empty = useLabel("list.empty", "Nothing matches");
 
   const familyOf = (id: string) => Object.values(decision.apply(id, value))[0];
 
@@ -234,7 +234,7 @@ const FromList = ({
         <ComboboxContent>
           <ComboboxInput placeholder={search} />
           <ComboboxList>
-            <ComboboxEmpty>{empty}</ComboboxEmpty>
+            <ComboboxEmpty>{(query) => <NoMatch query={query} />}</ComboboxEmpty>
             {decision.options.map((option) => (
               /* El valor es el id, así que el nombre entra como término extra. */
               <ComboboxItem key={option.id} value={option.id} keywords={[option.label]}>

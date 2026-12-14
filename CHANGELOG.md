@@ -3,6 +3,72 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.63.0 y `@calumet/elise-themes` 0.3.0
+
+### Añade
+
+**`ComboboxEmpty` recibe lo escrito.** Como `children` acepta una función
+`(query) => ReactNode`, y `emptyMessage` de `ComboboxField` y
+`MultiComboboxField` acepta lo mismo. La norma pide que una búsqueda sin
+resultados diga qué se buscó
+([Patrones de bloque](docs/patrones-bloque.md#1-estado-vacío)), y hasta ahora
+el texto no tenía cómo saberlo:
+
+```tsx
+<MultiComboboxField emptyMessage={(query) => `Ningún valor coincide con «${query}»`} … />
+```
+
+**`fold` en `@calumet/elise-ui/search`.** La comparación de las búsquedas, que
+ignora mayúsculas y tildes, tiene su propia entrada. Quien filtra sus propios
+datos en memoria la usa para buscar igual que los componentes.
+
+### Cambia
+
+**Toda búsqueda de Elise ignora las tildes.** Solo `ChecklistPicker` lo hacía;
+el resto pasaba a minúsculas y nada más, así que «Mexico» no encontraba
+«México». Ahora pliegan con `fold` el filtro por defecto de `Command` (y con
+él `Combobox`, `ComboboxField`, `MultiComboboxField` y las listas de
+`elise-themes`), el `includesString` de `elise-tables`, el catálogo de bloques
+y el menú «/» de `elise-editor`, y el buscador de tokens de `elise-themes`. El
+orden de cmdk no cambia: puntúa igual, sobre el texto plegado.
+[Reglas de UI](docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve) lo pide a
+toda lista que se filtre.
+
+**El vacío por defecto del combobox nombra lo escrito.** `ui.comboboxEmpty`
+pasa de «Sin resultados» a «Nada coincide con «{query}»», y sin nada escrito
+sale la clave nueva `ui.comboboxNoOptions`, «No hay opciones». Quien tradujo
+`ui.comboboxEmpty` en su catálogo conserva su texto, que ahora recibe
+`{query}`.
+
+**Crear un registro corto sigue en un diálogo.** [Patrones de
+pantalla](docs/patrones-pantalla.md#4-ficha) pedía crear en la ficha vacía todo
+registro con ficha. Un registro cuyos datos son una tarea corta, como un nombre,
+un código y una descripción, puede tener página solo para lo que cuelga de él,
+como los miembros de un grupo, y sus campos se editan en un diálogo. Crearlo en
+la ficha partía sus campos en dos sitios. Ahora la norma decide por dónde se
+editan los datos: crear y editar usan el mismo sitio.
+
+**Las listas con buscador de `elise-themes` nombran lo escrito.**
+`themes.list.empty` pasa de «Nothing matches» a «Nothing matches “{query}”».
+`elise-themes` pide ahora `elise-ui` 0.63.0 o superior.
+
+`elise-blocks` 0.7.10, `elise-editor` 0.3.5 y `elise-tables` 0.10.10 importan
+`fold` de su entrada nueva y piden `elise-ui` 0.63.0 o superior.
+`elise-alerts` 0.5.2, `elise-forms` 0.3.15 y `elise-toasts` 0.6.2 se
+republican para que JSR los publique contra `elise-ui` 0.63.0. No cambian.
+
+**`fold` se importa de `@calumet/elise-ui/search`.** `@calumet/elise-ui/search-field`
+la sigue exportando para no romper los imports que ya existen.
+
+### Corrige
+
+**El foco no cae en el `input` oculto de `FileUpload`.** El campo de archivo
+era una parada de Tab invisible antes del botón «Elegir archivos», y un enlace
+de `ErrorSummary` a un `ImageUpload` vacío dejaba el foco ahí, donde no se ve.
+Ahora el `input` va fuera del orden de Tab, como ya iba en `ImageUpload` con
+imagen, y el botón es el único camino del teclado. `ErrorSummary`, al saltar a
+un grupo, enfoca su primer control al que se llega con Tab.
+
 ## `@calumet/elise-ui` 0.62.0 y `@calumet/elise-blocks` 0.7.9
 
 ### Añade

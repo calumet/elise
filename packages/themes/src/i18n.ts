@@ -40,8 +40,14 @@ export const THEMES_NAMESPACE = "themes";
  * solo habla español traduce una vez en su catálogo en vez de reescribir los
  * rótulos al construir la lista.
  */
-export const useLabel = (key: string, fallback: string): string => {
+export const useLabel = (
+  key: string,
+  fallback: string,
+  vars?: Record<string, string | number>,
+): string => {
   const ctx = React.useContext(SharedI18nContext);
-  if (!ctx) return fallback;
-  return ctx.translate(THEMES_NAMESPACE, key, { fallback });
+  if (ctx) return ctx.translate(THEMES_NAMESPACE, key, { fallback, ...vars });
+  return vars
+    ? fallback.replace(/\{(\w+)\}/g, (match, name: string) => String(vars[name] ?? match))
+    : fallback;
 };

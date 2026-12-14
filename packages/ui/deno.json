@@ -1,6 +1,6 @@
 {
   "name": "@calumet/elise-ui",
-  "version": "0.62.0",
+  "version": "0.63.0",
   "license": "MIT",
   "exports": {
     ".": "./jsr/index.js",
@@ -64,6 +64,7 @@
     "./rating": "./jsr/components/rating.js",
     "./save-bar": "./jsr/components/save-bar.js",
     "./scroll-area": "./jsr/components/scroll-area.js",
+    "./search": "./jsr/components/search.js",
     "./search-field": "./jsr/components/search-field.js",
     "./section": "./jsr/components/section.js",
     "./segmented-control": "./jsr/components/segmented-control.js",

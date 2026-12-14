@@ -11,7 +11,7 @@
  *   <ComboboxContent>
  *     <ComboboxInput />
  *     <ComboboxList>
- *       <ComboboxEmpty>Sin resultados</ComboboxEmpty>
+ *       <ComboboxEmpty />
  *       <ComboboxItem value="co">Colombia</ComboboxItem>
  *     </ComboboxList>
  *   </ComboboxContent>
@@ -25,6 +25,7 @@
  */
 
 import { Check, ChevronsUpDown, X } from "@calumet/elise-icons";
+import { useCommandState } from "cmdk";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
@@ -101,7 +102,7 @@ export type ComboboxProps = {
  *   <ComboboxContent>
  *     <ComboboxInput />
  *     <ComboboxList>
- *       <ComboboxEmpty>Sin resultados</ComboboxEmpty>
+ *       <ComboboxEmpty />
  *       <ComboboxItem value="co">Colombia</ComboboxItem>
  *     </ComboboxList>
  *   </ComboboxContent>
@@ -389,15 +390,30 @@ function ComboboxList({
   return <CommandList data-slot="combobox-list" className={className} {...props} />;
 }
 
-/** Lo que se muestra cuando el filtro no deja ninguna opción. */
-function ComboboxEmpty({
-  children,
-  ...props
-}: React.ComponentProps<typeof CommandEmpty>): React.JSX.Element {
-  const byDefault = useElLabel("comboboxEmpty");
+/**
+ * El texto de una búsqueda sin resultados. Como función recibe lo escrito, para
+ * nombrarlo: `(query) => \`Ninguna asignatura coincide con «\${query}»\``.
+ */
+export type ComboboxEmptyMessage = React.ReactNode | ((query: string) => React.ReactNode);
+
+/** Props de {@link ComboboxEmpty}. */
+export type ComboboxEmptyProps = Omit<React.ComponentProps<typeof CommandEmpty>, "children"> & {
+  children?: ComboboxEmptyMessage;
+};
+
+/**
+ * Lo que se muestra cuando el filtro no deja ninguna opción. Sin `children`
+ * nombra lo escrito, como pide un vacío de búsqueda.
+ */
+function ComboboxEmpty({ children, ...props }: ComboboxEmptyProps): React.JSX.Element {
+  const query = useCommandState((state) => state.search).trim();
+  const noMatch = useElLabel("comboboxEmpty", { query });
+  const noOptions = useElLabel("comboboxNoOptions");
+  const content =
+    typeof children === "function" ? children(query) : (children ?? (query ? noMatch : noOptions));
   return (
     <CommandEmpty data-slot="combobox-empty" {...props}>
-      {children ?? byDefault}
+      {content}
     </CommandEmpty>
   );
 }
@@ -555,7 +571,7 @@ function OptionList({
   align?: ComboboxContentProps["align"];
   contentClassName?: string;
   searchPlaceholder?: string;
-  emptyMessage?: string;
+  emptyMessage?: ComboboxEmptyMessage;
   groups: Array<[string, ComboboxOption[]]>;
 }): React.JSX.Element {
   return (
@@ -600,7 +616,7 @@ export type ComboboxFieldProps = {
 
   placeholder?: string;
   searchPlaceholder?: string;
-  emptyMessage?: string;
+  emptyMessage?: ComboboxEmptyMessage;
 
   disabled?: boolean;
   clearable?: boolean;

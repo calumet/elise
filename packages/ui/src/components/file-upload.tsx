@@ -192,7 +192,8 @@ function FileUpload({
       <input
         ref={inputRef}
         type="file"
-        aria-label={buttonLabel}
+        tabIndex={-1}
+        aria-hidden="true"
         accept={accept}
         multiple={multiple}
         disabled={disabled}
