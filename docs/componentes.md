@@ -1167,8 +1167,9 @@ lo pone el hijo entero.
 `CarouselPrevious` y `CarouselNext` aceptan las props de `Button` y van juntos
 abajo a la derecha, nunca por fuera de la caja, donde desbordarían el carrusel
 que ocupa todo el ancho. Con `variant="overlay"` van encima de la diapositiva,
-que en un banner es donde el velo es más oscuro. El texto va en un `Box background="scrim"`, y una diapositiva sin
-texto no lo lleva, así que la foto se ve limpia:
+que en un banner es donde el velo es más oscuro. El texto va en un
+`Box background="scrim"`, y una diapositiva sin texto no lo lleva, así que la
+foto se ve limpia:
 
 ```tsx
 <Carousel>
@@ -1266,7 +1267,8 @@ primitiva. El criterio y el catálogo de bloques están en [Bloques](bloques.md)
 único sitio que inicia el arrastre, así que el resto de la fila sigue siendo un
 enlace. Con teclado, espacio levanta, las flechas mueven y espacio suelta, y el
 lector de pantalla oye la posición. `onReorder` recibe los ids en el orden nuevo;
-guardarlo es cosa de la aplicación. Con `asChild`, la lista y sus elementos
+guardarlo es cosa de la aplicación. `gap` separa las filas, `2` por defecto; con
+`0` las separa solo un filete. Con `asChild`, la lista y sus elementos
 pasan a una tabla. El asa va en la celda principal, junto al título, y no en una
 columna propia: en la vista de lista esa celda es la que encabeza la fila.
 

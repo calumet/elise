@@ -1057,6 +1057,8 @@ type GroupContextValue = {
   listId: string;
   isOpen: boolean;
   toggle: (childActive?: boolean) => void;
+  /** Lo que la fila del padre anuncia: con una hija activa no pliega, así que no dice que pliega. */
+  disclosure: (childActive?: boolean) => { "aria-expanded"?: boolean; "aria-controls"?: string };
 };
 
 const GroupContext = React.createContext<GroupContextValue | null>(null);
@@ -1114,7 +1116,16 @@ function AppShellNavGroup({
     [isOpen, controlled, onOpenChange],
   );
 
-  const ctx = React.useMemo(() => ({ listId, isOpen, toggle }), [listId, isOpen, toggle]);
+  const disclosure = React.useCallback(
+    (childActive?: boolean) =>
+      childActive && isOpen ? {} : { "aria-expanded": isOpen, "aria-controls": listId },
+    [isOpen, listId],
+  );
+
+  const ctx = React.useMemo(
+    () => ({ listId, isOpen, toggle, disclosure }),
+    [listId, isOpen, toggle, disclosure],
+  );
 
   return (
     <GroupContext.Provider value={ctx}>
@@ -1288,7 +1299,7 @@ export type AppShellNavItemProps = React.ComponentProps<"a"> & {
  * el grupo, y toma el `aria-expanded` y el `aria-controls` de la lista que
  * cuelga de ella. Pulsarla despliega además de llevar a su sitio: es lo mismo
  * que hace falta las dos veces, ver lo que hay dentro. Con una hija activa no
- * pliega.
+ * pliega ni se anuncia como desplegable: es solo el enlace al padre.
  */
 function AppShellNavItem({
   className,
@@ -1312,8 +1323,7 @@ function AppShellNavItem({
         data-slot="app-shell-nav-item"
         href={href}
         aria-current={active ? "page" : undefined}
-        aria-expanded={group ? group.isOpen : undefined}
-        aria-controls={group ? group.listId : undefined}
+        {...group?.disclosure(childActive)}
         onClick={(e) => {
           group?.toggle(childActive);
           onClick?.(e);

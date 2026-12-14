@@ -244,7 +244,8 @@
   --state-hover: rgb(0 0 0 / 3%);
   --state-active: rgb(0 0 0 / 6%);
   /* Carril: el tramo sin llenar de un control que muestra un estado o un
-     recorrido, como el interruptor apagado o lo que le falta a un deslizador.
+     recorrido, como el interruptor apagado o lo que le falta a un deslizador,
+     y el contorno de la casilla y el radio, que sin marcar son solo eso.
      No es un fondo tenue sino parte del dibujo del control, así que necesita
      3:1 contra la superficie: por debajo de eso el interruptor apagado se
      queda en un pulgar flotando sin nada alrededor. Este valor es el más claro

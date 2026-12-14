@@ -11,22 +11,40 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `2` por defecto; con `0`, una lista de filas separadas por un filete ya no tiene
 que pisar `gap-2` desde fuera con `className`.
 
-### Cambia
+### Rompe
 
 **Las flechas del carrusel no salen de su caja.** `CarouselPrevious` y
 `CarouselNext` iban 48px por fuera a cada lado, y un carrusel a todo el ancho
 desbordaba la página: a 375px, 15px de más. Ahora van juntas abajo a la derecha
 y con `icon-sm` por defecto. Con `variant="overlay"` van encima de la
 diapositiva, como en un banner; sin él, en una fila debajo de la pista que el
-carrusel reserva, para no tapar la última tarjeta. Quien ya las colocaba con
-`className` sigue igual.
+`Carousel` reserva con 44px abajo, para no tapar la última tarjeta.
+
+Quien las colocaba con `className` conserva lo que fijaba, pero lo que no fijaba
+cambia: el centrado vertical ya no viene de serie y el tamaño baja a `icon-sm`.
+Para dejarlas a los costados como antes:
+
+```tsx
+<Carousel className="pb-0!">
+  …
+  <CarouselPrevious
+    size="icon"
+    className="top-1/2 bottom-auto -left-12 right-auto -translate-y-1/2"
+  />
+  <CarouselNext size="icon" className="top-1/2 bottom-auto -right-12 -translate-y-1/2" />
+</Carousel>
+```
+
+### Cambia
 
 **El padre de un grupo de navegación no pliega con una hija activa.**
 `AppShellNavItem` pulsado dentro de un `AppShellNavGroup` plegaba el grupo
 aunque la página actual fuera una de sus hijas. Cuando el padre lleva a una
 hija, la lista se cerraba y la guía del padre quedaba cortada, sin rama debajo.
-Ahora con una hija activa solo despliega, y la guía del padre se dibuja solo con
-el grupo abierto.
+Ahora con una hija activa solo despliega, y mientras la hija está a la vista la
+fila del padre deja de anunciarse como desplegable: no lleva `aria-expanded` ni
+`aria-controls`, porque no pliega. La guía del padre se dibuja solo con el grupo
+abierto.
 
 **La casilla y el radio dibujan su borde a 3:1.** Usaban `--border-strong`, que
 da 1.5:1 contra la tarjeta, y el contorno es lo único que muestra el control

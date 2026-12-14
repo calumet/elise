@@ -185,8 +185,18 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">): Rea
    tapar la última tarjeta. */
 const placement = (variant: React.ComponentProps<typeof Button>["variant"]) =>
   variant === "overlay" ? "over" : "below";
-const CONTROL =
-  "absolute touch-manipulation data-[placement=over]:bottom-6 data-[placement=below]:bottom-0";
+/* Clases sueltas y no variantes `data-[…]`: así el `className` de quien las
+   coloca a mano sigue pisándolas. */
+const CONTROL = {
+  over: {
+    previous: "absolute touch-manipulation bottom-6 right-18",
+    next: "absolute touch-manipulation bottom-6 right-8",
+  },
+  below: {
+    previous: "absolute touch-manipulation bottom-0 right-10",
+    next: "absolute touch-manipulation bottom-0 right-0",
+  },
+};
 
 /** El control que retrocede una diapositiva. */
 function CarouselPrevious({
@@ -205,8 +215,7 @@ function CarouselPrevious({
       variant={variant}
       size={size}
       className={cn(
-        CONTROL,
-        "data-[placement=below]:right-10 data-[placement=over]:right-18",
+        CONTROL[placement(variant)].previous,
         orientation === "vertical" && "rotate-90",
         className,
       )}
@@ -237,8 +246,7 @@ function CarouselNext({
       variant={variant}
       size={size}
       className={cn(
-        CONTROL,
-        "data-[placement=below]:right-0 data-[placement=over]:right-8",
+        CONTROL[placement(variant)].next,
         orientation === "vertical" && "rotate-90",
         className,
       )}
