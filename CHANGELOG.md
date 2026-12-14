@@ -3,6 +3,17 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-themes` 0.2.2
+
+### Corrige
+
+**Las opciones de una decisión bajan de fila cuando no caben.** `DecisionControl`
+ponía todas en una fila, por estrechas que quedaran. En un panel de 226px,
+«Esquinas» dejaba cuatro tarjetas de 51px, y el rótulo «Slightly» (39px) se
+salía de su caja de 33px. Ahora cada tarjeta mide al menos 5rem: si no caben
+`columns` en la fila, la rejilla pasa a menos columnas. Donde caben, se ve
+igual que antes.
+
 ## `@calumet/elise-ui` 0.60.0
 
 ### Añade

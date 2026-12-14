@@ -247,13 +247,17 @@ const Choice = ({
     return <FromList decision={decision} value={value} onChange={onChange} />;
   }
 
+  const columns = decision.columns ?? decision.options.length;
+
   return (
     <div className="flex flex-col gap-3">
       <Head decision={decision} />
       <div
         className="grid gap-2"
         style={{
-          gridTemplateColumns: `repeat(${decision.columns ?? decision.options.length}, minmax(0, 1fr))`,
+          /* Hasta `columns` por fila y menos si no caben: a menos de 5rem, el rótulo se sale de la
+             tarjeta. */
+          gridTemplateColumns: `repeat(auto-fill, minmax(max(5rem, (100% - ${columns - 1} * var(--spacing) * 2) / ${columns}), 1fr))`,
         }}
       >
         {decision.options.map((option) => {
