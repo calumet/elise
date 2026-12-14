@@ -166,16 +166,27 @@ export function SaveBarFrame({
         </InlineStack>
       </Box>
 
-      <SaveBarDiscardDialog open={confirming} onOpenChange={setConfirming} onDiscard={onDiscard} />
+      <SaveBarDiscardDialog
+        open={confirming}
+        onCancel={() => setConfirming(false)}
+        onDiscard={() => {
+          setConfirming(false);
+          onDiscard();
+        }}
+      />
     </>
   );
 }
 
 /** Props de {@link SaveBarDiscardDialog}. */
-export type SaveBarDiscardDialogProps = {
+export type SaveBarDiscardDialogProps = Omit<
+  React.ComponentProps<typeof AlertDialogContent>,
+  "children"
+> & {
   open: boolean;
-  onOpenChange: (open: boolean) => void;
-  /** Se llama al elegir descartar; el diálogo ya se cerró. */
+  /** «Seguir editando», Escape o un clic fuera. La pantalla cierra el diálogo y se queda. */
+  onCancel: () => void;
+  /** «Descartar». Se llama sola, sin `onCancel`: la pantalla cierra el diálogo y sale. */
   onDiscard: () => void;
 };
 
@@ -186,8 +197,9 @@ export type SaveBarDiscardDialogProps = {
  */
 export function SaveBarDiscardDialog({
   open,
-  onOpenChange,
+  onCancel,
   onDiscard,
+  ...props
 }: SaveBarDiscardDialogProps): React.JSX.Element {
   const dismissLabel = useElLabel("saveBarDiscard");
   const confirmTitle = useElLabel("saveBarConfirmTitle");
@@ -195,8 +207,8 @@ export function SaveBarDiscardDialog({
   const followLabel = useElLabel("saveBarKeepEditing");
 
   return (
-    <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent>
+    <AlertDialog open={open} onOpenChange={(next) => (next ? null : onCancel())}>
+      <AlertDialogContent {...props}>
         <AlertDialogHeader>
           <AlertDialogTitle>{confirmTitle}</AlertDialogTitle>
         </AlertDialogHeader>
@@ -207,8 +219,9 @@ export function SaveBarDiscardDialog({
           <AlertDialogCancel>{followLabel}</AlertDialogCancel>
           <AlertDialogAction
             tone="danger"
-            onClick={() => {
-              onOpenChange(false);
+            onClick={(event) => {
+              /* Sin esto Radix cierra por `onOpenChange` y llamaría también a `onCancel`. */
+              event.preventDefault();
               onDiscard();
             }}
           >

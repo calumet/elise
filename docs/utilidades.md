@@ -215,12 +215,15 @@ lado, el icono queda por debajo del titular.
 
 ### Variantes
 
-| Variante           | Icono                 | Color                             |
-| ------------------ | --------------------- | --------------------------------- |
-| `"info"` (default) | Info circulo          | `--info-subtle-foreground`        |
-| `"success"`        | Check circulo         | `--success-subtle-foreground`     |
-| `"alert"`          | Triángulo exclamación | `--warning-subtle-foreground`     |
-| `"error"`          | Cruz circulo          | `--destructive-subtle-foreground` |
+| Variante           | Icono                 | Color               |
+| ------------------ | --------------------- | ------------------- |
+| `"info"` (default) | Info círculo          | `--inverse-info`    |
+| `"success"`        | Check círculo         | `--inverse-success` |
+| `"alert"`          | Triángulo exclamación | `--inverse-warning` |
+| `"error"`          | Cruz círculo          | `--inverse-danger`  |
+
+El toast va sobre la superficie inversa, que da estos tokens a los iconos; los
+`--*-subtle-foreground` de `Alert` y los badges no lo cambian.
 
 `"error"` es solo para lo que no causó el usuario, como perder la conexión. Un
 error que el usuario tiene que resolver va en un `Alert` sobre el formulario:

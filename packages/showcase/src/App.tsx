@@ -32,6 +32,7 @@ import { LocaleToggle } from "./components/LocaleToggle";
 import { SectionCard } from "./components/SectionCard";
 import { i18nConfig } from "./config";
 import { messages } from "./i18n";
+import { usePosicionToast } from "./toast-posicion";
 
 const AccordionCollapsibleDemo = React.lazy(() => import("./sections/AccordionCollapsibleDemo"));
 const CarouselDemo = React.lazy(() => import("./sections/CarouselDemo"));
@@ -175,6 +176,8 @@ const SECCIONES: { title: string; Demo: React.ComponentType }[] = [
   { title: "Toast", Demo: ToastDemo },
   { title: "Editor de texto y de bloques", Demo: EditorDemo },
 ];
+
+const ToasterDeVitrina = () => <Toaster position={usePosicionToast()} />;
 
 const App = () => (
   <I18nProvider
@@ -322,7 +325,7 @@ const App = () => (
           </SectionCard>
         </main>
       </div>
-      <Toaster />
+      <ToasterDeVitrina />
       <AlertHost />
     </ThemeProvider>
   </I18nProvider>

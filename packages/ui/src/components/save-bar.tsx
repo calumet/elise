@@ -45,6 +45,22 @@ export type { SaveBarProps };
  * />
  * ```
  */
+/* Las barras a la vista, en orden de llegada: la franja es la de la última. */
+const visibles: HTMLElement[] = [];
+
+const publish = () => {
+  const root = document.documentElement;
+  const bar = visibles[visibles.length - 1];
+  if (bar) {
+    root.style.setProperty(
+      "--el-save-bar-franja",
+      `${window.innerHeight - bar.getBoundingClientRect().top}px`,
+    );
+  } else {
+    root.style.removeProperty("--el-save-bar-franja");
+  }
+};
+
 export function SaveBar(props: SaveBarProps): React.JSX.Element | null {
   const ref = React.useRef<HTMLDivElement>(null);
 
@@ -53,18 +69,14 @@ export function SaveBar(props: SaveBarProps): React.JSX.Element | null {
     const bar = ref.current;
     if (!bar) return;
 
-    const root = document.documentElement;
-    const measure = () =>
-      root.style.setProperty(
-        "--el-save-bar-franja",
-        `${window.innerHeight - bar.getBoundingClientRect().top}px`,
-      );
-    measure();
-    const ro = new ResizeObserver(measure);
+    visibles.push(bar);
+    publish();
+    const ro = new ResizeObserver(publish);
     ro.observe(bar);
     return () => {
       ro.disconnect();
-      root.style.removeProperty("--el-save-bar-franja");
+      visibles.splice(visibles.indexOf(bar), 1);
+      publish();
     };
   }, [props.dirty]);
 

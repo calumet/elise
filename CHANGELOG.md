@@ -20,7 +20,13 @@ un error. Y cuándo una tarea va en un diálogo o en su propia pantalla
 **`SaveBarDiscardDialog`**, en `@calumet/elise-ui/save-bar`. Es el diálogo que
 abre «Descartar» en la barra, con sus textos ya traducidos. La pantalla lo abre
 cuando su enrutador intenta salir con cambios, y así las dos salidas preguntan
-lo mismo. Antes era interno de la barra y cada pantalla copiaba sus textos.
+lo mismo. Antes era interno de la barra, y la pantalla que quería preguntar al
+salir escribía su propio diálogo. `onCancel` y `onDiscard` van por separado,
+para conectarlos al `reset` y al `proceed` del bloqueador del enrutador.
+
+**`InlineError announce`.** Por defecto `true`: el error suelto se anuncia con
+`role="alert"`. Quien arma su propio campo con `InlineError` y lo enlaza por
+`aria-describedby` pasa `announce={false}`, como hacen ya los campos de Elise.
 
 ### Cambia
 

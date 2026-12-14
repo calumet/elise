@@ -97,7 +97,10 @@ const PantallaAjustes = () => {
   const poner = <K extends keyof Valores>(clave: K, valor: Valores[K]) =>
     setValores((previo) => ({ ...previo, [clave]: valor }));
   const avisar = (clave: keyof Valores["avisos"]) => (marcado: boolean | "indeterminate") =>
-    poner("avisos", { ...valores.avisos, [clave]: marcado === true });
+    setValores((previo) => ({
+      ...previo,
+      avisos: { ...previo.avisos, [clave]: marcado === true },
+    }));
 
   const [borrador, setBorrador] = React.useState<Direccion>({
     nombre: "Calumet Café SAS",

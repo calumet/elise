@@ -17,7 +17,13 @@ import { Link } from "@calumet/elise-ui/link";
 import { List, ListItem } from "@calumet/elise-ui/list";
 import { SaveBar, SaveBarDiscardDialog } from "@calumet/elise-ui/save-bar";
 import { Section } from "@calumet/elise-ui/section";
-import { SegmentedControl, SegmentedControlItem } from "@calumet/elise-ui/segmented-control";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@calumet/elise-ui/select";
 import { Skeleton } from "@calumet/elise-ui/skeleton";
 import { BlockStack, InlineStack } from "@calumet/elise-ui/stack";
 import { Text } from "@calumet/elise-ui/text";
@@ -108,7 +114,7 @@ const validar = (nombre: string, correo: string): Errores => ({
 
 /** Guardar solo por la barra, el resumen de errores con foco y confirmar al salir. */
 const Formulario = () => {
-  const guardado = { nombre: "Ana Gómez", correo: "ana@tienda" };
+  const [guardado, setGuardado] = React.useState({ nombre: "Ana Gómez", correo: "ana@tienda" });
   const [nombre, setNombre] = React.useState(guardado.nombre);
   const [correo, setCorreo] = React.useState(guardado.correo);
   const [errores, setErrores] = React.useState<Errores>({});
@@ -140,11 +146,19 @@ const Formulario = () => {
             setIntento((n) => n + 1);
             return;
           }
+          setGuardado({ nombre, correo });
           toast({ title: "Cliente guardado", description: "Ya se ve en sus pedidos" });
         }}
         onDiscard={descartar}
       />
-      <SaveBarDiscardDialog open={saliendo} onOpenChange={setSaliendo} onDiscard={descartar} />
+      <SaveBarDiscardDialog
+        open={saliendo}
+        onCancel={() => setSaliendo(false)}
+        onDiscard={() => {
+          setSaliendo(false);
+          descartar();
+        }}
+      />
 
       <InlineStack align="start" justify="between" gapX={4} gapY={2}>
         <Heading level={2} size="xl">
@@ -152,16 +166,20 @@ const Formulario = () => {
         </Heading>
         {/* Hace de enlace del menú: con cambios, el enrutador pregunta antes de salir. */}
         <Button size="sm" variant="outline" onClick={() => (sucio ? setSaliendo(true) : null)}>
-          Ir a Pedidos
+          Ir a pedidos
         </Button>
       </InlineStack>
 
       {lista.length > 0 ? (
         /* El foco va a la envoltura y el rol de alerta lo pone el `Alert`. */
-        <div ref={resumen} tabIndex={-1} className="outline-none">
+        <div
+          ref={resumen}
+          tabIndex={-1}
+          className="rounded-lg outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+        >
           <Alert tone="danger">
             <AlertTitle>
-              Hay {lista.length === 1 ? "un error" : `${lista.length} errores`}
+              Hay {lista.length} {lista.length === 1 ? "error" : "errores"}
             </AlertTitle>
             <List>
               {lista.map(([campo, mensaje]) => (
@@ -194,41 +212,47 @@ const Formulario = () => {
 
 const PantallaEstados = () => {
   const [estado, setEstado] = React.useState<Estado>("carga");
+  const vacio = estado === "carga" || estado === "formulario" ? null : SIN_CONTENIDO[estado];
 
   return (
     <Container size="sm" gutter={false} className="flex flex-col gap-5">
-      <SegmentedControl
-        aria-label="Estado de la pantalla"
-        value={estado}
-        onValueChange={(v) => setEstado(v as Estado)}
-      >
-        <SegmentedControlItem value="carga">Carga</SegmentedControlItem>
-        <SegmentedControlItem value="fallo">Falla</SegmentedControlItem>
-        <SegmentedControlItem value="no-existe">No existe</SegmentedControlItem>
-        <SegmentedControlItem value="sin-acceso">Sin acceso</SegmentedControlItem>
-        <SegmentedControlItem value="formulario">Formulario</SegmentedControlItem>
-      </SegmentedControl>
+      <Field id="estados-elegido" label="Estado que se muestra">
+        {(props) => (
+          <Select value={estado} onValueChange={(v) => setEstado(v as Estado)}>
+            <SelectTrigger {...props} className="w-56">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="carga">Carga</SelectItem>
+              <SelectItem value="fallo">No se pudo cargar</SelectItem>
+              <SelectItem value="no-existe">No existe</SelectItem>
+              <SelectItem value="sin-acceso">Sin acceso</SelectItem>
+              <SelectItem value="formulario">Formulario con errores</SelectItem>
+            </SelectContent>
+          </Select>
+        )}
+      </Field>
 
-      {estado === "carga" ? <Carga key="carga" /> : null}
+      {estado === "carga" ? <Carga /> : null}
       {estado === "formulario" ? <Formulario /> : null}
-      {estado === "fallo" || estado === "no-existe" || estado === "sin-acceso" ? (
+      {vacio ? (
         <BlockStack gap={5}>
           {/* El marco se queda: título y navegación siguen; el hueco del contenido explica. */}
           <Heading level={2} size="xl">
             Pedidos
           </Heading>
-          <Section accessibilityLabel={SIN_CONTENIDO[estado].titulo}>
+          <Section accessibilityLabel={vacio.titulo}>
             <EmptyState>
               <EmptyStateMedia>
-                {React.createElement(SIN_CONTENIDO[estado].icono, {
+                {React.createElement(vacio.icono, {
                   className: "size-icon-xl",
                   "aria-hidden": true,
                 })}
               </EmptyStateMedia>
-              <EmptyStateTitle>{SIN_CONTENIDO[estado].titulo}</EmptyStateTitle>
-              <EmptyStateDescription>{SIN_CONTENIDO[estado].texto}</EmptyStateDescription>
+              <EmptyStateTitle>{vacio.titulo}</EmptyStateTitle>
+              <EmptyStateDescription>{vacio.texto}</EmptyStateDescription>
               <EmptyStateActions>
-                <Button size="sm">{SIN_CONTENIDO[estado].salida}</Button>
+                <Button size="sm">{vacio.salida}</Button>
               </EmptyStateActions>
             </EmptyState>
           </Section>

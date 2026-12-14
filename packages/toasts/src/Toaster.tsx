@@ -34,7 +34,7 @@ const iconColor = {
    Solo anima la subida: al irse la barra baja de golpe, y el toast de «guardado»
    que llega con ella no entra deslizándose. */
 const ABOVE_SAVE_BAR =
-  "bottom-[calc(var(--el-save-bar-franja,0px)+var(--spacing)*4)] max-h-[calc(100dvh-var(--el-save-bar-franja,0px)-var(--spacing)*8)] overflow-y-auto [body:has([data-slot=save-bar])_&]:transition-[bottom] [body:has([data-slot=save-bar])_&]:duration-(--duration-base) [body:has([data-slot=save-bar])_&]:ease-out";
+  "bottom-[calc(var(--el-save-bar-franja,0px)+var(--spacing)*4)] [body:has([data-slot=save-bar])_&]:transition-[bottom] [body:has([data-slot=save-bar])_&]:duration-(--duration-base) [body:has([data-slot=save-bar])_&]:ease-out";
 
 const VISIBLE = 3;
 
@@ -103,8 +103,10 @@ export const Toaster = ({ position = "bottom-center" }: ToasterProps): React.JSX
           <div className="flex items-start gap-2 pr-2">
             <ToastIcon variant={toastItem.variant} />
             <div className="flex-1 space-y-1">
-              <ToastTitle className="text-sm font-semibold">{toastItem.title}</ToastTitle>
-              <ToastDescription className="text-sm text-muted-foreground">
+              <ToastTitle className="text-sm font-semibold wrap-anywhere">
+                {toastItem.title}
+              </ToastTitle>
+              <ToastDescription className="text-sm wrap-anywhere text-muted-foreground">
                 {toastItem.description}
               </ToastDescription>
               {toastItem.actionLabel && toastItem.action ? (
