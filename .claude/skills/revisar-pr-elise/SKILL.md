@@ -207,9 +207,8 @@ Para cada primitiva nueva o cambio de API, busca cómo lo resuelven al menos
 dos de estos. Empieza por los que Elise declara en `docs/referencias.md`:
 Radix Primitives, que es su base, Polaris, que consulta para los tokens y la
 división de componentes, y Astryx, que consulta para el alcance del catálogo
-(su sitio no abría el 2026-12-13). Sigue con React Aria y Spectrum, Primer, Carbon y
-GOV.UK Frontend. Lee su documentación o su
-código, no lo recuerdes: nombres de props, partes del compuesto, valores por
+(su sitio no abría el 2026-12-13). Sigue con React Aria y Spectrum, Primer,
+Carbon y GOV.UK Frontend. Lee su documentación o su código, no lo recuerdes: nombres de props, partes del compuesto, valores por
 defecto, comportamiento con teclado y lector de pantalla.
 
 Lo que coincide no se reporta. Lo que difiere es candidato solo si cumple la

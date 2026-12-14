@@ -15,7 +15,8 @@ lleva su `LICENSE`.
   es [Reglas de interfaz](../../docs/reglas-ui.md) o un chequeo del linter, no
   `DESIGN.md`.
 
-`revisar-pr-elise` es propia de Elise y no se toca al actualizar.
+`revisar-pr-elise` es propia de Elise: audita un PR como sistema de diseño, y
+no se toca al actualizar.
 
 Se copian sin modificar, para que actualizarlas sea volver a copiarlas. Desde
 la raíz del repositorio, con el commit nuevo en `SHA`:

@@ -3,8 +3,8 @@
 Cada eje dice a qué clases de cambio aplica (fase 1 de `SKILL.md`), qué se
 pregunta, dónde lo dice Elise y qué sistemas de diseño piden lo mismo. Las URL
 se leyeron el 2026-12-13. Las de Polaris son de su repositorio archivado el
-2026-09-11: valen como precedente, no como práctica vigente. Antes de citar una, ábrela,
-porque la regla 1 pide el pasaje y no el recuerdo.
+2026-09-11: valen como precedente, no como práctica vigente. Antes de citar
+una, ábrela, porque la regla 1 pide el pasaje y no el recuerdo.
 
 Dos ejes quedan fuera mientras Elise no los necesite: el presupuesto de tamaño
 del paquete y la escritura de derecha a izquierda. Si un cambio los toca de
