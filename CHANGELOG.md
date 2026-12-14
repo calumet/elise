@@ -19,8 +19,10 @@ en 2 y 2 aunque sus rótulos cupieran antes. Vale para `columns` de 2 a 6;
 fuera de ese rango, va tal cual.
 
 Por la consulta de contenedor, el control ocupa el ancho de su padre y no el de
-su contenido. Dentro de un `inline-block` su caja mide 0 y el contenido se
-sale: dale un padre con ancho.
+su contenido. Donde el padre toma su ancho del contenido, la caja del control
+mide 0 y el contenido se sale: en un popover o un posicionado con `w-auto`, en
+`w-fit`, `inline-block` o `float`, y en una pista `auto` de un grid. Dale un
+ancho al padre.
 
 ## `@calumet/elise-ui` 0.60.0
 
