@@ -17,8 +17,8 @@ cuatro opciones quedan en 2 y 2, nunca en 3 y 1. Donde caben, se ve igual que
 antes. Vale para `columns` de 2 a 6; fuera de ese rango, va tal cual.
 
 Por la consulta de contenedor, el control toma el ancho de su padre y no el de
-su contenido. Dentro de una fila flex sin ancho o de un `inline-block` se
-encoge: dale un padre con ancho.
+su contenido. Dentro de una fila flex sin ancho o de un `inline-block` su caja
+mide 0 y el contenido se sale: dale un padre con ancho.
 
 ## `@calumet/elise-ui` 0.60.0
 
