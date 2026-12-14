@@ -7,6 +7,7 @@ import {
   EmptyStateMedia,
   EmptyStateTitle,
 } from "@calumet/elise-ui/empty-state";
+import { fold } from "@calumet/elise-ui/search";
 import { SearchField } from "@calumet/elise-ui/search-field";
 import { Section } from "@calumet/elise-ui/section";
 import {
@@ -36,7 +37,7 @@ const VaciosDemo = () => {
   const filtrado = busqueda.trim().length > 0;
   const filas = vaciado
     ? []
-    : PEDIDOS.filter((p) => p.cliente.toLowerCase().includes(busqueda.trim().toLowerCase()));
+    : PEDIDOS.filter((p) => fold(p.cliente).includes(fold(busqueda.trim())));
 
   const sinResultados = filtrado && filas.length === 0;
 

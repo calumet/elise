@@ -63,7 +63,7 @@
   "peerDependencies": {
     "@calumet/elise-blocks": ">=0.2.0 <1.0.0",
     "@calumet/elise-i18n": ">=0.4.0 <1.0.0",
-    "@calumet/elise-ui": ">=0.59.0 <1.0.0",
+    "@calumet/elise-ui": ">=0.63.0 <1.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "typescript": ">=5.0.0"

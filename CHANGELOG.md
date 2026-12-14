@@ -18,7 +18,21 @@ el texto no tenía cómo saberlo:
 <MultiComboboxField emptyMessage={(query) => `Ningún valor coincide con «${query}»`} … />
 ```
 
+**`fold` en `@calumet/elise-ui/search`.** La comparación de las búsquedas, que
+ignora mayúsculas y tildes, tiene su propia entrada. Quien filtra sus propios
+datos en memoria la usa para buscar igual que los componentes.
+
 ### Cambia
+
+**Toda búsqueda de Elise ignora las tildes.** Solo `ChecklistPicker` lo hacía;
+el resto pasaba a minúsculas y nada más, así que «Mexico» no encontraba
+«México». Ahora pliegan con `fold` el filtro por defecto de `Command` (y con
+él `Combobox`, `ComboboxField`, `MultiComboboxField` y las listas de
+`elise-themes`), el `includesString` de `elise-tables`, el catálogo de bloques
+y el menú «/» de `elise-editor`, y el buscador de tokens de `elise-themes`. El
+orden de cmdk no cambia: puntúa igual, sobre el texto plegado.
+[Reglas de UI](docs/reglas-ui.md#3-lo-que-el-sistema-ya-resuelve) lo pide a
+toda lista que se filtre.
 
 **El vacío por defecto del combobox nombra lo escrito.** `ui.comboboxEmpty`
 pasa de «Sin resultados» a «Nada coincide con «{query}»», y sin nada escrito
@@ -38,9 +52,13 @@ editan los datos: crear y editar usan el mismo sitio.
 `themes.list.empty` pasa de «Nothing matches» a «Nothing matches “{query}”».
 `elise-themes` pide ahora `elise-ui` 0.63.0 o superior.
 
-`elise-alerts` 0.5.2, `elise-blocks` 0.7.10, `elise-editor` 0.3.5,
-`elise-forms` 0.3.15, `elise-tables` 0.10.10 y `elise-toasts` 0.6.2 se
+`elise-blocks` 0.7.10, `elise-editor` 0.3.5 y `elise-tables` 0.10.10 importan
+`fold` de su entrada nueva y piden `elise-ui` 0.63.0 o superior.
+`elise-alerts` 0.5.2, `elise-forms` 0.3.15 y `elise-toasts` 0.6.2 se
 republican para que JSR los publique contra `elise-ui` 0.63.0. No cambian.
+
+**`fold` se importa de `@calumet/elise-ui/search`.** `@calumet/elise-ui/search-field`
+la sigue exportando para no romper los imports que ya existen.
 
 ### Corrige
 

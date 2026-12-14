@@ -64,6 +64,7 @@
     "./rating": "./jsr/components/rating.js",
     "./save-bar": "./jsr/components/save-bar.js",
     "./scroll-area": "./jsr/components/scroll-area.js",
+    "./search": "./jsr/components/search.js",
     "./search-field": "./jsr/components/search-field.js",
     "./section": "./jsr/components/section.js",
     "./segmented-control": "./jsr/components/segmented-control.js",

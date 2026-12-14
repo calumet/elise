@@ -4,10 +4,12 @@
  * @module
  */
 
+import { fold } from "@calumet/elise-ui/search";
 import {
   columnFacetingFeature,
   columnFilteringFeature,
   columnVisibilityFeature,
+  constructFilterFn,
   createFacetedMinMaxValues,
   createFacetedRowModel,
   createFacetedUniqueValues,
@@ -18,7 +20,6 @@ import {
   filterFn_equals,
   filterFn_inDateRange,
   filterFn_inNumberRange,
-  filterFn_includesString,
   filterFn_weakEquals,
   metaHelper,
   rowPaginationFeature,
@@ -65,6 +66,16 @@ export type ColumnMeta = {
    `columnMeta` es una ranura de solo tipo: de ahí sale el tipo de
    `columnDef.meta` para toda la tabla. Antes eso pedía un `declare module` sobre
    `ColumnMeta` de TanStack, que JSR rechaza por ampliar un módulo desde fuera. */
+/* El `includesString` de TanStack solo baja a minúsculas; este pliega también las tildes,
+   como toda búsqueda de Elise: «Alvarez» encuentra «Álvarez». */
+const filterFn_includesFolded = constructFilterFn({
+  filter: (dataValue: string | undefined, filterValue: string) =>
+    Boolean(dataValue?.includes(filterValue)),
+  autoRemove: (value: unknown) => value === undefined || value === null || value === "",
+  resolveFilterValue: (value: unknown) => fold(String(value)),
+  resolveDataValue: (value: unknown) => (value == null ? undefined : fold(String(value))),
+});
+
 export type Features = {
   columnFacetingFeature: TableFeature;
   columnFilteringFeature: TableFeature;
@@ -125,7 +136,7 @@ export const features: Features = tableFeatures({
     equals: filterFn_equals,
     inDateRange: filterFn_inDateRange,
     inNumberRange: filterFn_inNumberRange,
-    includesString: filterFn_includesString,
+    includesString: filterFn_includesFolded,
     weakEquals: filterFn_weakEquals,
   },
   sortFns: {

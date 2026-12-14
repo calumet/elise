@@ -1,3 +1,4 @@
+import { fold } from "@calumet/elise-ui/search";
 import { KEYS, NodeApi } from "platejs";
 import { useEditorRef, useEditorSelector } from "platejs/react";
 import * as React from "react";
@@ -5,6 +6,8 @@ import * as React from "react";
 import { useEditorCommands } from "./commands";
 import type { InsertItem, InsertItemId } from "./items";
 import { unitPath } from "./structure";
+
+const contains = (text: string, query: string): boolean => fold(text).includes(query);
 
 const SLASH = /^\/(\S*)$/;
 const DEFERRED = new Set(["image", "video", "file"]);
@@ -56,11 +59,11 @@ export const useSlashMenu = (onPicked?: (item: InsertItem) => void): SlashMenuSt
   const setActive = (index: number): void => setCursor({ key: state, index });
 
   const [, scope = "page", ...rest] = state?.split(":") ?? [];
-  const query = rest.join(":").toLowerCase();
+  const query = fold(rest.join(":"));
   const matches = commands.items.filter(
     (item) =>
       (scope === "lines" ? LINE_ITEMS.has(item.id) : scope !== "text" || item.id !== "text") &&
-      `${item.label} ${item.keywords}`.toLowerCase().includes(query),
+      contains(`${item.label} ${item.keywords}`, query),
   );
   const open = state !== null && state !== dismissed && commands.items.length > 0;
 

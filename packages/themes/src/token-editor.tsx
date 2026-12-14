@@ -23,6 +23,7 @@ import {
 } from "@calumet/elise-ui/combobox";
 import { Input } from "@calumet/elise-ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@calumet/elise-ui/popover";
+import { fold } from "@calumet/elise-ui/search";
 import { Slider } from "@calumet/elise-ui/slider";
 import * as React from "react";
 
@@ -40,6 +41,8 @@ import {
   type TokenKind,
 } from "./tokens.generated";
 import { formatShadow, formatSize, linkedTo, parseShadow, parseSize, type Shadow } from "./values";
+
+const matches = (text: string, needle: string): boolean => fold(text).includes(needle);
 
 /** Props de {@link ThemeTokenEditor}. */
 export type ThemeTokenEditorProps = {
@@ -344,14 +347,14 @@ export const ThemeTokenEditor = ({
         ? [{ id: "extra", label: mine, description: mineNote, tokens: extra }]
         : []),
     ];
-    const needle = query.trim().toLowerCase();
+    const needle = fold(query.trim());
     if (!needle) return all;
     return all
       .map((group) => ({
         ...group,
         /* También por el nombre de la variable, aunque no se enseñe. */
         tokens: group.tokens.filter(
-          (token) => token.name.includes(needle) || token.label.toLowerCase().includes(needle),
+          (token) => matches(token.name, needle) || matches(token.label, needle),
         ),
       }))
       .filter((group) => group.tokens.length > 0);

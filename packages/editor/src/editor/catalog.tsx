@@ -7,6 +7,7 @@ import {
   EmptyStateMedia,
   EmptyStateTitle,
 } from "@calumet/elise-ui/empty-state";
+import { fold } from "@calumet/elise-ui/search";
 import { SearchField } from "@calumet/elise-ui/search-field";
 import { BlockStack } from "@calumet/elise-ui/stack";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@calumet/elise-ui/tabs";
@@ -93,7 +94,7 @@ const TemplatePreview = ({ id }: { id: TemplateId }): React.JSX.Element => {
 };
 
 const matches = (query: string, ...parts: string[]): boolean =>
-  parts.join(" ").toLowerCase().includes(query.trim().toLowerCase());
+  fold(parts.join(" ")).includes(fold(query.trim()));
 
 const Entry = ({
   Icon,
