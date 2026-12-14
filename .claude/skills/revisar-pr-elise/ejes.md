@@ -2,7 +2,7 @@
 
 Cada eje dice a qué clases de cambio aplica (fase 1 de `SKILL.md`), qué se
 pregunta, dónde lo dice Elise y qué sistemas de diseño piden lo mismo. Las URL
-se leyeron el 2026-12-13, salvo la que se indica. Antes de citar una, ábrela,
+se leyeron el 2026-12-13. Antes de citar una, ábrela,
 porque la regla 1 pide el pasaje y no el recuerdo.
 
 Dos ejes quedan fuera mientras Elise no los necesite: el presupuesto de tamaño
@@ -28,9 +28,6 @@ señal y no un requisito.
 
 **Referentes:**
 
-- Astryx es el sistema que Elise consulta para el alcance del catálogo
-  (`docs/referencias.md` # Design systems de referencia). Su sitio no abrió
-  el 2026-12-13, así que no sirve de fuente hasta que se pueda leer.
 - GOV.UK pide que lo propuesto sea útil para muchos servicios y que no exista
   ya: criterios _Useful_ y _Unique_ en
   https://design-system.service.gov.uk/community/contribution-criteria/
@@ -88,8 +85,8 @@ system.
 
 - Carbon exige que el diseño use solo los tokens del sistema:
   https://carbondesignsystem.com/contributing/component-checklist/
-- Primer pregunta si el componente usa valores del tema para la mayoría de su
-  CSS: https://primer.style/product/contribute/adding-new-components/
+- Primer pide en su lista de diseño que colores, espacios, tamaños y tipos
+  salgan de sus primitivas: https://primer.style/product/contribute/design/
 
 ## 4. Accesibilidad
 
@@ -115,7 +112,8 @@ system.
 ## 5. Impacto en los consumidores
 
 **Aplica a:** primitiva nueva, cambio de una existente, norma nueva o
-cambiada, corrección.
+cambiada, corrección, e infraestructura cuando cambia lo que se publica
+(`exports`, `files`, rangos de peer).
 
 - ¿El salto de versión corresponde a lo que cambia? En `0.x`, lo que corrige
   sube el parche, y lo que añade o rompe sube el minor. Lo que rompe se cuenta
@@ -172,11 +170,12 @@ como código:
 
 **Referentes:**
 
-- Primer reemplaza convenciones no escritas por ADR y las hace cumplir con
-  reglas de lint:
+- Primer escribe sus convenciones de props en un ADR:
   https://github.com/primer/react/blob/main/contributor-docs/adrs/adr-003-prop-norms.md
-- GOV.UK revisa sus patrones y guías con los mismos criterios que sus
-  componentes:
+- Primer hace cumplir una deprecación con una regla de lint y no con avisos en
+  consola:
+  https://github.com/primer/react/blob/main/contributor-docs/adrs/adr-019-deprecating-props.md
+- GOV.UK revisa sus patrones con los mismos criterios que sus componentes:
   https://design-system.service.gov.uk/community/contribution-criteria/
 
 ## 7. Documentación y vitrina
@@ -195,8 +194,8 @@ cambiada.
 
 **Referentes:**
 
-- Carbon exige guía de uso, estilo, código y accesibilidad para cada
-  componente: https://carbondesignsystem.com/contributing/component-checklist/
+- Carbon pide documentación extensa en Storybook y en su sitio:
+  https://carbondesignsystem.com/contributing/component-checklist/
 - Polaris pide actualizar la documentación del componente en su plantilla de
   PR: https://github.com/Shopify/polaris/blob/main/.github/PULL_REQUEST_TEMPLATE.md
 
@@ -216,8 +215,10 @@ se ven en pantalla.
 
 **Referentes:**
 
-- Carbon corre regresión visual en cada PR y pide pruebas que cubran el
-  cambio:
+- Carbon pide al menos una prueba de regresión visual con Percy sobre la
+  historia por defecto:
+  https://carbondesignsystem.com/contributing/component-checklist/
+- Carbon pide en la plantilla de PR pruebas que cubran el cambio:
   https://github.com/carbon-design-system/carbon/blob/main/.github/PULL_REQUEST_TEMPLATE.md
 - Polaris pide probar en varios navegadores y la accesibilidad en la plantilla
   de PR: https://github.com/Shopify/polaris/blob/main/.github/PULL_REQUEST_TEMPLATE.md

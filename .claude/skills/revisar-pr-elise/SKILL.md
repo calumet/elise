@@ -26,8 +26,8 @@ Esta sección es para quien lanza al auditor, no para el auditor.
 - El encargo es una línea: «Ejecuta la skill revisar-pr-elise sobre #N con
   `--nivel <nivel>`». Sin contexto, sin rango y sin lo que se espera encontrar:
   la skill se sitúa sola, y lo que se le cuenta es lo que deja de mirar.
-- Cada ronda la hace un agente nuevo, en secuencia, hasta que una salga
-  aprobada o se llegue a 5.
+- Cada ronda la hace un agente nuevo, en secuencia, hasta que una dé el
+  veredicto «aprobable» o se llegue a 5.
 - Las rondas 1 y 2 van en `ultra`. Desde la 3, en `normal` si la anterior dejó
   menos de 6 hallazgos BLOQUEA o AVISO, y en `ultra` si no.
 - Las correcciones de cada ronda van en su propio commit.
@@ -56,8 +56,8 @@ Estas mandan sobre cualquier impulso de ser exhaustivo:
 
 1. **Un hallazgo sin `archivo:línea` y sin fuente no se reporta.** La fuente es
    una de tres:
-   - la cita literal de una norma de Elise: `docs/`, `CONTRIBUTING.md` o
-     `CHANGELOG.md`;
+   - la cita literal de una norma de Elise: `docs/`, `CONTRIBUTING.md`,
+     `CHANGELOG.md` o `.claude/skills/copiadas.md`;
    - un criterio de `ejes.md`, con su URL abierta y el pasaje que lo dice;
    - la comparación con un proyecto similar: el enlace a su documentación o a
      su código, qué hace él y qué consecuencia concreta tiene en Elise hacerlo
@@ -125,7 +125,8 @@ Estas mandan sobre cualquier impulso de ser exhaustivo:
    - **primitiva nueva** (componente, prop, variante, token o utilidad);
    - **cambio de una existente**;
    - **norma nueva o cambiada** (`docs/`, una regla del linter, un chequeo de
-     `scripts/` o de la auditoría visual);
+     `scripts/` o de la auditoría visual, o una skill propia de
+     `.claude/skills/`);
    - **corrección** sin cambio de API;
    - **infraestructura** (build, publicación, CI).
 4. Anota los paquetes que toca y su versión antes y después, en `package.json`
@@ -139,7 +140,8 @@ Estas mandan sobre cualquier impulso de ser exhaustivo:
    archivos cambian si el cambio rompe. Se cuenta, no se nombra (regla 6).
 6. Lee la descripción del PR y la issue que resuelve, con sus comentarios. Las
    divergencias entre lo que promete y lo que hace son hallazgo. Sin issue
-   enlazada, dilo en la cobertura y toma la descripción como alcance.
+   enlazada, dilo en la cobertura y toma la descripción como alcance. Sin PR,
+   toma el encargo y los mensajes de commit.
 
 ## Fase 2. Comprobaciones
 
@@ -203,9 +205,9 @@ escribe «no ejecutado: plugin no disponible» en la cobertura.
 
 Para cada primitiva nueva o cambio de API, busca cómo lo resuelven al menos
 dos de estos. Empieza por los que Elise declara en `docs/referencias.md`:
-Radix Primitives, que es su base, y Polaris y Astryx, que consulta para los
-tokens, la división de componentes y el alcance del catálogo. Sigue con React
-Aria y Spectrum, Primer, Carbon y GOV.UK Frontend. Lee su documentación o su
+Radix Primitives, que es su base, y Polaris, que consulta para los tokens y
+la división de componentes. Sigue con React Aria y Spectrum, Primer, Carbon y
+GOV.UK Frontend. Lee su documentación o su
 código, no lo recuerdes: nombres de props, partes del compuesto, valores por
 defecto, comportamiento con teclado y lector de pantalla.
 
@@ -253,8 +255,9 @@ No se cierra la revisión hasta que todas salgan que sí:
       qué no.
 - [ ] Lo que se ve se abrió en la vitrina a 360 y 1280px, o la cobertura dice
       por qué no.
-- [ ] El salto de versión coincide con lo que el cambio hace a la API pública,
-      y el `CHANGELOG.md` lo cuenta.
+- [ ] El salto de versión coincide con lo que el cambio hace a lo publicado, y
+      el `CHANGELOG.md` lo cuenta, o el cambio no toca un paquete publicable y
+      la cobertura lo dice.
 - [ ] Ningún proyecto consumidor aparece por su nombre en el informe.
 - [ ] Lo que no tiene fuente detrás va como sugerencia marcada.
 

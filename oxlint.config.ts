@@ -17,7 +17,8 @@ export default defineConfig(
       "**/.next/**",
       // Fallan a propósito; los comprueba `check:linter`.
       "packages/linter/casos/**",
-      // Skills de Claude Code, en Markdown, que oxlint no analiza.
+      // Las skills copiadas de emilkowalski/skills traen scripts que no se
+      // tocan; la propia, revisar-pr-elise, es solo Markdown.
       ".claude/**",
     ],
     overrides: [
