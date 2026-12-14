@@ -30,9 +30,13 @@ const iconColor = {
   success: "var(--success-subtle-foreground)",
 };
 
-/* Abajo, el toast sube por encima de la franja que publica una `SaveBar` flotante. */
+/* Abajo, el toast sube por encima de la franja que publica una `SaveBar` flotante.
+   Solo anima la subida: al irse la barra baja de golpe, y el toast de «guardado»
+   que llega con ella no entra deslizándose. */
 const ABOVE_SAVE_BAR =
-  "bottom-[calc(var(--el-save-bar-alto,0px)+var(--spacing)*4)] transition-[bottom] duration-(--duration-base)";
+  "bottom-[calc(var(--el-save-bar-alto,0px)+var(--spacing)*4)] [body:has([data-slot=save-bar])_&]:transition-[bottom] [body:has([data-slot=save-bar])_&]:duration-(--duration-base) [body:has([data-slot=save-bar])_&]:ease-out";
+
+const VISIBLE = 3;
 
 const viewportPosition = (position: Position) => {
   switch (position) {
@@ -52,17 +56,16 @@ const viewportPosition = (position: Position) => {
 
 /**
  * Escucha el bus y dibuja los toasts. Se monta una sola vez, en la raíz de la
- * app; sin él, `toast()` no muestra nada.
+ * app; sin él, `toast()` no muestra nada. Muestra los tres más nuevos; los
+ * anteriores siguen abiertos, ocultos, hasta que se cierran o vuelve a haber
+ * sitio.
  */
 export const Toaster = ({ position = "bottom-center" }: ToasterProps): React.JSX.Element => {
   const [toasts, setToasts] = React.useState<ToastEvent[]>([]);
   const closeLabel = useElLabel("close");
 
   React.useEffect(() => {
-    /* Tres como mucho, como Sonner: más no caben sobre la barra en un móvil. El nuevo saca al más viejo. */
-    const unsubscribeToast = onToast((toast) =>
-      setToasts((current) => [...current, toast].slice(-3)),
-    );
+    const unsubscribeToast = onToast((toast) => setToasts((current) => [...current, toast]));
     const unsubscribeDismiss = onDismiss((id) =>
       setToasts((current) => (id ? current.filter((t) => t.id !== id) : current.slice(1))),
     );
@@ -74,8 +77,11 @@ export const Toaster = ({ position = "bottom-center" }: ToasterProps): React.JSX
 
   return (
     <ToastProvider swipeDirection="right">
-      {toasts.map((toastItem) => (
+      {toasts.map((toastItem, index) => (
         <Toast
+          /* Tres a la vista, como Sonner: más no caben sobre la barra en un móvil. Los
+             demás esperan ocultos a que se cierre uno de los nuevos o a su tiempo. */
+          hidden={index < toasts.length - VISIBLE}
           key={toastItem.id}
           duration={toastItem.duration}
           onOpenChange={(open: boolean) => {

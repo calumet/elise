@@ -61,8 +61,8 @@ Las cuatro comparten el mismo esqueleto.
 | `flex-wrap` y `gap-y`  | Con un título largo, las acciones bajan a su propia fila en vez de apretarlo              |
 | `min-w-0` en el título | Sin él, un título largo empuja las acciones fuera del contenedor                          |
 
-**La acción sólida es la tarea a la que se viene.** Crear en un listado,
-exportar en un informe. Guardar no es una de ellas: va en la `SaveBar`, como
+**La acción sólida es la tarea a la que se viene.** Crear en un listado.
+Guardar no es una de ellas: va en la `SaveBar`, como
 dice [Ajustes](#5-ajustes). Una pantalla que solo se lee, sin una tarea única,
 no lleva ninguna sólida: todas sus acciones van en `outline`. El tope de una
 sólida y tres secundarias es el de la página de Polaris.
@@ -84,8 +84,8 @@ una sección y queda detrás de un
 [Menú de subpantallas](patrones-bloque.md#4-menú-de-subpantallas). Un listado
 dentro de la ficha, como las variantes de un producto, sigue siendo una sección
 mientras se guarde con ella. Lo que aplica al instante no tiene guardar y se
-queda en la misma pantalla, en su propia sección. Cada pantalla sirve a un solo propósito, como pide
-la guía de apps de Shopify.
+queda en la misma pantalla, en su propia sección. Cada pantalla sirve a un solo
+propósito, como pide la guía de apps de Shopify.
 
 **La navegación depende de cuántos destinos hay.** Hasta cinco, en la segunda
 fila de la cabecera con `AppShellHeaderNav`; desde seis, en la barra lateral con
@@ -275,8 +275,9 @@ de 404 y de 500, y el caso sin permiso sigue el mismo criterio.
 **Salir con cambios pide confirmar.** Mientras la `SaveBar` está a la vista,
 navegar a otra pantalla abre un `AlertDialog` que ofrece descartar o seguir
 editando. `retain` cubre cerrar la pestaña; la navegación interna la conecta la
-pantalla con su enrutador leyendo el mismo `dirty`. El diálogo es el mismo
-que abre «Descartar» en la propia barra.
+pantalla con su enrutador leyendo el mismo `dirty`. Ese `AlertDialog` lo arma
+la pantalla, porque el de «Descartar» es interno de la barra, y lleva su mismo
+texto: «Descartar» en `danger` y «Seguir editando».
 
 **Guardar bien se confirma con un toast.** El título dice qué pasó en tres
 palabras como mucho, como «Pedido guardado», y sale abajo al centro, lejos de la
@@ -307,7 +308,9 @@ lleva una página entera adentro.
 
 ## 8. Cómo se revisa
 
-Ninguna de estas reglas tiene todavía una comprobación automática. La tabla
+Salvo el ancho, que `shadcn/no-restyle` vigila en parte al negar `max-w-*` sobre
+los componentes de Elise, ninguna de estas reglas tiene todavía una
+comprobación automática. La tabla
 recoge las que no se revisan leyendo su propio enunciado: las cuatro primeras
 se encuentran buscando en el código, y las demás se miran sobre la pantalla.
 
@@ -315,7 +318,7 @@ se encuentran buscando en el código, y las demás se miran sobre la pantalla.
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | El interruptor nunca va con guardar        | Un `Switch` en el mismo formulario que una `SaveBar` o `AppShellSaveBar`                                            |
 | Un error que se resuelve no va en un toast | Cada `toast({ variant: "error" })` dice algo que el usuario no causó                                                |
-| Sin botón de guardar al pie                | Ningún `type="submit"` visible en una pantalla con `SaveBar`                                                        |
+| Sin botón de guardar al pie                | Ningún `Button` de «Guardar» ni `type="submit"` fuera de la barra en una pantalla con `SaveBar`                     |
 | Lo instantáneo, en su propia sección       | Un control que guarda solo no comparte `Section` con campos de la barra                                             |
 | Una sólida como mucho                      | La cabecera tiene a lo sumo un `Button` sin `variant` o con `variant="solid"`, y ninguno si la pantalla solo se lee |
 | Las secundarias en un menú                 | A 360px, a la vista solo la sólida, si la hay, y las secundarias en un botón de icono                               |

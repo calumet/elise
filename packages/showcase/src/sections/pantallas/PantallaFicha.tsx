@@ -80,7 +80,14 @@ const PantallaFicha = () => {
         </InlineStack>
       </header>
 
-      <div key={version} className="ficha-con-apoyo" onChange={marcar}>
+      <div
+        key={version}
+        className="ficha-con-apoyo"
+        onChange={(e) => {
+          /* Buscar entre las variantes no es un cambio de la ficha. */
+          if ((e.target as HTMLInputElement).type !== "search") marcar();
+        }}
+      >
         <div className="flex min-w-0 flex-col gap-5">
           <Section heading="Información del producto">
             <div className="flex flex-col gap-3">
@@ -166,7 +173,7 @@ const PantallaFicha = () => {
             <div className="flex flex-col gap-3">
               <Field label="Molienda">
                 {(props) => (
-                  <Select defaultValue="grano">
+                  <Select defaultValue="grano" onValueChange={marcar}>
                     <SelectTrigger {...props}>
                       <SelectValue />
                     </SelectTrigger>
@@ -180,7 +187,7 @@ const PantallaFicha = () => {
               </Field>
               <Field label="Depósito">
                 {(props) => (
-                  <Select defaultValue="central">
+                  <Select defaultValue="central" onValueChange={marcar}>
                     <SelectTrigger {...props}>
                       <SelectValue />
                     </SelectTrigger>

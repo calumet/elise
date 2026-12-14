@@ -86,7 +86,10 @@ const PantallaAjustes = () => {
   const [guardado, setGuardado] = React.useState(INICIALES);
   const [valores, setValores] = React.useState(INICIALES);
   const [guardando, setGuardando] = React.useState(false);
-  const sucio = JSON.stringify(valores) !== JSON.stringify(guardado);
+  /* El logo se compara por referencia: un `File` se serializa como `{}`. */
+  const sucio =
+    valores.logo !== guardado.logo ||
+    JSON.stringify({ ...valores, logo: null }) !== JSON.stringify({ ...guardado, logo: null });
   const poner = <K extends keyof Valores>(clave: K, valor: Valores[K]) =>
     setValores((previo) => ({ ...previo, [clave]: valor }));
   const avisar = (clave: keyof Valores["avisos"]) => (marcado: boolean | "indeterminate") =>

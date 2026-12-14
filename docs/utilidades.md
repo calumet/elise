@@ -253,6 +253,9 @@ type ToastOptions = {
 Abajo al centro queda lejos de la cabecera y sus acciones. Las tres de abajo
 suben por encima de una `SaveBar` flotante mientras está a la vista.
 
+Se ven tres como mucho, los más nuevos. Los anteriores siguen abiertos y
+ocultos, hasta que se cierran por su tiempo o vuelve a haber sitio.
+
 ---
 
 ## Alerts - Alertas modales

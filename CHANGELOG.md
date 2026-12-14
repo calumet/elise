@@ -36,8 +36,12 @@ se descarta.
 [Patrones del sitio](docs/patrones-sitio.md).** La página suelta que se lee va
 en `reading` y la que se llena en `sm`; antes era `sm` o `md`.
 
-**`Toaster` muestra tres toasts como mucho.** El cuarto saca al más viejo:
-más no caben encima de la `SaveBar` en un móvil.
+**`Toaster` muestra tres toasts como mucho.** Los anteriores siguen abiertos,
+ocultos, hasta que se cierran o vuelve a haber sitio, como en Sonner: más no
+caben encima de la `SaveBar` en un móvil.
+
+**`elise-toasts` pide `elise-ui` 0.60.1 o posterior.** Lee la franja que
+publica la `SaveBar` y el ancho de `ToastViewport`, que llegan en esa versión.
 
 **El interruptor ya no va con guardar.** Un `Switch` aplica al instante; en un
 grupo que se guarda con la `SaveBar`, la opción va en `Checkbox`
@@ -79,8 +83,8 @@ lo que queda a sus lados se puede pulsar.
 **Abajo, el toast no tapa la `SaveBar`.** La barra flotante publica en
 `--el-save-bar-alto` la franja que ocupa abajo, y los toasts de abajo suben
 cuatro pasos de espaciado por encima de ella, con una transición cuando la
-barra aparece o se va. Con un `elise-ui` anterior a la 0.60.1 la variable no
-existe y el toast se queda abajo.
+barra aparece. Al irse la barra el toast baja de golpe, para que el de
+«guardado» que llega con ella no entre deslizándose.
 
 ## `@calumet/elise-themes` 0.2.2
 
