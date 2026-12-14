@@ -3,6 +3,54 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.62.0 y `@calumet/elise-blocks` 0.7.9
+
+### Añade
+
+**`SortableList gap`.** El hueco entre filas, en la escala de espacio. Sigue en
+`2` por defecto; con `0`, una lista de filas separadas por un filete ya no tiene
+que pisar `gap-2` desde fuera con `className`.
+
+### Cambia
+
+**Las flechas del carrusel no salen de su caja.** `CarouselPrevious` y
+`CarouselNext` iban 48px por fuera a cada lado, y un carrusel a todo el ancho
+desbordaba la página: a 375px, 15px de más. Ahora van juntas abajo a la derecha
+y con `icon-sm` por defecto. Con `variant="overlay"` van encima de la
+diapositiva, como en un banner; sin él, en una fila debajo de la pista que el
+carrusel reserva, para no tapar la última tarjeta. Quien ya las colocaba con
+`className` sigue igual.
+
+**El padre de un grupo de navegación no pliega con una hija activa.**
+`AppShellNavItem` pulsado dentro de un `AppShellNavGroup` plegaba el grupo
+aunque la página actual fuera una de sus hijas. Cuando el padre lleva a una
+hija, la lista se cerraba y la guía del padre quedaba cortada, sin rama debajo.
+Ahora con una hija activa solo despliega, y la guía del padre se dibuja solo con
+el grupo abierto.
+
+**La casilla y el radio dibujan su borde a 3:1.** Usaban `--border-strong`, que
+da 1.5:1 contra la tarjeta, y el contorno es lo único que muestra el control
+sin marcar (WCAG 1.4.11). Ahora usan `--track`, el mismo del interruptor y el
+deslizador: 3.11:1 en claro y 3.60:1 en oscuro. El radio de la casilla no pasa
+del del tema por defecto, 6px; con un tema más redondo se leía como un radio.
+
+**El buscador de `ChecklistPicker` ordena por dónde cae lo escrito.** Antes
+ordenaba siempre por nombre, y «profes» sacaba «Actividades vigentes
+Profesores» antes que «Profesores». Ahora van primero el nombre igual, luego el
+que empieza así, el que tiene una palabra que empieza así, el que lo lleva en
+medio y, al final, el que lo lleva solo en la descripción. Dentro de cada grupo,
+por nombre, como antes. Es como puntúa cmdk, el motor de `Command`.
+
+`elise-alerts` 0.5.1, `elise-editor` 0.3.4, `elise-forms` 0.3.14,
+`elise-tables` 0.10.9, `elise-themes` 0.2.4 y `elise-toasts` 0.6.1 se republican
+para que JSR los publique contra `elise-ui` 0.62.0. No cambian.
+
+### Corrige
+
+**`SortableList` ya no desajusta la hidratación.** `DndContext` iba sin `id`, y
+dnd-kit numeraba su descripción con un contador global distinto en el servidor y
+en el cliente. Ahora lleva uno de `useId`.
+
 ## `@calumet/elise-toasts` 0.6.0, `@calumet/elise-ui` 0.61.0 y `@calumet/elise-alerts` 0.5.0
 
 ### Añade

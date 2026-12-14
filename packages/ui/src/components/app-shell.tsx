@@ -1281,7 +1281,8 @@ export type AppShellNavItemProps = React.ComponentProps<"a"> & {
  * Dentro de un `AppShellNavGroup` no emite su propio `<li>`, porque el dueño es
  * el grupo, y toma el `aria-expanded` y el `aria-controls` de la lista que
  * cuelga de ella. Pulsarla despliega además de llevar a su sitio: es lo mismo
- * que hace falta las dos veces, ver lo que hay dentro.
+ * que hace falta las dos veces, ver lo que hay dentro. Con una hija activa no
+ * pliega.
  */
 function AppShellNavItem({
   className,
@@ -1308,7 +1309,9 @@ function AppShellNavItem({
         aria-expanded={group ? group.isOpen : undefined}
         aria-controls={group ? group.listId : undefined}
         onClick={(e) => {
-          group?.toggle();
+          /* Con una hija activa el padre suele llevar a una de ellas: plegar
+             escondería justo la página a la que se va y dejaría la guía sin rama. */
+          if (!(childActive && group?.isOpen)) group?.toggle();
           onClick?.(e);
         }}
         className={cn(
@@ -1324,7 +1327,7 @@ function AppShellNavItem({
         )}
         {...props}
       >
-        {childActive ? <NavGuide variant="stub" /> : null}
+        {childActive && (!group || group.isOpen) ? <NavGuide variant="stub" /> : null}
         {glyph ? (
           <span
             aria-hidden="true"
