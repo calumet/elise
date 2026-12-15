@@ -3,11 +3,10 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
-## `@calumet/elise-ui` 0.65.0
+## `@calumet/elise-ui` 0.65.0 y `@calumet/elise-tables` 0.11.0
 
 `elise-alerts` 0.5.4, `elise-blocks` 0.7.12, `elise-editor` 0.3.7,
-`elise-forms` 0.4.1, `elise-tables` 0.10.12, `elise-themes` 0.3.2 y
-`elise-toasts` 0.6.4 suben un parche, sin cambios, para que JSR los publique
+`elise-forms` 0.4.1, `elise-themes` 0.3.2 y `elise-toasts` 0.6.4 suben un parche, sin cambios, para que JSR los publique
 contra la 0.65.0.
 
 ### Añade
@@ -46,13 +45,17 @@ useRetain(escrito !== "");
 />;
 ```
 
+**`caption` en `DataTable`.** Nombra la tabla para el lector de pantalla, sin
+verse, con un `TableCaption` `sr-only`. Lo pide la norma de la tabla de índice,
+que ya no va dentro de una `Section` con nombre.
+
 ### Corrige
 
 **El título y la descripción de un diálogo parten una palabra que no cabe.**
 `Dialog`, `AlertDialog` y `Sheet` recortaban o desplazaban a lo ancho un
 nombre largo sin espacios. Ahora llevan `wrap-anywhere`, como `EmptyState`.
 
-### Normas
+### Cambia
 
 - [Patrones de pantalla](docs/patrones-pantalla.md#4-ficha) # 4: antes, crear
   usaba «la misma ficha, vacía»; ahora usa la disposición de la ficha, sin lo
@@ -71,14 +74,13 @@ nombre largo sin espacios. Ahora llevan `wrap-anywhere`, como `EmptyState`.
 - [Patrones de bloque](docs/patrones-bloque.md#2-tabla-de-índice) # 2: antes, la
   tabla de índice iba en una `Section` con `padding="none"` y la norma no
   nombraba `bare`; con la tabla sin `bare` salían dos marcos. Ahora `Table` va
-  sola, con su nombre en `TableCaption`. Quien la envolvía quita la `Section` y
-  el `bare` de la tabla, y pasa a `TableCaption` el `accessibilityLabel` de la
-  sección. Si la sección tenía título u otro contenido, la deja con
+  sola, con su nombre en `TableCaption`, o en `caption` si es `DataTable`. Quien
+  la envolvía quita la `Section` y el `bare` de la tabla, y pasa el
+  `accessibilityLabel` de la sección a `TableCaption` o a `caption`. Si la sección tenía título u otro contenido, la deja con
   `padding="none"` y la tabla con `bare`.
 - [Patrones del sitio](docs/patrones-sitio.md#1-el-ancho-de-una-página) # 1:
   antes, con índice, el título y la lectura empezaban a la derecha del índice;
-  ahora el título queda sobre el índice y solo la lectura se corre. El índice y
-  la lectura van en el `Container` `lg` de la cabecera, con la lectura en
+  ahora el título queda sobre el índice y solo la lectura se corre, todavía en
   `reading`. Quien corría la cabecera la devuelve al borde del contenedor.
 
 ## `@calumet/elise-ui` 0.64.0 y `@calumet/elise-forms` 0.4.0

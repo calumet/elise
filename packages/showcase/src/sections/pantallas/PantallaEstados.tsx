@@ -200,9 +200,17 @@ const Crear = () => {
   const [creado, setCreado] = React.useState<string | null>(null);
   const [saliendo, setSaliendo] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [intento, setIntento] = React.useState(0);
   const sucio = nombre !== (creado ?? "");
   /* Mientras no existe, la barra y la confirmación nombran lo nuevo; después, los cambios. */
-  const textos: Partial<typeof TEXTOS_AL_CREAR> = creado === null ? TEXTOS_AL_CREAR : {};
+  /* Ya creado, el título lleva su nombre: así la vitrina prueba uno largo en el diálogo. */
+  const textos: Partial<typeof TEXTOS_AL_CREAR> =
+    creado === null ? TEXTOS_AL_CREAR : { confirmTitle: `¿Descartar los cambios en ${creado}?` };
+
+  const descartar = () => {
+    setError(null);
+    setNombre(creado ?? "");
+  };
 
   return (
     <BlockStack gap={5}>
@@ -214,6 +222,7 @@ const Crear = () => {
           const limpio = nombre.trim();
           if (limpio === "") {
             setError("Escriba el nombre del cliente");
+            setIntento((n) => n + 1);
             return;
           }
           setError(null);
@@ -225,10 +234,7 @@ const Crear = () => {
               : { title: "Cliente guardado", description: "Los cambios ya se ven en la lista" },
           );
         }}
-        onDiscard={() => {
-          setError(null);
-          setNombre(creado ?? "");
-        }}
+        onDiscard={descartar}
       />
       <SaveBarDiscardDialog
         open={saliendo}
@@ -237,7 +243,7 @@ const Crear = () => {
         onCancel={() => setSaliendo(false)}
         onDiscard={() => {
           setSaliendo(false);
-          setNombre(creado ?? "");
+          descartar();
         }}
       />
 
@@ -250,6 +256,12 @@ const Crear = () => {
           Ir a clientes
         </Button>
       </InlineStack>
+
+      <ErrorSummary
+        title="Para guardar, haga 1 cambio"
+        errors={error ? [{ id: "crear-nombre", message: error }] : []}
+        submitCount={intento}
+      />
 
       <Section heading="Datos del cliente">
         <Field id="crear-nombre" label="Nombre" error={error ?? undefined}>

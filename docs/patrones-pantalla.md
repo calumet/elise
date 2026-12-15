@@ -84,8 +84,8 @@ algo sin botón propio, como Eliminar, el disparador queda a la vista en todo
 ancho y solo las entradas repetidas llevan `sm:hidden`.
 
 El contenido de las cuatro se reparte en `Section`, una por grupo. La tabla de
-un listado es su propia tarjeta, con su nombre en `TableCaption`, y va sin
-`Section`; dentro de un grupo con
+un listado es su propia tarjeta, con su nombre en `TableCaption` o, en
+`DataTable`, en `caption`, y va sin `Section`; dentro de un grupo con
 título va como dice
 [Tabla de índice](patrones-bloque.md#2-tabla-de-índice). Un grupo es
 un solo tema: si su `heading` junta dos que se entienden por separado, como
@@ -209,7 +209,9 @@ sitio. Quien crea un registro aprende ahí cómo se ve y dónde se edita despué
 Polaris también crea y edita en la misma disposición.
 
 La misma disposición no es la misma pantalla vacía. Crear se diferencia de
-editar en lo que todavía no existe:
+editar en lo que todavía no existe. Lo que cuelga del registro es lo que se
+guarda aparte y necesita que el registro exista; un listado que se guarda con
+la ficha, como las variantes de un producto, sí sale al crear.
 
 | Al crear                                                                                                                                                  | En la ficha ya creada                     |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |

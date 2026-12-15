@@ -40,6 +40,7 @@ import {
 import {
   Table,
   TableBody,
+  TableCaption,
   TableCell,
   TableEmpty,
   TableHead,
@@ -98,6 +99,11 @@ interface DataTableProps<TData extends RowData> {
   pageSizeOptions?: number[];
   /** Filas por página al montar. Se suma a `pageSizeOptions` si no estaba. */
   initialPageSize?: number;
+  /**
+   * Nombre de la tabla para el lector de pantalla, como «Pedidos». No se ve: a la
+   * vista la nombra el título de la página.
+   */
+  caption?: string;
 }
 
 function DataTableContent<TData extends RowData>({
@@ -109,6 +115,7 @@ function DataTableContent<TData extends RowData>({
   refresh,
   pageSizeOptions = [5, 10, 25, 50],
   initialPageSize,
+  caption,
 }: DataTableProps<TData>) {
   const id = useId();
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
@@ -287,6 +294,7 @@ function DataTableContent<TData extends RowData>({
           }
           frameClassName="min-w-0"
         >
+          {caption ? <TableCaption className="sr-only">{caption}</TableCaption> : null}
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -676,6 +684,7 @@ export function DataTable<TData extends RowData>({
   refresh,
   pageSizeOptions,
   initialPageSize,
+  caption,
 }: DataTableProps<TData>): React.JSX.Element {
   return (
     <DataTableContent
@@ -687,6 +696,7 @@ export function DataTable<TData extends RowData>({
       refresh={refresh}
       pageSizeOptions={pageSizeOptions}
       initialPageSize={initialPageSize}
+      caption={caption}
     />
   );
 }

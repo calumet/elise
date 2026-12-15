@@ -476,16 +476,17 @@ function MiTabla() {
 
 ### Props
 
-| Prop              | Tipo                             | Default           | Descripción                              |
-| ----------------- | -------------------------------- | ----------------- | ---------------------------------------- |
-| `columns`         | `ColumnDef<TData>[]`             | _requerido_       | Definición de columnas (TanStack)        |
-| `data`            | `TData[]`                        | _requerido_       | Datos a mostrar                          |
-| `name`            | `string`                         | —                 | Nombre para archivos de exportación      |
-| `isLoading`       | `boolean`                        | —                 | Muestra mensaje de carga si no hay datos |
-| `exportTo`        | `boolean`                        | —                 | Habilita exportación CSV/JSON            |
-| `refresh`         | `() => void \| Promise<unknown>` | —                 | Callback para botón de refresh           |
-| `pageSizeOptions` | `number[]`                       | `[5, 10, 25, 50]` | Opciones de tamaño de página             |
-| `initialPageSize` | `number`                         | —                 | Tamaño de página inicial                 |
+| Prop              | Tipo                             | Default           | Descripción                                   |
+| ----------------- | -------------------------------- | ----------------- | --------------------------------------------- |
+| `columns`         | `ColumnDef<TData>[]`             | _requerido_       | Definición de columnas (TanStack)             |
+| `data`            | `TData[]`                        | _requerido_       | Datos a mostrar                               |
+| `name`            | `string`                         | —                 | Nombre para archivos de exportación           |
+| `isLoading`       | `boolean`                        | —                 | Muestra mensaje de carga si no hay datos      |
+| `exportTo`        | `boolean`                        | —                 | Habilita exportación CSV/JSON                 |
+| `refresh`         | `() => void \| Promise<unknown>` | —                 | Callback para botón de refresh                |
+| `pageSizeOptions` | `number[]`                       | `[5, 10, 25, 50]` | Opciones de tamaño de página                  |
+| `initialPageSize` | `number`                         | —                 | Tamaño de página inicial                      |
+| `caption`         | `string`                         | —                 | Nombre de la tabla para el lector de pantalla |
 
 > **Dependencia externa**: La definición de columnas (`ColumnDef`) y toda la API de tablas viene de [TanStack React Table v9](https://tanstack.com/table/latest/docs/introduction). Consulta su documentación para guías de columnas, celdas personalizadas y features avanzados.
 
