@@ -69,14 +69,13 @@ export type Decision = ColorDecision | ChoiceDecision;
 
 type Vars = Partial<Record<EliseVar, string>>;
 
-/* El tema guardado es la diferencia, no una copia: lo que nadie tocó hereda lo que la hoja cambie. */
-/* Lo que coincide con la hoja no se escribe. Una `--dark-*` se compara con la
-   variable de la hoja oscura que reemplaza. */
+/* Una `--dark-*` se compara con la variable de la hoja oscura que reemplaza. */
 const sheetValue = (name: string): string | undefined =>
   name.startsWith("--dark-")
     ? darkTheme[`--${name.slice(7)}` as EliseVar]
     : lightTheme[name as EliseVar];
 
+/* El tema guardado es la diferencia, no una copia: lo que nadie tocó hereda lo que la hoja cambie. */
 const onlyChanges = (vars: Vars): EliseTheme => {
   const changed: Vars = {};
   for (const [name, value] of Object.entries(vars) as [EliseVar, string][]) {
