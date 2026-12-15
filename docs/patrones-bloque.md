@@ -37,16 +37,16 @@ acción quita el filtro. Dónde va cada uno de los dos casos está en
 
 Los registros en filas, con selección múltiple y acciones en lote.
 
-| Parte            | Componente                                         |
-| ---------------- | -------------------------------------------------- |
-| El conjunto      | `Table`, que arma su tarjeta                       |
-| Su nombre        | `TableCaption`, o `caption` en `DataTable`         |
-| Buscador y orden | `Table` con la ranura `filters`                    |
-| Selección        | `Checkbox` en la primera celda de cada fila        |
-| Fila que navega  | `Table` con `clickDelegate` apuntando a la casilla |
-| Miniatura        | `Thumbnail` dentro de un `Clickable`               |
-| Estado           | `Badge`                                            |
-| Paginación       | `Table` con `paginate`                             |
+| Parte            | Componente                                            |
+| ---------------- | ----------------------------------------------------- |
+| El conjunto      | `Table`, que arma su tarjeta                          |
+| Su nombre        | `TableCaption`, o `accessibilityLabel` en `DataTable` |
+| Buscador y orden | `Table` con la ranura `filters`                       |
+| Selección        | `Checkbox` en la primera celda de cada fila           |
+| Fila que navega  | `Table` con `clickDelegate` apuntando a la casilla    |
+| Miniatura        | `Thumbnail` dentro de un `Clickable`                  |
+| Estado           | `Badge`                                               |
+| Paginación       | `Table` con `paginate`                                |
 
 **La fila entera activa su casilla.** `clickDelegate` recibe el `id` de la
 casilla, de modo que pulsar cualquier parte de la fila la marca sin obligar a
@@ -54,14 +54,15 @@ apuntar a un cuadrado de 16px.
 
 **La tabla es su propia tarjeta.** `Table` pone el contorno, el encabezado y el
 pie, así que va sola, sin una `Section` alrededor. Su nombre lo pone
-`TableCaption`, visible o con `sr-only`: nombra la tabla, y en el modo lista es
-el texto que se lee antes de las filas. `DataTable` lo recibe en `caption`. Si comparte
-tarjeta con algo más, como el título de una `Section` en una ficha, la sección va con
+`TableCaption`, visible o con `sr-only`: nombra la tabla, y en el modo lista la
+lista. `DataTable` lo recibe en `accessibilityLabel`. Si comparte tarjeta con
+algo más, como el título de una `Section` en una ficha, la sección va con
 `padding="none"` y la tabla con `bare`, que le quita el contorno: así llega al
-borde y no quedan dos marcos concéntricos. Se revisa buscando `Table` y
-`DataTable`: la que va sola lleva `TableCaption` o `caption`; cada `Table bare` está en una `Section` con
-`heading` u otro contenido y con `padding="none"`, sin `frameClassName` que le
-devuelva el borde; y ninguna `Section` sin `heading` lleva solo una tabla.
+borde y no quedan dos marcos concéntricos. `DataTable` también acepta `bare`.
+
+Se revisa buscando `Table` y `DataTable`. La que va sola lleva `TableCaption` o
+`accessibilityLabel`. La que está dentro de una `Section` lleva `bare`, y esa
+`Section` lleva `heading` u otro contenido y `padding="none"`.
 
 **El nombre no va subrayado ni en azul.** Cuando `clickDelegate` apunta al
 enlace del nombre, la fila entera ya es el destino y lo dice el cursor y el

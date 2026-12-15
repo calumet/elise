@@ -101,9 +101,11 @@ interface DataTableProps<TData extends RowData> {
   initialPageSize?: number;
   /**
    * Nombre de la tabla para el lector de pantalla, como «Pedidos». No se ve: a la
-   * vista la nombra el título de la página.
+   * vista la nombra el título de la página. Lo pide la tabla que va sola.
    */
-  caption?: string;
+  accessibilityLabel?: string;
+  /** Sin contorno, dentro de una `Section` que comparte con otra cosa. */
+  bare?: boolean;
 }
 
 function DataTableContent<TData extends RowData>({
@@ -115,7 +117,8 @@ function DataTableContent<TData extends RowData>({
   refresh,
   pageSizeOptions = [5, 10, 25, 50],
   initialPageSize,
-  caption,
+  accessibilityLabel,
+  bare,
 }: DataTableProps<TData>) {
   const id = useId();
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
@@ -293,8 +296,11 @@ function DataTableContent<TData extends RowData>({
             </div>
           }
           frameClassName="min-w-0"
+          bare={bare}
         >
-          {caption ? <TableCaption className="sr-only">{caption}</TableCaption> : null}
+          {accessibilityLabel ? (
+            <TableCaption className="sr-only">{accessibilityLabel}</TableCaption>
+          ) : null}
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -684,7 +690,8 @@ export function DataTable<TData extends RowData>({
   refresh,
   pageSizeOptions,
   initialPageSize,
-  caption,
+  accessibilityLabel,
+  bare,
 }: DataTableProps<TData>): React.JSX.Element {
   return (
     <DataTableContent
@@ -696,7 +703,8 @@ export function DataTable<TData extends RowData>({
       refresh={refresh}
       pageSizeOptions={pageSizeOptions}
       initialPageSize={initialPageSize}
-      caption={caption}
+      accessibilityLabel={accessibilityLabel}
+      bare={bare}
     />
   );
 }

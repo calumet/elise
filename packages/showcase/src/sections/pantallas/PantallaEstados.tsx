@@ -205,7 +205,7 @@ const Crear = () => {
   /* Mientras no existe, la barra y la confirmación nombran lo nuevo; después, los cambios. */
   /* Ya creado, el título lleva su nombre: así la vitrina prueba uno largo en el diálogo. */
   const textos: Partial<typeof TEXTOS_AL_CREAR> =
-    creado === null ? TEXTOS_AL_CREAR : { confirmTitle: `¿Descartar los cambios en ${creado}?` };
+    creado === null ? TEXTOS_AL_CREAR : { confirmTitle: `¿Descartar los cambios en «${creado}»?` };
 
   const descartar = () => {
     setError(null);
