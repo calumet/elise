@@ -48,6 +48,10 @@ Cada utilidad de frontend vive en su propio paquete (`elise-forms`, `elise-table
 4. Formatea código: `pnpm format`
 5. Compila paquetes: `pnpm build`
 
+`pnpm install` apunta `core.hooksPath` a `.githooks/`. Su `pre-push` corre lo mismo que el trabajo
+`verify` de la CI: formato, lint, las reglas del linter, los peers, React Doctor, el build y la
+publicación en JSR. Si algo falla, el push se detiene. La auditoría visual queda para la CI.
+
 ### Desarrollo de Paquetes
 
 Cada paquete tiene su propio modo de desarrollo:

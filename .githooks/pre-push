@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Lo mismo que el trabajo verify de la CI, antes de que la rama salga: si falla aquí, fallaría
+# allá. La auditoría visual no va, porque necesita Playwright y su navegador.
+set -e
+pnpm format:check
+pnpm lint
+pnpm check:linter
+pnpm check:peers
+for p in ui themes forms tables editor toasts alerts i18n icons; do
+  npx -y react-doctor@0.9.17 --lint --no-supply-chain --no-score --blocking warning "packages/$p"
+done
+pnpm build
+pnpm jsr:check
