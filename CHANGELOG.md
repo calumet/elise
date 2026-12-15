@@ -27,8 +27,11 @@ trae: vuelve a pasar el color de marca por `set` para que la escriba.
 **La hoja de Elise lee las variables del tema y no los alias de Tailwind.** El
 fondo de la selección, la barra de desplazamiento y el patrón de ajedrez leían
 `var(--color-*)`, que se resuelve en la raíz, así que no seguían a un
-`ThemeScope`. [Temas](docs/temas.md#colores-semánticos) dice ahora que un CSS
-propio lee `var(--accent)` y no `var(--color-accent)`, por la misma razón.
+`ThemeScope`. El tinte de la marca no tenía variable propia, solo el alias
+`--color-primary-subtle`, así que un CSS propio no podía leerlo dentro de un
+`ThemeScope`. Ahora `--primary-subtle` y `--primary-subtle-foreground` se
+calculan en cada elemento, y [Temas](docs/temas.md#colores-semánticos) dice que
+un CSS propio lee `var(--primary-subtle)` y no `var(--color-primary-subtle)`.
 
 **`elise-audit` mide los radios contra el tema de cada elemento.** La escala
 era fija, de 0 a 16px, y un tema de radio grande salía con todas sus tarjetas

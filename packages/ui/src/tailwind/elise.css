@@ -582,8 +582,8 @@
   --color-link-hover: var(--link-hover);
   --color-link-active: var(--link-active);
   --color-primary-foreground: var(--primary-foreground);
-  --color-primary-subtle: var(--accent);
-  --color-primary-subtle-foreground: var(--accent-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-primary-subtle-foreground: var(--primary-subtle-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-fill-tertiary: var(--fill-tertiary);
@@ -720,6 +720,10 @@
     --radius-md: var(--radius);
     --radius-lg: calc(var(--radius) * 1.25);
     --radius-xl: calc(var(--radius) * 1.5);
+    /* El tinte de la marca es el color de accent con otro papel; por elemento, para
+       que un CSS propio lo lea con su nombre y siga al tema de su sección. */
+    --primary-subtle: var(--accent);
+    --primary-subtle-foreground: var(--accent-foreground);
   }
 
   body {

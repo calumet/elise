@@ -84,13 +84,14 @@ Los temas se implementan vía CSS custom properties definidas en `@calumet/elise
 | `--warning` | `bg-warning` | Relleno de advertencia |
 | `--info` | `bg-info` | Relleno de información |
 
-`bg-primary-subtle` y `text-primary-subtle-foreground` pintan el mismo color que
-`accent` con el nombre de otro papel: el tinte de la marca, para lo que no está
-elegido. No son variables propias, así que un tema que cambia `--accent` cambia
-también el tinte.
+`--primary-subtle` y `--primary-subtle-foreground` (`bg-primary-subtle`,
+`text-primary-subtle-foreground`) pintan el mismo color que `accent` con el
+nombre de otro papel: el tinte de la marca, para lo que no está elegido. Valen
+`var(--accent)` y `var(--accent-foreground)` en cada elemento, así que un tema no
+las escribe: cambia `--accent` y el tinte lo sigue.
 
-En un CSS propio se leen estas variables, `var(--accent)` o `var(--border)`, y no
-los alias de Tailwind como `var(--color-accent)`. El alias se declara en la raíz
+En un CSS propio se lee la variable del papel, `var(--primary-subtle)` o
+`var(--border)`, y no el alias de Tailwind, como `var(--color-primary-subtle)`. El alias se declara en la raíz
 y se resuelve allí, así que dentro de un `ThemeScope` da el color de la raíz y no
 el de la sección. Las utilidades no tienen el problema porque Tailwind las
 escribe con la variable del tema.
