@@ -17,8 +17,11 @@ import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { test } from "@playwright/test";
 
-/* Escalas del sistema. Si cambian en elise.css, cambian aca. */
-const RADII = [0, 2, 4, 5, 6, 8, 10, 12, 16];
+/* Escalas del sistema. Si cambian en elise.css, cambian aca. Los radios que no
+   dependen de `--radius` van fijos; los escalones `--radius-*` y sus derivados
+   los calcula la sonda con el `--radius` de cada elemento, porque un tema los
+   escala y con la escala fija marcaba como sueltos los de sus propios tokens. */
+const RADII = [0, 2, 4, 5, 16];
 const ICONS = [12, 14, 16, 20, 24];
 const TYPOGRAPHY = [11, 12, 13, 14, 16, 20, 24, 30, 36, 48, 60];
 
@@ -168,7 +171,11 @@ const mountSections = async (page) => {
 
 const open = async (page, theme) => {
   const pageErrors = [];
-  page.on("pageerror", (e) => pageErrors.push(String(e)));
+  /* El cliente de HMR de Vite rechaza cuando su socket se cierra antes de abrir, al
+     navegar o cerrar la pestaña rápido. No es un error de la página. */
+  page.on("pageerror", (e) => {
+    if (!/\/@vite\/client/.test(e.stack ?? "")) pageErrors.push(String(e));
+  });
   /* La URL entera y no "/": contra `baseURL`, "/" resuelve a la raíz y tira la ruta de
      `AUDIT_URL`, así que cualquier página se auditaba como la portada. */
   const url = process.env.AUDIT_URL ?? "/";

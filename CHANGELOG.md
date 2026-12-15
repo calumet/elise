@@ -3,6 +3,42 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.65.1, `@calumet/elise-themes` 0.3.3 y `@calumet/elise-audit` 0.1.3
+
+### Corrige
+
+**Los escalones del radio siguen al tema donde se leen.** `--radius-sm`,
+`--radius-md`, `--radius-lg` y `--radius-xl` se declaraban solo en `:root` y
+se resolvían allí con el radio por defecto. Dentro de un `ThemeScope` de
+`--radius: 1rem`, `rounded-xl` daba 24px y `var(--radius-xl)` daba 12. La
+sombra con la que la cabecera del `AppShell` pinta detrás de las esquinas del
+riel y del contenido usaba esa variable, y quedaba una cuña clara de 12px bajo
+una esquina de 24. Ahora los cuatro se calculan en cada elemento, y lo mismo
+corrige a `Checkbox` y a cualquier CSS propio que lea `var(--radius-lg)`.
+
+**La cabecera del `AppShell` sigue a la marca del tema.** Su
+`data-theme="dark"` reescribía el primario, el acento, el anillo, el enlace y
+los gráficos con los de Elise: con un tema verde, el avatar de la cabecera
+salía azul y el del menú, verde. La decisión de marca de `elise-themes` escribe
+ahora la versión para fondo oscuro de esas variables, con el prefijo `--dark-`,
+y el bloque oscuro de `elise-ui` la lee si está. Un tema guardado antes no la
+trae: vuelve a pasar el color de marca por `set` para que la escriba.
+
+**La hoja de Elise lee las variables del tema y no los alias de Tailwind.** El
+fondo de la selección, la barra de desplazamiento y el patrón de ajedrez leían
+`var(--color-*)`, que se resuelve en la raíz, así que no seguían a un
+`ThemeScope`. El tinte de la marca no tenía variable propia, solo el alias
+`--color-primary-subtle`, así que un CSS propio no podía leerlo dentro de un
+`ThemeScope`. Ahora `--primary-subtle` y `--primary-subtle-foreground` se
+calculan en cada elemento, y [Temas](docs/temas.md#colores-semánticos) dice que
+un CSS propio lee `var(--primary-subtle)` y no `var(--color-primary-subtle)`.
+
+**`elise-audit` mide los radios contra el tema de cada elemento.** La escala
+era fija, de 0 a 16px, y un tema de radio grande salía con todas sus tarjetas
+fuera de escala. Ahora los escalones salen del `--radius` del elemento. La
+página ya no falla por el error del socket de recarga en caliente de Vite, que
+no es de la página.
+
 ## `@calumet/elise-ui` 0.65.0 y `@calumet/elise-tables` 0.11.0
 
 `elise-alerts` 0.5.4, `elise-blocks` 0.7.12, `elise-editor` 0.3.7,

@@ -168,8 +168,10 @@ for (const sheet of [lightTheme, darkTheme]) {
     const { l, c, h } = parse(sheet[source]);
     const written = set(decision, side, `oklch(${l + 0.001} ${c} ${h})`);
     for (const name of decision.writes) {
-      const got = parse(written[name] ?? sheet[name]);
-      const want = parse(sheet[name]);
+      /* Las `--dark-*` se miden contra la hoja oscura, que es la que reemplazan. */
+      const own = name.startsWith("--dark-") ? darkTheme[`--${name.slice(7)}`] : sheet[name];
+      const got = parse(written[name] ?? own);
+      const want = parse(own);
       if (!got || !want) continue;
       const gap = Math.hypot(...oklab(got).map((v, i) => v - oklab(want)[i]));
       assert.ok(

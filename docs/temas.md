@@ -70,10 +70,6 @@ Los temas se implementan vía CSS custom properties definidas en `@calumet/elise
 | `--accent`             | `bg-accent`               | Lo elegido: el ítem seleccionado, la fila marcada               |
 | `--accent-foreground`  | `text-accent-foreground`  | Texto sobre accent                                              |
 
-`bg-primary-subtle` y `text-primary-subtle-foreground` pintan el mismo color que
-`accent` con el nombre de otro papel: el tinte de la marca, para lo que no está
-elegido. No son variables propias, así que un tema que cambia `--accent` cambia
-también el tinte.
 | `--link` | `text-link` | Texto que es un enlace |
 | `--destructive` | `bg-destructive` | Relleno de una acción destructiva |
 | `--destructive-foreground` | `text-destructive-foreground` | Texto sobre destructive |
@@ -87,6 +83,18 @@ también el tinte.
 | `--success` | `bg-success` | Relleno de éxito |
 | `--warning` | `bg-warning` | Relleno de advertencia |
 | `--info` | `bg-info` | Relleno de información |
+
+`--primary-subtle` y `--primary-subtle-foreground` (`bg-primary-subtle`,
+`text-primary-subtle-foreground`) pintan el mismo color que `accent` con el
+nombre de otro papel: el tinte de la marca, para lo que no está elegido. Valen
+`var(--accent)` y `var(--accent-foreground)` en cada elemento, así que un tema no
+las escribe: cambia `--accent` y el tinte lo sigue.
+
+En un CSS propio se lee la variable del papel, `var(--primary-subtle)` o
+`var(--border)`, y no el alias de Tailwind, como `var(--color-primary-subtle)`. El alias se declara en la raíz
+y se resuelve allí, así que dentro de un `ThemeScope` da el color de la raíz y no
+el de la sección. Las utilidades no tienen el problema porque Tailwind las
+escribe con la variable del tema.
 
 > `--border`, `--border-strong` e `--input` son tres valores distintos a propósito,
 > porque los divisores son más claros que el contorno de un control y un campo de
@@ -475,6 +483,13 @@ apenas perceptible se lee como elegido.
 
 El primario se aclara de `0.252` a `0.42`, ya que el mismo valor del modo claro
 se pierde sobre el fondo oscuro, y su `-foreground` sigue siendo blanco.
+
+Un tema claro con color de marca escribe también su versión para fondo oscuro:
+`--dark-primary`, `--dark-accent`, `--dark-ring`, `--dark-link` y las demás
+variables de marca con el prefijo `--dark-`. Tienen la luminosidad de la tabla
+y el tono y el croma de la marca. El bloque oscuro las lee si están, así que la
+cabecera del `AppShell` dentro de un `ThemeScope` sigue a la marca del tema; sin
+ellas usa los valores de la tabla.
 `popover` se eleva por encima de `card` en vez de compartir su valor.
 
 | Token                         | Valor oklch              |
@@ -654,6 +669,9 @@ cuatro en cero y el tema sale con las esquinas rectas de verdad:
 | `rounded-md` | `var(--radius)`              | 8px            | 0px               |
 | `rounded-lg` | `calc(var(--radius) * 1.25)` | 10px           | 0px               |
 | `rounded-xl` | `calc(var(--radius) * 1.5)`  | 12px           | 0px               |
+
+Los cuatro escalones se calculan en cada elemento, así que `var(--radius-lg)` en un
+CSS propio sigue al `--radius` de su sección igual que `rounded-lg`.
 
 `rounded-2xl` y `rounded-3xl` no están en la escala: caen al valor por defecto
 de Tailwind y no siguen al tema. Usa los cuatro de arriba.

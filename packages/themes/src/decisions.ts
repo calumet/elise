@@ -69,11 +69,17 @@ export type Decision = ColorDecision | ChoiceDecision;
 
 type Vars = Partial<Record<EliseVar, string>>;
 
+/* Una `--dark-*` se compara con la variable de la hoja oscura que reemplaza. */
+const sheetValue = (name: string): string | undefined =>
+  name.startsWith("--dark-")
+    ? darkTheme[`--${name.slice(7)}` as EliseVar]
+    : lightTheme[name as EliseVar];
+
 /* El tema guardado es la diferencia, no una copia: lo que nadie tocó hereda lo que la hoja cambie. */
 const onlyChanges = (vars: Vars): EliseTheme => {
   const changed: Vars = {};
   for (const [name, value] of Object.entries(vars) as [EliseVar, string][]) {
-    if (value !== lightTheme[name]) changed[name] = value;
+    if (value !== sheetValue(name)) changed[name] = value;
   }
   return changed;
 };
@@ -210,6 +216,44 @@ const brandVars = (base: Oklch, paper: Oklch): Vars => {
     "--chart-4": chart(sheet, base, "--chart-4"),
     "--chart-5": chart(sheet, base, "--chart-5"),
   };
+};
+
+/* Lo que una superficie oscura dentro de un tema claro, como la barra de la
+   AppShell, toma de la marca. Va con prefijo porque el bloque oscuro de
+   elise.css reescribe las variables de marca, y sin él la barra volvía al
+   primario de Elise. */
+const ON_DARK = [
+  "--primary",
+  "--primary-hover",
+  "--primary-active",
+  "--primary-foreground",
+  "--accent",
+  "--accent-foreground",
+  "--ring",
+  "--link",
+  "--link-hover",
+  "--link-active",
+  "--chart-1",
+  "--chart-2",
+  "--chart-3",
+  "--chart-4",
+  "--chart-5",
+  "--sidebar-primary",
+  "--sidebar-primary-foreground",
+  "--sidebar-ring",
+] as const satisfies readonly EliseVar[];
+
+/* Cada una con la luminosidad que tiene en la hoja oscura y el tono y el croma
+   de la marca: con el primario de la hoja da la hoja oscura. */
+const onDarkVars = (base: Oklch): Vars => {
+  const primary = follow(darkTheme, base, "--primary", "--primary");
+  const value = (name: EliseVar) =>
+    name.endsWith("primary-foreground")
+      ? readableOn(primary)
+      : follow(darkTheme, base, name, "--primary");
+  return Object.fromEntries(
+    ON_DARK.map((name) => [`--dark-${name.slice(2)}`, format(value(name))]),
+  ) as Vars;
 };
 
 const statusVars = (prefix: string, base: Oklch, paper: Oklch): Vars => {
@@ -398,7 +442,10 @@ export const DECISIONS: readonly Decision[] = [
     source: "--primary",
     preview: ["--primary", "--primary-foreground", "--link"],
     ramp: ["--primary", "--primary-hover", "--primary-active", "--primary-foreground", "--link"],
-    derive: (base, theme) => brandVars(base, paperOf(theme) ?? SHEET_PAPER),
+    derive: (base, theme) => ({
+      ...brandVars(base, paperOf(theme) ?? SHEET_PAPER),
+      ...onDarkVars(base),
+    }),
   }),
 
   color({
