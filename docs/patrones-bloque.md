@@ -1,6 +1,7 @@
 # Patrones de bloque
 
-Un bloque ocupa una `Section` dentro de una pantalla y se combina con otros.
+Un bloque ocupa una `Section` dentro de una pantalla y se combina con otros. La
+tabla de índice es la excepción: `Table` ya es su tarjeta.
 Los diez que siguen cubren lo que aparece en un panel de administración de
 Calumet.
 

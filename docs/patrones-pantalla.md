@@ -83,7 +83,8 @@ manda sobre el `ButtonGroup` que baja los botones de renglón. Si el menú lleva
 algo sin botón propio, como Eliminar, el disparador queda a la vista en todo
 ancho y solo las entradas repetidas llevan `sm:hidden`.
 
-El contenido de las cuatro se reparte en `Section`, una por grupo. Un grupo es
+El contenido de las cuatro se reparte en `Section`, una por grupo. Una `Table`
+es su propia tarjeta y hace de `Section` de su grupo. Un grupo es
 un solo tema: si su `heading` junta dos que se entienden por separado, como
 «Envío y pagos», son dos grupos; «Términos y condiciones» es uno.
 Una pantalla que ponga contenido suelto
@@ -403,33 +404,34 @@ Ninguna regla de esta página tiene comprobación automática. La tabla da la
 prueba de cada una sobre la pantalla terminada: las que nombran código se
 encuentran buscando en él, y las demás se miran sobre la pantalla.
 
-| Regla                                      | Cómo se revisa                                                                                                                            |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| El título                                  | El documento tiene un solo `h1`, y es un `Heading level={1}`                                                                              |
-| El ancho                                   | La pantalla no lleva `max-w-*`: el ancho sale de `Container size`                                                                         |
-| Un grupo, un tema                          | Ningún `heading` de `Section` junta dos temas que se entienden por separado                                                               |
-| El título de crear                         | La ficha vacía dice qué se crea, como «Pedido nuevo», y tras guardar muestra el nombre del registro                                       |
-| Lo instantáneo que no se ve                | Un control instantáneo cuyo efecto queda fuera de la vista lanza un toast al aplicarse                                                    |
-| Sin código de error                        | Ningún `EmptyState` de fallo muestra un código, y su título y su salida siguen la tabla de # 6                                            |
-| El interruptor nunca va con guardar        | Ningún `Switch` guarda su valor con la barra                                                                                              |
-| Un error que se resuelve no va en un toast | Cada `toast({ variant: "error" })` dice algo que el usuario no causó                                                                      |
-| Sin botón de guardar al pie                | Ningún `Button` de «Guardar» ni `type="submit"` fuera de la barra en una pantalla con `SaveBar`                                           |
-| Lo instantáneo, en su propia sección       | Un control que guarda solo no comparte `Section` con campos de la barra                                                                   |
-| Una sólida como mucho                      | La cabecera tiene a lo sumo un `Button` sólido y tres en `outline` con texto, y ningún sólido si solo se lee                              |
-| Las secundarias en un menú                 | A 360px, a la vista solo la sólida, si la hay, y las secundarias en un botón de icono                                                     |
-| Mientras carga                             | Con la red lenta, el esqueleto sale pasado un segundo y el lector anuncia una vez que carga y otra al terminar                            |
-| Lo que no carga deja el marco              | Con la red cortada, la cabecera y la navegación siguen a la vista                                                                         |
-| Salir con cambios pide confirmar           | Con la barra a la vista, recargar pide confirmar y pulsar un enlace del menú abre `SaveBarDiscardDialog`                                  |
-| Al crear, los textos nombran lo nuevo      | Una ficha nueva pasa `message` y `confirmTitle`; ninguna dice «cambios» sobre un registro que no existe                                   |
-| El resumen de errores                      | Enviar con dos campos mal deja el foco en el resumen, con dos enlaces; con uno, en el campo y sin resumen                                 |
-| Un grupo con su propio guardar             | Ninguna pantalla tiene dos `SaveBar` a la vista a la vez                                                                                  |
-| El orden del Inicio                        | Las partes siguen el orden de la tabla y el `h1` está con `sr-only`                                                                       |
-| El aviso se descarta                       | Cada `Alert` del Inicio lleva `onDismiss`, salvo el que pide una acción                                                                   |
-| Crear usa la ficha                         | Crear abre el mismo sitio donde se editan los datos: la ficha vacía o, si son una tarea corta, el diálogo                                 |
-| Las acciones mientras carga                | Con la red lenta, las acciones sobre el registro están en `Skeleton` y la de crear está activa                                            |
-| El título del toast                        | Cada `toast()` lleva un `title` de tres palabras como mucho y una `description`                                                           |
-| Un solo error                              | Con un solo campo mal, enviar con el ratón deja el foco en el campo y sin resumen; con Intro dentro del campo, el lector anuncia el error |
-| Un error en un campo que no se ve          | Con un `setError` sobre un campo que no está en la página, sale el resumen                                                                |
-| Un error de servidor en un campo           | Con un solo error de servidor sobre un campo, el foco va a ese campo y no sale el `Alert` de fallo                                        |
-| El resumen o el `Alert` de fallo           | Con errores de servidor sobre dos campos, la pantalla muestra el resumen y no el `Alert` de fallo                                         |
-| Diálogo o pantalla                         | A 1280 por 800, el cuerpo de un `DialogContent size="lg"` no se desplaza                                                                  |
+| Regla                                      | Cómo se revisa                                                                                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| El título                                  | El documento tiene un solo `h1`, y es un `Heading level={1}`                                                                               |
+| El ancho                                   | La pantalla no lleva `max-w-*`: el ancho sale de `Container size`                                                                          |
+| Un grupo, un tema                          | Ningún `heading` de `Section` junta dos temas que se entienden por separado                                                                |
+| El título de crear                         | Crear dice qué se crea, como «Pedido nuevo», y tras guardar muestra el nombre del registro                                                 |
+| Lo instantáneo que no se ve                | Un control instantáneo cuyo efecto queda fuera de la vista lanza un toast al aplicarse                                                     |
+| Sin código de error                        | Ningún `EmptyState` de fallo muestra un código, y su título y su salida siguen la tabla de # 6                                             |
+| El interruptor nunca va con guardar        | Ningún `Switch` guarda su valor con la barra                                                                                               |
+| Un error que se resuelve no va en un toast | Cada `toast({ variant: "error" })` dice algo que el usuario no causó                                                                       |
+| Sin botón de guardar al pie                | Ningún `Button` de «Guardar» ni `type="submit"` fuera de la barra en una pantalla con `SaveBar`                                            |
+| Lo instantáneo, en su propia sección       | Un control que guarda solo no comparte `Section` con campos de la barra                                                                    |
+| Una sólida como mucho                      | La cabecera tiene a lo sumo un `Button` sólido y tres en `outline` con texto, y ningún sólido si solo se lee                               |
+| Las secundarias en un menú                 | A 360px, a la vista solo la sólida, si la hay, y las secundarias en un botón de icono                                                      |
+| Mientras carga                             | Con la red lenta, el esqueleto sale pasado un segundo y el lector anuncia una vez que carga y otra al terminar                             |
+| Lo que no carga deja el marco              | Con la red cortada, la cabecera y la navegación siguen a la vista                                                                          |
+| Salir con cambios pide confirmar           | Con la barra a la vista, recargar pide confirmar y pulsar un enlace del menú abre `SaveBarDiscardDialog`                                   |
+| Al crear, los textos nombran lo nuevo      | Una ficha nueva pasa `message`, `confirmTitle` y `confirmDescription`; ninguna dice «cambios» ni «lo que editó»                            |
+| El resumen de errores                      | Enviar con dos campos mal deja el foco en el resumen, con dos enlaces; con uno, en el campo y sin resumen                                  |
+| Un grupo con su propio guardar             | Ninguna pantalla tiene dos `SaveBar` a la vista a la vez                                                                                   |
+| El orden del Inicio                        | Las partes siguen el orden de la tabla y el `h1` está con `sr-only`                                                                        |
+| El aviso se descarta                       | Cada `Alert` del Inicio lleva `onDismiss`, salvo el que pide una acción                                                                    |
+| Crear usa la ficha                         | Crear abre el mismo sitio donde se editan los datos: la disposición de la ficha o, si son una tarea corta, el diálogo                      |
+| Crear difiere de editar en tres cosas      | Un campo fijo es campo al crear y texto en la ficha; lo que cuelga no sale al crear; tras una comprobación previa el resto está `disabled` |
+| Las acciones mientras carga                | Con la red lenta, las acciones sobre el registro están en `Skeleton` y la de crear está activa                                             |
+| El título del toast                        | Cada `toast()` lleva un `title` de tres palabras como mucho y una `description`                                                            |
+| Un solo error                              | Con un solo campo mal, enviar con el ratón deja el foco en el campo y sin resumen; con Intro dentro del campo, el lector anuncia el error  |
+| Un error en un campo que no se ve          | Con un `setError` sobre un campo que no está en la página, sale el resumen                                                                 |
+| Un error de servidor en un campo           | Con un solo error de servidor sobre un campo, el foco va a ese campo y no sale el `Alert` de fallo                                         |
+| El resumen o el `Alert` de fallo           | Con errores de servidor sobre dos campos, la pantalla muestra el resumen y no el `Alert` de fallo                                          |
+| Diálogo o pantalla                         | A 1280 por 800, el cuerpo de un `DialogContent size="lg"` no se desplaza                                                                   |

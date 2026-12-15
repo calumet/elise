@@ -30,18 +30,32 @@ lo nuevo. Una pantalla que redacta algo que se envía usa
 />
 ```
 
+### Corrige
+
+**El título y la descripción de un diálogo parten una palabra que no cabe.**
+`Dialog`, `AlertDialog` y `Sheet` recortaban o desplazaban a lo ancho un
+nombre largo sin espacios. Ahora llevan `wrap-anywhere`, como `EmptyState`.
+
 ### Normas
 
-- [Patrones de pantalla](docs/patrones-pantalla.md#4-ficha) # 4: crear usa la
-  disposición de la ficha, no la misma pantalla vacía. Los campos que quedan
-  fijos se llenan solo al crear, lo que cuelga del registro aparece después, y
-  una comprobación previa es la primera sección.
-- Patrones de pantalla # 6: al crear, la barra y la confirmación nombran lo que
-  se pierde.
-- [Patrones de bloque](docs/patrones-bloque.md#2-tabla-de-índice) # 2: `Table`
-  va sola, porque arma su tarjeta; dentro de una `Section`, con `bare`.
-- [Patrones del sitio](docs/patrones-sitio.md#1-el-ancho-de-una-página) # 1: con
-  índice, el título queda sobre el índice y la lectura empieza a su derecha.
+- [Patrones de pantalla](docs/patrones-pantalla.md#4-ficha) # 4: antes, crear
+  usaba «la misma ficha, vacía»; ahora usa la disposición de la ficha, con tres
+  diferencias. Los campos que quedan fijos se llenan solo al crear y luego son
+  texto, lo que cuelga del registro aparece después, y una comprobación previa
+  es la primera sección y deja el resto `disabled`. Quien vaciaba la ficha de
+  editar revisa esas tres cosas.
+- [Patrones de pantalla](docs/patrones-pantalla.md#6-los-estados-de-una-pantalla)
+  # 6: antes, la barra y la confirmación decían «cambios» también al crear;
+  ahora nombran lo que se pierde. Una ficha nueva pasa `message`,
+  `confirmTitle` y `confirmDescription`, y # 8 gana dos filas que lo revisan.
+- [Patrones de bloque](docs/patrones-bloque.md#2-tabla-de-índice) # 2: antes, la
+  tabla de índice iba en una `Section` con `padding="none"`, y con eso salían
+  dos marcos. Ahora `Table` va sola; dentro de una `Section`, con `bare`.
+  Quien la envolvía quita la `Section` o le pasa `bare` a la tabla.
+- [Patrones del sitio](docs/patrones-sitio.md#1-el-ancho-de-una-página) # 1:
+  antes, con índice, el título y la lectura empezaban a la derecha del índice;
+  ahora el título queda sobre el índice y solo la lectura se corre. Quien corría
+  la cabecera la devuelve al borde del contenedor.
 
 ## `@calumet/elise-ui` 0.64.0 y `@calumet/elise-forms` 0.4.0
 

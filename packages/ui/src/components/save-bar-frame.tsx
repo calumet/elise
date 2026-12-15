@@ -39,18 +39,23 @@ export type SaveBarProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** Reemplaza el «Cambios sin guardar» de la izquierda; al crear, como «Banner sin guardar». */
   message?: React.ReactNode;
   /**
-   * Reemplaza el «¿Descartar los cambios?» de la confirmación. Al crear o al
-   * redactar no hay cambios sobre algo que exista: lo que se pierde es lo nuevo,
-   * como «¿Descartar el banner?».
-   */
-  confirmTitle?: React.ReactNode;
-  /** Reemplaza el «Lo que editó se pierde…» de la confirmación, con el mismo criterio. */
-  confirmDescription?: React.ReactNode;
-  /**
    * Avisa antes de cerrar la pestaña, recargar o escribir otra dirección.
    * El diálogo lo pinta el navegador, con su texto, que no se puede sustituir.
    */
   retain?: boolean;
+} & ConfirmTexts;
+
+/** Los textos de la confirmación de descartar, que comparten la barra y el diálogo. */
+type ConfirmTexts = {
+  /**
+   * Reemplaza el «¿Descartar los cambios?» de la confirmación. Al crear o al
+   * redactar no hay cambios sobre algo que exista: lo que se pierde es lo nuevo,
+   * como «¿Descartar el banner?». Conserva el verbo «Descartar», que es el del
+   * botón que confirma.
+   */
+  confirmTitle?: React.ReactNode;
+  /** Reemplaza el «Lo que editó se pierde…» de la confirmación, con el mismo criterio. */
+  confirmDescription?: React.ReactNode;
 };
 
 /** Props de {@link SaveBarFrame}. */
@@ -200,15 +205,7 @@ export type SaveBarDiscardDialogProps = Omit<
   onCancel: () => void;
   /** «Descartar». Se llama sola, sin `onCancel`: la pantalla cierra el diálogo y sale. */
   onDiscard: () => void;
-  /**
-   * Reemplaza el «¿Descartar los cambios?» de la confirmación. Al crear o al
-   * redactar no hay cambios sobre algo que exista: lo que se pierde es lo nuevo,
-   * como «¿Descartar el banner?».
-   */
-  confirmTitle?: React.ReactNode;
-  /** Reemplaza el «Lo que editó se pierde…» de la confirmación, con el mismo criterio. */
-  confirmDescription?: React.ReactNode;
-};
+} & ConfirmTexts;
 
 /**
  * La confirmación de descartar los cambios, con sus textos ya traducidos. La

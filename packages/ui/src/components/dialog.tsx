@@ -53,9 +53,9 @@ export const DIALOG_FOOTER =
   "flex shrink-0 flex-col-reverse gap-2 border-t border-border p-4 sm:flex-row sm:justify-end [[data-slot$=-header]+&]:border-t-0";
 
 /** Las clases del título. */
-export const DIALOG_TITLE = "text-lg font-semibold tracking-tight";
+export const DIALOG_TITLE = "text-lg font-semibold tracking-tight wrap-anywhere";
 /** Las clases de la descripción. */
-export const DIALOG_DESCRIPTION = "text-base text-muted-foreground leading-relaxed";
+export const DIALOG_DESCRIPTION = "text-base text-muted-foreground leading-relaxed wrap-anywhere";
 
 /* Tres anchos y no más, para que dos diálogos seguidos no midan cada uno lo
    suyo. `md` es el de por defecto y el que sirve para casi
