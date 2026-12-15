@@ -82,16 +82,16 @@
     const RADII = window.__RADII;
     for (const el of all) {
       const cs = getComputedStyle(el);
-      const allowed = [
+      const allowed = new Set([
         ...RADII,
         ...stepsOf(radiusPx(cs.getPropertyValue("--radius").trim() || "0.5rem")),
-      ];
+      ]);
       for (const raw of [cs.borderTopLeftRadius, cs.borderBottomRightRadius]) {
         if (!raw || raw.includes("%")) continue;
         const px = parseFloat(raw);
         if (!Number.isFinite(px) || px === 0) continue;
         if (px >= 100) continue; // rounded-full
-        if (!allowed.includes(Math.round(px * 100) / 100)) {
+        if (!allowed.has(Math.round(px * 100) / 100)) {
           annotate("radii", el, `${raw} no esta en la escala`);
           break;
         }
