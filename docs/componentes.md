@@ -923,7 +923,7 @@ tapa. Sin ellas, el cajón guarda su estado por dentro.
 | Progress                                                                               | `@calumet/elise-ui/progress`      | [Progress](https://www.radix-ui.com/primitives/docs/components/progress)        |
 | Skeleton                                                                               | `@calumet/elise-ui/skeleton`      | —                                                                               |
 | Alert, AlertTitle, AlertDescription                                                    | `@calumet/elise-ui/alert`         | —                                                                               |
-| SaveBar, SaveBarDiscardDialog                                                          | `@calumet/elise-ui/save-bar`      | —                                                                               |
+| SaveBar, SaveBarDiscardDialog, useRetain                                               | `@calumet/elise-ui/save-bar`      | —                                                                               |
 | ErrorSummary                                                                           | `@calumet/elise-ui/error-summary` | —                                                                               |
 | Badge                                                                                  | `@calumet/elise-ui/badge`         | —                                                                               |
 | Chip                                                                                   | `@calumet/elise-ui/chip`          | —                                                                               |

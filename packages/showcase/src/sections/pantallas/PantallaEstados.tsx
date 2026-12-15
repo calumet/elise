@@ -13,7 +13,7 @@ import { ErrorSummary } from "@calumet/elise-ui/error-summary";
 import { Field } from "@calumet/elise-ui/field";
 import { Heading } from "@calumet/elise-ui/heading";
 import { Input } from "@calumet/elise-ui/input";
-import { SaveBar, SaveBarDiscardDialog } from "@calumet/elise-ui/save-bar";
+import { SaveBar, SaveBarDiscardDialog, useRetain } from "@calumet/elise-ui/save-bar";
 import { Section } from "@calumet/elise-ui/section";
 import {
   Select,
@@ -25,9 +25,10 @@ import {
 import { Skeleton } from "@calumet/elise-ui/skeleton";
 import { BlockStack, InlineStack } from "@calumet/elise-ui/stack";
 import { Text } from "@calumet/elise-ui/text";
+import { Textarea } from "@calumet/elise-ui/textarea";
 import * as React from "react";
 
-type Estado = "carga" | "fallo" | "no-existe" | "sin-acceso" | "formulario" | "crear";
+type Estado = "carga" | "fallo" | "no-existe" | "sin-acceso" | "formulario" | "crear" | "redactar";
 
 const PEDIDOS = ["Pedido 1042, Ana Gómez", "Pedido 1041, Luis Pérez", "Pedido 1040, Sara Díaz"];
 
@@ -196,35 +197,40 @@ const TEXTOS_AL_CREAR = {
 
 const Crear = () => {
   const [nombre, setNombre] = React.useState("");
+  const [creado, setCreado] = React.useState<string | null>(null);
   const [saliendo, setSaliendo] = React.useState(false);
-  const sucio = nombre !== "";
+  const sucio = nombre !== (creado ?? "");
+  /* Mientras no existe, la barra y la confirmación nombran lo nuevo; después, los cambios. */
+  const textos: Partial<typeof TEXTOS_AL_CREAR> = creado === null ? TEXTOS_AL_CREAR : {};
 
   return (
     <BlockStack gap={5}>
       <SaveBar
         retain
         dirty={sucio}
-        {...TEXTOS_AL_CREAR}
+        {...textos}
         onSave={() => {
-          setNombre("");
-          toast({ title: "Cliente creado", description: "Ya se ve en la lista de clientes" });
+          if (creado === null) {
+            toast({ title: "Cliente creado", description: "Ya se ve en la lista de clientes" });
+          }
+          setCreado(nombre);
         }}
-        onDiscard={() => setNombre("")}
+        onDiscard={() => setNombre(creado ?? "")}
       />
       <SaveBarDiscardDialog
         open={saliendo}
-        confirmTitle={TEXTOS_AL_CREAR.confirmTitle}
-        confirmDescription={TEXTOS_AL_CREAR.confirmDescription}
+        confirmTitle={textos.confirmTitle}
+        confirmDescription={textos.confirmDescription}
         onCancel={() => setSaliendo(false)}
         onDiscard={() => {
           setSaliendo(false);
-          setNombre("");
+          setNombre(creado ?? "");
         }}
       />
 
       <InlineStack align="start" justify="between" gapX={4} gapY={2}>
         <Heading level={2} size="xl">
-          Cliente nuevo
+          {creado ?? "Cliente nuevo"}
         </Heading>
         <Button size="sm" variant="outline" onClick={() => (sucio ? setSaliendo(true) : null)}>
           Ir a clientes
@@ -242,12 +248,62 @@ const Crear = () => {
   );
 };
 
+/* Redactar no guarda, envía: sin barra, solo la confirmación al salir y `useRetain`. */
+const Redactar = () => {
+  const [mensaje, setMensaje] = React.useState("");
+  const [saliendo, setSaliendo] = React.useState(false);
+  const escrito = mensaje.trim() !== "";
+  useRetain(escrito);
+
+  return (
+    <BlockStack gap={5}>
+      <SaveBarDiscardDialog
+        open={saliendo}
+        confirmTitle="¿Descartar el mensaje?"
+        confirmDescription="Lo que escribió se pierde y no se puede recuperar"
+        onCancel={() => setSaliendo(false)}
+        onDiscard={() => {
+          setSaliendo(false);
+          setMensaje("");
+        }}
+      />
+
+      <InlineStack align="start" justify="between" gapX={4} gapY={2}>
+        <Heading level={2} size="xl">
+          Mensaje nuevo
+        </Heading>
+        <Button size="sm" variant="outline" onClick={() => (escrito ? setSaliendo(true) : null)}>
+          Ir a mensajes
+        </Button>
+      </InlineStack>
+
+      <Section heading="Mensaje">
+        <Field id="redactar-mensaje" label="Texto">
+          {(props) => (
+            <Textarea {...props} value={mensaje} onChange={(e) => setMensaje(e.target.value)} />
+          )}
+        </Field>
+      </Section>
+
+      <InlineStack justify="end">
+        <Button
+          disabled={!escrito}
+          onClick={() => {
+            setMensaje("");
+            toast({ title: "Mensaje enviado", description: "Ya les llegó a los destinatarios" });
+          }}
+        >
+          Enviar
+        </Button>
+      </InlineStack>
+    </BlockStack>
+  );
+};
+
 const PantallaEstados = () => {
   const [estado, setEstado] = React.useState<Estado>("carga");
   const vacio =
-    estado === "carga" || estado === "formulario" || estado === "crear"
-      ? null
-      : SIN_CONTENIDO[estado];
+    estado in SIN_CONTENIDO ? SIN_CONTENIDO[estado as keyof typeof SIN_CONTENIDO] : null;
 
   return (
     <Container size="sm" gutter={false} className="flex flex-col gap-5">
@@ -264,6 +320,7 @@ const PantallaEstados = () => {
               <SelectItem value="sin-acceso">Sin acceso</SelectItem>
               <SelectItem value="formulario">Formulario con errores</SelectItem>
               <SelectItem value="crear">Crear</SelectItem>
+              <SelectItem value="redactar">Redactar</SelectItem>
             </SelectContent>
           </Select>
         )}
@@ -272,6 +329,7 @@ const PantallaEstados = () => {
       {estado === "carga" ? <Carga /> : null}
       {estado === "formulario" ? <Formulario /> : null}
       {estado === "crear" ? <Crear /> : null}
+      {estado === "redactar" ? <Redactar /> : null}
       {vacio ? (
         <BlockStack gap={5}>
           {/* El marco se queda: título y navegación siguen; el hueco del contenido explica. */}

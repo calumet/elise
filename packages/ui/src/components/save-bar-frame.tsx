@@ -116,17 +116,7 @@ export function SaveBarFrame({
   const dismissLabel = useElLabel("saveBarDiscard");
   const saveLabel = useElLabel("saveBarSave");
 
-  React.useEffect(() => {
-    if (!dirty || !retain) return;
-
-    const onLeave = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-      event.returnValue = "";
-    };
-
-    window.addEventListener("beforeunload", onLeave);
-    return () => window.removeEventListener("beforeunload", onLeave);
-  }, [dirty, retain]);
+  useRetain(dirty && retain);
 
   if (!dirty) return null;
 
@@ -195,6 +185,26 @@ export function SaveBarFrame({
   );
 }
 
+/**
+ * Avisa antes de cerrar la pestaña, recargar o escribir otra dirección mientras
+ * `active`. Es el `retain` de `SaveBar`, suelto para la pantalla que redacta
+ * algo que se envía y no lleva barra. El diálogo lo pinta el navegador, con su
+ * texto, que no se puede sustituir.
+ */
+export function useRetain(active: boolean): void {
+  React.useEffect(() => {
+    if (!active) return;
+
+    const onLeave = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+
+    window.addEventListener("beforeunload", onLeave);
+    return () => window.removeEventListener("beforeunload", onLeave);
+  }, [active]);
+}
+
 /** Props de {@link SaveBarDiscardDialog}. */
 export type SaveBarDiscardDialogProps = Omit<
   React.ComponentProps<typeof AlertDialogContent>,
@@ -210,11 +220,14 @@ export type SaveBarDiscardDialogProps = Omit<
 /**
  * La confirmación de descartar los cambios, con sus textos ya traducidos. La
  * abre «Descartar» en la barra, y la pantalla la abre cuando su enrutador
- * intenta salir con cambios: así las dos salidas preguntan lo mismo.
+ * intenta salir con cambios. Para que las dos salidas pregunten lo mismo, la
+ * pantalla le pasa los mismos `confirmTitle` y `confirmDescription` que a la
+ * barra.
  *
  * Una pantalla que crea o redacta sin `SaveBar`, porque su acción no es
- * guardar sino, por ejemplo, enviar, la usa sola al salir, con
- * `confirmTitle` y `confirmDescription` que nombran lo que se pierde.
+ * guardar sino, por ejemplo, enviar, la usa sola al salir con algo escrito, con
+ * `confirmTitle` y `confirmDescription` que nombran lo que se pierde, y
+ * `useRetain` para cerrar la pestaña y recargar.
  */
 export function SaveBarDiscardDialog({
   open,

@@ -12,12 +12,13 @@ La cabecera de la página, con las migas y el título, va en el mismo
 `<Container size="lg">` en todas. Lo que cambia es el contenido, según de dónde
 cuelga la página:
 
-| Página                                                     | Contenido                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------- |
-| Cuelga del menú del sitio: un texto, una lista, una ficha  | `<Container size="reading" align="start">`, bajo el título |
-| Suelta y se lee: una noticia, un aviso                     | `<Container size="reading">`, centrado                     |
-| Suelta y se llena: un formulario, los datos de uno         | `<Container size="sm">`, centrado                          |
-| De datos: una tabla, un calendario, un catálogo en rejilla | El de la cabecera, `<Container size="lg">`                 |
+| Página                                                     | Contenido                                                                                                                                        |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Cuelga del menú del sitio: un texto, una lista, una ficha  | `<Container size="reading" align="start">`, bajo el título                                                                                       |
+| Cuelga del menú y lleva índice                             | El de la cabecera, `<Container size="lg">`, en dos columnas: el índice y la lectura en `<Container size="reading" align="start" gutter={false}>` |
+| Suelta y se lee: una noticia, un aviso                     | `<Container size="reading">`, centrado                                                                                                           |
+| Suelta y se llena: un formulario, los datos de uno         | `<Container size="sm">`, centrado                                                                                                                |
+| De datos: una tabla, un calendario, un catálogo en rejilla | El de la cabecera, `<Container size="lg">`                                                                                                       |
 
 En una página que cuelga del menú importa dónde está uno, y la lectura arranca
 en el borde del título. Si la sección lleva índice, el índice ocupa la columna

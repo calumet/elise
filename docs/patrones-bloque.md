@@ -55,7 +55,9 @@ apuntar a un cuadrado de 16px.
 pie, así que va sola, sin una `Section` alrededor. Si comparte tarjeta con algo
 más, como el título de una `Section` en una ficha, la sección va con
 `padding="none"` y la tabla con `bare`, que le quita el contorno: así llega al
-borde y no quedan dos marcos concéntricos.
+borde y no quedan dos marcos concéntricos. Se revisa buscando `bare`: cada
+`Table bare` está en una `Section` con `heading` u otro contenido, y ninguna
+`Section` sin `heading` lleva solo una tabla.
 
 **El nombre no va subrayado ni en azul.** Cuando `clickDelegate` apunta al
 enlace del nombre, la fila entera ya es el destino y lo dice el cursor y el
