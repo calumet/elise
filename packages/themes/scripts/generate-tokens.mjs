@@ -91,7 +91,14 @@ const blocks = topLevelBlocks(css);
 const bodyOf = (match) => blocks.find((block) => match(block.selector))?.body ?? "";
 const scale = declarations(bodyOf((s) => s === "@theme"));
 const root = declarations(bodyOf((s) => s === ":root"));
-const dark = declarations(bodyOf((s) => s.includes(DARK)));
+/* La marca del bloque oscuro lee la versión que escriba el tema y cae en la de
+   la hoja: la hoja es el respaldo. */
+const dark = new Map(
+  [...declarations(bodyOf((s) => s.includes(DARK)))].map(([name, value]) => [
+    name,
+    /^var\(--dark-[a-z0-9-]+, (.*)\)$/.exec(value)?.[1] ?? value,
+  ]),
+);
 
 /* De aquí sale `--spacing`: lo declara `@theme` y lo redefine la densidad. */
 const overrides = blocks
