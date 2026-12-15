@@ -26,11 +26,6 @@ Esta sección es para quien lanza al auditor, no para el auditor.
 - El encargo es una línea: «Ejecuta la skill revisar-pr-elise sobre #N con
   `--nivel <nivel>`». Sin contexto, sin rango y sin lo que se espera encontrar:
   la skill se sitúa sola, y lo que se le cuenta es lo que deja de mirar.
-- Cada ronda la hace un agente nuevo, en secuencia, hasta que una dé el
-  veredicto «aprobable» o se llegue a 5.
-- Las rondas 1 y 2 van en `ultra`. Desde la 3, en `normal` si la anterior dejó
-  menos de 6 hallazgos BLOQUEA o AVISO, y en `ultra` si no.
-- Las correcciones de cada ronda van en su propio commit.
 - Un hallazgo se verifica en la fuente antes de corregirlo: el hecho citado
   suele ser cierto y la conclusión derivada no.
 
