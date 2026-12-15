@@ -61,16 +61,37 @@
 
   /* --- radios --- */
 
+  /* Los escalones de elise.css con el radio base de cada elemento, en px. */
+  const probe = document.createElement("div");
+  const toPx = new Map();
+  const radiusPx = (value) => {
+    if (!toPx.has(value)) {
+      probe.style.width = value;
+      document.body.append(probe);
+      toPx.set(value, parseFloat(getComputedStyle(probe).width) || 0);
+      probe.remove();
+    }
+    return toPx.get(value);
+  };
+  const stepsOf = (base) =>
+    [base * 0.75, base, base * 1.25, base * 1.5, base - 2, Math.min(base * 0.75, 6)].map(
+      (px) => Math.round(px * 100) / 100,
+    );
+
   const checkRadii = (all, annotate) => {
     const RADII = window.__RADII;
     for (const el of all) {
       const cs = getComputedStyle(el);
+      const allowed = [
+        ...RADII,
+        ...stepsOf(radiusPx(cs.getPropertyValue("--radius").trim() || "0.5rem")),
+      ];
       for (const raw of [cs.borderTopLeftRadius, cs.borderBottomRightRadius]) {
         if (!raw || raw.includes("%")) continue;
         const px = parseFloat(raw);
         if (!Number.isFinite(px) || px === 0) continue;
         if (px >= 100) continue; // rounded-full
-        if (!RADII.includes(Math.round(px * 100) / 100)) {
+        if (!allowed.includes(Math.round(px * 100) / 100)) {
           annotate("radii", el, `${raw} no esta en la escala`);
           break;
         }
