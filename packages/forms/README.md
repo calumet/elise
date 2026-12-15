@@ -1,6 +1,6 @@
 # @calumet/elise-forms
 
-`useZodForm` conecta react-hook-form con Zod en una sola llamada, ya con el resolver puesto. `FormField` conecta cada campo con su control.
+`useZodForm` conecta react-hook-form con Zod en una sola llamada, ya con el resolver puesto. `FormField` conecta cada campo con su control, y `FormErrorSummary` arma el resumen de errores del formulario.
 
 ## Instalación
 

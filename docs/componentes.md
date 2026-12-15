@@ -477,8 +477,9 @@ La función recibe `id`, `aria-describedby`, `aria-invalid` y `aria-required` ya
 calculados. Cuando hay ayuda y error a la vez, `aria-describedby` apunta a los
 dos, porque la ayuda hace falta sobre todo en el momento en que algo sale mal. El
 párrafo de error no es región viva: se lee al llegar al campo, y al enviar lo
-anuncia el resumen de errores. Si interrumpiera, un envío con varios errores
-pisaría al resumen con un anuncio por campo.
+anuncia el resumen de errores o, con un solo error, el foco que llega al campo.
+Si interrumpiera, un envío con varios errores pisaría al resumen con un anuncio
+por campo.
 
 `Field` no conoce react-hook-form ni Radix Form. Recibe `error` ya resuelto, así
 que sirve igual con `useZodForm`, con estado propio o sin librería. Con
@@ -493,19 +494,25 @@ que cada una quiere ser dueña del estado.
 #### ErrorSummary
 
 El resumen de errores que va arriba del formulario, con un enlace por campo.
-Recibe `errors` como `{ id, message }`, con el `id` del control, y se enfoca
-una vez por cada valor nuevo de `submitCount`. Cada enlace sube a la vista el
+Recibe `errors` como `{ id, message }`, con el `id` del control. Con cada
+valor nuevo de `submitCount` decide: con dos errores o más sale y se enfoca;
+con uno no sale y enfoca ese campo, salvo que no esté en la página, y si el
+foco ya estaba en él lo anuncia en una región viva oculta. Lo decidido se
+mantiene hasta el envío siguiente. Cada enlace sube a la vista el
 rótulo del campo o del grupo, y enfoca el control sin desplazar; para un
 `CheckboxGroup` o un `RadioGroup` se pasa el `id` del grupo. Va siempre
-montado: sin errores no dibuja nada, y así recuerda a qué envío ya le dio el
-foco. Cuándo va y cómo se conecta al formulario está en
+montado: sin resumen deja solo esa región viva, y así recuerda a qué envío ya
+le dio el foco. `submitCount` cuenta los envíos que fallaron: un envío bueno
+seguido de un error al escribir no debe mover el foco. Con `useZodForm` va
+`FormErrorSummary` de `@calumet/elise-forms`, que arma la lista y lleva la
+cuenta sola. Cuándo va y cómo se conecta al formulario está en
 [Patrones de pantalla](patrones-pantalla.md#6-los-estados-de-una-pantalla).
 
 ```tsx
 <ErrorSummary
-  title={`Hay ${errores.length} ${errores.length === 1 ? "error" : "errores"}`}
+  title={`Para guardar, haga ${errores.length} ${errores.length === 1 ? "cambio" : "cambios"}`}
   errors={errores.map((e) => ({ id: e.campo, message: e.mensaje }))}
-  submitCount={form.formState.submitCount}
+  submitCount={enviosFallidos}
 />
 ```
 

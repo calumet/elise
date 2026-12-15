@@ -93,9 +93,9 @@ function Alert({
      quien escriba: `<Alert><AlertTitle/>…</Alert>` en los dos casos. */
   const title: React.ReactNode[] = [];
   const body: React.ReactNode[] = [];
+  /* Por identidad: un componente plano no lleva `displayName`. */
   React.Children.forEach(children, (child) => {
-    const kind = React.isValidElement(child) ? (child.type as { displayName?: string }) : null;
-    if (kind?.displayName === "AlertTitle") title.push(child);
+    if (React.isValidElement(child) && child.type === AlertTitle) title.push(child);
     else body.push(child);
   });
 
@@ -181,7 +181,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"p">): React.J
     />
   );
 }
-/* `Alert` lo busca por nombre para subirlo a la barra del tono. */
+/* `Alert` lo reconoce por identidad para subirlo a la barra del tono. */
 
 /** El detalle del aviso. */
 function AlertDescription({ className, ...props }: React.ComponentProps<"div">): React.JSX.Element {

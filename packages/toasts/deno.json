@@ -1,6 +1,6 @@
 {
   "name": "@calumet/elise-toasts",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "license": "MIT",
   "exports": "./jsr/index.js",
   "publish": {

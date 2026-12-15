@@ -3,6 +3,86 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.64.0 y `@calumet/elise-forms` 0.4.0
+
+### Rompe
+
+**`ErrorSummary` sale con dos errores o más.** Antes salía siempre, aunque
+fallara un solo campo. Ahora, con uno solo, no sale y el foco va al campo, que ya
+dice qué falta. Si ese campo no está en la página, sale el
+resumen; si el foco ya estaba en él, como al pulsar Intro dentro, el error se
+anuncia en una región viva oculta. Lo que se decide al enviar se mantiene hasta
+el envío siguiente, y un `submitCount` que vuelve a cero, como con `reset`,
+cuenta como envío nuevo. También deja de salir sin un valor nuevo de
+`submitCount`: unos errores precargados con el contador en cero ya no se ven.
+Monta siempre un `<div role="status">` oculto, el de ese anuncio.
+
+**`submitCount` de `ErrorSummary` cuenta los envíos que fallaron.** Antes la
+guía pedía pasar `formState.submitCount` de react-hook-form; con él, un envío
+bueno seguido de un error al escribir mueve el foco a quien escribe. Con
+react-hook-form se usa `FormErrorSummary`, que lleva esa cuenta; sin él, se
+pasa un contador propio de envíos fallidos. La norma de
+[Patrones de pantalla](docs/patrones-pantalla.md#6-los-estados-de-una-pantalla)
+cambia con él.
+
+### Añade
+
+**`FormErrorSummary`.** El resumen de errores de un formulario de `useZodForm`.
+Lee los errores y el contador de envíos del formulario y enlaza cada error al
+control de su `FormField`, en el orden de la pantalla. Hasta ahora había que
+armar la lista de `ErrorSummary` a mano, con un `id` por campo y la lista de
+campos repetida en el mismo orden que la pantalla:
+
+```tsx
+<FormErrorSummary form={form} rootTitle="No se guardó" />
+<FormField form={form} name="tipo" label="Tipo">
+```
+
+Se enfoca una vez por envío, también con los errores que el servidor pone con
+`setError` dentro del envío. Un error sin campo, el de `errors.root`, va en un
+`Alert` con `rootTitle` cuando no hay errores de campo. Su título sale de
+`forms.errorSummary` y `forms.errorSummaryOne`, o de `title`, que puede ser
+una función de la cuenta para nombrar la acción: «Para guardar, haga 2
+cambios». `elise-forms` pide ahora `elise-ui` 0.64.0 o superior.
+
+### Cambia
+
+**El título del resumen dice qué hacer.** «Para continuar, haga 2 cambios», no
+«Hay 2 errores», como pide la guía de mensajes de error de Polaris. Quien arma
+`ErrorSummary` a mano con «Hay N errores» reescribe su `title`.
+
+**`FormField` da siempre un `id` a su control.** Con `label` es el del `Field`,
+como antes. Sin `label`, la función recibe `field.id`, y el control que lo toma
+es a donde lleva el enlace de `FormErrorSummary`, como
+`<RadioGroup id={field.id} …>`. Sin él, el enlace apunta a un `id` que no está
+en la página.
+
+**El resumen y sus enlaces.** El anillo de `ErrorSummary` va con
+`focus-visible`, como pide la norma de foco. Sus enlaces pasan del azul de
+enlace al tono crítico del aviso.
+
+**`Link` con `tone="critical"` no cambia de color al apuntarlo.** Engrosa el
+subrayado. Pasaba al rojo sólido, que es un relleno y en oscuro no llegaba a
+4.5:1 como texto.
+
+`elise-alerts` 0.5.3, `elise-blocks` 0.7.11, `elise-editor` 0.3.6,
+`elise-tables` 0.10.11, `elise-themes` 0.3.1 y `elise-toasts` 0.6.3 se
+republican para que JSR los publique contra `elise-ui` 0.64.0. No cambian.
+
+### Corrige
+
+**`Alert` con `AlertTitle` vuelve a salir como anuncio de página.** Reconocía su
+título por `displayName`, que se quitó al pasar el empaquetado a tsdown, así que
+el título se quedaba en el cuerpo como un párrafo más y todo `Alert` salía en la
+forma sutil. Ahora lo reconoce por identidad: con título, el `Alert` es la
+tarjeta con la barra del tono arriba, como dice su documentación, y eso incluye
+el resumen de errores.
+
+**`ErrorSummary` enfoca un `RadioGroup` sin opción elegida.** Radix deja todas
+sus opciones fuera de Tab hasta que se elige una, así que el enlace no movía el
+foco. Ahora, si ningún control del grupo está en el orden de Tab, va a la
+primera opción.
+
 ## `@calumet/elise-ui` 0.63.0 y `@calumet/elise-themes` 0.3.0
 
 ### Añade

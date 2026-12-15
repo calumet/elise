@@ -8,7 +8,10 @@ import {
   type FieldValues,
 } from "react-hook-form";
 
+import { fieldIdsOf } from "./field-ids";
+
 export type FormFieldBinding<TValue = unknown> = Partial<FieldControlProps> & {
+  id: string;
   name: string;
   value: TValue;
   onChange: (value: unknown) => void;
@@ -50,6 +53,9 @@ export type FormFieldProps<
  * Un campo conectado a un formulario de `useZodForm`. Con `label` pinta un
  * `Field` con el error del esquema; sin `label` solo conecta, para los controles
  * que ya traen rótulo y error, como `Checkbox`.
+ *
+ * Sin `label`, el control recibe el `id` del campo en la función, como
+ * `<RadioGroup id={field.id} …>`: con él, `FormErrorSummary` lleva hasta ahí.
  */
 export function FormField<
   TFieldValues extends FieldValues,
@@ -59,10 +65,21 @@ export function FormField<
   const { form, name, children, ...fieldProps } = props;
   const { field, fieldState } = useController({ control: form.control, name });
   const state: FormFieldState = { error: fieldState.error?.message };
+  const generated = React.useId();
+  const id = (fieldProps as { id?: string }).id ?? generated;
+
+  React.useEffect(() => {
+    const ids = fieldIdsOf(form.control);
+    ids.set(name, id);
+    return () => {
+      if (ids.get(name) === id) ids.delete(name);
+    };
+  }, [form.control, name, id]);
 
   const render = (control?: FieldControlProps): React.ReactNode => {
     const binding = {
       ...control,
+      id,
       name: field.name,
       value: field.value,
       onChange: field.onChange,
@@ -74,10 +91,10 @@ export function FormField<
       : React.cloneElement(children, binding);
   };
 
-  if (fieldProps.label === undefined) return render();
+  if (fieldProps.label === undefined) return render({ id } as FieldControlProps);
 
   return (
-    <Field {...(fieldProps as LabelledProps)} error={state.error}>
+    <Field {...(fieldProps as LabelledProps)} id={id} error={state.error}>
       {render}
     </Field>
   );

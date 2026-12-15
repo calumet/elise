@@ -1,6 +1,6 @@
 {
   "name": "@calumet/elise-blocks",
-  "version": "0.7.10",
+  "version": "0.7.11",
   "license": "MIT",
   "exports": {
     ".": "./jsr/index.js",
