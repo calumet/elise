@@ -21,7 +21,14 @@ const columns: ColumnDef<Proyecto>[] = [
   { accessorKey: "status", header: "Estado", meta: { filterVariant: "select" } },
 ];
 
-<DataTable name="proyectos" columns={columns} data={filas} initialPageSize={5} exportTo />;
+<DataTable
+  name="proyectos"
+  accessibilityLabel="Proyectos"
+  columns={columns}
+  data={filas}
+  initialPageSize={5}
+  exportTo
+/>;
 ```
 
 El `ColumnDef` que exportamos es el de TanStack con el `meta` ya tipado. Antes eso venía de un `declare module`, que JSR rechaza por ser una ampliación global.

@@ -115,19 +115,18 @@ const PantallaFicha = () => {
             </div>
           </Section>
 
-          <Section heading="Variantes">
+          <Section
+            heading="Variantes"
+            padding="none"
+            actions={<Button variant="outline">Agregar</Button>}
+          >
             <div className="flex flex-col gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <SearchField
-                  label="Buscar variantes"
-                  labelHidden
-                  placeholder="Buscar variantes…"
-                  className="min-w-0 flex-1"
-                />
-                <Button variant="outline">Agregar</Button>
+              {/* Sin el relleno de la sección, el buscador pone el suyo y la tabla llega al borde. */}
+              <div className="px-4">
+                <SearchField label="Buscar variantes" labelHidden placeholder="Buscar variantes…" />
               </div>
 
-              <Table bare frameClassName="overflow-hidden rounded-lg border border-border">
+              <Table bare>
                 <TableHeader>
                   <TableRow>
                     <TableHead listSlot="primary">Variante</TableHead>

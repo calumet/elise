@@ -152,8 +152,8 @@ const PantallaRegistroUnico = (): React.JSX.Element => (
 
               {/* Solo los pendientes. Los satisfechos ya no van a cambiar y viven en
                   su pestaña, así que en el resumen ocupan sitio sin decir nada. */}
-              <Section heading="Lo que falta para la entrega final">
-                <Table bare frameClassName="overflow-hidden rounded-lg border border-border">
+              <Section heading="Lo que falta para la entrega final" padding="none">
+                <Table bare>
                   <TableHeader>
                     <TableRow>
                       <TableHead listSlot="primary">Requisito</TableHead>

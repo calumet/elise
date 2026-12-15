@@ -30,6 +30,7 @@ import {
   TableCell,
   TableEmpty,
   TableHead,
+  TableCaption,
   TableHeader,
   TableRow,
 } from "@calumet/elise-ui/table";
@@ -118,95 +119,89 @@ const PantallaListado = () => {
           </EmptyState>
         </Section>
       ) : (
-        <Section accessibilityLabel="Tabla de productos" padding="none">
-          <Table
-            bare
-            paginate
-            hasNextPage
-            paginationLabel={`1-${filas.length} de ${filas.length}`}
-            filters={
-              <div className="flex flex-wrap items-end gap-2">
-                <SearchField
-                  label="Buscar productos"
-                  labelHidden
-                  value={busqueda}
-                  onValueChange={setBusqueda}
-                  placeholder="Buscar productos"
-                  className="max-w-72 flex-1 basis-48"
-                />
-                <Select value={estado} onValueChange={setEstado}>
-                  <SelectTrigger width="auto" aria-label="Estado">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="todos">Todos los estados</SelectItem>
-                    <SelectItem value="Publicado">Publicado</SelectItem>
-                    <SelectItem value="Borrador">Borrador</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            }
-            empty={filtrado && filas.length === 0}
-          >
-            <TableHeader>
-              <TableRow>
-                <TableHead listSlot="primary">Producto</TableHead>
-                <TableHead format="numeric">Stock</TableHead>
-                <TableHead>Creado</TableHead>
-                <TableHead listSlot="secondary">Estado</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filas.map((producto) => (
-                <TableRow key={producto.id} clickDelegate={`producto-${producto.id}`}>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      <Clickable
-                        href="#pantallas"
-                        border
-                        radius="md"
-                        overflowHidden
-                        accessibilityLabel={`Foto de ${producto.nombre}`}
-                        className="size-10 shrink-0"
-                      >
-                        <Image
-                          fill
-                          aspectRatio="1"
-                          src={muestra("", producto.color, 80, 80)}
-                          alt=""
-                        />
-                      </Clickable>
-                      {/* La fila ya es el destino: el nombre no se subraya hasta apuntarlo. */}
-                      <Link
-                        id={`producto-${producto.id}`}
-                        href="#pantallas"
-                        tone="neutral"
-                        underline="hover"
-                        weight="medium"
-                      >
-                        {producto.nombre}
-                      </Link>
-                    </div>
-                  </TableCell>
-                  <TableCell>{producto.stock}</TableCell>
-                  <TableCell>{producto.creado}</TableCell>
-                  <TableCell>
-                    <Badge tone={producto.estado === "Publicado" ? "success" : "neutral"}>
-                      {producto.estado}
-                    </Badge>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-            <TableEmpty>
-              <SinResultados
-                cosas="productos"
-                busqueda={busqueda}
-                onQuitar={() => setBusqueda("")}
+        <Table
+          paginate
+          hasNextPage
+          paginationLabel={`1-${filas.length} de ${filas.length}`}
+          filters={
+            <div className="flex flex-wrap items-end gap-2">
+              <SearchField
+                label="Buscar productos"
+                labelHidden
+                value={busqueda}
+                onValueChange={setBusqueda}
+                placeholder="Buscar productos"
+                className="max-w-72 flex-1 basis-48"
               />
-            </TableEmpty>
-          </Table>
-        </Section>
+              <Select value={estado} onValueChange={setEstado}>
+                <SelectTrigger width="auto" aria-label="Estado">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="todos">Todos los estados</SelectItem>
+                  <SelectItem value="Publicado">Publicado</SelectItem>
+                  <SelectItem value="Borrador">Borrador</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          }
+          empty={filtrado && filas.length === 0}
+        >
+          <TableCaption className="sr-only">Productos</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead listSlot="primary">Producto</TableHead>
+              <TableHead format="numeric">Stock</TableHead>
+              <TableHead>Creado</TableHead>
+              <TableHead listSlot="secondary">Estado</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {filas.map((producto) => (
+              <TableRow key={producto.id} clickDelegate={`producto-${producto.id}`}>
+                <TableCell>
+                  <div className="flex items-center gap-3">
+                    <Clickable
+                      href="#pantallas"
+                      border
+                      radius="md"
+                      overflowHidden
+                      accessibilityLabel={`Foto de ${producto.nombre}`}
+                      className="size-10 shrink-0"
+                    >
+                      <Image
+                        fill
+                        aspectRatio="1"
+                        src={muestra("", producto.color, 80, 80)}
+                        alt=""
+                      />
+                    </Clickable>
+                    {/* La fila ya es el destino: el nombre no se subraya hasta apuntarlo. */}
+                    <Link
+                      id={`producto-${producto.id}`}
+                      href="#pantallas"
+                      tone="neutral"
+                      underline="hover"
+                      weight="medium"
+                    >
+                      {producto.nombre}
+                    </Link>
+                  </div>
+                </TableCell>
+                <TableCell>{producto.stock}</TableCell>
+                <TableCell>{producto.creado}</TableCell>
+                <TableCell>
+                  <Badge tone={producto.estado === "Publicado" ? "success" : "neutral"}>
+                    {producto.estado}
+                  </Badge>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+          <TableEmpty>
+            <SinResultados cosas="productos" busqueda={busqueda} onQuitar={() => setBusqueda("")} />
+          </TableEmpty>
+        </Table>
       )}
     </Container>
   );

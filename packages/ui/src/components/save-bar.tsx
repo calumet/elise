@@ -9,7 +9,7 @@ import * as React from "react";
 import { Container } from "./container";
 import { SaveBarFrame, type SaveBarProps } from "./save-bar-frame";
 
-export { SaveBarDiscardDialog, type SaveBarDiscardDialogProps } from "./save-bar-frame";
+export { SaveBarDiscardDialog, type SaveBarDiscardDialogProps, useRetain } from "./save-bar-frame";
 export type { SaveBarProps };
 
 /* Las barras a la vista, en orden de llegada: la franja es la de la última. */

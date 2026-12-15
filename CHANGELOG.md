@@ -3,6 +3,90 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.65.0 y `@calumet/elise-tables` 0.11.0
+
+`elise-alerts` 0.5.4, `elise-blocks` 0.7.12, `elise-editor` 0.3.7,
+`elise-forms` 0.4.1, `elise-themes` 0.3.2 y `elise-toasts` 0.6.4 suben un
+parche, sin cambios, para que JSR los publique contra la 0.65.0.
+
+### Añade
+
+**Textos propios para descartar lo que se crea.** `SaveBar`, `AppShellSaveBar` y
+`SaveBarDiscardDialog` aceptan `confirmTitle` y `confirmDescription`, que
+reemplazan el «¿Descartar los cambios?» y el «Lo que editó se pierde…» de la
+confirmación. Al crear no hay cambios sobre algo que exista: lo que se pierde es
+lo nuevo. Una ficha nueva los pasa a la barra y al diálogo que abre su
+enrutador:
+
+```tsx
+<AppShellSaveBar
+  dirty={sucio}
+  message="Banner sin guardar"
+  confirmTitle="¿Descartar el banner?"
+  confirmDescription="Lo que escribió se pierde y no se puede recuperar"
+  onSave={guardar}
+  onDiscard={descartar}
+/>
+```
+
+**`useRetain`.** Avisa antes de cerrar la pestaña o recargar, como el `retain`
+de `SaveBar`. Lo usa la pantalla que redacta algo que se envía y no lleva
+barra: al salir con algo escrito abre `SaveBarDiscardDialog` sola.
+
+```tsx
+useRetain(escrito !== "");
+
+<SaveBarDiscardDialog
+  open={saliendo}
+  confirmTitle="¿Descartar el mensaje?"
+  confirmDescription="Lo que escribió se pierde y no se puede recuperar"
+  onCancel={seguir}
+  onDiscard={salir}
+/>;
+```
+
+**`accessibilityLabel` y `bare` en `DataTable`.** `accessibilityLabel` nombra la
+tabla para el lector de pantalla sin verse, con un `TableCaption` `sr-only`, y
+`bare` le quita el contorno dentro de una `Section`, como en `Table`. Los pide la
+norma de la tabla de índice.
+
+### Corrige
+
+**`TableCaption` nombra la lista.** En el modo lista no había `<caption>`, y la
+lista quedaba sin nombre. Ahora el cuerpo lleva `aria-labelledby` hacia él.
+
+**El título y la descripción de un diálogo parten una palabra que no cabe.**
+`Dialog`, `AlertDialog` y `Sheet` recortaban o desplazaban a lo ancho un
+nombre largo sin espacios. Ahora llevan `wrap-anywhere`, como `EmptyState`.
+
+### Cambia
+
+- [Patrones de pantalla](docs/patrones-pantalla.md#4-ficha) # 4: antes, crear
+  usaba «la misma ficha, vacía»; ahora usa la disposición de la ficha, sin lo
+  que todavía no existe. Los campos que quedan fijos se llenan solo al crear y
+  luego son texto; lo que cuelga del registro, su estado y sus acciones aparecen
+  después; y una comprobación previa es la primera sección, con los campos de
+  las demás en `disabled` hasta resolverla. Quien vaciaba la ficha de editar revisa esas cosas;
+  # 8 gana la fila «Crear difiere de editar».
+- [Patrones de pantalla](docs/patrones-pantalla.md#6-los-estados-de-una-pantalla)
+  # 6: antes, la barra y la confirmación decían «cambios» también al crear;
+  ahora nombran lo que se pierde. Una ficha nueva pasa `message`,
+  `confirmTitle` y `confirmDescription`, también al diálogo de su enrutador. La
+  pantalla que redacta sin barra usa `SaveBarDiscardDialog` sola y `useRetain`.
+  # 8 gana las filas «Al crear, los textos nombran lo nuevo» y «Salir de
+  redactar pide confirmar».
+- [Patrones de bloque](docs/patrones-bloque.md#2-tabla-de-índice) # 2: antes, la
+  tabla de índice iba en una `Section` con `padding="none"` y la norma no
+  nombraba `bare`; con la tabla sin `bare` salían dos marcos. Ahora `Table` va
+  sola, con su nombre en `TableCaption`, o en `accessibilityLabel` si es
+  `DataTable`. Quien la envolvía quita la `Section` y el `bare` de la tabla, y
+  pasa el `accessibilityLabel` de la sección a la tabla. Si la sección tenía
+  título u otro contenido, la deja con `padding="none"` y la tabla con `bare`.
+- [Patrones del sitio](docs/patrones-sitio.md#1-el-ancho-de-una-página) # 1:
+  antes, con índice, el título y la lectura empezaban a la derecha del índice;
+  ahora el título queda sobre el índice y solo la lectura se corre, todavía en
+  `reading`. Quien corría la cabecera la devuelve al borde del contenedor.
+
 ## `@calumet/elise-ui` 0.64.0 y `@calumet/elise-forms` 0.4.0
 
 ### Rompe

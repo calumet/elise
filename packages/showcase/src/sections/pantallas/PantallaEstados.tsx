@@ -13,7 +13,7 @@ import { ErrorSummary } from "@calumet/elise-ui/error-summary";
 import { Field } from "@calumet/elise-ui/field";
 import { Heading } from "@calumet/elise-ui/heading";
 import { Input } from "@calumet/elise-ui/input";
-import { SaveBar, SaveBarDiscardDialog } from "@calumet/elise-ui/save-bar";
+import { SaveBar, SaveBarDiscardDialog, useRetain } from "@calumet/elise-ui/save-bar";
 import { Section } from "@calumet/elise-ui/section";
 import {
   Select,
@@ -25,9 +25,10 @@ import {
 import { Skeleton } from "@calumet/elise-ui/skeleton";
 import { BlockStack, InlineStack } from "@calumet/elise-ui/stack";
 import { Text } from "@calumet/elise-ui/text";
+import { Textarea } from "@calumet/elise-ui/textarea";
 import * as React from "react";
 
-type Estado = "carga" | "fallo" | "no-existe" | "sin-acceso" | "formulario";
+type Estado = "carga" | "fallo" | "no-existe" | "sin-acceso" | "formulario" | "crear" | "redactar";
 
 const PEDIDOS = ["Pedido 1042, Ana Gómez", "Pedido 1041, Luis Pérez", "Pedido 1040, Sara Díaz"];
 
@@ -187,9 +188,149 @@ const Formulario = () => {
   );
 };
 
+/* Al crear no hay cambios sobre nada: la barra y la confirmación nombran lo nuevo. */
+const TEXTOS_AL_CREAR = {
+  message: "Cliente sin guardar",
+  confirmTitle: "¿Descartar el cliente?",
+  confirmDescription: "Lo que escribió se pierde y no se puede recuperar",
+};
+
+const Crear = () => {
+  const [nombre, setNombre] = React.useState("");
+  const [creado, setCreado] = React.useState<string | null>(null);
+  const [saliendo, setSaliendo] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+  const [intento, setIntento] = React.useState(0);
+  const sucio = nombre !== (creado ?? "");
+  /* Mientras no existe, la barra y la confirmación nombran lo nuevo; después, los cambios. */
+  /* Ya creado, el título lleva su nombre: así la vitrina prueba uno largo en el diálogo. */
+  const textos: Partial<typeof TEXTOS_AL_CREAR> =
+    creado === null ? TEXTOS_AL_CREAR : { confirmTitle: `¿Descartar los cambios en «${creado}»?` };
+
+  const descartar = () => {
+    setError(null);
+    setNombre(creado ?? "");
+  };
+
+  return (
+    <BlockStack gap={5}>
+      <SaveBar
+        retain
+        dirty={sucio}
+        {...textos}
+        onSave={() => {
+          const limpio = nombre.trim();
+          if (limpio === "") {
+            setError("Escriba el nombre del cliente");
+            setIntento((n) => n + 1);
+            return;
+          }
+          setError(null);
+          setNombre(limpio);
+          setCreado(limpio);
+          toast(
+            creado === null
+              ? { title: "Cliente creado", description: "Ya se ve en la lista de clientes" }
+              : { title: "Cliente guardado", description: "Los cambios ya se ven en la lista" },
+          );
+        }}
+        onDiscard={descartar}
+      />
+      <SaveBarDiscardDialog
+        open={saliendo}
+        confirmTitle={textos.confirmTitle}
+        confirmDescription={textos.confirmDescription}
+        onCancel={() => setSaliendo(false)}
+        onDiscard={() => {
+          setSaliendo(false);
+          descartar();
+        }}
+      />
+
+      <InlineStack align="start" justify="between" gapX={4} gapY={2}>
+        <Heading level={2} size="xl" className="min-w-0 wrap-anywhere">
+          {creado ?? "Cliente nuevo"}
+        </Heading>
+        {/* Hace de enlace del menú: con algo sin guardar, pregunta antes de salir. */}
+        <Button size="sm" variant="outline" onClick={() => setSaliendo(sucio)}>
+          Ir a clientes
+        </Button>
+      </InlineStack>
+
+      <ErrorSummary
+        title="Para guardar, haga 1 cambio"
+        errors={error ? [{ id: "crear-nombre", message: error }] : []}
+        submitCount={intento}
+      />
+
+      <Section heading="Datos del cliente">
+        <Field id="crear-nombre" label="Nombre" error={error ?? undefined}>
+          {(props) => (
+            <Input {...props} value={nombre} onChange={(e) => setNombre(e.target.value)} />
+          )}
+        </Field>
+      </Section>
+    </BlockStack>
+  );
+};
+
+/* Redactar no guarda, envía: sin barra, solo la confirmación al salir y `useRetain`. */
+const Redactar = () => {
+  const [mensaje, setMensaje] = React.useState("");
+  const [saliendo, setSaliendo] = React.useState(false);
+  const escrito = mensaje.trim() !== "";
+  useRetain(escrito);
+
+  return (
+    <BlockStack gap={5}>
+      <SaveBarDiscardDialog
+        open={saliendo}
+        confirmTitle="¿Descartar el mensaje?"
+        confirmDescription="Lo que escribió se pierde y no se puede recuperar"
+        onCancel={() => setSaliendo(false)}
+        onDiscard={() => {
+          setSaliendo(false);
+          setMensaje("");
+        }}
+      />
+
+      <InlineStack align="start" justify="between" gapX={4} gapY={2}>
+        <Heading level={2} size="xl">
+          Mensaje nuevo
+        </Heading>
+        {/* Hace de enlace del menú: con algo escrito, pregunta antes de salir. */}
+        <Button size="sm" variant="outline" onClick={() => setSaliendo(escrito)}>
+          Ir a mensajes
+        </Button>
+      </InlineStack>
+
+      <Section heading="Mensaje">
+        <Field id="redactar-mensaje" label="Texto">
+          {(props) => (
+            <Textarea {...props} value={mensaje} onChange={(e) => setMensaje(e.target.value)} />
+          )}
+        </Field>
+      </Section>
+
+      <InlineStack justify="end">
+        <Button
+          disabled={!escrito}
+          onClick={() => {
+            setMensaje("");
+            toast({ title: "Mensaje enviado", description: "Ya les llegó a los destinatarios" });
+          }}
+        >
+          Enviar
+        </Button>
+      </InlineStack>
+    </BlockStack>
+  );
+};
+
 const PantallaEstados = () => {
   const [estado, setEstado] = React.useState<Estado>("carga");
-  const vacio = estado === "carga" || estado === "formulario" ? null : SIN_CONTENIDO[estado];
+  const vacio =
+    estado in SIN_CONTENIDO ? SIN_CONTENIDO[estado as keyof typeof SIN_CONTENIDO] : null;
 
   return (
     <Container size="sm" gutter={false} className="flex flex-col gap-5">
@@ -205,6 +346,8 @@ const PantallaEstados = () => {
               <SelectItem value="no-existe">No existe</SelectItem>
               <SelectItem value="sin-acceso">Sin acceso</SelectItem>
               <SelectItem value="formulario">Formulario con errores</SelectItem>
+              <SelectItem value="crear">Crear</SelectItem>
+              <SelectItem value="redactar">Redactar</SelectItem>
             </SelectContent>
           </Select>
         )}
@@ -212,6 +355,8 @@ const PantallaEstados = () => {
 
       {estado === "carga" ? <Carga /> : null}
       {estado === "formulario" ? <Formulario /> : null}
+      {estado === "crear" ? <Crear /> : null}
+      {estado === "redactar" ? <Redactar /> : null}
       {vacio ? (
         <BlockStack gap={5}>
           {/* El marco se queda: título y navegación siguen; el hueco del contenido explica. */}

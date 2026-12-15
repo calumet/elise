@@ -78,12 +78,15 @@ const TableCtx = React.createContext<{
   slots: ListSlot[];
   loading: boolean;
   bare: boolean;
+  /* En modo lista no hay <caption>: el <ul> toma el nombre por este id. */
+  captionId: string | undefined;
 }>({
   mode: "table",
   columns: [],
   slots: [],
   loading: false,
   bare: false,
+  captionId: undefined,
 });
 
 const inset = (bare: boolean) => (bare ? "px-4" : "px-3");
@@ -388,9 +391,11 @@ export const Table: React.ForwardRefExoticComponent<
 
     const columns = React.useMemo(() => collectColumns(children), [children]);
     const slots = React.useMemo(() => assignSlots(columns), [columns]);
+    const ownId = React.useId();
+    const captionId = first(children, TableCaption) ? ownId : undefined;
     const context = React.useMemo(
-      () => ({ mode, columns, slots, loading, bare }),
-      [mode, columns, slots, loading, bare],
+      () => ({ mode, columns, slots, loading, bare, captionId }),
+      [mode, columns, slots, loading, bare, captionId],
     );
 
     /* El vacío se declara al lado del cuerpo y sale cuando le toca. Fuera de su
@@ -548,7 +553,7 @@ export const TableBody: React.ForwardRefExoticComponent<
     React.RefAttributes<HTMLTableSectionElement>
 > = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(
   ({ className, ...props }, ref) => {
-    const { mode, loading } = React.useContext(TableCtx);
+    const { mode, loading, captionId } = React.useContext(TableCtx);
     /* `divide-y` pone el filete debajo de cada fila menos de la última, así que
      la tabla no cierra con una raya suelta contra el borde del marco. La línea
      bajo el encabezado la pone este `border-t`, y va un tono más firme que los
@@ -562,6 +567,7 @@ export const TableBody: React.ForwardRefExoticComponent<
           data-slot="table-body"
           ref={ref as React.Ref<HTMLUListElement>}
           className={cn("list-none", rules, className)}
+          aria-labelledby={captionId}
           {...(props as React.HTMLAttributes<HTMLUListElement>)}
         />
       );
@@ -901,13 +907,14 @@ export const TableCaption: React.ForwardRefExoticComponent<
     React.RefAttributes<HTMLTableCaptionElement>
 > = React.forwardRef<HTMLTableCaptionElement, React.HTMLAttributes<HTMLTableCaptionElement>>(
   ({ className, ...props }, ref) => {
-    const { mode, bare } = React.useContext(TableCtx);
+    const { mode, bare, captionId } = React.useContext(TableCtx);
     const shared = cn("mt-3 mb-2 text-sm text-muted-foreground", inset(bare));
 
     if (mode === "list") {
       return (
         <div
           data-slot="table-caption"
+          id={captionId}
           className={cn(shared, className)}
           {...(props as React.HTMLAttributes<HTMLDivElement>)}
         />

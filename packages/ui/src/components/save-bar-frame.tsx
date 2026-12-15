@@ -36,13 +36,26 @@ export type SaveBarProps = Omit<React.ComponentProps<"div">, "children"> & {
   onDiscard: () => void;
   /** Tapa el rótulo de guardar con un indicador y deshabilita los dos botones. */
   saving?: boolean;
-  /** Reemplaza el «Cambios sin guardar» de la izquierda. */
+  /** Reemplaza el «Cambios sin guardar» de la izquierda; al crear, como «Banner sin guardar». */
   message?: React.ReactNode;
   /**
    * Avisa antes de cerrar la pestaña, recargar o escribir otra dirección.
    * El diálogo lo pinta el navegador, con su texto, que no se puede sustituir.
    */
   retain?: boolean;
+} & ConfirmTexts;
+
+/** Los textos de la confirmación de descartar, que comparten la barra y el diálogo. */
+type ConfirmTexts = {
+  /**
+   * Reemplaza el «¿Descartar los cambios?» de la confirmación. Al crear o al
+   * redactar no hay cambios sobre algo que exista: lo que se pierde es lo nuevo,
+   * como «¿Descartar el banner?». Conserva el verbo «Descartar», que es el del
+   * botón que confirma.
+   */
+  confirmTitle?: React.ReactNode;
+  /** Reemplaza el «Lo que editó se pierde…» de la confirmación, con el mismo criterio. */
+  confirmDescription?: React.ReactNode;
 };
 
 /** Props de {@link SaveBarFrame}. */
@@ -90,6 +103,8 @@ export function SaveBarFrame({
   onDiscard,
   saving = false,
   message,
+  confirmTitle,
+  confirmDescription,
   retain = false,
   floating = false,
   className,
@@ -101,17 +116,7 @@ export function SaveBarFrame({
   const dismissLabel = useElLabel("saveBarDiscard");
   const saveLabel = useElLabel("saveBarSave");
 
-  React.useEffect(() => {
-    if (!dirty || !retain) return;
-
-    const onLeave = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-      event.returnValue = "";
-    };
-
-    window.addEventListener("beforeunload", onLeave);
-    return () => window.removeEventListener("beforeunload", onLeave);
-  }, [dirty, retain]);
+  useRetain(dirty && retain);
 
   if (!dirty) return null;
 
@@ -168,6 +173,8 @@ export function SaveBarFrame({
 
       <SaveBarDiscardDialog
         open={confirming}
+        confirmTitle={confirmTitle}
+        confirmDescription={confirmDescription}
         onCancel={() => setConfirming(false)}
         onDiscard={() => {
           setConfirming(false);
@@ -176,6 +183,26 @@ export function SaveBarFrame({
       />
     </>
   );
+}
+
+/**
+ * Avisa antes de cerrar la pestaña, recargar o escribir otra dirección mientras
+ * `active`. Es el `retain` de `SaveBar`, suelto para la pantalla que redacta
+ * algo que se envía y no lleva barra. El diálogo lo pinta el navegador, con su
+ * texto, que no se puede sustituir.
+ */
+export function useRetain(active: boolean): void {
+  React.useEffect(() => {
+    if (!active) return;
+
+    const onLeave = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+
+    window.addEventListener("beforeunload", onLeave);
+    return () => window.removeEventListener("beforeunload", onLeave);
+  }, [active]);
 }
 
 /** Props de {@link SaveBarDiscardDialog}. */
@@ -188,32 +215,41 @@ export type SaveBarDiscardDialogProps = Omit<
   onCancel: () => void;
   /** «Descartar». Se llama sola, sin `onCancel`: la pantalla cierra el diálogo y sale. */
   onDiscard: () => void;
-};
+} & ConfirmTexts;
 
 /**
  * La confirmación de descartar los cambios, con sus textos ya traducidos. La
  * abre «Descartar» en la barra, y la pantalla la abre cuando su enrutador
- * intenta salir con cambios: así las dos salidas preguntan lo mismo.
+ * intenta salir con cambios. Para que las dos salidas pregunten lo mismo, la
+ * pantalla le pasa los mismos `confirmTitle` y `confirmDescription` que a la
+ * barra.
+ *
+ * Una pantalla que crea o redacta sin `SaveBar`, porque su acción no es
+ * guardar sino, por ejemplo, enviar, la usa sola al salir con algo escrito, con
+ * `confirmTitle` y `confirmDescription` que nombran lo que se pierde, y
+ * `useRetain` para cerrar la pestaña y recargar.
  */
 export function SaveBarDiscardDialog({
   open,
   onCancel,
   onDiscard,
+  confirmTitle,
+  confirmDescription,
   ...props
 }: SaveBarDiscardDialogProps): React.JSX.Element {
   const dismissLabel = useElLabel("saveBarDiscard");
-  const confirmTitle = useElLabel("saveBarConfirmTitle");
-  const confirmText = useElLabel("saveBarConfirmDescription");
+  const defaultTitle = useElLabel("saveBarConfirmTitle");
+  const defaultText = useElLabel("saveBarConfirmDescription");
   const followLabel = useElLabel("saveBarKeepEditing");
 
   return (
     <AlertDialog open={open} onOpenChange={(next) => (next ? null : onCancel())}>
       <AlertDialogContent data-slot="save-bar-discard-dialog" {...props}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{confirmTitle}</AlertDialogTitle>
+          <AlertDialogTitle>{confirmTitle ?? defaultTitle}</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogBody>
-          <AlertDialogDescription>{confirmText}</AlertDialogDescription>
+          <AlertDialogDescription>{confirmDescription ?? defaultText}</AlertDialogDescription>
         </AlertDialogBody>
         <AlertDialogFooter>
           <AlertDialogCancel>{followLabel}</AlertDialogCancel>

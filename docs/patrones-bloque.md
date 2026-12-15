@@ -1,6 +1,7 @@
 # Patrones de bloque
 
-Un bloque ocupa una `Section` dentro de una pantalla y se combina con otros.
+Un bloque ocupa una `Section` dentro de una pantalla y se combina con otros. La
+tabla de índice es la excepción: `Table` ya es su tarjeta.
 Los diez que siguen cubren lo que aparece en un panel de administración de
 Calumet.
 
@@ -36,22 +37,32 @@ acción quita el filtro. Dónde va cada uno de los dos casos está en
 
 Los registros en filas, con selección múltiple y acciones en lote.
 
-| Parte            | Componente                                         |
-| ---------------- | -------------------------------------------------- |
-| El conjunto      | `Section` con `padding="none"`                     |
-| Buscador y orden | `Table` con la ranura `filters`                    |
-| Selección        | `Checkbox` en la primera celda de cada fila        |
-| Fila que navega  | `Table` con `clickDelegate` apuntando a la casilla |
-| Miniatura        | `Thumbnail` dentro de un `Clickable`               |
-| Estado           | `Badge`                                            |
-| Paginación       | `Table` con `paginate`                             |
+| Parte            | Componente                                            |
+| ---------------- | ----------------------------------------------------- |
+| El conjunto      | `Table`, que arma su tarjeta                          |
+| Su nombre        | `TableCaption`, o `accessibilityLabel` en `DataTable` |
+| Buscador y orden | `Table` con la ranura `filters`                       |
+| Selección        | `Checkbox` en la primera celda de cada fila           |
+| Fila que navega  | `Table` con `clickDelegate` apuntando a la casilla    |
+| Miniatura        | `Thumbnail` dentro de un `Clickable`                  |
+| Estado           | `Badge`                                               |
+| Paginación       | `Table` con `paginate`                                |
 
 **La fila entera activa su casilla.** `clickDelegate` recibe el `id` de la
 casilla, de modo que pulsar cualquier parte de la fila la marca sin obligar a
 apuntar a un cuadrado de 16px.
 
-**El conjunto va con `padding="none"`.** La tabla llega al borde de la sección
-y no quedan dos marcos concéntricos.
+**La tabla es su propia tarjeta.** `Table` pone el contorno, el encabezado y el
+pie, así que va sola, sin una `Section` alrededor. Su nombre lo pone
+`TableCaption`, visible o con `sr-only`: nombra la tabla, y en el modo lista la
+lista. `DataTable` lo recibe en `accessibilityLabel`. Si comparte tarjeta con
+algo más, como el título de una `Section` en una ficha, la sección va con
+`padding="none"` y la tabla con `bare`, que le quita el contorno: así llega al
+borde y no quedan dos marcos concéntricos. `DataTable` también acepta `bare`.
+
+Se revisa buscando `Table` y `DataTable`. La que va sola lleva `TableCaption` o
+`accessibilityLabel`. La que está dentro de una `Section` lleva `bare`, y esa
+`Section` lleva `heading` u otro contenido y `padding="none"`.
 
 **El nombre no va subrayado ni en azul.** Cuando `clickDelegate` apunta al
 enlace del nombre, la fila entera ya es el destino y lo dice el cursor y el

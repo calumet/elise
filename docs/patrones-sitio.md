@@ -21,8 +21,11 @@ cuelga la página:
 
 En una página que cuelga del menú importa dónde está uno, y la lectura arranca
 en el borde del título. Si la sección lleva índice, el índice ocupa la columna
-izquierda y el título y la lectura empiezan a su derecha; lo que acompaña va a
-la derecha de la lectura. A una página suelta se llega desde una lista o un aviso,
+izquierda bajo el título, dentro del mismo `Container` de la cabecera, y la
+lectura empieza a su derecha, todavía en `reading`; lo que acompaña va a la
+derecha de la lectura. El título no se corre: la cabecera queda en el mismo
+sitio en todas las páginas, y quien pasa de una página con índice a otra sin él
+no ve saltar las migas. A una página suelta se llega desde una lista o un aviso,
 no recorriendo el sitio, y se lee sola en el centro. Por lo mismo, solo la que
 cuelga del menú lleva migas: empiezan en la portada y terminan en la página de
 arriba, porque el título ya nombra la actual.
@@ -38,9 +41,9 @@ más ancho los campos quedan más largos que lo que se escribe en ellos, como en
 Ninguna regla de esta página tiene comprobación automática. Se miran sobre la
 página terminada:
 
-| Regla                    | Cómo se revisa                                                                       |
-| ------------------------ | ------------------------------------------------------------------------------------ |
-| La cabecera              | Las migas y el título van en `<Container size="lg">`, igual en todas las páginas     |
-| El contenido             | El `Container` del contenido es el de la fila de la tabla que describe la página     |
-| La lectura junto al menú | En una página del menú, el texto empieza en el borde del título, con `align="start"` |
-| Las migas                | Solo las lleva la página del menú, y terminan en la página de arriba                 |
+| Regla                    | Cómo se revisa                                                                                                                                  |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| La cabecera              | Las migas y el título van en `<Container size="lg">`, igual en todas las páginas                                                                |
+| El contenido             | El `Container` del contenido es el de la fila de la tabla que describe la página                                                                |
+| La lectura junto al menú | En una página del menú, el texto empieza en el borde del título, con `align="start"`; con índice, el índice empieza ahí y el texto a su derecha |
+| Las migas                | Solo las lleva la página del menú, y terminan en la página de arriba                                                                            |

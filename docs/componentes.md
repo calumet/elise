@@ -923,7 +923,7 @@ tapa. Sin ellas, el cajón guarda su estado por dentro.
 | Progress                                                                               | `@calumet/elise-ui/progress`      | [Progress](https://www.radix-ui.com/primitives/docs/components/progress)        |
 | Skeleton                                                                               | `@calumet/elise-ui/skeleton`      | —                                                                               |
 | Alert, AlertTitle, AlertDescription                                                    | `@calumet/elise-ui/alert`         | —                                                                               |
-| SaveBar, SaveBarDiscardDialog                                                          | `@calumet/elise-ui/save-bar`      | —                                                                               |
+| SaveBar, SaveBarDiscardDialog, useRetain                                               | `@calumet/elise-ui/save-bar`      | —                                                                               |
 | ErrorSummary                                                                           | `@calumet/elise-ui/error-summary` | —                                                                               |
 | Badge                                                                                  | `@calumet/elise-ui/badge`         | —                                                                               |
 | Chip                                                                                   | `@calumet/elise-ui/chip`          | —                                                                               |
@@ -1376,6 +1376,7 @@ contorno, su encabezado fijo y su pie de paginación. `DataTable` de
 | `loading`       | `boolean`                     | `false`  | Atenúa las filas mientras llega la página |
 | `clickDelegate` | en `TableRow`                 | —        | Toda la fila lleva a un sitio             |
 | `filters`       | `ReactNode`                   | —        | Ranura sobre la tabla                     |
+| `bare`          | `boolean`                     | `false`  | Sin contorno, dentro de otra tarjeta      |
 
 **Los tres modos.** `auto` es tabla mientras quepa y lista cuando no, midiendo su
 propio hueco y no la ventana, porque la misma tabla puede ir a lo ancho de una
