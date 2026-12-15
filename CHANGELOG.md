@@ -3,6 +3,41 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.65.0
+
+### Añade
+
+**Textos propios para descartar lo que se crea.** `SaveBar`, `AppShellSaveBar` y
+`SaveBarDiscardDialog` aceptan `confirmTitle` y `confirmDescription`, que
+reemplazan el «¿Descartar los cambios?» y el «Lo que editó se pierde…» de la
+confirmación. Al crear no hay cambios sobre algo que exista: lo que se pierde es
+lo nuevo. Una pantalla que redacta algo que se envía usa
+`SaveBarDiscardDialog` sola al salir:
+
+```tsx
+<AppShellSaveBar
+  dirty={sucio}
+  message="Banner sin guardar"
+  confirmTitle="¿Descartar el banner?"
+  confirmDescription="Lo que escribió se pierde y no se puede recuperar"
+  onSave={guardar}
+  onDiscard={descartar}
+/>
+```
+
+### Normas
+
+- [Patrones de pantalla](docs/patrones-pantalla.md#4-ficha) # 4: crear usa la
+  disposición de la ficha, no la misma pantalla vacía. Los campos que quedan
+  fijos se llenan solo al crear, lo que cuelga del registro aparece después, y
+  una comprobación previa es la primera sección.
+- Patrones de pantalla # 6: al crear, la barra y la confirmación nombran lo que
+  se pierde.
+- [Patrones de bloque](docs/patrones-bloque.md#2-tabla-de-índice) # 2: `Table`
+  va sola, porque arma su tarjeta; dentro de una `Section`, con `bare`.
+- [Patrones del sitio](docs/patrones-sitio.md#1-el-ancho-de-una-página) # 1: con
+  índice, el título queda sobre el índice y la lectura empieza a su derecha.
+
 ## `@calumet/elise-ui` 0.64.0 y `@calumet/elise-forms` 0.4.0
 
 ### Rompe

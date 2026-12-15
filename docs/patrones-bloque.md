@@ -38,7 +38,7 @@ Los registros en filas, con selección múltiple y acciones en lote.
 
 | Parte            | Componente                                         |
 | ---------------- | -------------------------------------------------- |
-| El conjunto      | `Section` con `padding="none"`                     |
+| El conjunto      | `Table`, que arma su tarjeta                       |
 | Buscador y orden | `Table` con la ranura `filters`                    |
 | Selección        | `Checkbox` en la primera celda de cada fila        |
 | Fila que navega  | `Table` con `clickDelegate` apuntando a la casilla |
@@ -50,8 +50,11 @@ Los registros en filas, con selección múltiple y acciones en lote.
 casilla, de modo que pulsar cualquier parte de la fila la marca sin obligar a
 apuntar a un cuadrado de 16px.
 
-**El conjunto va con `padding="none"`.** La tabla llega al borde de la sección
-y no quedan dos marcos concéntricos.
+**La tabla es su propia tarjeta.** `Table` pone el contorno, el encabezado y el
+pie, así que va sola, sin una `Section` alrededor. Si comparte tarjeta con algo
+más, como el título de una `Section` en una ficha, la sección va con
+`padding="none"` y la tabla con `bare`, que le quita el contorno: así llega al
+borde y no quedan dos marcos concéntricos.
 
 **El nombre no va subrayado ni en azul.** Cuando `clickDelegate` apunta al
 enlace del nombre, la fila entera ya es el destino y lo dice el cursor y el

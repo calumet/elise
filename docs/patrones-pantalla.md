@@ -195,18 +195,28 @@ pide [Maquetar y escribir texto](reglas-ui.md#17-maquetar-y-escribir-texto):
 `minmax(0, 1fr)` en la pista principal, ya que una pista `1fr` no baja de su
 contenido y una tabla ancha empuja la columna de apoyo fuera de la pantalla.
 
-**Crear usa la misma ficha, vacía.** Vale para un registro cuyos datos se
+**Crear usa la disposición de la ficha.** Vale para un registro cuyos datos se
 llenan en su ficha. Uno cuyos datos son una tarea corta, como un nombre, un
 código y una descripción, se crea y se edita en un diálogo
 ([# 7](#7-diálogo-o-pantalla)), aunque tenga página para lo que cuelga de él:
 los miembros de un grupo o los permisos de un rol. Lo que decide es dónde se
 editan sus campos, no si el registro tiene página; crear y editar usan el mismo
-sitio. Quien crea un registro aprende ahí cómo se ve y dónde se edita después. No hay un paso intermedio en un diálogo antes de
-llegar a ella: lo que se configuraría ahí va en la ficha recién creada, y así
-cada campo se aprende en un solo sitio. Polaris también crea y edita en la misma
-disposición. El título dice qué se crea,
-como «Pedido nuevo», y tras guardar la pantalla queda en la ficha del registro,
-ya con su nombre.
+sitio. Quien crea un registro aprende ahí cómo se ve y dónde se edita después.
+Polaris también crea y edita en la misma disposición.
+
+La misma disposición no es la misma pantalla vacía. Crear se diferencia de
+editar en tres cosas, y solo en ellas:
+
+| Al crear                                                                                                                               | En la ficha ya creada            |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Los campos que quedan fijos, como un documento o un tipo, se llenan                                                                    | Se muestran como dato, sin campo |
+| Lo que cuelga del registro, como sus miembros o su historial, no aparece                                                               | Aparece en sus secciones         |
+| Una comprobación que va antes, como buscar si el documento ya existe, es la primera sección y deja el resto en espera hasta resolverse | No aparece                       |
+
+No hay un paso intermedio en un diálogo antes de llegar a ella: lo que se
+configuraría ahí va en la ficha, y así cada campo se aprende en un solo sitio.
+El título dice qué se crea, como «Pedido nuevo», y tras guardar la pantalla
+queda en la ficha del registro, ya con su nombre.
 
 **Se guarda como los ajustes.** Una ficha que se edita sigue las reglas de
 guardar de [Ajustes](#5-ajustes): `SaveBar` mientras haya cambios, sin botón al
@@ -324,6 +334,13 @@ interna la conecta la pantalla con su enrutador, que lee el mismo `dirty` y abre
 `SaveBarDiscardDialog`, el diálogo que abre «Descartar» en la barra: las dos
 salidas preguntan lo mismo, con los textos ya traducidos.
 
+Al crear no hay cambios sobre algo que exista, así que los textos nombran lo
+que se pierde: la barra dice «Pedido sin guardar» con `message`, y la
+confirmación «¿Descartar el pedido?» con `confirmTitle` y `confirmDescription`.
+Una pantalla que crea sin guardar, como redactar un mensaje que se envía,
+no lleva `SaveBar`, porque su acción no es guardar: abre
+`SaveBarDiscardDialog` sola al salir con algo escrito, con esos mismos textos.
+
 **Guardar bien se confirma con un toast.** El título dice qué pasó en tres
 palabras como mucho, como «Pedido guardado», para leerse de un vistazo antes de
 que se vaya. La descripción dice qué cambia para el usuario, como «Ya se ve en
@@ -403,6 +420,7 @@ encuentran buscando en él, y las demás se miran sobre la pantalla.
 | Mientras carga                             | Con la red lenta, el esqueleto sale pasado un segundo y el lector anuncia una vez que carga y otra al terminar                            |
 | Lo que no carga deja el marco              | Con la red cortada, la cabecera y la navegación siguen a la vista                                                                         |
 | Salir con cambios pide confirmar           | Con la barra a la vista, recargar pide confirmar y pulsar un enlace del menú abre `SaveBarDiscardDialog`                                  |
+| Al crear, los textos nombran lo nuevo      | Una ficha nueva pasa `message` y `confirmTitle`; ninguna dice «cambios» sobre un registro que no existe                                   |
 | El resumen de errores                      | Enviar con dos campos mal deja el foco en el resumen, con dos enlaces; con uno, en el campo y sin resumen                                 |
 | Un grupo con su propio guardar             | Ninguna pantalla tiene dos `SaveBar` a la vista a la vez                                                                                  |
 | El orden del Inicio                        | Las partes siguen el orden de la tabla y el `h1` está con `sr-only`                                                                       |
