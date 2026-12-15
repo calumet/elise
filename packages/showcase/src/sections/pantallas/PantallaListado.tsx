@@ -30,6 +30,7 @@ import {
   TableCell,
   TableEmpty,
   TableHead,
+  TableCaption,
   TableHeader,
   TableRow,
 } from "@calumet/elise-ui/table";
@@ -146,6 +147,7 @@ const PantallaListado = () => {
           }
           empty={filtrado && filas.length === 0}
         >
+          <TableCaption className="sr-only">Productos</TableCaption>
           <TableHeader>
             <TableRow>
               <TableHead listSlot="primary">Producto</TableHead>

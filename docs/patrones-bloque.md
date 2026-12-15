@@ -40,6 +40,7 @@ Los registros en filas, con selección múltiple y acciones en lote.
 | Parte            | Componente                                         |
 | ---------------- | -------------------------------------------------- |
 | El conjunto      | `Table`, que arma su tarjeta                       |
+| Su nombre        | `TableCaption`, visible o con `sr-only`            |
 | Buscador y orden | `Table` con la ranura `filters`                    |
 | Selección        | `Checkbox` en la primera celda de cada fila        |
 | Fila que navega  | `Table` con `clickDelegate` apuntando a la casilla |
@@ -52,12 +53,15 @@ casilla, de modo que pulsar cualquier parte de la fila la marca sin obligar a
 apuntar a un cuadrado de 16px.
 
 **La tabla es su propia tarjeta.** `Table` pone el contorno, el encabezado y el
-pie, así que va sola, sin una `Section` alrededor. Si comparte tarjeta con algo
-más, como el título de una `Section` en una ficha, la sección va con
+pie, así que va sola, sin una `Section` alrededor. Sin la sección le falta el
+nombre de región que daba su `accessibilityLabel`, y lo pone `TableCaption`,
+visible o con `sr-only`, que sirve también en el modo lista. Si comparte
+tarjeta con algo más, como el título de una `Section` en una ficha, la sección va con
 `padding="none"` y la tabla con `bare`, que le quita el contorno: así llega al
-borde y no quedan dos marcos concéntricos. Se revisa buscando `bare`: cada
-`Table bare` está en una `Section` con `heading` u otro contenido, y ninguna
-`Section` sin `heading` lleva solo una tabla.
+borde y no quedan dos marcos concéntricos. Se revisa buscando `Table`: la que
+va sola lleva `TableCaption`; cada `Table bare` está en una `Section` con
+`heading` u otro contenido y con `padding="none"`, sin `frameClassName` que le
+devuelva el borde; y ninguna `Section` sin `heading` lleva solo una tabla.
 
 **El nombre no va subrayado ni en azul.** Cuando `clickDelegate` apunta al
 enlace del nombre, la fila entera ya es el destino y lo dice el cursor y el

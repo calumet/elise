@@ -199,6 +199,7 @@ const Crear = () => {
   const [nombre, setNombre] = React.useState("");
   const [creado, setCreado] = React.useState<string | null>(null);
   const [saliendo, setSaliendo] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
   const sucio = nombre !== (creado ?? "");
   /* Mientras no existe, la barra y la confirmación nombran lo nuevo; después, los cambios. */
   const textos: Partial<typeof TEXTOS_AL_CREAR> = creado === null ? TEXTOS_AL_CREAR : {};
@@ -210,12 +211,24 @@ const Crear = () => {
         dirty={sucio}
         {...textos}
         onSave={() => {
-          if (creado === null) {
-            toast({ title: "Cliente creado", description: "Ya se ve en la lista de clientes" });
+          const limpio = nombre.trim();
+          if (limpio === "") {
+            setError("Escriba el nombre del cliente");
+            return;
           }
-          setCreado(nombre);
+          setError(null);
+          setNombre(limpio);
+          setCreado(limpio);
+          toast(
+            creado === null
+              ? { title: "Cliente creado", description: "Ya se ve en la lista de clientes" }
+              : { title: "Cliente guardado", description: "Los cambios ya se ven en la lista" },
+          );
         }}
-        onDiscard={() => setNombre(creado ?? "")}
+        onDiscard={() => {
+          setError(null);
+          setNombre(creado ?? "");
+        }}
       />
       <SaveBarDiscardDialog
         open={saliendo}
@@ -229,16 +242,17 @@ const Crear = () => {
       />
 
       <InlineStack align="start" justify="between" gapX={4} gapY={2}>
-        <Heading level={2} size="xl">
+        <Heading level={2} size="xl" className="min-w-0 wrap-anywhere">
           {creado ?? "Cliente nuevo"}
         </Heading>
-        <Button size="sm" variant="outline" onClick={() => (sucio ? setSaliendo(true) : null)}>
+        {/* Hace de enlace del menú: con algo sin guardar, pregunta antes de salir. */}
+        <Button size="sm" variant="outline" onClick={() => setSaliendo(sucio)}>
           Ir a clientes
         </Button>
       </InlineStack>
 
       <Section heading="Datos del cliente">
-        <Field id="crear-nombre" label="Nombre">
+        <Field id="crear-nombre" label="Nombre" error={error ?? undefined}>
           {(props) => (
             <Input {...props} value={nombre} onChange={(e) => setNombre(e.target.value)} />
           )}
@@ -272,7 +286,8 @@ const Redactar = () => {
         <Heading level={2} size="xl">
           Mensaje nuevo
         </Heading>
-        <Button size="sm" variant="outline" onClick={() => (escrito ? setSaliendo(true) : null)}>
+        {/* Hace de enlace del menú: con algo escrito, pregunta antes de salir. */}
+        <Button size="sm" variant="outline" onClick={() => setSaliendo(escrito)}>
           Ir a mensajes
         </Button>
       </InlineStack>

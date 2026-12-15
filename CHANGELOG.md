@@ -69,10 +69,12 @@ nombre largo sin espacios. Ahora llevan `wrap-anywhere`, como `EmptyState`.
   # 8 gana las filas «Al crear, los textos nombran lo nuevo» y «Salir de
   redactar pide confirmar».
 - [Patrones de bloque](docs/patrones-bloque.md#2-tabla-de-índice) # 2: antes, la
-  tabla de índice iba en una `Section` con `padding="none"`, y con eso salían
-  dos marcos. Ahora `Table` va sola; dentro de una `Section`, con `bare`.
-  Quien la envolvía quita la `Section`; si la sección tenía título u otro
-  contenido, la deja y le pasa `bare` a la tabla.
+  tabla de índice iba en una `Section` con `padding="none"` y la norma no
+  nombraba `bare`; con la tabla sin `bare` salían dos marcos. Ahora `Table` va
+  sola, con su nombre en `TableCaption`. Quien la envolvía quita la `Section` y
+  el `bare` de la tabla, y pasa a `TableCaption` el `accessibilityLabel` de la
+  sección. Si la sección tenía título u otro contenido, la deja con
+  `padding="none"` y la tabla con `bare`.
 - [Patrones del sitio](docs/patrones-sitio.md#1-el-ancho-de-una-página) # 1:
   antes, con índice, el título y la lectura empezaban a la derecha del índice;
   ahora el título queda sobre el índice y solo la lectura se corre. El índice y

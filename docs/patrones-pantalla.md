@@ -84,7 +84,8 @@ algo sin botón propio, como Eliminar, el disparador queda a la vista en todo
 ancho y solo las entradas repetidas llevan `sm:hidden`.
 
 El contenido de las cuatro se reparte en `Section`, una por grupo. La tabla de
-un listado es su propia tarjeta y va sin `Section`; dentro de un grupo con
+un listado es su propia tarjeta, con su nombre en `TableCaption`, y va sin
+`Section`; dentro de un grupo con
 título va como dice
 [Tabla de índice](patrones-bloque.md#2-tabla-de-índice). Un grupo es
 un solo tema: si su `heading` junta dos que se entienden por separado, como
@@ -219,8 +220,9 @@ editar en lo que todavía no existe:
 Los textos de guardar y descartar también nombran lo nuevo, como dice
 [# 6](#6-los-estados-de-una-pantalla). No hay un paso intermedio en un diálogo
 antes de llegar a ella: lo que se configuraría ahí va en la ficha, y así cada
-campo se aprende en un solo sitio. El título dice qué se crea, como «Pedido nuevo», y tras guardar la pantalla
-queda en la ficha del registro, ya con su nombre.
+campo se aprende en un solo sitio. El título dice qué se crea, como «Pedido
+nuevo», y tras guardar la pantalla queda en la ficha del registro, ya con su
+nombre.
 
 **Se guarda como los ajustes.** Una ficha que se edita sigue las reglas de
 guardar de [Ajustes](#5-ajustes): `SaveBar` mientras haya cambios, sin botón al
