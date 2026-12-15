@@ -20,7 +20,8 @@
     "check:versions": "node scripts/check-versions.mjs",
     "check:peers": "node scripts/check-peers.mjs",
     "check:linter": "node scripts/check-linter.mjs",
-    "jsr:check": "node scripts/check-versions.mjs && jsr publish --dry-run --allow-dirty"
+    "jsr:check": "node scripts/check-versions.mjs && jsr publish --dry-run --allow-dirty",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
