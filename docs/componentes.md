@@ -881,6 +881,14 @@ Los dos son `div` y aceptan `className`, así que el contenido y su reparto son
 de quien los escribe. La banda trae la sangría de los items del cajón, para que
 lo de adentro arranque en la misma vertical que las secciones.
 
+#### Lo que no cabe en la fila
+
+Las secciones que no caben pasan a «Más», que las muestra todas a la vista en
+hasta cuatro columnas. Hasta cuatro secciones llevan una columna cada una; con
+más, las cortas se apilan. El disparador de cada una queda de rótulo y lo de su
+panel va debajo, tal como se escribió. Su `className` y sus eventos no se aplican
+ahí: describen un botón y un panel que flota.
+
 #### La fila dentro de una caja propia
 
 La fila cuenta lo que cabe contra su padre. Si la app la mete en una caja suya,
