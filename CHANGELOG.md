@@ -3,6 +3,34 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.66.0
+
+`elise-alerts` 0.5.5, `elise-blocks` 0.7.13, `elise-editor` 0.3.8,
+`elise-forms` 0.4.2, `elise-tables` 0.11.1, `elise-themes` 0.3.4 y
+`elise-toasts` 0.6.5 suben un parche, sin cambios, para que JSR los publique
+contra la 0.66.0.
+
+### Rompe
+
+**Dentro de «Más», el disparador y el panel de una sección pierden su `className`
+y sus eventos.** `NavigationMenuTrigger` queda de rótulo y
+`NavigationMenuContent` de columna siempre abierta, así que no son un botón y un
+panel de Radix. En la fila y en el cajón de móvil siguen igual.
+
+### Cambia
+
+**«Más» de `NavigationMenu` muestra sus secciones en columnas.** Las que no
+caben en la fila se abrían una por una en un acordeón angosto. Ahora van todas a
+la vista, en hasta cuatro columnas: el rótulo del disparador encima y lo de su
+panel debajo. Hasta cuatro secciones llevan una columna cada una; con más, las
+cortas se apilan. El panel mide según cuántas secciones guarda, y por encima de
+40rem, o del 80 % del alto de la ventana, tiene scroll.
+
+### Corrige
+
+**Un panel tan ancho como la barra guarda 6px a cada lado.** Antes quedaba
+pegado a los cantos de la ventana.
+
 ## `@calumet/elise-ui` 0.65.1, `@calumet/elise-themes` 0.3.3 y `@calumet/elise-audit` 0.1.3
 
 ### Corrige

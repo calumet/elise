@@ -22,8 +22,10 @@ const SELECTOR_AREA = '[data-slot="navigation-menu-area"],[data-slot="navigation
 /* Lo que separa el panel del canto de la barra, igual que del borde de abajo. */
 const ROOM = 6;
 
-/* En una secuencia el panel no flota: cae en el flujo y se abre en alto. */
-type Sequence = "group" | "drawer";
+/* Dónde se vuelve a montar una sección fuera de la fila. En el cajón su panel
+   cae en el flujo y se abre en alto; en las columnas de «Más» está siempre
+   abierto, y el disparador queda de rótulo. */
+type Sequence = "columns" | "drawer";
 
 const InsideASequence: React.Context<Sequence | null> = React.createContext<Sequence | null>(null);
 
@@ -209,18 +211,12 @@ const countOnParse = (id: string, total: number): number | undefined => {
 };
 
 /* El `Sub` va controlado: es de donde el disparador vacía la sección. */
-const Sequence = ({
-  variant,
-  children,
-}: {
-  variant: Sequence;
-  children: React.ReactNode;
-}): React.JSX.Element => {
+const DrawerSequence = ({ children }: { children: React.ReactNode }): React.JSX.Element => {
   const [open, setOpen] = React.useState("");
   const close = React.useCallback(() => setOpen(""), []);
 
   return (
-    <InsideASequence.Provider value={variant}>
+    <InsideASequence.Provider value="drawer">
       <CloseTheSection.Provider value={close}>
         <NavigationMenuPrimitive.Sub
           data-slot="navigation-menu-sub"
@@ -229,14 +225,7 @@ const Sequence = ({
           onValueChange={setOpen}
           className="w-full"
         >
-          <NavigationMenuPrimitive.List
-            className={cn(
-              "flex w-full list-none flex-col gap-0",
-              /* La sangría deja sitio a la pastilla sin mover el rótulo, y el
-                 ancho automático la ensancha en vez de correrla. */
-              variant === "drawer" && "gap-0.5",
-            )}
-          >
+          <NavigationMenuPrimitive.List className="flex w-full list-none flex-col gap-0.5">
             {children}
           </NavigationMenuPrimitive.List>
         </NavigationMenuPrimitive.Sub>
@@ -244,7 +233,40 @@ const Sequence = ({
     </InsideASequence.Provider>
   );
 };
-Sequence.displayName = "Sequence";
+DrawerSequence.displayName = "DrawerSequence";
+
+const MAX_COLUMNS = 4;
+
+/* Las secciones del grupo «Más», todas a la vista. Si hay una columna para cada
+   una van en rejilla, porque las columnas continuas apilan las cortas y dejan las
+   últimas vacías. Si no, en columnas continuas, que ahorran alto. Cuatro no caben
+   bajo `lg`, y ahí van como si fueran más. */
+const Columns = ({ children }: { children: React.ReactNode }): React.JSX.Element => {
+  const sections = React.Children.count(children);
+  const count = Math.min(sections, MAX_COLUMNS);
+
+  return (
+    <InsideASequence.Provider value="columns">
+      <ul
+        className={cn(
+          /* Los enlaces sueltos seguidos van juntos, como una lista. */
+          "-mb-3 max-w-full list-none gap-x-4 [&>li]:break-inside-avoid [&>li]:pb-5 [&>li:has(>a):has(+li>a)]:pb-0",
+          sections < MAX_COLUMNS && "grid",
+          sections === MAX_COLUMNS && "lg:grid",
+        )}
+        style={{
+          columnCount: count,
+          columnWidth: "13rem",
+          gridTemplateColumns: "repeat(auto-fit, minmax(13rem, 1fr))",
+          width: `${count * 16}rem`,
+        }}
+      >
+        {children}
+      </ul>
+    </InsideASequence.Provider>
+  );
+};
+Columns.displayName = "Columns";
 
 /* La sangría es la de los items del cajón: lo de adentro arranca en su vertical. */
 const DRAWER_BAND = "flex flex-wrap items-center gap-2 px-2.5 py-3";
@@ -327,9 +349,10 @@ export type NavigationMenuListProps = React.ComponentPropsWithoutRef<
  * un ancho fijo, envolvela en un `div` con ese ancho. Para meterla en una caja
  * propia, ver {@link NavigationMenuArea}.
  *
- * Lo que se agrupa queda en la fila con `hidden` y se vuelve a montar como
- * submenú vertical, así que cada sección conserva su panel tal como se escribió.
- * El grupo es siempre el último `li`, esté o no a la vista.
+ * Lo que se agrupa queda en la fila con `hidden` y se vuelve a montar en un panel
+ * de hasta cuatro columnas: el disparador de cada sección pasa a rótulo y lo de su
+ * panel queda a la vista debajo, tal como se escribió. El grupo es siempre el
+ * último `li`, esté o no a la vista.
  */
 export const NavigationMenuList: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<NavigationMenuListProps> &
@@ -478,7 +501,7 @@ export const NavigationMenuList: React.ForwardRefExoticComponent<
             dentro el submenu se encoge a su contenido. */}
         <div className="w-full border-t border-border group-has-[[data-slot=navigation-menu-toggle]:not([data-fallback])]/navigation-menu:border-t-0 has-[>[data-slot=navigation-menu-drawer-header]]:border-t-0">
           {bands.header}
-          <Sequence variant="drawer">{sections}</Sequence>
+          <DrawerSequence>{sections}</DrawerSequence>
           {bands.footer}
         </div>
       </CollapsibleContent>
@@ -508,8 +531,8 @@ export const NavigationMenuList: React.ForwardRefExoticComponent<
           className="relative shrink-0"
         >
           <NavigationMenuTrigger>{groupLabel}</NavigationMenuTrigger>
-          <NavigationMenuContent className="max-h-[min(70vh,30rem)] overflow-y-auto">
-            <Sequence variant="group">{sections.slice(visible)}</Sequence>
+          <NavigationMenuContent className="max-h-[min(80vh,40rem)] overflow-y-auto">
+            <Columns>{sections.slice(visible)}</Columns>
           </NavigationMenuContent>
         </NavigationMenuPrimitive.Item>
       </NavigationMenuPrimitive.List>
@@ -535,7 +558,10 @@ export const NavigationMenuItem: React.ForwardRefExoticComponent<
 ));
 NavigationMenuItem.displayName = NavigationMenuPrimitive.Item.displayName;
 
-/** El control que despliega el panel de una sección. */
+/**
+ * El control que despliega el panel de una sección. Dentro de «Más» el panel está
+ * siempre abierto y solo queda su rótulo.
+ */
 export const NavigationMenuTrigger: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Trigger>> &
     React.RefAttributes<React.ComponentRef<typeof NavigationMenuPrimitive.Trigger>>
@@ -548,6 +574,11 @@ export const NavigationMenuTrigger: React.ForwardRefExoticComponent<
   const { variant } = useNavigation("NavigationMenuTrigger");
   /* El mismo pestillo que Radix lleva en la raíz, que acá no llega a ponerse. */
   const closedByClick = React.useRef(false);
+
+  /* Ya no abre nada, así que no es un botón. */
+  if (sequence === "columns") {
+    return <NavigationMenuLabel className="pb-1">{props.children}</NavigationMenuLabel>;
+  }
 
   return (
     <NavigationMenuPrimitive.Trigger
@@ -611,9 +642,9 @@ export type NavigationMenuContentProps = React.ComponentPropsWithoutRef<
 
 const ALIGNMENT: Record<NonNullable<NavigationMenuContentProps["align"]>, string> = {
   /* El ajuste lo mete hacia adentro si se pasa del borde. `w-max` es lo que le
-     deja ser mas ancho que su seccion. */
+     deja ser mas ancho que su seccion, y el tope le guarda el respiro a los lados. */
   start:
-    "sm:left-[calc(0px-var(--el-nav-ajuste,0px))] sm:w-max sm:max-w-[var(--el-nav-ancho,100%)]",
+    "sm:left-[calc(0px-var(--el-nav-ajuste,0px))] sm:w-max sm:max-w-[calc(var(--el-nav-ancho,100%)-0.75rem)]",
   end: "sm:left-auto sm:right-0 sm:w-max sm:max-w-[var(--el-nav-ancho,100%)]",
   full: "",
 };
@@ -662,7 +693,7 @@ export const NavigationMenuContent: React.ForwardRefExoticComponent<
   React.useLayoutEffect(() => {
     const box = panel;
     const inside = box?.firstElementChild;
-    if (!sequence || !box || !inside) return;
+    if (sequence !== "drawer" || !box || !inside) return;
 
     const measure = () => box.style.setProperty("--el-nav-alto", `${box.scrollHeight}px`);
     measure();
@@ -703,6 +734,19 @@ export const NavigationMenuContent: React.ForwardRefExoticComponent<
     return () => ro.disconnect();
   }, [panel, sequence]);
 
+  /* Sin `className`: describe un panel que flota. Los rótulos de sus grupos bajan un
+     escalón, porque encima está el de la sección. */
+  if (sequence === "columns") {
+    return (
+      <div
+        data-slot="navigation-menu-column"
+        className={cn("[&_[data-slot=navigation-menu-label]]:text-xs", STACKED)}
+      >
+        {children}
+      </div>
+    );
+  }
+
   return (
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
@@ -726,9 +770,9 @@ export const NavigationMenuContent: React.ForwardRefExoticComponent<
       {...props}
     >
       {sequence ? (
-        /* En el grupo la sangría dice de qué cuelga. Apilado y no en columnas:
-           acá el panel es tan ancho como la fila que lo abre. */
-        <div className={cn("pb-2", STACKED, sequence === "group" && "ms-3")}>{children}</div>
+        /* Apilado y no en columnas: acá el panel es tan ancho como la fila que lo
+           abre. */
+        <div className={cn("pb-2", STACKED)}>{children}</div>
       ) : (
         children
       )}
