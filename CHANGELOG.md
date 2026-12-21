@@ -3,6 +3,21 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.67.1
+
+### Corrige
+
+**En el teléfono, los hijos de `PopoverContent` ocupan el ancho del `Drawer`.**
+Se centraban y se encogían al ancho de su contenido: una lista o un pie con
+filete medían unas decenas de píxeles. Ahora miden lo mismo que en el panel
+flotante.
+
+**En escritorio, `Dialog` abre con el foco en su primer campo.** Lo tomaba el
+aspa, que iba antes del contenido. Ahora va después: se ve en el mismo sitio y
+es la última al tabular. En el teléfono sigue abriendo en el `Drawer`. Quien
+puso `autoFocus` en el primer campo para esquivar el aspa debe quitarlo, porque
+también gana en el teléfono y abre el teclado sin tocar el campo.
+
 ## `@calumet/elise-ui` 0.67.0, `@calumet/elise-blocks` 0.8.0 y `@calumet/elise-editor` 0.4.0
 
 `elise-alerts` 0.5.6, `elise-forms` 0.4.3, `elise-tables` 0.11.2,
