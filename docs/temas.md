@@ -609,8 +609,8 @@ borde.
 </ThemeScope>
 ```
 
-Se lo lleva a los catorce paneles que salen por portal: los de `Dialog`,
-`AlertDialog` y `Sheet` con sus velos, `Popover`, `Select`, `Tooltip`,
+Se lo lleva a los paneles que salen por portal: los de `Dialog`,
+`AlertDialog`, `Sheet` y `Drawer` con sus velos, `Popover`, `Select`, `Tooltip`,
 `DropdownMenu`, `Menubar` y `ContextMenu` con sus submenús. Los `ThemeScope`
 anidados se suman, así que uno dentro de otro solo redefine lo suyo.
 

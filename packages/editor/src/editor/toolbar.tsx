@@ -151,9 +151,13 @@ export const FormatRow = ({ className }: EditorFormatRowProps): React.JSX.Elemen
       {schema.links ? (
         <>
           <LinkButton ref={button} expanded={linking} onClick={() => setLinking(true)} />
-          {linking ? (
-            <LinkPanel anchor={anchor} side="top" floatRef={floatRef} onClose={close} />
-          ) : null}
+          <LinkPanel
+            open={linking}
+            anchor={anchor}
+            side="top"
+            floatRef={floatRef}
+            onClose={close}
+          />
         </>
       ) : null}
       {schema.blocks.includes("list") ? (
@@ -179,19 +183,21 @@ const BLOCKS: { kind: BlockKind; needs: string; label: keyof Labels; Icon: typeo
 ];
 
 const LinkPanel = ({
+  open,
   onClose,
   ...float
 }: Omit<
   React.ComponentProps<typeof Float>,
   "children" | "className" | "focusOnOpen" | "onKeyDown"
 > & {
+  open: boolean;
   onClose: () => void;
-}): React.JSX.Element => {
+}): React.JSX.Element | null => {
   const t = useLabels();
   const mobile = useIsMobile();
   if (mobile) {
     return (
-      <Drawer open onOpenChange={(next) => !next && onClose()}>
+      <Drawer open={open} onOpenChange={(next) => !next && onClose()}>
         <DrawerContent aria-describedby={undefined}>
           <DrawerHeader>
             <DrawerTitle>{t.link}</DrawerTitle>
@@ -203,6 +209,7 @@ const LinkPanel = ({
       </Drawer>
     );
   }
+  if (!open) return null;
   return (
     <Float
       {...float}
@@ -464,30 +471,33 @@ const SelectionBar = ({ className }: { className?: string }): React.JSX.Element 
     setLinking(false);
   });
 
-  if (!open) return null;
-  return linking ? (
-    <LinkPanel
-      key="link"
-      anchor={anchor}
-      side="bottom"
-      refresh={selection}
-      floatRef={floatRef}
-      onClose={closeLink}
-    />
-  ) : (
-    <Float
-      key="bar"
-      anchor={anchor}
-      side="top"
-      refresh={selection}
-      floatRef={floatRef}
-      className={className ? `${FLOATING} ${className}` : FLOATING}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") editor.tf.focus();
-      }}
-    >
-      <FormatBar barRef={barRef} onLink={() => setLinking(true)} />
-    </Float>
+  return (
+    <>
+      <LinkPanel
+        key="link"
+        open={open && linking}
+        anchor={anchor}
+        side="bottom"
+        refresh={selection}
+        floatRef={floatRef}
+        onClose={closeLink}
+      />
+      {formatting ? (
+        <Float
+          key="bar"
+          anchor={anchor}
+          side="top"
+          refresh={selection}
+          floatRef={floatRef}
+          className={className ? `${FLOATING} ${className}` : FLOATING}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") editor.tf.focus();
+          }}
+        >
+          <FormatBar barRef={barRef} onLink={() => setLinking(true)} />
+        </Float>
+      ) : null}
+    </>
   );
 };
 

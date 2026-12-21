@@ -10,6 +10,7 @@ import { Slot } from "@radix-ui/react-slot";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { DrawerLayer } from "@/lib/drawer-layer";
 import { useIsMobile } from "@/lib/hooks/use-mobile";
 import { POPOVER_PANEL } from "@/lib/surface";
 
@@ -24,14 +25,28 @@ const DrawerMode = React.createContext<string | null>(null);
 /** Raíz del popover. Guarda si está abierto, y en el teléfono es un `Drawer`. */
 export function Popover({
   modal,
+  open: openProp,
+  defaultOpen,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Root>): React.JSX.Element {
   const mobile = useIsMobile();
   const triggerId = React.useId();
-  if (!mobile) return <PopoverPrimitive.Root modal={modal} {...props} />;
+  const [internal, setInternal] = React.useState(defaultOpen ?? false);
+  const controlled = openProp !== undefined;
+  const open = controlled ? openProp : internal;
+  const change = (next: boolean) => {
+    if (!controlled) setInternal(next);
+    onOpenChange?.(next);
+  };
+  if (!mobile) {
+    return <PopoverPrimitive.Root modal={modal} open={open} onOpenChange={change} {...props} />;
+  }
   return (
     <DrawerMode.Provider value={triggerId}>
-      <Drawer {...props} />
+      <DrawerLayer.Provider value="popover">
+        <Drawer open={open} onOpenChange={change} {...props} />
+      </DrawerLayer.Provider>
     </DrawerMode.Provider>
   );
 }
@@ -49,7 +64,11 @@ export function PopoverTrigger(
    falta cuando lo que abre el panel es otra cosa, por ejemplo un campo de
    búsqueda cuyo panel sigue abierto mientras haya texto. Con PopoverTrigger,
    pulsar el campo para seguir escribiendo lo cerraría. */
-/** Fija a qué elemento se ancla el panel, cuando no es el disparador. */
+/**
+ * Fija a qué elemento se ancla el panel, cuando no es el disparador. En el
+ * teléfono la hoja no se ancla a nada y es modal, así que el ancla no hace nada
+ * y lo que queda detrás de la hoja no se puede usar mientras esté abierta.
+ */
 export function PopoverAnchor(
   props: React.ComponentProps<typeof PopoverPrimitive.Anchor>,
 ): React.JSX.Element {
@@ -101,13 +120,14 @@ function PopoverDrawer({
         else if (ref) ref.current = node;
       }}
       data-slot="popover-content"
-      className={cn(className, "w-auto max-w-none")}
       {...props}
     >
       <div
         className={cn(
           "flex min-h-0 flex-1 flex-col items-center overflow-y-auto",
           padding === "base" && "px-4 pb-4",
+          className,
+          "w-full max-w-none",
         )}
       >
         {children}

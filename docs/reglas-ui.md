@@ -247,6 +247,7 @@ revisa a mano. Los valores de cada token están en
 | Un panel propio junto a un control      | `Popover`                               | Hoja desde abajo |
 | Muchas opciones con casillas y pestañas | `ChecklistDialog`                       | Hoja desde abajo |
 | Una confirmación o un formulario corto  | `Dialog`, `AlertDialog`                 | Centrado         |
+| Una ayuda al apuntar o al enfocar       | `Tooltip`, `HoverCard`                  | Flotante         |
 
 El teléfono es todo ancho por debajo de 768px, el corte del prefijo `md:` y el
 mismo en que `Sidebar` pasa a cajón. El `md` de `Container` mide 896 y es otra
@@ -255,12 +256,14 @@ medida.
 Un panel flotante se ancla junto al control que lo abre. Una hoja desde abajo
 es un `Drawer`: ocupa el ancho de la pantalla, mide lo que su contenido hasta
 el 85% del alto, lleva una agarradera arriba y no tiene aspa. Se cierra
-arrastrándola hacia abajo, tocando fuera o con Escape.
+arrastrándola hacia abajo, tocando fuera o con Escape. `Sheet` con
+`side="bottom"` no se arrastra ni mide su contenido, así que no sirve para esto.
 
 Los menús y `Select` se quedan flotantes porque son listas cortas que se cierran
 al elegir, y al tocarlos con el dedo sus filas ya miden 44px
-([sección 3](#3-lo-que-el-sistema-ya-resuelve)). Lo demás que se abre desde un
-control pasa a hoja desde abajo en el teléfono, donde un panel flotante solo
+([sección 3](#3-lo-que-el-sistema-ya-resuelve)). `Tooltip` y `HoverCard` se
+quedan flotantes porque no se eligen: solo acompañan a su control. Lo demás de
+la tabla pasa a hoja desde abajo en el teléfono, donde un panel flotante solo
 dispone del hueco que deja su control alrededor. La frontera es la misma que
 separa `Select` de `Combobox` en
 [Elegir entre opciones](#13-elegir-entre-opciones), a las veinte opciones, ya
@@ -310,22 +313,22 @@ botón 4px más bajo, y la fila se lee torcida.
 Estas cosas están hechas dentro de los componentes. Rehacerlas por fuera
 produce el defecto que ya evitan.
 
-| Qué                                          | Quién lo hace                                                   |
-| -------------------------------------------- | --------------------------------------------------------------- |
-| Enlazar rótulo, ayuda y error a un control   | `Field`, y los campos que traen su capa de campo                |
-| Anillo de foco                               | Todos los componentes con `focus-visible`                       |
-| `rel` al abrir en otra pestaña               | `Link` cuando recibe `target="_blank"`                          |
-| Nombre accesible de una región               | `Section`, con `heading` o `accessibilityLabel`                 |
-| Sacar del tabulador lo que está tapado       | `AppShellMain` y `Table` con `inert`                            |
-| Respetar `prefers-reduced-motion`            | Los tokens de movimiento                                        |
-| El tono secundario de cada superficie        | La superficie, que declara su par de texto                      |
-| El glifo de un botón de icono suyo, a plomo  | `Alert`, `Dialog`, `Sheet`, `Toast` y `AppShell`                |
-| Que un botón no se encoja ni parta su rótulo | `Button`, que trae `shrink-0` y `whitespace-nowrap`             |
-| Repartir las pestañas a lo ancho de la fila  | `TabsList` con `fill`                                           |
-| El relleno de un panel                       | `padding` en `Box`, `Section`, `PopoverContent` y `TabsContent` |
-| Buscar sin mayúsculas ni tildes              | `Command`, los combobox, `DataTable` y `ChecklistPicker`        |
-| Abrir en hoja desde abajo en el teléfono     | `Popover`, lo que se arma sobre él y `ChecklistDialog`          |
-| El área de lo que se toca                    | Los menús, `Select`, `Command`, `NavigationMenu` y `Calendar`   |
+| Qué                                          | Quién lo hace                                                               |
+| -------------------------------------------- | --------------------------------------------------------------------------- |
+| Enlazar rótulo, ayuda y error a un control   | `Field`, y los campos que traen su capa de campo                            |
+| Anillo de foco                               | Todos los componentes con `focus-visible`                                   |
+| `rel` al abrir en otra pestaña               | `Link` cuando recibe `target="_blank"`                                      |
+| Nombre accesible de una región               | `Section`, con `heading` o `accessibilityLabel`                             |
+| Sacar del tabulador lo que está tapado       | `AppShellMain` y `Table` con `inert`                                        |
+| Respetar `prefers-reduced-motion`            | Los tokens de movimiento                                                    |
+| El tono secundario de cada superficie        | La superficie, que declara su par de texto                                  |
+| El glifo de un botón de icono suyo, a plomo  | `Alert`, `Dialog`, `Sheet`, `Toast` y `AppShell`                            |
+| Que un botón no se encoja ni parta su rótulo | `Button`, que trae `shrink-0` y `whitespace-nowrap`                         |
+| Repartir las pestañas a lo ancho de la fila  | `TabsList` con `fill`                                                       |
+| El relleno de un panel                       | `padding` en `Box`, `Section`, `PopoverContent` y `TabsContent`             |
+| Buscar sin mayúsculas ni tildes              | `Command`, los combobox, `DataTable` y `ChecklistPicker`                    |
+| Abrir en hoja desde abajo en el teléfono     | `Popover`, lo que se arma sobre él y `ChecklistDialog`                      |
+| El área de una fila o celda que se toca      | Los menús, `Select`, `Command`, `TimePicker`, `NavigationMenu` y `Calendar` |
 
 Una búsqueda ignora mayúsculas y tildes: quien escribe «Mexico» o «alvarez»
 espera encontrar «México» y «Álvarez». Una lista que se filtra en memoria fuera
@@ -358,23 +361,27 @@ Lo que alinea es el glifo y no la caja, así que la caja acaba metida en el
 relleno en los dos casos. `Bleed` no sirve para esto, que saca contenido hasta
 el borde y eso es otra cosa.
 
-Lo que se toca con el dedo mide 44px, el mínimo de área de toque y el mismo
-escalón que `Button` con `size="xl"`. Vale para una fila de lista y para una
-celda de una retícula, y lo pone cada componente según dónde vive. En el cajón
-de `NavigationMenu` una fila mide siempre 44, y en su panel de escritorio, 36.
-En un menú, un `Select`, la lista de un combobox o de `Command` y los días y
-flechas de `Calendar` mide 44 con el dedo y 32 con ratón o lápiz. El navegador
-distingue los dos casos con la consulta `pointer: coarse`, que Tailwind escribe
-`pointer-coarse:`.
+Una fila de lista o una celda de retícula que se toca con el dedo mide 44px, el
+mínimo de área de toque y el mismo escalón que `Button` con `size="xl"`. Lo pone
+cada componente según dónde vive. En el cajón de `NavigationMenu` una fila mide
+siempre 44, y en su panel de escritorio, 36. En un menú, un `Select`, la lista
+de un combobox, de `Command` o de `TimePicker` y los días y flechas de
+`Calendar` mide 44 con el dedo y 32 con ratón o lápiz. La agarradera de `Drawer`
+también sube a 44. El navegador distingue los dos casos con la consulta
+`pointer: coarse`, que Tailwind escribe `pointer-coarse:`. `Button` y los campos
+no cambian con el puntero: siguen su escala de tamaños, y un botón de icono
+llega al mínimo como se explica arriba.
 
 Los 44 son la medida y no un piso: una retícula no estira sus celdas para llenar
 el ancho de una hoja, y el hueco que sobra queda a los lados. La excepción es la
-pantalla en que la fila entera no cabe, como las siete columnas de un mes en un
-teléfono de 320px, donde la celda se encoge a lo que quepa.
+caja en que la fila entera no cabe, como las siete columnas de un mes en un
+teléfono de 320px, donde la celda se encoge a lo que quepa en su caja.
 
-Una retícula que cambia de contenido mientras se usa no cambia de alto, para que
-el control que se acaba de tocar no se mueva bajo el dedo. `Calendar` dibuja
-siempre seis semanas, también en los meses de cinco.
+Lo que cambia de contenido mientras se usa no cambia de alto, para que el
+control que se acaba de tocar no se mueva bajo el dedo. `Calendar` dibuja
+siempre seis semanas, también en los meses de cinco, y la hoja de un combobox
+mide el 85% de la pantalla desde que se abre, así que su buscador no baja al
+escribir.
 
 Sobre una superficie invertida o sobre el riel de navegación, `tone="muted"` y
 `text-muted-foreground` ya resuelven contra ella: la superficie declara su propio

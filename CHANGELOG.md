@@ -10,33 +10,53 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 que JSR los publique contra la 0.67.0. `elise-blocks` y `elise-editor` piden la
 0.67.0.
 
+### Rompe
+
+**En el teléfono, `PopoverContent` deja de colocarse.** Por debajo de 768px
+`Popover` es un `Drawer`. Ahí no rigen `side`, `align`, `sideOffset`,
+`alignOffset`, las opciones de colisión, `sticky` ni `hideWhenDetached`, el
+ancho de su `className` no cuenta y `PopoverAnchor` no ancla nada. El resto del
+`className` va al contenido de la hoja.
+
+**`Calendar` dibuja siempre seis semanas, también en escritorio.** Un mes de
+cinco semanas gana una fila vacía abajo, y lo que hay debajo del calendario baja
+32px. El alto ya no cambia al pasar de un mes de cinco semanas a uno de seis, así
+que las flechas no se mueven bajo el dedo. Con `fixedWeeks={false}` vuelve a
+ajustarse a cada mes.
+
 ### Cambia
 
-**En el teléfono, `Popover` se abre como hoja desde abajo.** Por debajo de
-768px es un `Drawer`, y lo heredan los combobox, `DateField`, `DatePicker`,
-`TimePicker` y el filtro de columna de `DataTable`. El ancho, `align`, `side` y
-`sideOffset` de `PopoverContent` solo rigen en escritorio.
+**En el teléfono, `Popover` se abre como hoja desde abajo.** Lo heredan los
+combobox, `DateField`, `DatePicker`, `TimePicker` y el filtro de columna de
+`DataTable`. La hoja de un combobox mide el 85% de la pantalla desde que se
+abre, para que el buscador no baje al escribir. Un `Popover` sin `open`
+controlado sigue abierto al cruzar los 768px, por ejemplo al girar el teléfono.
 
 **`ChecklistDialog` y el formulario de enlace del editor también pasan a hoja
 desde abajo en el teléfono.**
 
-**Las filas de los menús, de `Select` y de `Command` y los días de `Calendar`
-miden 44px al tocar con el dedo.** Con ratón o lápiz siguen en 32. En una
-pantalla donde no caben siete días de 44, el día se encoge a lo que quepa.
-
-**`Calendar` dibuja siempre seis semanas.** El alto ya no cambia al pasar de un
-mes de cinco semanas a uno de seis, y las flechas no se mueven bajo el dedo. Con
-`fixedWeeks={false}` vuelve a ajustarse a cada mes.
+**Las filas de los menús, de `Select`, de `Command` y de `TimePicker`, y los
+días y flechas de `Calendar`, miden 44px al tocar con el dedo.** Con ratón o
+lápiz siguen en 32. Si siete días de 44 no caben en la caja del calendario, el
+día se encoge a lo que quepa.
 
 ### Añade
 
 **`Drawer`, en `@calumet/elise-ui/drawer`.** La hoja desde abajo del teléfono,
-sobre Radix Dialog: mide lo que su contenido, lleva una agarradera y se cierra
-arrastrándola hacia abajo, tocando fuera o con Escape.
+sobre Radix Dialog: mide lo que su contenido, lleva una agarradera, se apoya
+sobre el teclado y se cierra arrastrándola hacia abajo, tocando fuera o con
+Escape. Un lector de pantalla encuentra un botón de cerrar al principio y al
+final.
 
 **`useIsMobile`, en `@calumet/elise-ui/use-mobile`.** Dice si la ventana está
 por debajo de 768px, para quien arme una capa propia que deba abrirse como hoja
 en el teléfono.
+
+### Corrige
+
+**El borde de `Sheet` sigue al tema.** No tenía color, así que tomaba el del
+texto y salía casi negro, también en el cajón de móvil de `Sidebar`. Ahora usa
+`--border`.
 
 ## `@calumet/elise-ui` 0.66.0
 

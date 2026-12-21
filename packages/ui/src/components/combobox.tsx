@@ -349,6 +349,7 @@ function ComboboxContent({
   children,
   align = "start",
   shouldFilter,
+  style,
   ...props
 }: ComboboxContentProps): React.JSX.Element {
   const mobile = useIsMobile();
@@ -359,6 +360,7 @@ function ComboboxContent({
       padding="none"
       /* El panel copia el ancho del disparador vía la variable de Radix. */
       className={cn(!mobile && "w-(--radix-popover-trigger-width)", className)}
+      style={mobile ? { height: "85dvh", ...style } : style}
       {...props}
     >
       <Command shouldFilter={shouldFilter} className={cn(mobile && "min-h-0 flex-1")}>

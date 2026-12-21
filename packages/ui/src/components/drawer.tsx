@@ -10,7 +10,9 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { DrawerLayer } from "@/lib/drawer-layer";
 import { useFocusReturn } from "@/lib/hooks/use-focus-return";
+import { useElLabel } from "@/lib/i18n";
 
 import {
   DIALOG_BODY,
@@ -21,9 +23,9 @@ import {
 } from "./dialog";
 import { useThemeScope } from "./theme-scope";
 
-const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
-const SETTLE = `500ms ${EASE}`;
-const DISMISS_FRACTION = 0.35;
+const SETTLE = "var(--duration-slow) var(--ease-out)";
+const DISMISS_FRACTION = 1 / 3;
+const NO_DRAG = "button, a, input, select, textarea, [data-drawer-no-drag]";
 const DISMISS_VELOCITY = 0.5;
 const VELOCITY_WINDOW = 100;
 
@@ -120,6 +122,7 @@ function useDrag(
     onPointerDown: (event) => {
       const element = panel.current;
       if (!element || event.button !== 0) return;
+      if (event.target instanceof Element && event.target.closest(NO_DRAG)) return;
       const y = translateY(element);
       place(y, "none");
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -161,6 +164,33 @@ function DrawerContent({
   };
   const overlay = React.useRef<HTMLDivElement>(null);
   const drag = useDrag(panel, overlay);
+  const layer = React.useContext(DrawerLayer) === "popover" ? "z-popover" : undefined;
+  const closeLabel = useElLabel("close");
+
+  React.useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const follow = () => {
+      const element = panel.current;
+      if (!element) return;
+      const covered = window.innerHeight - viewport.height - viewport.offsetTop;
+      element.style.bottom = `${Math.max(0, covered)}px`;
+      element.style.maxHeight = `${viewport.height * 0.85}px`;
+    };
+    follow();
+    viewport.addEventListener("resize", follow);
+    viewport.addEventListener("scroll", follow);
+    return () => {
+      viewport.removeEventListener("resize", follow);
+      viewport.removeEventListener("scroll", follow);
+    };
+  }, []);
+
+  const dismiss = (
+    <DialogPrimitive.Close data-slot="drawer-dismiss" tabIndex={-1} className="sr-only">
+      {closeLabel}
+    </DialogPrimitive.Close>
+  );
 
   return (
     <DialogPrimitive.Portal>
@@ -170,7 +200,8 @@ function DrawerContent({
         style={theme.variables}
         className={cn(
           theme.classes,
-          "fixed inset-0 z-overlay bg-black/50 transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] data-[state=closed]:animate-out data-[state=closed]:fade-out starting:opacity-0",
+          "fixed inset-0 z-overlay bg-black/50 transition-opacity duration-(--duration-slow) ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out starting:opacity-0",
+          layer,
         )}
       />
       <DialogPrimitive.Content
@@ -179,21 +210,24 @@ function DrawerContent({
         style={{ ...theme.variables, ...style }}
         className={cn(
           theme.classes,
-          "fixed inset-x-0 bottom-0 z-modal flex max-h-[85dvh] flex-col overflow-hidden rounded-t-xl border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground shadow-xl transition-[translate] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] outline-none data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=closed]:slide-out-to-bottom starting:translate-y-full",
+          "fixed inset-x-0 bottom-0 z-modal flex max-h-[85dvh] flex-col overflow-hidden rounded-t-xl border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground shadow-xl transition-[translate] duration-(--duration-slow) ease-out outline-none data-[state=closed]:animate-out data-[state=closed]:duration-(--duration-base) data-[state=closed]:slide-out-to-bottom starting:translate-y-full",
+          layer,
           className,
         )}
         {...props}
         {...focusReturn}
       >
+        {dismiss}
         <div
           data-slot="drawer-handle"
           aria-hidden="true"
-          className="flex h-6 shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
+          className="flex h-6 shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing pointer-coarse:h-touch"
           {...drag}
         >
           <div className="h-1 w-10 rounded-full bg-border-strong" />
         </div>
         <Drag.Provider value={drag}>{children}</Drag.Provider>
+        {dismiss}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   );
