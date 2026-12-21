@@ -1108,7 +1108,9 @@ Qué se abre así y qué se queda flotante lo fija
 no lleva aspa y `size` y `align` no aplican; su `className` va al contenido del
 `Drawer` y sus partes toman la forma de las de `Drawer`. Abre con el foco en el
 `Drawer` y no en el primer campo, porque iOS no activa las flechas del teclado
-cuando el foco llega sin que se toque el campo.
+cuando el foco llega sin que se toque el campo. En escritorio abre en su primer
+campo, y el aspa va la última al tabular. Un campo de `Dialog` no lleva
+`autoFocus`, porque ganaría también en el teléfono.
 `AlertDialog` se queda centrado.
 
 `useIsMobile` dice si la ventana está por debajo de ese corte, para quien arma
