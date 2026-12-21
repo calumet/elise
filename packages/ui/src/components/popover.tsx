@@ -1,6 +1,6 @@
 /**
- * Raíz del popover. Guarda si está abierto. En el teléfono se abre como hoja
- * desde abajo.
+ * Raíz del popover. Guarda si está abierto. En el teléfono se abre en un
+ * `Drawer`.
  *
  * @module
  */
@@ -66,8 +66,8 @@ export function PopoverTrigger(
    pulsar el campo para seguir escribiendo lo cerraría. */
 /**
  * Fija a qué elemento se ancla el panel, cuando no es el disparador. En el
- * teléfono la hoja no se ancla a nada y es modal, así que el ancla no hace nada
- * y lo que queda detrás de la hoja no se puede usar mientras esté abierta.
+ * teléfono el `Drawer` no se ancla a nada y es modal, así que el ancla no hace
+ * nada y lo que queda detrás no se puede usar mientras esté abierto.
  */
 export function PopoverAnchor(
   props: React.ComponentProps<typeof PopoverPrimitive.Anchor>,
@@ -136,7 +136,7 @@ function PopoverDrawer({
   );
 }
 
-/** El panel flotante, que se reubica solo si no entra donde debía. En el teléfono es la hoja. */
+/** El panel flotante, que se reubica solo si no entra donde debía. En el teléfono es el `Drawer`. */
 export const PopoverContent: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<PopoverContentProps> &
     React.RefAttributes<React.ComponentRef<typeof PopoverPrimitive.Content>>

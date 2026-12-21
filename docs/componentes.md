@@ -1097,30 +1097,42 @@ panel. `ComboboxContent`, `DatePicker` y `DateField` lo usan por dentro.
 
 Por debajo de 768px, `Popover` se abre como un `Drawer`, y lo heredan los
 combobox, `DateField`, `DatePicker`, `TimePicker` y el filtro de columna de
-`DataTable`. Ahí el `className` de `PopoverContent` va al contenido de la hoja
-y su ancho no rige, porque la hoja ocupa el de la pantalla. `align`, `side`,
+`DataTable`. Ahí el `className` de `PopoverContent` va al contenido del `Drawer`
+y su ancho no rige, porque el `Drawer` ocupa el de la pantalla. `align`, `side`,
 `sideOffset` y el resto de la colocación tampoco aplican, y `PopoverAnchor` no
-ancla nada. El nombre accesible de la hoja es el rótulo de su `PopoverTrigger`.
+ancla nada. El nombre accesible del `Drawer` es el rótulo de su `PopoverTrigger`.
 Qué se abre así y qué se queda flotante lo fija
 [Reglas de interfaz](reglas-ui.md#19-abrir-algo-encima-de-la-pantalla).
+`Dialog` hace lo mismo por debajo de ese corte, y lo heredan `CommandDialog`,
+`ValueField`, `ChecklistDialog` y los diálogos del editor. Ahí `DialogContent`
+no lleva aspa y `size` y `align` no aplican; su `className` va al contenido del
+`Drawer` y sus partes toman la forma de las de `Drawer`. Abre con el foco en el
+`Drawer` y no en el primer campo, porque iOS no activa las flechas del teclado
+cuando el foco llega sin que se toque el campo.
+`AlertDialog` se queda centrado.
+
 `useIsMobile` dice si la ventana está por debajo de ese corte, para quien arma
-una capa propia que deba hacer lo mismo, como `ChecklistDialog` o el formulario
-de enlace del editor.
+una capa propia que deba hacer lo mismo, como el formulario de enlace del
+editor.
 
 #### Drawer
 
-La hoja desde abajo del teléfono. Mide lo que su contenido hasta el 85% del
-alto visible, y lo que pase de ahí se desplaza dentro de `DrawerBody`. Con el
-teclado abierto se apoya encima de él. Arriba lleva una agarradera y no tiene
-aspa. Se cierra arrastrándola hacia abajo desde la agarradera o desde
-`DrawerHeader`, tocando fuera o con Escape, y un lector de pantalla encuentra un
-botón de cerrar al principio y al final. Al soltarla se cierra si bajó más de un
-tercio de su alto o si se soltó con velocidad, y si no, vuelve a su sitio. Un
-botón, un enlace o un campo dentro de la cabecera no arrastran, y
-`data-drawer-no-drag` hace lo mismo con cualquier otro elemento.
+El panel que sube desde el borde de abajo en el teléfono. Mide lo que su
+contenido hasta el 85% del alto visible, y lo que pase de ahí se desplaza: la
+cabecera junto con `DrawerBody`, sin filete, mientras `DrawerFooter` queda fijo
+abajo con sus botones en una fila, a partes iguales. Con el teclado abierto se
+apoya encima de él y llega hasta casi todo el alto que queda, y al enfocar un
+campo deja a la vista el anterior y el siguiente, para que las flechas del
+teclado de iOS salten entre ellos. Arriba lleva una agarradera y no tiene aspa.
+Se cierra arrastrándolo hacia abajo desde la agarradera o desde `DrawerHeader`,
+tocando fuera o con Escape, y un lector de pantalla encuentra un botón de cerrar
+al principio y al final. Al soltarlo se cierra si bajó más de un tercio de su
+alto o si se soltó con velocidad, y si no, vuelve a su sitio. Un botón, un
+enlace o un campo dentro de la cabecera no arrastran, y `data-drawer-no-drag`
+hace lo mismo con cualquier otro elemento.
 
-`Sheet` con `side="bottom"` no se arrastra ni mide su contenido. Para una hoja
-desde abajo se usa `Drawer`.
+`Sheet` con `side="bottom"` no se arrastra ni mide su contenido, así que no
+sustituye a `Drawer`.
 
 ```tsx
 <Drawer open={open} onOpenChange={setOpen}>
@@ -1149,8 +1161,9 @@ para el diálogo modal. Una confirmación abierta desde un menú no necesita ref
 cabecera y pie fijos con su filete, y entre ellos el cuerpo, que es lo único que
 se desplaza. Solo la cabecera va sobre banda tenue; el cuerpo y el pie van en
 blanco, como en el admin de Shopify. Con un formulario largo, el título y las
-acciones no hay que ir a buscarlos al final. La cabecera de `Drawer` no lleva
-banda, porque sigue a la agarradera.
+acciones no hay que ir a buscarlos al final. `Drawer`, y con él `Dialog` en el
+teléfono, es la excepción: su cabecera no lleva banda ni filete y se desplaza
+con el cuerpo, y solo el pie queda fijo.
 
 En `AlertDialog` la cabecera lleva solo el título, y la pregunta va en
 `AlertDialogBody`. Dentro de la cabecera, una confirmación corta queda gris

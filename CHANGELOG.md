@@ -16,7 +16,16 @@ que JSR los publique contra la 0.67.0. `elise-blocks` y `elise-editor` piden la
 `Popover` es un `Drawer`. Ahí no rigen `side`, `align`, `sideOffset`,
 `alignOffset`, las opciones de colisión, `sticky` ni `hideWhenDetached`, el
 ancho de su `className` no cuenta y `PopoverAnchor` no ancla nada. El resto del
-`className` va al contenido de la hoja.
+`className` va al contenido del `Drawer`.
+
+**En el teléfono, `DialogContent` no tiene aspa y no rigen `size` ni `align`.**
+Por debajo de 768px `Dialog` es un `Drawer`: ocupa el ancho de la pantalla, mide
+lo que su contenido hasta el 85% del alto y se cierra arrastrándolo, tocando
+fuera o con Escape. Su `className` va al contenido del `Drawer`. La cabecera se
+desplaza con el cuerpo, sin banda ni filete, y el pie queda fijo abajo con sus
+botones en una fila. Abre con el foco en el `Drawer` y no en el primer campo, así
+que el teclado sale al tocar uno. Lo heredan `CommandDialog`, `ValueField`,
+`ChecklistDialog` y los diálogos del editor. `AlertDialog` se queda centrado.
 
 **`Calendar` dibuja siempre seis semanas, también en escritorio.** Un mes de
 cinco semanas gana una fila vacía abajo, y lo que hay debajo del calendario baja
@@ -26,14 +35,13 @@ ajustarse a cada mes.
 
 ### Cambia
 
-**En el teléfono, `Popover` se abre como hoja desde abajo.** Lo heredan los
+**En el teléfono, `Popover` se abre en un `Drawer`.** Lo heredan los
 combobox, `DateField`, `DatePicker`, `TimePicker` y el filtro de columna de
-`DataTable`. La hoja de un combobox mide el 85% de la pantalla desde que se
+`DataTable`. El `Drawer` de un combobox mide el 85% de la pantalla desde que se
 abre, para que el buscador no baje al escribir. Un `Popover` sin `open`
 controlado sigue abierto al cruzar los 768px, por ejemplo al girar el teléfono.
 
-**`ChecklistDialog` y el formulario de enlace del editor también pasan a hoja
-desde abajo en el teléfono.**
+**El formulario de enlace del editor también pasa a `Drawer` en el teléfono.**
 
 **Las filas de los menús, de `Select`, de `Command` y de `TimePicker`, y los
 días y flechas de `Calendar`, miden 44px al tocar con el dedo.** Con ratón o
@@ -42,15 +50,18 @@ día se encoge a lo que quepa.
 
 ### Añade
 
-**`Drawer`, en `@calumet/elise-ui/drawer`.** La hoja desde abajo del teléfono,
-sobre Radix Dialog: mide lo que su contenido, lleva una agarradera, se apoya
-sobre el teclado y se cierra arrastrándola hacia abajo, tocando fuera o con
-Escape. Un lector de pantalla encuentra un botón de cerrar al principio y al
-final.
+**`Drawer`, en `@calumet/elise-ui/drawer`.** El panel que sube desde el borde
+de abajo en el teléfono, sobre Radix Dialog: mide lo que su contenido, lleva una
+agarradera, se apoya sobre el teclado y crece hasta casi todo el alto que queda,
+desplaza la cabecera con el cuerpo y deja el pie fijo abajo con las acciones en
+una fila, y se cierra arrastrándolo hacia abajo, tocando fuera o con Escape. Al
+enfocar un campo deja a la vista el anterior y el siguiente, para que las
+flechas del teclado de iOS salten entre ellos. Un lector de pantalla encuentra
+un botón de cerrar al principio y al final.
 
 **`useIsMobile`, en `@calumet/elise-ui/use-mobile`.** Dice si la ventana está
-por debajo de 768px, para quien arme una capa propia que deba abrirse como hoja
-en el teléfono.
+por debajo de 768px, para quien arme una capa propia que deba abrirse en un
+`Drawer` en el teléfono.
 
 ### Corrige
 

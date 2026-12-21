@@ -238,48 +238,51 @@ revisa a mano. Los valores de cada token están en
 
 ### 1.9. Abrir algo encima de la pantalla
 
-| Qué se abre                             | Componente                              | En el teléfono   |
-| --------------------------------------- | --------------------------------------- | ---------------- |
-| Una lista de acciones                   | `DropdownMenu`, `ContextMenu`           | Flotante         |
-| Una opción entre pocas                  | `Select`                                | Flotante         |
-| Una opción entre muchas, con buscador   | `Combobox`, `MultiCombobox`             | Hoja desde abajo |
-| Una fecha o una hora                    | `DateField`, `DatePicker`, `TimePicker` | Hoja desde abajo |
-| Un panel propio junto a un control      | `Popover`                               | Hoja desde abajo |
-| Muchas opciones con casillas y pestañas | `ChecklistDialog`                       | Hoja desde abajo |
-| Una confirmación o un formulario corto  | `Dialog`, `AlertDialog`                 | Centrado         |
-| Una ayuda al apuntar o al enfocar       | `Tooltip`, `HoverCard`                  | Flotante         |
+| Qué se abre                             | Componente                              | En el teléfono |
+| --------------------------------------- | --------------------------------------- | -------------- |
+| Una lista de acciones                   | `DropdownMenu`, `ContextMenu`           | Flotante       |
+| Una opción entre pocas                  | `Select`                                | Flotante       |
+| Una opción entre muchas, con buscador   | `Combobox`, `MultiCombobox`             | `Drawer`       |
+| Una fecha o una hora                    | `DateField`, `DatePicker`, `TimePicker` | `Drawer`       |
+| Un panel propio junto a un control      | `Popover`                               | `Drawer`       |
+| Muchas opciones con casillas y pestañas | `ChecklistDialog`                       | `Drawer`       |
+| Un formulario corto                     | `Dialog`                                | `Drawer`       |
+| Una confirmación                        | `AlertDialog`                           | Centrado       |
+| Una ayuda al apuntar o al enfocar       | `Tooltip`, `HoverCard`                  | Flotante       |
 
 El teléfono es todo ancho por debajo de 768px, el corte del prefijo `md:` y el
 mismo en que `Sidebar` pasa a cajón. El `md` de `Container` mide 896 y es otra
 medida.
 
-Un panel flotante se ancla junto al control que lo abre. Una hoja desde abajo
-es un `Drawer`: ocupa el ancho de la pantalla, mide lo que su contenido hasta
-el 85% del alto, lleva una agarradera arriba y no tiene aspa. Se cierra
-arrastrándola hacia abajo, tocando fuera o con Escape. `Sheet` con
+Un panel flotante se ancla junto al control que lo abre. Un `Drawer` sube
+desde el borde de abajo: ocupa el ancho de la pantalla, mide lo que su
+contenido hasta el 85% del alto, lleva una agarradera arriba y no tiene aspa.
+Se cierra arrastrándolo hacia abajo, tocando fuera o con Escape. `Sheet` con
 `side="bottom"` no se arrastra ni mide su contenido, así que no sirve para esto.
 
 Los menús y `Select` se quedan flotantes porque son listas cortas que se cierran
 al elegir, y al tocarlos con el dedo sus filas ya miden 44px
 ([sección 3](#3-lo-que-el-sistema-ya-resuelve)). `Tooltip` y `HoverCard` se
 quedan flotantes porque no se eligen: solo acompañan a su control. Lo demás de
-la tabla pasa a hoja desde abajo en el teléfono, donde un panel flotante solo
+la tabla pasa a `Drawer` en el teléfono, donde un panel flotante solo
 dispone del hueco que deja su control alrededor. La frontera es la misma que
 separa `Select` de `Combobox` en
 [Elegir entre opciones](#13-elegir-entre-opciones), a las veinte opciones, ya
 que a partir de ahí hace falta un buscador y con él llega el teclado.
 
 Cada componente hace el cambio por su cuenta, así que una pantalla nunca elige
-entre `Popover` y `Drawer` según el ancho. `Popover` se abre como hoja desde
-abajo en el teléfono y lo heredan todos los que se arman sobre él;
-`ChecklistDialog` hace lo mismo con su diálogo. Un panel con su propio
-posicionador y el aspecto de `POPOVER_PANEL`, como el formulario de enlace de un
-editor, sigue la misma tabla y en el teléfono también es hoja, salvo que sea un
-menú.
+entre `Popover`, `Dialog` y `Drawer` según el ancho. `Popover` y `Dialog` se
+abren en un `Drawer` en el teléfono y lo heredan todos los que se arman sobre
+ellos, como `ChecklistDialog`. Un panel con su propio posicionador y el aspecto
+de `POPOVER_PANEL`, como el formulario de enlace de un editor, sigue la misma
+tabla y en el teléfono también es `Drawer`, salvo que sea un menú.
 
-`Dialog` se queda centrado porque no se ancla a ningún control. Si su cuerpo es
-una lista larga con buscador, como el de `ChecklistDialog`, pasa a hoja igual
-que un combobox.
+`Dialog` pasa a `Drawer` porque sus campos sacan el teclado, y centrado el
+teclado tapa el pie con sus acciones. En el `Drawer` el pie queda fijo abajo,
+encima del teclado, con las acciones en una fila, y la cabecera se desplaza con
+los campos, así que lo único fijo mientras se escribe son las acciones.
+`AlertDialog` se queda centrado: no tiene campos y hay que responderlo, así que
+no se cierra arrastrándolo ni tocando fuera.
 
 ## 2. Quién es dueño de cada medida
 
@@ -327,7 +330,7 @@ produce el defecto que ya evitan.
 | Repartir las pestañas a lo ancho de la fila  | `TabsList` con `fill`                                                       |
 | El relleno de un panel                       | `padding` en `Box`, `Section`, `PopoverContent` y `TabsContent`             |
 | Buscar sin mayúsculas ni tildes              | `Command`, los combobox, `DataTable` y `ChecklistPicker`                    |
-| Abrir en hoja desde abajo en el teléfono     | `Popover`, lo que se arma sobre él y `ChecklistDialog`                      |
+| Abrir en un `Drawer` en el teléfono          | `Popover`, `Dialog` y lo que se arma sobre ellos                            |
 | El área de una fila o celda que se toca      | Los menús, `Select`, `Command`, `TimePicker`, `NavigationMenu` y `Calendar` |
 
 Una búsqueda ignora mayúsculas y tildes: quien escribe «Mexico» o «alvarez»
@@ -367,19 +370,20 @@ cada componente según dónde vive. En el cajón de `NavigationMenu` una fila mi
 siempre 44, y en su panel de escritorio, 36. En un menú, un `Select`, la lista
 de un combobox, de `Command` o de `TimePicker` y los días y flechas de
 `Calendar` mide 44 con el dedo y 32 con ratón o lápiz. La agarradera de `Drawer`
-se dibuja de 20 y se toca en 44, que suben por encima de la hoja. El navegador distingue los dos casos con la consulta
-`pointer: coarse`, que Tailwind escribe `pointer-coarse:`. `Button` y los campos
+se dibuja de 20 y se toca en 44, que sobresalen por encima de su borde. El
+navegador distingue los dos casos con la consulta `pointer: coarse`, que
+Tailwind escribe `pointer-coarse:`. `Button` y los campos
 no cambian con el puntero: siguen su escala de tamaños, y un botón de icono
 llega al mínimo como se explica arriba.
 
 Los 44 son la medida y no un piso: una retícula no estira sus celdas para llenar
-el ancho de una hoja, y el hueco que sobra queda a los lados. La excepción es la
+el ancho de un `Drawer`, y el hueco que sobra queda a los lados. La excepción es la
 caja en que la fila entera no cabe, como las siete columnas de un mes en un
 teléfono de 320px, donde la celda se encoge a lo que quepa en su caja.
 
 Lo que cambia de contenido mientras se usa no cambia de alto, para que el
 control que se acaba de tocar no se mueva bajo el dedo. `Calendar` dibuja
-siempre seis semanas, también en los meses de cinco, y la hoja de un combobox
+siempre seis semanas, también en los meses de cinco, y el `Drawer` de un combobox
 mide el 85% de la pantalla desde que se abre, así que su buscador no baja al
 escribir.
 

@@ -1,6 +1,6 @@
 /**
- * Hoja que sube desde el borde de abajo, para el teléfono. Se cierra
- * arrastrándola hacia abajo desde la agarradera o la cabecera, tocando fuera o
+ * Panel que sube desde el borde de abajo, para el teléfono. Se cierra
+ * arrastrándolo hacia abajo desde la agarradera o la cabecera, tocando fuera o
  * con Escape, y mide lo que mide su contenido.
  *
  * @module
@@ -10,17 +10,20 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
-import { DrawerLayer } from "@/lib/drawer-layer";
-import { useFocusReturn } from "@/lib/hooks/use-focus-return";
-import { useElLabel } from "@/lib/i18n";
-
 import {
   DIALOG_BODY,
   DIALOG_DESCRIPTION,
   DIALOG_FOOTER,
   DIALOG_HEADER,
   DIALOG_TITLE,
-} from "./dialog";
+  DRAWER_BODY,
+  DRAWER_FOOTER,
+  DRAWER_HEADER,
+} from "@/lib/dialog-classes";
+import { DrawerLayer, InDrawer } from "@/lib/drawer-layer";
+import { useFocusReturn } from "@/lib/hooks/use-focus-return";
+import { useElLabel } from "@/lib/i18n";
+
 import { useThemeScope } from "./theme-scope";
 
 const SETTLE = "var(--duration-slow) var(--ease-out)";
@@ -37,7 +40,7 @@ type DragHandlers = Pick<
 const ChangeOpen = React.createContext<(open: boolean) => void>(() => {});
 const Drag = React.createContext<DragHandlers>({});
 
-/** Raíz de la hoja. Guarda si está abierta. */
+/** Raíz del drawer. Guarda si está abierto. */
 function Drawer({
   open: openProp,
   defaultOpen,
@@ -65,14 +68,14 @@ function Drawer({
   );
 }
 
-/** El control que abre la hoja. */
+/** El control que abre el drawer. */
 function DrawerTrigger(
   props: React.ComponentProps<typeof DialogPrimitive.Trigger>,
 ): React.JSX.Element {
   return <DialogPrimitive.Trigger data-slot="drawer-trigger" {...props} />;
 }
 
-/** Cierra la hoja. */
+/** Cierra el drawer. */
 function DrawerClose(props: React.ComponentProps<typeof DialogPrimitive.Close>): React.JSX.Element {
   return <DialogPrimitive.Close data-slot="drawer-close" {...props} />;
 }
@@ -144,7 +147,7 @@ function useDrag(
   };
 }
 
-/** La hoja, con su agarradera arriba. */
+/** El panel, con su agarradera arriba. */
 function DrawerContent({
   ref,
   className,
@@ -170,19 +173,50 @@ function DrawerContent({
   React.useEffect(() => {
     const viewport = window.visualViewport;
     if (!viewport) return;
+    const reveal = (element: HTMLElement) => {
+      const field = document.activeElement;
+      if (!(field instanceof HTMLElement) || !element.contains(field)) return;
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+      const scroller = element.querySelector<HTMLElement>("[data-slot=drawer-scroll]");
+      if (!scroller) return;
+      const area = scroller.getBoundingClientRect();
+      const footer = scroller.querySelector("[data-slot=drawer-footer]");
+      const box = {
+        top: area.top,
+        bottom: footer ? footer.getBoundingClientRect().top : area.bottom,
+      };
+      const top = box.top;
+      const fields = [
+        ...scroller.querySelectorAll<HTMLElement>("input:not([type=hidden]), textarea, select"),
+      ];
+      const index = fields.indexOf(field);
+      const own = field.getBoundingClientRect();
+      const before = index > 0 ? fields[index - 1]!.getBoundingClientRect() : own;
+      const after =
+        index >= 0 && index < fields.length - 1 ? fields[index + 1]!.getBoundingClientRect() : own;
+      const from = Math.min(own.top, (before.top + before.bottom) / 2);
+      const to = Math.max(own.bottom, (after.top + after.bottom) / 2);
+      if (to - from > box.bottom - top) {
+        if (own.bottom > box.bottom || own.top < top) scroller.scrollTop += own.top - top - 16;
+      } else if (to > box.bottom) scroller.scrollTop += to - box.bottom + 16;
+      else if (from < top) scroller.scrollTop -= top - from + 16;
+    };
     const follow = () => {
       const element = panel.current;
       if (!element) return;
       const covered = window.innerHeight - viewport.height - viewport.offsetTop;
       element.style.bottom = `${Math.max(0, covered)}px`;
-      element.style.maxHeight = `${viewport.height * 0.85}px`;
+      element.style.maxHeight = `${covered > 0 ? viewport.height - 8 : viewport.height * 0.85}px`;
+      reveal(element);
     };
     follow();
     viewport.addEventListener("resize", follow);
     viewport.addEventListener("scroll", follow);
+    document.addEventListener("focusin", follow);
     return () => {
       viewport.removeEventListener("resize", follow);
       viewport.removeEventListener("scroll", follow);
+      document.removeEventListener("focusin", follow);
     };
   }, []);
 
@@ -230,7 +264,9 @@ function DrawerContent({
           data-slot="drawer-scroll"
           className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
         >
-          <Drag.Provider value={drag}>{children}</Drag.Provider>
+          <Drag.Provider value={drag}>
+            <InDrawer.Provider value={true}>{children}</InDrawer.Provider>
+          </Drag.Provider>
         </div>
         {dismiss}
       </DialogPrimitive.Content>
@@ -238,27 +274,35 @@ function DrawerContent({
   );
 }
 
-/** La cabecera fija. También arrastra la hoja. */
+/** La cabecera, que se desplaza con el contenido. También arrastra el drawer. */
 function DrawerHeader({ className, ...props }: React.ComponentProps<"div">): React.JSX.Element {
   const drag = React.useContext(Drag);
   return (
     <div
       data-slot="drawer-header"
-      className={cn(DIALOG_HEADER, "touch-none bg-transparent pt-1", className)}
+      className={cn(DIALOG_HEADER, DRAWER_HEADER, className)}
       {...drag}
       {...props}
     />
   );
 }
 
-/** El cuerpo, lo único que se desplaza. */
+/** El cuerpo. Se desplaza junto con la cabecera. */
 function DrawerBody({ className, ...props }: React.ComponentProps<"div">): React.JSX.Element {
-  return <div data-slot="drawer-body" className={cn(DIALOG_BODY, className)} {...props} />;
+  return (
+    <div data-slot="drawer-body" className={cn(DIALOG_BODY, DRAWER_BODY, className)} {...props} />
+  );
 }
 
-/** El pie fijo, donde van las acciones. */
+/** El pie fijo abajo, con las acciones en una fila. */
 function DrawerFooter({ className, ...props }: React.ComponentProps<"div">): React.JSX.Element {
-  return <div data-slot="drawer-footer" className={cn(DIALOG_FOOTER, className)} {...props} />;
+  return (
+    <div
+      data-slot="drawer-footer"
+      className={cn(DIALOG_FOOTER, DRAWER_FOOTER, className)}
+      {...props}
+    />
+  );
 }
 
 /** El título, que anuncia el lector de pantalla al abrirla. */

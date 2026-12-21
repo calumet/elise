@@ -152,7 +152,7 @@ const DialogsDemo = () => {
 
       <Drawer>
         <DrawerTrigger asChild>
-          <Button variant="outline">Hoja desde abajo</Button>
+          <Button variant="outline">Drawer</Button>
         </DrawerTrigger>
         <DrawerContent>
           <DrawerHeader>
