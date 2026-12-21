@@ -124,7 +124,7 @@ function PopoverDrawer({
     >
       <div
         className={cn(
-          "flex min-h-0 flex-1 flex-col items-center overflow-y-auto",
+          "flex min-h-0 flex-1 flex-col overflow-y-auto",
           padding === "base" && "px-4 pb-4",
           className,
           "w-full max-w-none",
