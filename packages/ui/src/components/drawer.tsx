@@ -91,7 +91,11 @@ function useDrag(
   overlay: React.RefObject<HTMLDivElement | null>,
 ): DragHandlers {
   const changeOpen = React.useContext(ChangeOpen);
-  const drag = React.useRef<{ origin: number; samples: { y: number; t: number }[] } | null>(null);
+  const drag = React.useRef<{
+    start: number;
+    origin: number;
+    samples: { y: number; t: number }[];
+  } | null>(null);
 
   const place = (y: number, transition: string) => {
     const element = panel.current;
@@ -115,7 +119,11 @@ function useDrag(
     const first = recent[0] ?? current.samples[current.samples.length - 1];
     const elapsed = event.timeStamp - first.t;
     const velocity = elapsed > 0 ? (event.clientY - first.y) / elapsed : 0;
-    if (y > element.offsetHeight * DISMISS_FRACTION || velocity > DISMISS_VELOCITY) {
+    const outside =
+      event.type === "pointerup" &&
+      Math.abs(event.clientY - current.start) < 4 &&
+      current.start < element.getBoundingClientRect().top;
+    if (outside || y > element.offsetHeight * DISMISS_FRACTION || velocity > DISMISS_VELOCITY) {
       changeOpen(false);
     } else {
       place(0, SETTLE);
@@ -131,6 +139,7 @@ function useDrag(
       place(y, "none");
       event.currentTarget.setPointerCapture(event.pointerId);
       drag.current = {
+        start: event.clientY,
         origin: event.clientY - y,
         samples: [{ y: event.clientY, t: event.timeStamp }],
       };
