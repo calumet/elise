@@ -28,6 +28,7 @@ import { useThemeScope } from "./theme-scope";
 
 const SETTLE = "var(--duration-slow) var(--ease-out)";
 const DISMISS_FRACTION = 1 / 3;
+const FIELDS = "input:not([type=hidden]), textarea, select, [contenteditable=true]";
 const NO_DRAG = "button, a, input, select, textarea, [data-drawer-no-drag]";
 const DISMISS_VELOCITY = 0.5;
 const VELOCITY_WINDOW = 100;
@@ -160,7 +161,9 @@ function DrawerContent({
   const theme = useThemeScope();
   const focusReturn = useFocusReturn(onOpenAutoFocus, onCloseAutoFocus);
   const panel = React.useRef<HTMLDivElement | null>(null);
+  const page = React.useRef(0);
   const setPanel = (node: HTMLDivElement | null) => {
+    if (node && !panel.current) page.current = window.scrollY;
     panel.current = node;
     if (typeof ref === "function") ref(node);
     else if (ref) ref.current = node;
@@ -173,50 +176,55 @@ function DrawerContent({
   React.useEffect(() => {
     const viewport = window.visualViewport;
     if (!viewport) return;
-    const reveal = (element: HTMLElement) => {
+    const typing = (element: HTMLElement) => {
       const field = document.activeElement;
-      if (!(field instanceof HTMLElement) || !element.contains(field)) return;
-      if (window.scrollY !== 0) window.scrollTo(0, 0);
-      const scroller = element.querySelector<HTMLElement>("[data-slot=drawer-scroll]");
-      if (!scroller) return;
-      const area = scroller.getBoundingClientRect();
+      return field instanceof HTMLElement && element.contains(field) && field.matches(FIELDS)
+        ? field
+        : null;
+    };
+    const reveal = () => {
+      const element = panel.current;
+      const field = element && typing(element);
+      const scroller = element?.querySelector<HTMLElement>("[data-slot=drawer-scroll]");
+      if (!field || !scroller) return;
       const footer = scroller.querySelector("[data-slot=drawer-footer]");
-      const box = {
-        top: area.top,
-        bottom: footer ? footer.getBoundingClientRect().top : area.bottom,
-      };
-      const top = box.top;
-      const fields = [
-        ...scroller.querySelectorAll<HTMLElement>("input:not([type=hidden]), textarea, select"),
-      ];
+      const top = scroller.getBoundingClientRect().top;
+      const bottom = (footer ?? scroller).getBoundingClientRect()[footer ? "top" : "bottom"];
+      const fields = [...scroller.querySelectorAll<HTMLElement>(FIELDS)];
       const index = fields.indexOf(field);
       const own = field.getBoundingClientRect();
-      const before = index > 0 ? fields[index - 1]!.getBoundingClientRect() : own;
-      const after =
-        index >= 0 && index < fields.length - 1 ? fields[index + 1]!.getBoundingClientRect() : own;
+      const before = fields[index - 1]?.getBoundingClientRect() ?? own;
+      const after = fields[index + 1]?.getBoundingClientRect() ?? own;
       const from = Math.min(own.top, (before.top + before.bottom) / 2);
       const to = Math.max(own.bottom, (after.top + after.bottom) / 2);
-      if (to - from > box.bottom - top) {
-        if (own.bottom > box.bottom || own.top < top) scroller.scrollTop += own.top - top - 16;
-      } else if (to > box.bottom) scroller.scrollTop += to - box.bottom + 16;
+      if (to - from > bottom - top) {
+        if (own.bottom > bottom || own.top < top) scroller.scrollTop += own.top - top - 16;
+      } else if (to > bottom) scroller.scrollTop += to - bottom + 16;
       else if (from < top) scroller.scrollTop -= top - from + 16;
     };
     const follow = () => {
       const element = panel.current;
       if (!element) return;
-      const covered = window.innerHeight - viewport.height - viewport.offsetTop;
+      const field = typing(element);
+      if (field && window.scrollY !== page.current) window.scrollTo({ top: page.current });
+      const covered = field ? window.innerHeight - viewport.height - viewport.offsetTop : 0;
       element.style.bottom = `${Math.max(0, covered)}px`;
-      element.style.maxHeight = `${covered > 0 ? viewport.height - 8 : viewport.height * 0.85}px`;
-      reveal(element);
+      element.style.maxHeight = covered > 0 ? `${viewport.height - 8}px` : "";
+    };
+    const settle = () => {
+      follow();
+      reveal();
     };
     follow();
-    viewport.addEventListener("resize", follow);
+    viewport.addEventListener("resize", settle);
     viewport.addEventListener("scroll", follow);
-    document.addEventListener("focusin", follow);
+    document.addEventListener("focusin", settle);
+    document.addEventListener("focusout", follow);
     return () => {
-      viewport.removeEventListener("resize", follow);
+      viewport.removeEventListener("resize", settle);
       viewport.removeEventListener("scroll", follow);
-      document.removeEventListener("focusin", follow);
+      document.removeEventListener("focusin", settle);
+      document.removeEventListener("focusout", follow);
     };
   }, []);
 
