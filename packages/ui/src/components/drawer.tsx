@@ -210,7 +210,7 @@ function DrawerContent({
         style={{ ...theme.variables, ...style }}
         className={cn(
           theme.classes,
-          "fixed inset-x-0 bottom-0 z-modal flex max-h-[85dvh] flex-col overflow-hidden rounded-t-xl border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground shadow-xl transition-[translate] duration-(--duration-slow) ease-out outline-none data-[state=closed]:animate-out data-[state=closed]:duration-(--duration-base) data-[state=closed]:slide-out-to-bottom starting:translate-y-full",
+          "fixed inset-x-0 bottom-0 z-modal flex max-h-[85dvh] flex-col rounded-t-xl border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground shadow-xl transition-[translate] duration-(--duration-slow) ease-out outline-none after:absolute after:inset-x-0 after:top-full after:h-[50dvh] after:bg-inherit data-[state=closed]:animate-out data-[state=closed]:duration-(--duration-base) data-[state=closed]:slide-out-to-bottom starting:translate-y-full",
           layer,
           className,
         )}
@@ -221,10 +221,10 @@ function DrawerContent({
         <div
           data-slot="drawer-handle"
           aria-hidden="true"
-          className="flex h-6 shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing pointer-coarse:h-touch"
+          className="relative flex h-5 shrink-0 cursor-grab touch-none justify-center pt-2 before:absolute before:inset-x-0 before:bottom-0 before:h-touch active:cursor-grabbing"
           {...drag}
         >
-          <div className="h-1 w-10 rounded-full bg-border-strong" />
+          <div className="h-1.5 w-12 rounded-full bg-border-strong" />
         </div>
         <Drag.Provider value={drag}>{children}</Drag.Provider>
         {dismiss}

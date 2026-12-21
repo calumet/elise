@@ -367,7 +367,7 @@ cada componente según dónde vive. En el cajón de `NavigationMenu` una fila mi
 siempre 44, y en su panel de escritorio, 36. En un menú, un `Select`, la lista
 de un combobox, de `Command` o de `TimePicker` y los días y flechas de
 `Calendar` mide 44 con el dedo y 32 con ratón o lápiz. La agarradera de `Drawer`
-también sube a 44. El navegador distingue los dos casos con la consulta
+se dibuja de 20 y se toca en 44, que suben por encima de la hoja. El navegador distingue los dos casos con la consulta
 `pointer: coarse`, que Tailwind escribe `pointer-coarse:`. `Button` y los campos
 no cambian con el puntero: siguen su escala de tamaños, y un botón de icono
 llega al mínimo como se explica arriba.
