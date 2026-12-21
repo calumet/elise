@@ -3,6 +3,41 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.67.0, `@calumet/elise-blocks` 0.8.0 y `@calumet/elise-editor` 0.4.0
+
+`elise-alerts` 0.5.6, `elise-forms` 0.4.3, `elise-tables` 0.11.2,
+`elise-themes` 0.3.5 y `elise-toasts` 0.6.6 suben un parche, sin cambios, para
+que JSR los publique contra la 0.67.0. `elise-blocks` y `elise-editor` piden la
+0.67.0.
+
+### Cambia
+
+**En el teléfono, `Popover` se abre como hoja desde abajo.** Por debajo de
+768px es un `Drawer`, y lo heredan los combobox, `DateField`, `DatePicker`,
+`TimePicker` y el filtro de columna de `DataTable`. El ancho, `align`, `side` y
+`sideOffset` de `PopoverContent` solo rigen en escritorio.
+
+**`ChecklistDialog` y el formulario de enlace del editor también pasan a hoja
+desde abajo en el teléfono.**
+
+**Las filas de los menús, de `Select` y de `Command` y los días de `Calendar`
+miden 44px al tocar con el dedo.** Con ratón o lápiz siguen en 32. En una
+pantalla donde no caben siete días de 44, el día se encoge a lo que quepa.
+
+**`Calendar` dibuja siempre seis semanas.** El alto ya no cambia al pasar de un
+mes de cinco semanas a uno de seis, y las flechas no se mueven bajo el dedo. Con
+`fixedWeeks={false}` vuelve a ajustarse a cada mes.
+
+### Añade
+
+**`Drawer`, en `@calumet/elise-ui/drawer`.** La hoja desde abajo del teléfono,
+sobre Radix Dialog: mide lo que su contenido, lleva una agarradera y se cierra
+arrastrándola hacia abajo, tocando fuera o con Escape.
+
+**`useIsMobile`, en `@calumet/elise-ui/use-mobile`.** Dice si la ventana está
+por debajo de 768px, para quien arme una capa propia que deba abrirse como hoja
+en el teléfono.
+
 ## `@calumet/elise-ui` 0.66.0
 
 `elise-alerts` 0.5.5, `elise-blocks` 0.7.13, `elise-editor` 0.3.8,
