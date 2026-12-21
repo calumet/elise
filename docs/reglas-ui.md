@@ -236,6 +236,48 @@ y los estados como trazo, y `accent` fuera de lo elegido
 revisa a mano. Los valores de cada token están en
 [Temas](temas.md#valores-por-defecto).
 
+### 1.9. Abrir algo encima de la pantalla
+
+| Qué se abre                             | Componente                              | En el teléfono   |
+| --------------------------------------- | --------------------------------------- | ---------------- |
+| Una lista de acciones                   | `DropdownMenu`, `ContextMenu`           | Flotante         |
+| Una opción entre pocas                  | `Select`                                | Flotante         |
+| Una opción entre muchas, con buscador   | `Combobox`, `MultiCombobox`             | Hoja desde abajo |
+| Una fecha o una hora                    | `DateField`, `DatePicker`, `TimePicker` | Hoja desde abajo |
+| Un panel propio junto a un control      | `Popover`                               | Hoja desde abajo |
+| Muchas opciones con casillas y pestañas | `ChecklistDialog`                       | Hoja desde abajo |
+| Una confirmación o un formulario corto  | `Dialog`, `AlertDialog`                 | Centrado         |
+
+El teléfono es todo ancho por debajo de 768px, el corte del prefijo `md:` y el
+mismo en que `Sidebar` pasa a cajón. El `md` de `Container` mide 896 y es otra
+medida.
+
+Un panel flotante se ancla junto al control que lo abre. Una hoja desde abajo
+es un `Drawer`: ocupa el ancho de la pantalla, mide lo que su contenido hasta
+el 85% del alto, lleva una agarradera arriba y no tiene aspa. Se cierra
+arrastrándola hacia abajo, tocando fuera o con Escape.
+
+Los menús y `Select` se quedan flotantes porque son listas cortas que se cierran
+al elegir, y al tocarlos con el dedo sus filas ya miden 44px
+([sección 3](#3-lo-que-el-sistema-ya-resuelve)). Lo demás que se abre desde un
+control pasa a hoja desde abajo en el teléfono, donde un panel flotante solo
+dispone del hueco que deja su control alrededor. La frontera es la misma que
+separa `Select` de `Combobox` en
+[Elegir entre opciones](#13-elegir-entre-opciones), a las veinte opciones, ya
+que a partir de ahí hace falta un buscador y con él llega el teclado.
+
+Cada componente hace el cambio por su cuenta, así que una pantalla nunca elige
+entre `Popover` y `Drawer` según el ancho. `Popover` se abre como hoja desde
+abajo en el teléfono y lo heredan todos los que se arman sobre él;
+`ChecklistDialog` hace lo mismo con su diálogo. Un panel con su propio
+posicionador y el aspecto de `POPOVER_PANEL`, como el formulario de enlace de un
+editor, sigue la misma tabla y en el teléfono también es hoja, salvo que sea un
+menú.
+
+`Dialog` se queda centrado porque no se ancla a ningún control. Si su cuerpo es
+una lista larga con buscador, como el de `ChecklistDialog`, pasa a hoja igual
+que un combobox.
+
 ## 2. Quién es dueño de cada medida
 
 Ninguna pantalla declara sus propios valores. Cuando un componente necesita una
@@ -244,6 +286,7 @@ medida, la toma de quien la posee.
 | Medida                | Dueño               | Valores                                                                       |
 | --------------------- | ------------------- | ----------------------------------------------------------------------------- |
 | Ancho de una pantalla | `Container`         | `xs` 512, `sm` 672, `reading` 768, `md` 896, `lg` 1152, `xl` 1280, `full`     |
+| Corte del teléfono    | El prefijo `md:`    | Por debajo de 768 px es teléfono                                              |
 | Contorno de un marco  | `SURFACE`           | Lo comparten `Card`, `Table` y `DataTable`                                    |
 | Espaciado             | `Box` y los `Stack` | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16                                            |
 | Tamaño de texto       | `Text`              | 11, 12, 13, 14, 16, 20, 24, 30 px                                             |
@@ -281,6 +324,8 @@ produce el defecto que ya evitan.
 | Repartir las pestañas a lo ancho de la fila  | `TabsList` con `fill`                                           |
 | El relleno de un panel                       | `padding` en `Box`, `Section`, `PopoverContent` y `TabsContent` |
 | Buscar sin mayúsculas ni tildes              | `Command`, los combobox, `DataTable` y `ChecklistPicker`        |
+| Abrir en hoja desde abajo en el teléfono     | `Popover`, lo que se arma sobre él y `ChecklistDialog`          |
+| El área de lo que se toca                    | Los menús, `Select`, `Command`, `NavigationMenu` y `Calendar`   |
 
 Una búsqueda ignora mayúsculas y tildes: quien escribe «Mexico» o «alvarez»
 espera encontrar «México» y «Álvarez». Una lista que se filtra en memoria fuera
@@ -313,9 +358,23 @@ Lo que alinea es el glifo y no la caja, así que la caja acaba metida en el
 relleno en los dos casos. `Bleed` no sirve para esto, que saca contenido hasta
 el borde y eso es otra cosa.
 
-Una fila de 44px en un cajón de móvil no es espaciado suelto, sino el mínimo de
-área de toque, el mismo escalón que `Button` con `size="xl"`. Donde el puntero
-es fino las filas bajan solas: en el popover de escritorio miden 36 y 32px.
+Lo que se toca con el dedo mide 44px, el mínimo de área de toque y el mismo
+escalón que `Button` con `size="xl"`. Vale para una fila de lista y para una
+celda de una retícula, y lo pone cada componente según dónde vive. En el cajón
+de `NavigationMenu` una fila mide siempre 44, y en su panel de escritorio, 36.
+En un menú, un `Select`, la lista de un combobox o de `Command` y los días y
+flechas de `Calendar` mide 44 con el dedo y 32 con ratón o lápiz. El navegador
+distingue los dos casos con la consulta `pointer: coarse`, que Tailwind escribe
+`pointer-coarse:`.
+
+Los 44 son la medida y no un piso: una retícula no estira sus celdas para llenar
+el ancho de una hoja, y el hueco que sobra queda a los lados. La excepción es la
+pantalla en que la fila entera no cabe, como las siete columnas de un mes en un
+teléfono de 320px, donde la celda se encoge a lo que quepa.
+
+Una retícula que cambia de contenido mientras se usa no cambia de alto, para que
+el control que se acaba de tocar no se mueva bajo el dedo. `Calendar` dibuja
+siempre seis semanas, también en los meses de cinco.
 
 Sobre una superficie invertida o sobre el riel de navegación, `tone="muted"` y
 `text-muted-foreground` ya resuelven contra ella: la superficie declara su propio

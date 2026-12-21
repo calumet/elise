@@ -1,6 +1,6 @@
 # Componentes
 
-`@calumet/elise-ui` exporta 91 subrutas de componente, la mayoría construidas sobre [Radix UI Primitives](https://www.radix-ui.com/primitives). Todos son accesibles y se estilizan con Tailwind CSS. Los más antiguos usan `React.forwardRef`; los nuevos son funciones planas al estilo de React 19, donde `ref` llega como prop normal (ver [CONTRIBUTING.md](../CONTRIBUTING.md)).
+`@calumet/elise-ui` exporta 94 subrutas de componente, la mayoría construidas sobre [Radix UI Primitives](https://www.radix-ui.com/primitives). Todos son accesibles y se estilizan con Tailwind CSS. Los más antiguos usan `React.forwardRef`; los nuevos son funciones planas al estilo de React 19, donde `ref` llega como prop normal (ver [CONTRIBUTING.md](../CONTRIBUTING.md)).
 
 > Antes de usar los componentes, completa el setup de Tailwind CSS v4 (Vite + `@tailwindcss/vite`) de la [Guía de inicio](guia-inicio.md).
 
@@ -1086,21 +1086,57 @@ vacía: el título sube a `text-xl` y el icono a 24px. `EmptyStateMedia` con
 | ---------------------------------------------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------- |
 | Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription | `@calumet/elise-ui/dialog`     | [Dialog](https://www.radix-ui.com/primitives/docs/components/dialog)        |
 | Popover, PopoverTrigger, PopoverContent                                            | `@calumet/elise-ui/popover`    | [Popover](https://www.radix-ui.com/primitives/docs/components/popover)      |
+| Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerBody, DrawerFooter       | `@calumet/elise-ui/drawer`     | [Dialog](https://www.radix-ui.com/primitives/docs/components/dialog)        |
 | HoverCard, HoverCardTrigger, HoverCardContent                                      | `@calumet/elise-ui/hover-card` | [HoverCard](https://www.radix-ui.com/primitives/docs/components/hover-card) |
 | Tooltip, TooltipProvider, TooltipTrigger, TooltipContent                           | `@calumet/elise-ui/tooltip`    | [Tooltip](https://www.radix-ui.com/primitives/docs/components/tooltip)      |
+| useIsMobile                                                                        | `@calumet/elise-ui/use-mobile` | —                                                                           |
 
 `PopoverContent` trae relleno. Con `padding="none"` lo quita, para lo que ya
 trae el suyo, como un `Command`, cuyas filas y buscador llegan así al borde del
 panel. `ComboboxContent`, `DatePicker` y `DateField` lo usan por dentro.
 
+#### En el teléfono
+
+Por debajo de 768px, `Popover` se abre como un `Drawer`, y lo heredan los
+combobox, `DateField`, `DatePicker`, `TimePicker` y el filtro de columna de
+`DataTable`. La hoja ocupa el ancho de la pantalla, así que el ancho que se le
+pase a `PopoverContent` solo rige en escritorio. `align`, `side` y `sideOffset`
+tampoco aplican ahí. Su nombre accesible es el rótulo del disparador. Qué se
+abre así y qué se queda flotante lo fija
+[Reglas de interfaz](reglas-ui.md#19-abrir-algo-encima-de-la-pantalla).
+
+`Drawer` es la hoja desde abajo. Mide lo que su contenido hasta el 85% del alto
+de la pantalla, y lo que pase de ahí se desplaza dentro de `DrawerBody`. Arriba
+lleva una agarradera y no tiene aspa. Se cierra arrastrándola hacia abajo desde
+la agarradera o desde `DrawerHeader`, tocando fuera o con Escape. Al soltarla se
+cierra si bajó más de un tercio de su alto o si se soltó con velocidad, y si no,
+vuelve a su sitio. Las partes son las de `Dialog`: `DrawerHeader`,
+`DrawerTitle`, `DrawerDescription`, `DrawerBody`, `DrawerFooter` y
+`DrawerClose`.
+
+```tsx
+<Drawer open={open} onOpenChange={setOpen}>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Enlace</DrawerTitle>
+    </DrawerHeader>
+    <DrawerBody>…</DrawerBody>
+  </DrawerContent>
+</Drawer>
+```
+
+`useIsMobile` dice si la ventana está por debajo de ese corte. Lo usa quien arma
+una capa propia que deba hacer lo mismo, como `ChecklistDialog` o el formulario
+de enlace del editor.
+
 #### A dónde vuelve el foco
 
-Al cerrarse, `Dialog`, `AlertDialog` y `Sheet` devuelven el foco a su disparador
-o al elemento que lo tenía al abrirse. Si ya no está en la página, como el ítem
-de un menú que se cerró al abrir una confirmación, va al último elemento que
-tuvo el foco y sigue en la página, que en ese caso es el botón del menú. Es lo
-que hacen Headless UI y Base UI, y lo que pide la guía de WAI-ARIA para el
-diálogo modal. Una confirmación abierta desde un menú no necesita ref ni
+Al cerrarse, `Dialog`, `AlertDialog`, `Sheet` y `Drawer` devuelven el foco a su
+disparador o al elemento que lo tenía al abrirse. Si ya no está en la página,
+como el ítem de un menú que se cerró al abrir una confirmación, va al último
+elemento que tuvo el foco y sigue en la página, que en ese caso es el botón del
+menú. Es lo que hacen Headless UI y Base UI, y lo que pide la guía de WAI-ARIA
+para el diálogo modal. Una confirmación abierta desde un menú no necesita ref ni
 `onCloseAutoFocus`; si se pasa uno con `preventDefault`, manda el suyo.
 
 #### Las tres zonas

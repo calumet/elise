@@ -92,7 +92,7 @@ function SheetContent({
           /* Sin hueco entre las zonas y sobre la superficie de tarjeta, que es
              lo que hace el panel del diálogo: los filetes de la cabecera y del
              pie son lo que las separa, y el cuerpo no trae fondo propio. */
-          "fixed z-modal flex flex-col overflow-hidden bg-card text-card-foreground shadow-xl transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-300",
+          "fixed z-modal flex flex-col overflow-hidden border-border bg-card text-card-foreground shadow-xl transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-300",
           side === "right" &&
             "inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm",
           side === "left" &&

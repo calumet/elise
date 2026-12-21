@@ -35,6 +35,7 @@ function Calendar({
   className,
   classNames,
   showOutsideDays = false,
+  fixedWeeks = true,
   captionLayout = "label",
   buttonVariant = "ghost",
   locale,
@@ -75,8 +76,9 @@ function Calendar({
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
+      fixedWeeks={fixedWeeks}
       className={cn(
-        "group/calendar bg-background p-3 [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        "group/calendar bg-background p-3 [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent pointer-coarse:[--cell-size:min(var(--spacing-touch),calc((100vw-1.5rem)/7))]",
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className,
@@ -150,6 +152,7 @@ function Calendar({
            pequeña, para que el corte se lea como un dobladillo y no como si el
            rango terminara en el sábado. */
         week: cn(
+          "h-(--cell-size)",
           "[&>td:first-child>button[data-range-middle=true]]:rounded-l-[0.25rem]",
           "[&>td:last-child>button[data-range-middle=true]]:rounded-r-[0.25rem]",
           defaultClassNames.week,

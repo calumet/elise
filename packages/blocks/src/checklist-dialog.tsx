@@ -1,6 +1,7 @@
 /**
  * Elegir con {@link ChecklistPicker} dentro de un diálogo que aplica o cancela:
- * cada apertura parte de lo aplicado, y lo marcado no sale hasta aplicar.
+ * cada apertura parte de lo aplicado, y lo marcado no sale hasta aplicar. En el
+ * teléfono el diálogo es una hoja desde abajo.
  *
  * @module
  */
@@ -15,6 +16,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@calumet/elise-ui/dialog";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@calumet/elise-ui/drawer";
+import { useIsMobile } from "@calumet/elise-ui/use-mobile";
 import * as React from "react";
 
 import { ChecklistPicker, type ChecklistPickerProps } from "./checklist-picker";
@@ -37,27 +48,57 @@ export type ChecklistDialogProps = Omit<ChecklistPickerProps, "selected" | "onTo
   cancelLabel?: string;
 };
 
+const DIALOG_PARTS = {
+  Header: DialogHeader,
+  Title: DialogTitle,
+  Description: DialogDescription,
+  Footer: DialogFooter,
+  Close: DialogClose,
+};
+
+const DRAWER_PARTS = {
+  Header: DrawerHeader,
+  Title: DrawerTitle,
+  Description: DrawerDescription,
+  Footer: DrawerFooter,
+  Close: DrawerClose,
+};
+
 /**
  * Elegir con {@link ChecklistPicker} dentro de un diálogo con Aplicar y Cancelar.
  *
  * El borrador vive dentro y se descarta al cerrar sin aplicar. Los textos por
- * defecto salen del namespace `ui` de `elise-i18n`.
+ * defecto salen del namespace `ui` de `elise-i18n`. En el teléfono se abre como
+ * hoja desde abajo.
  */
 export function ChecklistDialog({
   open,
   onOpenChange,
   ...props
 }: ChecklistDialogProps): React.JSX.Element {
+  const mobile = useIsMobile();
+  const describedBy = !props.description && { "aria-describedby": undefined };
+
+  if (mobile) {
+    return (
+      <Drawer open={open} onOpenChange={onOpenChange}>
+        <DrawerContent {...describedBy}>
+          <ChecklistDialogBody parts={DRAWER_PARTS} {...props} />
+        </DrawerContent>
+      </Drawer>
+    );
+  }
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="md" {...(!props.description && { "aria-describedby": undefined })}>
-        <ChecklistDialogBody {...props} />
+      <DialogContent size="md" {...describedBy}>
+        <ChecklistDialogBody parts={DIALOG_PARTS} {...props} />
       </DialogContent>
     </Dialog>
   );
 }
 
 function ChecklistDialogBody({
+  parts: { Header, Title, Description, Footer, Close },
   title,
   description,
   selected,
@@ -65,17 +106,19 @@ function ChecklistDialogBody({
   applyLabel,
   cancelLabel,
   ...picker
-}: Omit<ChecklistDialogProps, "open" | "onOpenChange">): React.JSX.Element {
+}: Omit<ChecklistDialogProps, "open" | "onOpenChange"> & {
+  parts: typeof DIALOG_PARTS | typeof DRAWER_PARTS;
+}): React.JSX.Element {
   const defaultApply = useElLabel("checklistDialogApply");
   const defaultCancel = useElLabel("checklistDialogCancel");
   const [draft, setDraft] = React.useState(selected);
 
   return (
     <>
-      <DialogHeader>
-        <DialogTitle>{title}</DialogTitle>
-        {description && <DialogDescription>{description}</DialogDescription>}
-      </DialogHeader>
+      <Header>
+        <Title>{title}</Title>
+        {description && <Description>{description}</Description>}
+      </Header>
       <ChecklistPicker
         {...picker}
         selected={draft}
@@ -88,14 +131,14 @@ function ChecklistDialogBody({
           })
         }
       />
-      <DialogFooter>
-        <DialogClose asChild>
+      <Footer>
+        <Close asChild>
           <Button variant="outline">{cancelLabel ?? defaultCancel}</Button>
-        </DialogClose>
-        <DialogClose asChild>
+        </Close>
+        <Close asChild>
           <Button onClick={() => onApply(draft)}>{applyLabel ?? defaultApply}</Button>
-        </DialogClose>
-      </DialogFooter>
+        </Close>
+      </Footer>
     </>
   );
 }

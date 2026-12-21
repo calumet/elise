@@ -14,6 +14,13 @@ import {
 } from "@calumet/elise-icons";
 import { INVERSE_SURFACE } from "@calumet/elise-ui/box";
 import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+} from "@calumet/elise-ui/drawer";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -22,6 +29,7 @@ import {
 } from "@calumet/elise-ui/dropdown-menu";
 import { POPOVER_PANEL } from "@calumet/elise-ui/popover";
 import { Toolbar, ToolbarButton, ToolbarSeparator } from "@calumet/elise-ui/toolbar";
+import { useIsMobile } from "@calumet/elise-ui/use-mobile";
 import { useEditorRef, useEditorSelector } from "platejs/react";
 import * as React from "react";
 
@@ -132,7 +140,8 @@ export const FormatRow = ({ className }: EditorFormatRowProps): React.JSX.Elemen
     setLinking(false);
     editor.tf.focus();
   };
-  useDismiss(floatRef, linking, () => setLinking(false));
+  const mobile = useIsMobile();
+  useDismiss(floatRef, linking && !mobile, () => setLinking(false));
 
   return (
     <Toolbar aria-label={t.formatting} className={className ? `${BAR} ${className}` : BAR}>
@@ -143,20 +152,7 @@ export const FormatRow = ({ className }: EditorFormatRowProps): React.JSX.Elemen
         <>
           <LinkButton ref={button} expanded={linking} onClick={() => setLinking(true)} />
           {linking ? (
-            <Float
-              anchor={anchor}
-              side="top"
-              floatRef={floatRef}
-              focusOnOpen
-              className={POPOVER_PANEL}
-              onKeyDown={(event) => {
-                if (event.key !== "Escape") return;
-                event.preventDefault();
-                close();
-              }}
-            >
-              <LinkForm onClose={close} />
-            </Float>
+            <LinkPanel anchor={anchor} side="top" floatRef={floatRef} onClose={close} />
           ) : null}
         </>
       ) : null}
@@ -181,6 +177,47 @@ const BLOCKS: { kind: BlockKind; needs: string; label: keyof Labels; Icon: typeo
   { kind: "disc", needs: "list", label: "bulletedList", Icon: List },
   { kind: "decimal", needs: "list", label: "numberedList", Icon: ListOrdered },
 ];
+
+const LinkPanel = ({
+  onClose,
+  ...float
+}: Omit<
+  React.ComponentProps<typeof Float>,
+  "children" | "className" | "focusOnOpen" | "onKeyDown"
+> & {
+  onClose: () => void;
+}): React.JSX.Element => {
+  const t = useLabels();
+  const mobile = useIsMobile();
+  if (mobile) {
+    return (
+      <Drawer open onOpenChange={(next) => !next && onClose()}>
+        <DrawerContent aria-describedby={undefined}>
+          <DrawerHeader>
+            <DrawerTitle>{t.link}</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>
+            <LinkForm onClose={onClose} />
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
+    );
+  }
+  return (
+    <Float
+      {...float}
+      focusOnOpen
+      className={POPOVER_PANEL}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        onClose();
+      }}
+    >
+      <LinkForm onClose={onClose} />
+    </Float>
+  );
+};
 
 const useCurrentBlock = (): BlockKind => {
   const states: [BlockKind, boolean][] = [
@@ -421,29 +458,22 @@ const SelectionBar = ({ className }: { className?: string }): React.JSX.Element 
     editor.tf.focus();
   };
   const floatRef = React.useRef<HTMLDivElement>(null);
-  useDismiss(floatRef, open, () => {
+  const mobile = useIsMobile();
+  useDismiss(floatRef, open && !(linking && mobile), () => {
     setShownFor(null);
     setLinking(false);
   });
 
   if (!open) return null;
   return linking ? (
-    <Float
+    <LinkPanel
       key="link"
       anchor={anchor}
       side="bottom"
       refresh={selection}
       floatRef={floatRef}
-      focusOnOpen
-      className={POPOVER_PANEL}
-      onKeyDown={(event) => {
-        if (event.key !== "Escape") return;
-        event.preventDefault();
-        closeLink();
-      }}
-    >
-      <LinkForm onClose={closeLink} />
-    </Float>
+      onClose={closeLink}
+    />
   ) : (
     <Float
       key="bar"

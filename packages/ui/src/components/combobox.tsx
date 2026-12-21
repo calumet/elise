@@ -29,6 +29,7 @@ import { useCommandState } from "cmdk";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { useIsMobile } from "@/lib/hooks/use-mobile";
 import { useElLabel } from "@/lib/i18n";
 
 import { Badge } from "./badge";
@@ -350,16 +351,19 @@ function ComboboxContent({
   shouldFilter,
   ...props
 }: ComboboxContentProps): React.JSX.Element {
+  const mobile = useIsMobile();
   return (
     <PopoverContent
       align={align}
       data-slot="combobox-content"
       padding="none"
       /* El panel copia el ancho del disparador vía la variable de Radix. */
-      className={cn("w-(--radix-popover-trigger-width)", className)}
+      className={cn(!mobile && "w-(--radix-popover-trigger-width)", className)}
       {...props}
     >
-      <Command shouldFilter={shouldFilter}>{children}</Command>
+      <Command shouldFilter={shouldFilter} className={cn(mobile && "min-h-0 flex-1")}>
+        {children}
+      </Command>
     </PopoverContent>
   );
 }
@@ -387,7 +391,14 @@ function ComboboxList({
   className,
   ...props
 }: React.ComponentProps<typeof CommandList>): React.JSX.Element {
-  return <CommandList data-slot="combobox-list" className={className} {...props} />;
+  const mobile = useIsMobile();
+  return (
+    <CommandList
+      data-slot="combobox-list"
+      className={cn(mobile && "max-h-none flex-1", className)}
+      {...props}
+    />
+  );
 }
 
 /**
