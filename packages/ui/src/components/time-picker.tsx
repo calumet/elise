@@ -194,7 +194,7 @@ export const TimePicker: React.ForwardRefExoticComponent<
                 <div
                   role="listbox"
                   aria-label={listLabel}
-                  className="flex max-h-56 flex-col overflow-y-auto"
+                  className="flex w-full flex-col overflow-y-auto md:max-h-56"
                 >
                   {options.map((minutes) => {
                     const text = toTimeText(minutes);
@@ -214,7 +214,7 @@ export const TimePicker: React.ForwardRefExoticComponent<
                           setOpen(false);
                         }}
                         className={cn(
-                          "cursor-pointer rounded-sm px-2 py-1.5 text-start text-sm tabular-nums transition-[background-color] duration-(--duration-fast) ease-out hover:bg-state-hover focus-visible:bg-muted focus-visible:outline-none",
+                          "cursor-pointer rounded-sm px-2 py-1.5 text-start text-sm tabular-nums transition-[background-color] duration-(--duration-fast) ease-out hover:bg-state-hover focus-visible:bg-muted focus-visible:outline-none pointer-coarse:min-h-touch",
                           set && "bg-accent text-accent-foreground",
                         )}
                       >

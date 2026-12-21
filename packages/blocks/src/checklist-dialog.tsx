@@ -1,6 +1,7 @@
 /**
  * Elegir con {@link ChecklistPicker} dentro de un diálogo que aplica o cancela:
- * cada apertura parte de lo aplicado, y lo marcado no sale hasta aplicar.
+ * cada apertura parte de lo aplicado, y lo marcado no sale hasta aplicar. En el
+ * teléfono el diálogo es un `Drawer`.
  *
  * @module
  */

@@ -16,7 +16,9 @@ import { Button, buttonVariants } from "./button";
  * Calendario.
  *
  * La retícula es de celda de 32px con radio de 8, número en 12px y encabezado de
- * día tenue. Los días de los meses vecinos no se pintan, se deja la celda vacía:
+ * día tenue. Al tocar con el dedo la celda sube a 44, o a lo que quepa si siete
+ * de 44 no entran en su caja. Siempre dibuja seis semanas, para que el alto no
+ * cambie entre meses. Los días de los meses vecinos no se pintan, se deja la celda vacía:
  * son fechas de otro mes ofrecidas como si fueran de este, y el único sitio
  * donde se distinguirían es un gris que también usan las deshabilitadas.
  *
@@ -35,6 +37,7 @@ function Calendar({
   className,
   classNames,
   showOutsideDays = false,
+  fixedWeeks = true,
   captionLayout = "label",
   buttonVariant = "ghost",
   locale,
@@ -73,141 +76,154 @@ function Calendar({
   }, [locale]);
 
   return (
-    <DayPicker
-      showOutsideDays={showOutsideDays}
-      className={cn(
-        "group/calendar bg-background p-3 [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
-        String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
-        String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
-        className,
-      )}
-      captionLayout={captionLayout}
-      formatters={{
-        formatCaption: names.month,
-        formatMonthDropdown: names.shortMonth,
-        formatWeekdayName: names.weekday,
-        ...formatters,
-      }}
-      classNames={{
-        root: cn("w-fit", defaultClassNames.root),
-        months: cn("relative flex flex-col gap-4 md:flex-row", defaultClassNames.months),
-        /* 4px entre el título y la retícula. Con 16 el encabezado se despega y
+    <div
+      data-slot="calendar-frame"
+      className="contents pointer-coarse:@container pointer-coarse:block pointer-coarse:w-full"
+    >
+      <DayPicker
+        showOutsideDays={showOutsideDays}
+        fixedWeeks={fixedWeeks}
+        className={cn(
+          "group/calendar bg-background p-3 [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent pointer-coarse:mx-auto",
+          props.showWeekNumber
+            ? "pointer-coarse:[--cell-size:min(var(--spacing-touch),calc((100cqi-1.5rem)/8))]"
+            : "pointer-coarse:[--cell-size:min(var(--spacing-touch),calc((100cqi-1.5rem)/7))]",
+          String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
+          String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
+          className,
+        )}
+        captionLayout={captionLayout}
+        formatters={{
+          formatCaption: names.month,
+          formatMonthDropdown: names.shortMonth,
+          formatWeekdayName: names.weekday,
+          ...formatters,
+        }}
+        classNames={{
+          root: cn("w-fit", defaultClassNames.root),
+          months: cn("relative flex flex-col gap-4 md:flex-row", defaultClassNames.months),
+          /* 4px entre el título y la retícula. Con 16 el encabezado se despega y
            el mes deja de leerse como una sola pieza. */
-        month: cn("flex w-full flex-col gap-1", defaultClassNames.month),
-        /* Nada de `w-full` aquí: la raíz es `w-fit`, así que el ancho de la
+          month: cn("flex w-full flex-col gap-1", defaultClassNames.month),
+          /* Nada de `w-full` aquí: la raíz es `w-fit`, así que el ancho de la
            tabla y el de su contenedor se definirían el uno al otro. El ancho
            sale de las celdas, que miden `--cell-size`. */
-        month_grid: cn("border-collapse", defaultClassNames.month_grid),
-        nav: cn(
-          "absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1",
-          defaultClassNames.nav,
-        ),
-        button_previous: cn(
-          buttonVariants({ variant: buttonVariant }),
-          "size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
-          defaultClassNames.button_previous,
-        ),
-        button_next: cn(
-          buttonVariants({ variant: buttonVariant }),
-          "size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
-          defaultClassNames.button_next,
-        ),
-        month_caption: cn(
-          "flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)",
-          defaultClassNames.month_caption,
-        ),
-        dropdowns: cn(
-          "flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium",
-          defaultClassNames.dropdowns,
-        ),
-        dropdown_root: cn(
-          "relative rounded-sm border border-border has-focus:border-ring has-focus:ring-[3px] has-focus:ring-ring/50",
-          defaultClassNames.dropdown_root,
-        ),
-        dropdown: cn(
-          "absolute inset-0 bg-popover opacity-0 pointer-coarse:text-lg",
-          defaultClassNames.dropdown,
-        ),
-        caption_label: cn(
-          "font-medium select-none",
-          captionLayout === "label"
-            ? "text-sm"
-            : "flex h-8 items-center gap-1 rounded-sm pr-1 pl-2 text-sm [&>svg]:size-icon-sm [&>svg]:text-muted-foreground",
-          defaultClassNames.caption_label,
-        ),
-        /* Las filas se quedan como filas de tabla en vez de pasar a `flex`.
+          month_grid: cn("border-collapse", defaultClassNames.month_grid),
+          nav: cn(
+            "absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1",
+            defaultClassNames.nav,
+          ),
+          button_previous: cn(
+            buttonVariants({ variant: buttonVariant }),
+            "size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
+            defaultClassNames.button_previous,
+          ),
+          button_next: cn(
+            buttonVariants({ variant: buttonVariant }),
+            "size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
+            defaultClassNames.button_next,
+          ),
+          month_caption: cn(
+            "mx-(--cell-size) flex h-(--cell-size) items-center justify-center",
+            defaultClassNames.month_caption,
+          ),
+          dropdowns: cn(
+            "flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium",
+            defaultClassNames.dropdowns,
+          ),
+          dropdown_root: cn(
+            "relative rounded-sm border border-border has-focus:border-ring has-focus:ring-[3px] has-focus:ring-ring/50",
+            defaultClassNames.dropdown_root,
+          ),
+          dropdown: cn(
+            "absolute inset-0 bg-popover opacity-0 pointer-coarse:text-lg",
+            defaultClassNames.dropdown,
+          ),
+          caption_label: cn(
+            "font-medium select-none",
+            captionLayout === "label"
+              ? "text-sm"
+              : "flex h-8 items-center gap-1 rounded-sm pr-1 pl-2 text-sm [&>svg]:size-icon-sm [&>svg]:text-muted-foreground",
+            defaultClassNames.caption_label,
+          ),
+          /* Las filas se quedan como filas de tabla en vez de pasar a `flex`.
            Dentro de un `role="grid"`, poner `display:flex` en un `<tr>` le quita
            el rol implícito de fila, y el lector de pantalla se encuentra celdas
            sueltas sin nada que las agrupe. El ancho lo reparte `table-fixed`. */
-        weekdays: cn(defaultClassNames.weekdays),
-        weekday: cn(
-          "py-2 text-xs font-normal text-muted-foreground select-none",
-          defaultClassNames.weekday,
-        ),
-        /* Sin separación entre semanas: un rango de varias filas tiene que
+          weekdays: cn(defaultClassNames.weekdays),
+          weekday: cn(
+            "py-2 text-xs font-normal text-muted-foreground select-none",
+            defaultClassNames.weekday,
+          ),
+          /* Sin separación entre semanas: un rango de varias filas tiene que
            leerse como un bloque y no como barras sueltas.
            Al cruzar de semana el tramo se corta, y ahí remata con una esquina
            pequeña, para que el corte se lea como un dobladillo y no como si el
            rango terminara en el sábado. */
-        week: cn(
-          "[&>td:first-child>button[data-range-middle=true]]:rounded-l-[0.25rem]",
-          "[&>td:last-child>button[data-range-middle=true]]:rounded-r-[0.25rem]",
-          defaultClassNames.week,
-        ),
-        week_number_header: cn("w-(--cell-size) select-none", defaultClassNames.week_number_header),
-        week_number: cn(
-          "text-[0.8rem] text-muted-foreground select-none",
-          defaultClassNames.week_number,
-        ),
-        day: cn(
-          "group/day relative aspect-square h-full w-full p-0 text-center select-none",
-          defaultClassNames.day,
-        ),
-        /* El rango lo pinta el botón, no la celda. Pintarlo en las dos hacía que
+          week: cn(
+            "h-(--cell-size)",
+            "[&>td:first-child>button[data-range-middle=true]]:rounded-l-[0.25rem]",
+            "[&>td:last-child>button[data-range-middle=true]]:rounded-r-[0.25rem]",
+            defaultClassNames.week,
+          ),
+          week_number_header: cn(
+            "w-(--cell-size) select-none",
+            defaultClassNames.week_number_header,
+          ),
+          week_number: cn(
+            "text-[0.8rem] text-muted-foreground select-none",
+            defaultClassNames.week_number,
+          ),
+          day: cn(
+            "group/day relative aspect-square h-full w-full p-0 text-center select-none",
+            defaultClassNames.day,
+          ),
+          /* El rango lo pinta el botón, no la celda. Pintarlo en las dos hacía que
            con un rango de un solo día, donde la misma celda es principio y fin,
            se aplicaran a la vez `rounded-l-md` de principio y `rounded-l-none`
            de fin, y las esquinas izquierdas salían rectas detrás del botón. La
            celda solo aporta el color de texto, que el botón hereda. */
-        range_start: cn(defaultClassNames.range_start),
-        range_middle: cn("text-foreground", defaultClassNames.range_middle),
-        range_end: cn(defaultClassNames.range_end),
-        /* El peso de hoy lo pone el propio botón, no esta celda: el número vive
+          range_start: cn(defaultClassNames.range_start),
+          range_middle: cn("text-foreground", defaultClassNames.range_middle),
+          range_end: cn(defaultClassNames.range_end),
+          /* El peso de hoy lo pone el propio botón, no esta celda: el número vive
            en el botón y ahí manda su `font-normal`. */
-        today: cn(defaultClassNames.today),
-        outside: cn("text-muted-foreground opacity-50", defaultClassNames.outside),
-        disabled: cn("text-muted-foreground opacity-50", defaultClassNames.disabled),
-        hidden: cn("invisible", defaultClassNames.hidden),
-        ...classNames,
-      }}
-      components={{
-        Root: ({ className, rootRef, ...props }) => {
-          return <div data-slot="calendar" ref={rootRef} className={cn(className)} {...props} />;
-        },
-        Chevron: ({ className, orientation, ...props }) => {
-          if (orientation === "left") {
-            return <ChevronLeft className={cn("size-icon-md", className)} {...props} />;
-          }
+          today: cn(defaultClassNames.today),
+          outside: cn("text-muted-foreground opacity-50", defaultClassNames.outside),
+          disabled: cn("text-muted-foreground opacity-50", defaultClassNames.disabled),
+          hidden: cn("invisible", defaultClassNames.hidden),
+          ...classNames,
+        }}
+        components={{
+          Root: ({ className, rootRef, ...props }) => {
+            return <div data-slot="calendar" ref={rootRef} className={cn(className)} {...props} />;
+          },
+          Chevron: ({ className, orientation, ...props }) => {
+            if (orientation === "left") {
+              return <ChevronLeft className={cn("size-icon-md", className)} {...props} />;
+            }
 
-          if (orientation === "right") {
-            return <ChevronRight className={cn("size-icon-md", className)} {...props} />;
-          }
+            if (orientation === "right") {
+              return <ChevronRight className={cn("size-icon-md", className)} {...props} />;
+            }
 
-          return <ChevronDown className={cn("size-icon-md", className)} {...props} />;
-        },
-        DayButton: CalendarDayButton,
-        WeekNumber: ({ children, ...props }) => {
-          return (
-            <td {...props}>
-              <div className="flex size-(--cell-size) items-center justify-center text-center">
-                {children}
-              </div>
-            </td>
-          );
-        },
-        ...components,
-      }}
-      {...props}
-    />
+            return <ChevronDown className={cn("size-icon-md", className)} {...props} />;
+          },
+          DayButton: CalendarDayButton,
+          WeekNumber: ({ children, ...props }) => {
+            return (
+              <td {...props}>
+                <div className="flex size-(--cell-size) items-center justify-center text-center">
+                  {children}
+                </div>
+              </td>
+            );
+          },
+          ...components,
+        }}
+        {...props}
+      />
+    </div>
   );
 }
 

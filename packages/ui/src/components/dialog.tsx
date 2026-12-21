@@ -9,13 +9,28 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import {
+  DIALOG_BODY,
+  DIALOG_DESCRIPTION,
+  DIALOG_FOOTER,
+  DIALOG_HEADER,
+  DIALOG_OVERLAY,
+  DIALOG_PANEL,
+  DIALOG_TITLE,
+  DRAWER_BODY,
+} from "@/lib/dialog-classes";
+import { InDrawer } from "@/lib/drawer-layer";
 import { useFocusReturn } from "@/lib/hooks/use-focus-return";
 import { useElLabel } from "@/lib/i18n";
 
+import { Drawer, DrawerContent, DrawerFooter, DrawerHeader } from "./drawer";
 import { useThemeScope } from "./theme-scope";
+import { useIsMobile } from "./use-mobile";
 
-/** Raíz del modal. Guarda si está abierto, y admite `open` con `onOpenChange` para controlarlo desde afuera. */
-export const Dialog: typeof DialogPrimitive.Root = DialogPrimitive.Root;
+/** Raíz del modal. Guarda si está abierto, y admite `open` con `onOpenChange` para controlarlo desde afuera. En el teléfono se abre en un `Drawer`. */
+export const Dialog: (
+  props: React.ComponentProps<typeof DialogPrimitive.Root>,
+) => React.JSX.Element = Drawer;
 /** El control que abre el modal. */
 export const DialogTrigger: typeof DialogPrimitive.Trigger = DialogPrimitive.Trigger;
 /** Monta el modal al final del `body`, fuera del recorte de cualquier ancestro. */
@@ -29,33 +44,15 @@ export const DialogClose: typeof DialogPrimitive.Close = DialogPrimitive.Close;
    que había pasado: este acabó con tres bandas y relleno de 16 y el otro con
    una caja suelta de 24 y otro radio. */
 
-/** Las clases del velo. Están sueltas para que Sheet y AlertDialog usen exactamente el mismo. */
-export const DIALOG_OVERLAY =
-  "fixed inset-0 z-overlay bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:fade-in";
-
-/** Las clases del panel centrado, con su animación de entrada y de salida. */
-export const DIALOG_PANEL =
-  "fixed left-1/2 top-1/2 z-modal flex max-h-[min(90vh,40rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xl outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:fade-in data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95";
-
-/* Las tres zonas llevan el mismo relleno de 16 en los cuatro lados. Antes eran
-   20 a los costados y 16 arriba y abajo, y esos 4px de más eran los únicos de
-   todo el diálogo que no salían de la escala. */
-/** Las clases de la cabecera, con el relleno común a las tres zonas. */
-export const DIALOG_HEADER =
-  "flex shrink-0 flex-col gap-1 border-b border-border bg-muted p-4 text-left";
-/** Las clases del cuerpo, que es la única zona que desplaza. */
-export const DIALOG_BODY = "min-h-0 flex-1 overflow-y-auto p-4";
-/* Sin cuerpo la cabecera y el pie se tocan, y el filete de arriba sobra: ya está el de ella. */
-/* Blanco: con el gris de la cabecera también aquí, una confirmación corta
-   quedaba gris entera. Solo la cabecera se separa del resto. */
-/** Las clases del pie, donde van las acciones. */
-export const DIALOG_FOOTER =
-  "flex shrink-0 flex-col-reverse gap-2 border-t border-border p-4 sm:flex-row sm:justify-end [[data-slot$=-header]+&]:border-t-0";
-
-/** Las clases del título. */
-export const DIALOG_TITLE = "text-lg font-semibold tracking-tight wrap-anywhere";
-/** Las clases de la descripción. */
-export const DIALOG_DESCRIPTION = "text-base text-muted-foreground leading-relaxed wrap-anywhere";
+export {
+  DIALOG_BODY,
+  DIALOG_DESCRIPTION,
+  DIALOG_FOOTER,
+  DIALOG_HEADER,
+  DIALOG_OVERLAY,
+  DIALOG_PANEL,
+  DIALOG_TITLE,
+} from "@/lib/dialog-classes";
 
 /* Tres anchos y no más, para que dos diálogos seguidos no midan cada uno lo
    suyo. `md` es el de por defecto y el que sirve para casi
@@ -129,8 +126,28 @@ export const DialogContent: React.ForwardRefExoticComponent<
   ) => {
     const theme = useThemeScope();
     const focusReturn = useFocusReturn(onOpenAutoFocus, onCloseAutoFocus);
+    const mobile = useIsMobile();
 
     const closeLabel = useElLabel("close");
+    if (mobile)
+      return (
+        <DrawerContent
+          ref={ref}
+          className={className}
+          style={style}
+          onOpenAutoFocus={
+            onOpenAutoFocus ??
+            ((event) => {
+              event.preventDefault();
+              (event.currentTarget as HTMLElement).focus();
+            })
+          }
+          onCloseAutoFocus={onCloseAutoFocus}
+          {...props}
+        >
+          {children}
+        </DrawerContent>
+      );
     return (
       <DialogPortal>
         <DialogOverlay />
@@ -166,26 +183,33 @@ DialogContent.displayName = DialogPrimitive.Content.displayName;
    separa las tres zonas sin una regla por cada una, y hace que al desplazar un
    cuerpo largo el título y las acciones sigan leyéndose como marco y no como
    contenido que se fue quedando arriba. */
-/** La cabecera fija: el título, la descripción y el botón de cerrar. */
+/** La cabecera fija: el título, la descripción y el botón de cerrar. En el teléfono se desplaza con el cuerpo. */
 export const DialogHeader = ({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element => (
-  /* El `pe-12` es el hueco del aspa, que va posicionada encima. `AlertDialog`
+}: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element =>
+  React.useContext(InDrawer) ? (
+    <DrawerHeader className={className} {...props} />
+  ) : (
+    /* El `pe-12` es el hueco del aspa, que va posicionada encima. `AlertDialog`
      no lo lleva porque no tiene aspa: hay que responderlo. */
-  <div data-slot="dialog-header" className={cn(DIALOG_HEADER, "pe-12", className)} {...props} />
-);
+    <div data-slot="dialog-header" className={cn(DIALOG_HEADER, "pe-12", className)} {...props} />
+  );
 
 /**
  * El cuerpo del diálogo. Es lo único que se desplaza: la cabecera y el pie se
  * quedan fijos, así que con un formulario largo las acciones no hay que ir a
- * buscarlas al final.
+ * buscarlas al final. En el teléfono la cabecera se desplaza con él.
  */
 export const DialogBody = ({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element => (
-  <div data-slot="dialog-body" className={cn(DIALOG_BODY, className)} {...props} />
+  <div
+    data-slot="dialog-body"
+    className={cn(DIALOG_BODY, React.useContext(InDrawer) && DRAWER_BODY, className)}
+    {...props}
+  />
 );
 
 /** El título del modal. Es lo que anuncia el lector de pantalla al abrirlo. */
@@ -229,10 +253,14 @@ DialogDescription.displayName = DialogPrimitive.Description.displayName;
  *
  * En pantallas estrechas se apilan y la primaria queda arriba, porque ahí la
  * lectura es de arriba abajo y el final de la fila deja de significar «último».
+ * En el teléfono el pie queda fijo abajo y las acciones van en una fila, a partes iguales.
  */
 export const DialogFooter = ({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element => (
-  <div data-slot="dialog-footer" className={cn(DIALOG_FOOTER, className)} {...props} />
-);
+}: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element =>
+  React.useContext(InDrawer) ? (
+    <DrawerFooter className={className} {...props} />
+  ) : (
+    <div data-slot="dialog-footer" className={cn(DIALOG_FOOTER, className)} {...props} />
+  );

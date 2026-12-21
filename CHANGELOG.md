@@ -3,6 +3,72 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.67.0, `@calumet/elise-blocks` 0.8.0 y `@calumet/elise-editor` 0.4.0
+
+`elise-alerts` 0.5.6, `elise-forms` 0.4.3, `elise-tables` 0.11.2,
+`elise-themes` 0.3.5 y `elise-toasts` 0.6.6 suben un parche, sin cambios, para
+que JSR los publique contra la 0.67.0. `elise-blocks` y `elise-editor` piden la
+0.67.0.
+
+### Rompe
+
+**En el teléfono, `PopoverContent` deja de colocarse.** Por debajo de 768px
+`Popover` es un `Drawer`. Ahí no rigen `side`, `align`, `sideOffset`,
+`alignOffset`, las opciones de colisión, `sticky` ni `hideWhenDetached`, el
+ancho de su `className` no cuenta y `PopoverAnchor` no ancla nada. El resto del
+`className` va al contenido del `Drawer`.
+
+**En el teléfono, `DialogContent` no tiene aspa y no rigen `size` ni `align`.**
+Por debajo de 768px `Dialog` es un `Drawer`: ocupa el ancho de la pantalla, mide
+lo que su contenido hasta el 85% del alto y se cierra arrastrándolo, tocando
+fuera o con Escape. Su `className` va al contenido del `Drawer`. La cabecera se
+desplaza con el cuerpo, sin banda ni filete, y el pie queda fijo abajo con sus
+botones en una fila. Abre con el foco en el `Drawer` y no en el primer campo, así
+que el teclado sale al tocar uno. Lo heredan `CommandDialog`, `ValueField`,
+`ChecklistDialog` y los diálogos del editor. `AlertDialog` se queda centrado.
+
+**`Calendar` dibuja siempre seis semanas, también en escritorio.** Un mes de
+cinco semanas gana una fila vacía abajo, y lo que hay debajo del calendario baja
+32px. El alto ya no cambia al pasar de un mes de cinco semanas a uno de seis, así
+que las flechas no se mueven bajo el dedo. Con `fixedWeeks={false}` vuelve a
+ajustarse a cada mes.
+
+### Cambia
+
+**En el teléfono, `Popover` se abre en un `Drawer`.** Lo heredan los
+combobox, `DateField`, `DatePicker`, `TimePicker` y el filtro de columna de
+`DataTable`. El `Drawer` de un combobox mide el 85% de la pantalla desde que se
+abre, para que el buscador no baje al escribir. Un `Popover` sin `open`
+controlado sigue abierto al cruzar los 768px, por ejemplo al girar el teléfono.
+
+**El formulario de enlace del editor también pasa a `Drawer` en el teléfono.**
+
+**Las filas de los menús, de `Select`, de `Command` y de `TimePicker`, y los
+días y flechas de `Calendar`, miden 44px al tocar con el dedo.** Con ratón o
+lápiz siguen en 32. Si siete días de 44 no caben en la caja del calendario, el
+día se encoge a lo que quepa.
+
+### Añade
+
+**`Drawer`, en `@calumet/elise-ui/drawer`.** El panel que sube desde el borde
+de abajo en el teléfono, sobre Radix Dialog: mide lo que su contenido, lleva una
+agarradera, se apoya sobre el teclado y crece hasta casi todo el alto que queda,
+desplaza la cabecera con el cuerpo y deja el pie fijo abajo con las acciones en
+una fila, y se cierra arrastrándolo hacia abajo, tocando fuera o con Escape. Al
+enfocar un campo deja a la vista el anterior y el siguiente, para que las
+flechas del teclado de iOS salten entre ellos. Un lector de pantalla encuentra
+un botón de cerrar al principio y al final.
+
+**`useIsMobile`, en `@calumet/elise-ui/use-mobile`.** Dice si la ventana está
+por debajo de 768px, para quien arme una capa propia que deba abrirse en un
+`Drawer` en el teléfono.
+
+### Corrige
+
+**El borde de `Sheet` sigue al tema.** No tenía color, así que tomaba el del
+texto y salía casi negro, también en el cajón de móvil de `Sidebar`. Ahora usa
+`--border`.
+
 ## `@calumet/elise-ui` 0.66.0
 
 `elise-alerts` 0.5.5, `elise-blocks` 0.7.13, `elise-editor` 0.3.8,

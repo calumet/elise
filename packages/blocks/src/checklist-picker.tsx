@@ -239,7 +239,7 @@ export function ChecklistPicker({
       <div
         ref={bodyRef}
         data-slot="checklist-picker-body"
-        className={cn(DIALOG_BODY, grouped && "pt-0")}
+        className={cn(DIALOG_BODY, "min-h-32", grouped && "pt-0")}
       >
         <div ref={contentRef}>
           {visible.length === 0 ? (

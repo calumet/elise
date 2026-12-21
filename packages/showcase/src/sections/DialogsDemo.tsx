@@ -12,6 +12,17 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@calumet/elise-ui/dialog";
+import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@calumet/elise-ui/drawer";
 import { Field } from "@calumet/elise-ui/field";
 import { Input } from "@calumet/elise-ui/input";
 import {
@@ -138,6 +149,33 @@ const DialogsDemo = () => {
           </SheetFooter>
         </SheetContent>
       </Sheet>
+
+      <Drawer>
+        <DrawerTrigger asChild>
+          <Button variant="outline">Drawer</Button>
+        </DrawerTrigger>
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>Compartir informe</DrawerTitle>
+            <DrawerDescription>
+              Arrástrela hacia abajo o toque fuera para cerrarla
+            </DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody className="flex flex-col gap-4">
+            <Field label="Correo de quien lo recibe">
+              {(control) => <Input {...control} type="email" placeholder="nombre@escuela.edu" />}
+            </Field>
+          </DrawerBody>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button variant="outline">Cancelar</Button>
+            </DrawerClose>
+            <DrawerClose asChild>
+              <Button>Enviar</Button>
+            </DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
 
       <Button
         tone="success"

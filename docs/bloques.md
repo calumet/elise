@@ -93,7 +93,9 @@ incluyen, directas e indirectas: no se recorren cadenas, así que si
 `["Administrar", "Editar"]`.
 
 `ChecklistDialog` lo mete en un diálogo con Aplicar y Cancelar y lleva el
-borrador: cada apertura parte de lo aplicado. `ChecklistField` muestra lo
+borrador: cada apertura parte de lo aplicado. En el teléfono el diálogo es un
+`Drawer`, como pide
+[Reglas de interfaz](reglas-ui.md#19-abrir-algo-encima-de-la-pantalla). `ChecklistField` muestra lo
 aplicado fuera del diálogo, los elegidos como `Chip` que se quitan, los `locked`
 como `Badge` informativo (azul, con `lockedHint` de título emergente) y, si hace falta, una `note` en gris debajo. Con `title` es la
 tarjeta entera, con el botón que abre el diálogo en la cabecera (y `description`
