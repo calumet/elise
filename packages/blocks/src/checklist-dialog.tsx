@@ -82,7 +82,13 @@ export function ChecklistDialog({
   if (mobile) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent {...describedBy}>
+        <DrawerContent
+          {...describedBy}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            (event.currentTarget as HTMLElement).focus();
+          }}
+        >
           <ChecklistDialogBody parts={DRAWER_PARTS} {...props} />
         </DrawerContent>
       </Drawer>

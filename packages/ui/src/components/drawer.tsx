@@ -226,7 +226,12 @@ function DrawerContent({
         >
           <div className="h-1.5 w-12 rounded-full bg-border-strong" />
         </div>
-        <Drag.Provider value={drag}>{children}</Drag.Provider>
+        <div
+          data-slot="drawer-scroll"
+          className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
+        >
+          <Drag.Provider value={drag}>{children}</Drag.Provider>
+        </div>
         {dismiss}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
