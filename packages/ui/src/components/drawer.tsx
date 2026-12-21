@@ -213,27 +213,29 @@ function DrawerContent({
     };
     const follow = () => {
       const element = panel.current;
-      if (!element) return;
+      if (!element || element.dataset.state === "closed") return;
       const field = typing(element);
       if (field && window.scrollY !== page.current) window.scrollTo({ top: page.current });
       const covered = field ? window.innerHeight - viewport.height - viewport.offsetTop : 0;
       element.style.bottom = `${Math.max(0, covered)}px`;
       element.style.maxHeight = covered > 0 ? `${viewport.height - 8}px` : "";
+      element.style.paddingBottom = covered > 0 ? "0px" : "";
     };
     const settle = () => {
       follow();
       reveal();
     };
+    const enter = (event: FocusEvent) => {
+      if (event.target instanceof Element && event.target.matches(FIELDS)) settle();
+    };
     follow();
     viewport.addEventListener("resize", settle);
     viewport.addEventListener("scroll", follow);
-    document.addEventListener("focusin", settle);
-    document.addEventListener("focusout", follow);
+    document.addEventListener("focusin", enter);
     return () => {
       viewport.removeEventListener("resize", settle);
       viewport.removeEventListener("scroll", follow);
-      document.removeEventListener("focusin", settle);
-      document.removeEventListener("focusout", follow);
+      document.removeEventListener("focusin", enter);
     };
   }, []);
 
@@ -251,7 +253,7 @@ function DrawerContent({
         style={theme.variables}
         className={cn(
           theme.classes,
-          "fixed inset-0 z-overlay bg-black/50 transition-opacity duration-(--duration-slow) ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out starting:opacity-0",
+          "fixed inset-0 z-overlay bg-black/50 transition-opacity duration-(--duration-slow) ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:animate-in data-[state=open]:fade-in",
           layer,
         )}
       />
@@ -261,7 +263,7 @@ function DrawerContent({
         style={{ ...theme.variables, ...style }}
         className={cn(
           theme.classes,
-          "fixed inset-x-0 bottom-0 z-modal flex max-h-[85dvh] flex-col rounded-t-xl border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground shadow-xl transition-[translate] duration-(--duration-slow) ease-out outline-none after:absolute after:inset-x-0 after:top-full after:h-[50dvh] after:bg-inherit data-[state=closed]:animate-out data-[state=closed]:duration-(--duration-base) data-[state=closed]:slide-out-to-bottom starting:translate-y-full",
+          "fixed inset-x-0 bottom-0 z-modal flex max-h-[85dvh] flex-col rounded-t-xl border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground shadow-xl transition-[translate] duration-(--duration-slow) ease-out outline-none after:absolute after:inset-x-0 after:top-full after:h-[50dvh] after:bg-inherit data-[state=closed]:animate-out data-[state=closed]:duration-(--duration-base) data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom",
           layer,
           className,
         )}
