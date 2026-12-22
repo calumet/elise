@@ -359,7 +359,7 @@ function ComboboxContent({
       data-slot="combobox-content"
       padding="none"
       /* El panel copia el ancho del disparador vía la variable de Radix. */
-      className={cn(!mobile && "w-(--radix-popover-trigger-width)", className)}
+      className={cn(!mobile && "w-(--radix-popover-trigger-width) min-w-56", className)}
       style={mobile ? { height: "85dvh", ...style } : style}
       {...props}
     >

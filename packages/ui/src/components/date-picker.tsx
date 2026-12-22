@@ -12,7 +12,7 @@ import { useElLabel } from "@/lib/i18n";
 
 import { Calendar } from "./calendar";
 import { toISOText } from "./date-field";
-import { FIELD_BOX } from "./input";
+import { FIELD_BOX, FIELD_SIZES, type FieldSize } from "./input";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 
 /**
@@ -30,12 +30,17 @@ import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 function DateTrigger({
   label,
   empty,
+  size = "md",
   ...props
-}: React.ComponentProps<"button"> & { label: string; empty: boolean }) {
+}: React.ComponentProps<"button"> & { label: string; empty: boolean; size?: FieldSize }) {
   return (
     <button
       type="button"
-      className={cn(FIELD_BOX, "cursor-pointer items-center justify-between gap-2 text-start")}
+      className={cn(
+        FIELD_BOX,
+        FIELD_SIZES[size],
+        "cursor-pointer items-center justify-between gap-2 text-start",
+      )}
       {...props}
     >
       <span className={cn("min-w-0 truncate", empty && "text-muted-foreground")}>{label}</span>
@@ -48,10 +53,17 @@ type DatePickerProps = {
   value?: Date;
   onChange: (date?: Date) => void;
   formatLabel?: (date?: Date) => string;
+  /** Por defecto `md`, 36px de alto. */
+  size?: FieldSize;
 };
 
 /** Elige una fecha, con el calendario dentro de un popover. */
-export function DatePicker({ value, onChange, formatLabel }: DatePickerProps): React.JSX.Element {
+export function DatePicker({
+  value,
+  onChange,
+  formatLabel,
+  size,
+}: DatePickerProps): React.JSX.Element {
   const [open, setOpen] = React.useState(false);
   const placeholder = useElLabel("selectDate");
 
@@ -62,7 +74,7 @@ export function DatePicker({ value, onChange, formatLabel }: DatePickerProps): R
     <div data-slot="date-picker" className="w-full">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <DateTrigger label={label} empty={!isValidDate} />
+          <DateTrigger label={label} empty={!isValidDate} size={size} />
         </PopoverTrigger>
         <PopoverContent className="w-auto overflow-hidden" padding="none" align="start">
           {/* Rótulo de mes, no desplegables: se navega con las flechas y el
@@ -88,6 +100,8 @@ type DateRangePickerProps = {
   value?: DateRangeValue;
   onChange: (range: DateRangeValue) => void;
   formatLabel?: (range?: DateRangeValue) => string;
+  /** Por defecto `md`, 36px de alto. */
+  size?: FieldSize;
 };
 
 /** Elige un rango de fechas, con los dos meses a la vista. */
@@ -95,6 +109,7 @@ export function DateRangePicker({
   value,
   onChange,
   formatLabel,
+  size,
 }: DateRangePickerProps): React.JSX.Element {
   const placeholder = useElLabel("selectDate");
   const range: DateRangeValue = value ?? { from: undefined, to: undefined };
@@ -111,7 +126,7 @@ export function DateRangePicker({
     <div data-slot="date-range-picker" className="w-full">
       <Popover>
         <PopoverTrigger asChild>
-          <DateTrigger label={label} empty={!full} />
+          <DateTrigger label={label} empty={!full} size={size} />
         </PopoverTrigger>
         <PopoverContent className="w-auto overflow-hidden" padding="none" align="start">
           <Calendar

@@ -82,6 +82,7 @@ export * from "./toggle";
 export * from "./toggle-group";
 export * from "./toolbar";
 export * from "./file-field";
+export * from "./filter-trigger";
 export * from "./tooltip";
 export * from "./value-field";
 export * from "./skeleton";
