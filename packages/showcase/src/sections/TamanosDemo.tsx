@@ -55,13 +55,14 @@ const TamanosDemo = () => (
               <SelectItem value="norte">Sucursal norte</SelectItem>
             </SelectContent>
           </Select>
-          <ComboboxField
-            size={paso.size}
-            options={DEPOSITOS}
-            defaultValue="norte"
-            aria-label={`Origen, ${paso.size}`}
-            className="w-44"
-          />
+          <div className="w-44">
+            <ComboboxField
+              size={paso.size}
+              options={DEPOSITOS}
+              defaultValue="norte"
+              aria-label={`Origen, ${paso.size}`}
+            />
+          </div>
           <div className="w-44">
             <DatePicker size={paso.size} value={ENTREGA} onChange={() => {}} />
           </div>
