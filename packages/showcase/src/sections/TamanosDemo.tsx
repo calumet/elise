@@ -1,6 +1,7 @@
 import { Check } from "@calumet/elise-icons";
 import { Button } from "@calumet/elise-ui/button";
 import { ComboboxField, type ComboboxOption } from "@calumet/elise-ui/combobox";
+import { DatePicker } from "@calumet/elise-ui/date-picker";
 import { Input } from "@calumet/elise-ui/input";
 import {
   Select,
@@ -24,10 +25,12 @@ const DEPOSITOS: ComboboxOption[] = [
   { value: "norte", label: "Sucursal norte" },
 ];
 
+const ENTREGA = new Date(2026, 7, 14);
+
 const TamanosDemo = () => (
   <BlockStack gap={5} className="w-full">
     <Text size="xs" tone="muted">
-      Los cuatro controles comparten la escala, así que una fila que los mezcle cuadra de alto sin
+      Los cinco controles comparten la escala, así que una fila que los mezcle cuadra de alto sin
       que nadie ajuste nada por fuera
     </Text>
 
@@ -59,6 +62,9 @@ const TamanosDemo = () => (
             aria-label={`Origen, ${paso.size}`}
             className="w-44"
           />
+          <div className="w-44">
+            <DatePicker size={paso.size} value={ENTREGA} onChange={() => {}} />
+          </div>
           <Button size={paso.size}>Guardar</Button>
         </div>
       </BlockStack>

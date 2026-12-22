@@ -31,15 +31,21 @@ export type FilterTriggerProps = Omit<
 
   /** Lo que el filtro tiene puesto, ya resumido. Sin valor, el filtro está vacío. */
   value?: string;
+
+  ref?: React.Ref<HTMLButtonElement>;
 };
 
-export const FilterTrigger: React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<FilterTriggerProps> & React.RefAttributes<HTMLButtonElement>
-> = React.forwardRef<HTMLButtonElement, FilterTriggerProps>(
-  ({ label, value, className, ...props }, ref) => (
+/** El disparador de un filtro en una barra. */
+export function FilterTrigger({
+  label,
+  value,
+  className,
+  ref,
+  ...props
+}: FilterTriggerProps): React.JSX.Element {
+  return (
     <Button
       ref={ref}
-      data-slot="filter-trigger"
       size="sm"
       variant="outline"
       className={cn(
@@ -48,10 +54,10 @@ export const FilterTrigger: React.ForwardRefExoticComponent<
         className,
       )}
       {...props}
+      data-slot="filter-trigger"
     >
       <span className="truncate">{value ? `${label}: ${value}` : label}</span>
       <ChevronDown aria-hidden="true" className="size-icon-sm shrink-0" />
     </Button>
-  ),
-);
-FilterTrigger.displayName = "FilterTrigger";
+  );
+}

@@ -48,6 +48,7 @@ const ColorPickerDemo = React.lazy(() => import("./sections/ColorPickerDemo"));
 const DisplayDemo = React.lazy(() => import("./sections/DisplayDemo"));
 const FormControlsExtraDemo = React.lazy(() => import("./sections/FormControlsExtraDemo"));
 const DatePickersDemo = React.lazy(() => import("./sections/DatePickersDemo"));
+const FilterTriggerDemo = React.lazy(() => import("./sections/FilterTriggerDemo"));
 const DialogsDemo = React.lazy(() => import("./sections/DialogsDemo"));
 const FeedbackDemo = React.lazy(() => import("./sections/FeedbackDemo"));
 const FieldDemo = React.lazy(() => import("./sections/FieldDemo"));
@@ -168,6 +169,7 @@ const SECCIONES: { title: string; Demo: React.ComponentType }[] = [
   { title: "Number, Search, Segmented, Tags, Rating y Time", Demo: FormControlsExtraDemo },
   { title: "Color Picker", Demo: ColorPickerDemo },
   { title: "Table", Demo: TableDemo },
+  { title: "FilterTrigger: filtros de una barra", Demo: FilterTriggerDemo },
   { title: "Data Table (filtros y exportación)", Demo: DataTableDemo },
   { title: "Sortable", Demo: SortableDemo },
   { title: "ChecklistPicker", Demo: ChecklistPickerDemo },
