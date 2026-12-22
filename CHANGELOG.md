@@ -5,6 +5,9 @@ Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 
 ## `@calumet/elise-ui` 0.68.0 y `@calumet/elise-tables` 0.12.0
 
+`elise-alerts` 0.5.7, `elise-blocks` 0.8.1, `elise-editor` 0.4.1,
+`elise-forms` 0.4.4, `elise-themes` 0.3.6 y `elise-toasts` 0.6.7 suben un
+parche, sin cambios, para que JSR los publique contra la 0.68.0.
 `elise-tables` pide la 0.68.0.
 
 ### Añade
