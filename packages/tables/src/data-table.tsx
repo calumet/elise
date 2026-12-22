@@ -28,6 +28,7 @@ import {
   DropdownMenuTrigger,
 } from "@calumet/elise-ui/dropdown-menu";
 import { EmptyState, EmptyStateTitle } from "@calumet/elise-ui/empty-state";
+import { FilterTrigger } from "@calumet/elise-ui/filter-trigger";
 import { Input } from "@calumet/elise-ui/input";
 import { Label } from "@calumet/elise-ui/label";
 import {
@@ -478,14 +479,7 @@ function FilterChip<TData extends RowData>({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          size="xs"
-          variant="outline"
-          className={`max-w-64 gap-1 ${summary ? "" : "border-dashed font-normal text-muted-foreground"}`}
-        >
-          <span className="truncate">{summary ? `${columnHeader}: ${summary}` : columnHeader}</span>
-          <ChevronDown aria-hidden="true" className="size-icon-sm shrink-0" />
-        </Button>
+        <FilterTrigger label={columnHeader} value={summary} />
       </PopoverTrigger>
       <PopoverContent
         align="start"

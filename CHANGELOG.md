@@ -3,6 +3,30 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.68.0 y `@calumet/elise-tables` 0.12.0
+
+`elise-alerts` 0.5.7, `elise-blocks` 0.8.1, `elise-editor` 0.4.1,
+`elise-forms` 0.4.4, `elise-themes` 0.3.6 y `elise-toasts` 0.6.7 suben un
+parche, sin cambios, para que JSR los publique contra la 0.68.0.
+`elise-tables` pide la 0.68.0.
+
+### Añade
+
+**`FilterTrigger`, el disparador de un filtro en una barra.** Es el que usaba
+`DataTable` por dentro, ahora en `@calumet/elise-ui/filter-trigger`. Va dentro de
+`PopoverTrigger asChild`, con `label` y, si el filtro está puesto, `value`.
+
+**`size` en `DatePicker` y `DateRangePicker`.** Los mismos cuatro pasos que
+`Input`. Por defecto `md`.
+
+### Cambia
+
+**El panel de `ComboboxContent` mide al menos 224px.** Con `width="auto"` en el
+disparador quedaba tan angosto que partía las opciones en dos renglones.
+
+**Los filtros de la franja de `DataTable` miden 32px.** Medían 28 y quedaban por
+debajo del buscador de la misma franja.
+
 ## `@calumet/elise-ui` 0.67.1
 
 ### Corrige

@@ -14,8 +14,9 @@ export type FieldSize = "sm" | "md" | "lg" | "xl";
 /**
  * El alto, el relleno y el tamaño de texto de cada paso.
  *
- * Vive acá y lo consumen `Input`, `SelectTrigger` y `ComboboxTrigger`, porque un
- * campo y un disparador puestos en la misma fila tienen que medir lo mismo. Los
+ * Vive acá y lo consumen `Input`, `SelectTrigger`, `ComboboxTrigger` y el
+ * disparador de `DatePicker`, porque un campo y un disparador puestos en la
+ * misma fila tienen que medir lo mismo. Los
  * altos coinciden con los de `Button`, que lleva más relleno a los costados
  * porque su caja la marca el rótulo y no el valor que se escribe dentro.
  *

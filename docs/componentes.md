@@ -1,6 +1,6 @@
 # Componentes
 
-`@calumet/elise-ui` exporta 94 subrutas de componente, la mayoría construidas sobre [Radix UI Primitives](https://www.radix-ui.com/primitives). Todos son accesibles y se estilizan con Tailwind CSS. Los más antiguos usan `React.forwardRef`; los nuevos son funciones planas al estilo de React 19, donde `ref` llega como prop normal (ver [CONTRIBUTING.md](../CONTRIBUTING.md)).
+`@calumet/elise-ui` exporta 95 subrutas de componente, la mayoría construidas sobre [Radix UI Primitives](https://www.radix-ui.com/primitives). Todos son accesibles y se estilizan con Tailwind CSS. Los más antiguos usan `React.forwardRef`; los nuevos son funciones planas al estilo de React 19, donde `ref` llega como prop normal (ver [CONTRIBUTING.md](../CONTRIBUTING.md)).
 
 > Antes de usar los componentes, completa el setup de Tailwind CSS v4 (Vite + `@tailwindcss/vite`) de la [Guía de inicio](guia-inicio.md).
 
@@ -378,9 +378,9 @@ separa el rojo del gris, y debajo de un campo hay dos textos pequeños seguidos
 
 #### La escala de los campos
 
-`Input`, `SelectTrigger`, `ComboboxTrigger` y `Button` comparten cuatro pasos,
-para que una fila que los mezcle cuadre de alto sin que nadie ajuste nada por
-fuera.
+`Input`, `SelectTrigger`, `ComboboxTrigger`, `DatePicker`, `DateRangePicker` y
+`Button` comparten cuatro pasos, para que una fila que los mezcle cuadre de alto
+sin que nadie ajuste nada por fuera.
 
 | `size` | Alto | Texto | Cuándo                                      |
 | ------ | ---- | ----- | ------------------------------------------- |
@@ -407,7 +407,13 @@ se rellene ni se valide, y con la caja de campo compite con los que sí lo son.
 Un campo ocupa el ancho de su contenedor, como pide un formulario. En una barra
 de filtros, `SelectTrigger` y `ComboboxTrigger` aceptan `width="auto"` para
 quedar al ancho de lo que llevan; un ancho fijo, si hace falta, va en su
-`className`, sin envolverlos en otra caja.
+`className`, sin envolverlos en otra caja. El panel de `ComboboxContent` mide lo
+que su disparador y nunca menos de 224px.
+
+Un filtro que abre algo más que una lista, como un rango de fechas, no va como
+campo en la barra: va con `FilterTrigger` dentro de `PopoverTrigger asChild`.
+Vacío lleva borde discontinuo y el nombre; puesto, «Nombre: valor». Mide 32px,
+el paso `sm`. Es el mismo que usa `DataTable` en su franja.
 
 #### Los seis campos compuestos
 

@@ -1,6 +1,6 @@
 {
   "name": "@calumet/elise-tables",
-  "version": "0.11.2",
+  "version": "0.12.0",
   "private": false,
   "description": "DataTable (TanStack React Table) y utilidades de filtrado/exportación para Elise.",
   "repository": {
@@ -50,7 +50,7 @@
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
-    "@calumet/elise-ui": ">=0.63.0 <1.0.0",
+    "@calumet/elise-ui": ">=0.68.0 <1.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "typescript": ">=5.0.0"
