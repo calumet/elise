@@ -153,7 +153,7 @@ entorno no puede correrlas, dilo en la cobertura y sigue.
 ## Fase 3. Vitrina
 
 En un PR que cambia algo que se ve, abre el componente en la vitrina
-(`pnpm dev:showcase`) a 360 y a 1280px, en tema claro y oscuro, y en español,
+(`pnpm dev:web`) a 360 y a 1280px, en tema claro y oscuro, y en español,
 que alarga los textos. Prueba el peor caso: textos largos, palabras sin
 espacios, listas vacías, muchos elementos. La skill `break-ui` lo hace
 sistemático; en `ultra`, la lleva un subagente propio.

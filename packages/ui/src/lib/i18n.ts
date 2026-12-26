@@ -47,6 +47,8 @@ const fill = (template: string, vars?: Record<string, string | number>): string 
     ? template.replace(/\{(\w+)\}/g, (match, name: string) => String(vars[name] ?? match))
     : template;
 
+export const useElLocale = (): string | undefined => React.useContext(SharedI18nContext)?.locale;
+
 /**
  * El texto de `key` en el idioma activo. Lo que la app defina para la clave en
  * su catálogo manda; si no, sale el del paquete. `vars` rellena los `{nombre}`.

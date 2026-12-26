@@ -263,7 +263,7 @@ function DrawerContent({
         style={{ ...theme.variables, ...style }}
         className={cn(
           theme.classes,
-          "fixed inset-x-0 bottom-0 z-modal flex max-h-[85dvh] flex-col rounded-t-xl border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground shadow-xl transition-[translate] duration-(--duration-slow) ease-out outline-none after:absolute after:inset-x-0 after:top-full after:h-[50dvh] after:bg-inherit data-[state=closed]:animate-out data-[state=closed]:duration-(--duration-base) data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom",
+          "fixed inset-x-0 bottom-0 z-modal flex max-h-[85dvh] flex-col rounded-t-xl border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground shadow-xl transition-[translate] duration-(--duration-slow) ease-out outline-none after:absolute after:inset-x-0 after:top-full after:h-[50dvh] after:bg-inherit data-[state=closed]:animate-out data-[state=closed]:duration-(--duration-base) data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom md:mx-auto md:max-w-[620px] md:border-x md:after:-inset-x-px",
           layer,
           className,
         )}

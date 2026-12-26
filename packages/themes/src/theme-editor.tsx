@@ -7,6 +7,7 @@
  * @module
  */
 
+import { Button } from "@calumet/elise-ui/button";
 import * as React from "react";
 
 import { DecisionControl } from "./decision-control";
@@ -56,9 +57,6 @@ const CardHead = ({ decision }: { decision: Decision }) => {
   );
 };
 
-const FOOT_BUTTON =
-  "inline-flex h-8 cursor-pointer items-center rounded-md border border-input bg-card px-2.5 text-xs text-foreground transition-[border-color] duration-(--duration-fast) hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
-
 const CUSTOM_PROPERTY = /^--[a-z0-9-]+$/;
 
 /* Un tema de un archivo es texto de fuera, pero las variables del consumidor
@@ -106,8 +104,6 @@ export const ThemeEditor = ({
 }: ThemeEditorProps): React.JSX.Element => {
   const [failed, setFailed] = React.useState(false);
   const file = React.useRef<HTMLInputElement>(null);
-  const title = useLabel("editor.title", "Appearance");
-  const subtitle = useLabel("editor.subtitle", "Every change is drawn here. Nothing is saved yet.");
   const reset = useLabel("editor.reset", "Back to how it was");
   const exportLabel = useLabel("editor.export", "Export");
   const importLabel = useLabel("editor.import", "Import");
@@ -147,11 +143,6 @@ export const ThemeEditor = ({
       data-slot="theme-editor"
       className={`flex min-h-0 flex-col bg-background ${className ?? ""}`}
     >
-      <div className="flex shrink-0 flex-col gap-0.5 border-b border-border bg-card px-5 py-4">
-        <span className="text-base font-semibold text-foreground">{title}</span>
-        <span className="text-xs leading-snug text-muted-foreground">{subtitle}</span>
-      </div>
-
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
         {GROUPS.map(({ id, label }) => {
           const here = cards.filter((card) => card[0].group === id);
@@ -201,17 +192,18 @@ export const ThemeEditor = ({
       </div>
 
       <div className="flex shrink-0 flex-col gap-2 border-t border-border bg-card px-4 py-3.5">
-        <div className="flex items-center gap-2">
-          <button type="button" className={FOOT_BUTTON} onClick={resetAll}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Button variant="outline" size="sm" onClick={resetAll}>
             {reset}
-          </button>
-          <span className="flex-1" />
-          <button type="button" className={FOOT_BUTTON} onClick={exportTheme}>
-            {exportLabel}
-          </button>
-          <button type="button" className={FOOT_BUTTON} onClick={() => file.current?.click()}>
-            {importLabel}
-          </button>
+          </Button>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={exportTheme}>
+              {exportLabel}
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => file.current?.click()}>
+              {importLabel}
+            </Button>
+          </div>
           {/* `sr-only` esconde pero no quita el foco. */}
           <input
             ref={file}

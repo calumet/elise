@@ -1,0 +1,27 @@
+export default {
+  app: {
+    search: "Search components",
+    categories: "Categories",
+    "category.all": "All",
+    "category.forms": "Forms",
+    "category.data": "Data",
+    "category.overlays": "Overlays and feedback",
+    "category.navigation": "Navigation",
+    "category.layout": "Layout",
+    "cell.expand": "Expand",
+    "cell.openTab": "Open in a new tab",
+    openTab: "Open in tab",
+    copyImport: "Copy the import",
+    switchLocale: "Switch language",
+    notFound: "That component does not exist",
+    "hero.lede":
+      "Calumet's design system. Components on Radix and Tailwind, with tables, forms, an editor and themes.",
+    "hero.install": "Install command",
+    "hero.copy": "Copy the command",
+    "hero.docs": "Documentation",
+    "empty.title": "No component matches",
+    "empty.description": "Try another name or go back to all of them.",
+    "empty.reset": "Show all",
+    "appearance.title": "Appearance",
+  },
+};

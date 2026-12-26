@@ -78,7 +78,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group flex flex-1 cursor-pointer items-center justify-between py-3 text-left text-base text-foreground transition-colors duration-(--duration-fast) ease-out hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+          "group flex min-h-11 flex-1 cursor-pointer items-center justify-between py-2 text-left text-base text-foreground transition-colors duration-(--duration-fast) ease-out hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
           variant === "card"
             ? "px-3 font-semibold"
             : "gap-4 bg-muted px-4 font-medium focus-visible:ring-offset-0 focus-visible:ring-inset data-[state=open]:border-b data-[state=open]:border-border",

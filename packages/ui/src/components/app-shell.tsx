@@ -912,8 +912,8 @@ function AppShellNavSection({
 
   return (
     <li data-slot="app-shell-nav-section" className={cn("list-none pt-3", className)} {...props}>
-      <div className="px-3">
-        {onAction ? (
+      {onAction ? (
+        <div className="px-3">
           <button
             type="button"
             data-slot="app-shell-nav-section-action"
@@ -942,12 +942,15 @@ function AppShellNavSection({
               </svg>
             </span>
           </button>
-        ) : (
-          <p data-slot="app-shell-nav-section-title" className={cn(ROW, LABEL)}>
-            {renderLabel("flex-1")}
-          </p>
-        )}
-      </div>
+        </div>
+      ) : (
+        <p
+          data-slot="app-shell-nav-section-title"
+          className="flex w-full items-start ps-5 pe-4 text-xs font-medium text-muted-foreground"
+        >
+          {renderLabel("flex-1")}
+        </p>
+      )}
       <ul className="list-none">{children}</ul>
     </li>
   );

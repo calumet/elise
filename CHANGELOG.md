@@ -3,6 +3,79 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## `@calumet/elise-ui` 0.69.0
+
+`elise-alerts` 0.5.8, `elise-blocks` 0.8.2, `elise-editor` 0.4.2,
+`elise-forms` 0.4.5, `elise-tables` 0.12.1 y `elise-toasts` 0.6.8 suben un
+parche, sin cambios, para que JSR los publique contra la 0.69.0.
+
+### Añade
+
+**`container` en `PopoverContent` y `TooltipContent`.** El elemento donde se
+monta el panel, en vez de `document.body`. Dentro de un ancestro con
+`contain: layout` o `transform`, un panel que se queda abierto se desplaza con
+la página sin recolocarse por script. En el teléfono, donde `Popover` es un
+`Drawer`, no aplica.
+
+### Corrige
+
+**Los textos que no seguían el idioma de la aplicación ahora lo siguen.** El
+calendario de `DatePicker`, `DateRangePicker` y `DateField` salía en el idioma
+del navegador: `Calendar`, cuando no recibe `locale`, usa el de `I18nProvider`.
+Sus etiquetas de accesibilidad, que salían siempre en inglés, también. Lo mismo
+el `aria-label` de `Breadcrumb` y de `NavigationMenu`, y el título, la
+descripción y la etiqueta de lista por defecto de `CommandDialog` y
+`CommandList`. Sin `I18nProvider` salen en español, como el resto.
+
+**`NavigationMenu` ya no deja un aviso de React en la consola.** El `<script>`
+que reparte la fila solo va en el HTML del servidor; en una aplicación sin
+servidor no se crea.
+
+**El `Sidebar` plegado a iconos queda centrado con cualquier densidad.** El riel
+medía `3rem` fijos y con `data-density="compact"` el botón y su icono quedaban
+corridos a la izquierda. `--sidebar-width-icon` vale ahora 12 pasos de
+`--spacing`: 48px sin densidad, como antes, y 36px en compacto.
+
+**`Toggle`, `ToggleGroupItem` y `AccordionTrigger` siguen la escala de altos.**
+El conmutador mide 36px, como `Input` y `Button`, en vez de 38, y 27px en
+compacto. El disparador del acordeón sigue en 44px y baja a 33px en compacto.
+
+**El título de `AppShellNavSection` sin `onAction` lleva un solo relleno
+lateral.** Sumaba el suyo al del `div` que lo envolvía; el texto no se mueve.
+
+**`Drawer` mide como mucho 620px desde 768px de ventana.** En escritorio ocupaba
+todo el ancho y estiraba campos y botones de borde a borde. Ahora la hoja queda
+centrada, con el ancho de `Dialog`; por debajo de 768px sigue de borde a borde.
+Otra medida se pasa por `className`.
+
+**Un `Command` en línea ya no desplaza la página al montarse.** cmdk trae a la
+vista el primer elemento al montar y cada vez que cambia la lista, y eso movía
+la ventana hasta el `Command`. Ahora solo lo hace con el foco dentro.
+
+## `@calumet/elise-themes` 0.4.0
+
+### Cambia
+
+**`ThemeEditor` ya no trae encabezado.** Pintaba «Appearance» y «Every change is
+drawn here. Nothing is saved yet.» encima de los controles. El título lo pone la
+aplicación, que es la que sabe si el tema se guarda. Quien lo quiera lo escribe
+sobre el editor; las claves `editor.title` y `editor.subtitle` dejan de leerse.
+
+### Corrige
+
+**Los botones del pie de `ThemeEditor` ya no parten su rótulo.** Eran botones
+escritos a mano, de alto fijo y sin `whitespace-nowrap`: en un panel angosto
+«Dejarlo como estaba» bajaba a dos renglones y se salía de su caja. Ahora son
+`Button` y, si no caben en una fila, Exportar e Importar bajan a la siguiente.
+
+## `@calumet/elise-audit` 0.1.4
+
+### Corrige
+
+**«Pestañas que sobresalen de su columna» ya no marca una fila desplazada.** Una
+lista de pestañas que no cabe se desplaza dentro de su contenedor, y la sonda
+tomaba ese desplazamiento por una fila corrida.
+
 ## `@calumet/elise-ui` 0.68.0 y `@calumet/elise-tables` 0.12.0
 
 `elise-alerts` 0.5.7, `elise-blocks` 0.8.1, `elise-editor` 0.4.1,

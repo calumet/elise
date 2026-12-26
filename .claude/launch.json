@@ -2,22 +2,16 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "showcase",
+      "name": "web",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["dev:showcase"],
+      "runtimeArgs": ["dev:web"],
       "port": 5173
     },
     {
-      "name": "site",
+      "name": "web-red",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["dev:site"],
-      "port": 5174
-    },
-    {
-      "name": "site-prod",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "site", "preview"],
-      "port": 5175
+      "runtimeArgs": ["--filter", "web", "dev", "--host"],
+      "port": 5173
     }
   ]
 }

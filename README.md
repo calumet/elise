@@ -17,7 +17,7 @@ Plataforma frontend de Calumet: design system (Radix UI primitives + [Tailwind C
 | [`@calumet/elise-icons`](packages/icons)   | Re-export de [Lucide Icons](https://lucide.dev/icons/)                            |
 | [`@calumet/elise-linter`](packages/linter) | Configuración compartida de Oxlint y Oxfmt                                        |
 | [`@calumet/elise-audit`](packages/audit)   | Auditoría visual de cualquier página con Playwright, solo en GitHub Packages      |
-| [`showcase`](packages/showcase)            | App demo interactiva con ejemplos de todos los componentes                        |
+| [`web`](packages/web)                      | Vitrina interactiva con vistas en vivo de todos los componentes                   |
 
 ## Requisitos
 
@@ -82,14 +82,14 @@ El paso a paso completo está en la [Guía de inicio](docs/guia-inicio.md#instal
 | Comando             | Descripción                                                                           |
 | ------------------- | ------------------------------------------------------------------------------------- |
 | `pnpm dev`          | Modo desarrollo de `@calumet/elise-ui` (watch + dts)                                  |
-| `pnpm build:libs`   | Build de los paquetes de librería, sin el showcase                                    |
-| `pnpm dev:showcase` | Build de librerías y luego desarrollo paralelo de todo + showcase                     |
-| `pnpm build`        | Build de producción (icons → ui → i18n → forms → tables → toasts → alerts → showcase) |
+| `pnpm build:libs`   | Build de los paquetes de librería, sin la vitrina                                     |
+| `pnpm dev:web`      | Build de librerías y luego desarrollo paralelo de todo + la vitrina                   |
+| `pnpm build`        | Build de producción (icons → ui → i18n → forms → tables → toasts → alerts → web)      |
 | `pnpm lint`         | Verificar Oxlint                                                                      |
 | `pnpm lint:fix`     | Corregir problemas de Oxlint                                                          |
 | `pnpm format`       | Formatear con Oxfmt                                                                   |
 | `pnpm format:check` | Verificar formato                                                                     |
-| `pnpm audit:visual` | Auditoría visual del showcase en Chromium (ver [docs](docs/auditoria-visual.md))      |
+| `pnpm audit:visual` | Auditoría visual de la vitrina (ver [docs](docs/auditoria-visual.md))                 |
 | `pnpm jsr:check`    | Simular la publicación en JSR de todo el workspace (ver [docs](docs/publicar-jsr.md)) |
 | `pnpm clean`        | Limpiar carpetas dist                                                                 |
 
@@ -106,7 +106,7 @@ elise/
 │   ├── i18n/         # Internacionalización (Intl)
 │   ├── icons/        # Iconos (Lucide)
 │   ├── linter/       # Config Oxlint + Oxfmt
-│   ├── showcase/     # App demo (Vite + React 19)
+│   ├── web/          # Vitrina (Vite + React 19)
 │   └── blocks/       # (reservado para uso futuro)
 ├── package.json
 ├── pnpm-workspace.yaml
