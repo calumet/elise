@@ -65,6 +65,13 @@
 .bento-hero {
   @apply flex min-w-0 flex-col justify-between gap-6 p-8;
 }
+.bento-logo {
+  @apply size-14 flex-none;
+  fill: oklch(
+    from var(--background) calc(0.8 - 0.2 * round(l, 1)) calc(0.18 - 0.01 * round(l, 1))
+      calc(138 + 4 * round(l, 1))
+  );
+}
 .bento-install {
   @apply flex max-w-sm items-center gap-1;
 }

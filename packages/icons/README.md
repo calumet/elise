@@ -1,3 +1,10 @@
+<a href="https://github.com/calumet/elise">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-horizontal-on-dark.svg" />
+    <img src="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-horizontal.svg" alt="Elise" height="40" />
+  </picture>
+</a>
+
 # @calumet/elise-icons
 
 Reexporta los iconos de [Lucide](https://lucide.dev) sin envolverlos ni renombrarlos.

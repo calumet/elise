@@ -1,3 +1,10 @@
+<a href="https://github.com/calumet/elise">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-horizontal-on-dark.svg" />
+    <img src="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-horizontal.svg" alt="Elise" height="40" />
+  </picture>
+</a>
+
 # @calumet/elise-themes
 
 Las variables de tema de Elise como objeto, para una aplicación que las cambia en caliente: colores por inquilino, un editor de temas, un tema por sección.

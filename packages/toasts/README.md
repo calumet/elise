@@ -1,3 +1,10 @@
+<a href="https://github.com/calumet/elise">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-horizontal-on-dark.svg" />
+    <img src="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-horizontal.svg" alt="Elise" height="40" />
+  </picture>
+</a>
+
 # @calumet/elise-toasts
 
 Toasts que se disparan desde cualquier parte del código, sin pasar props ni envolver el árbol en un provider. `Toaster` escucha un bus de eventos y `toast()` publica en él.

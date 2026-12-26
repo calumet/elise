@@ -1,3 +1,10 @@
+<a href="https://github.com/calumet/elise">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-horizontal-on-dark.svg" />
+    <img src="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-horizontal.svg" alt="Elise" height="40" />
+  </picture>
+</a>
+
 # @calumet/elise-i18n
 
 Traducciones y formateo localizado para las apps de Calumet. El formateo se apoya en `Intl`, así que no suma ninguna dependencia.

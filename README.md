@@ -1,4 +1,9 @@
-# Elise
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/elise-horizontal-on-dark.svg" />
+    <img src="assets/logo/elise-horizontal.svg" alt="Elise" height="72" />
+  </picture>
+</h1>
 
 Plataforma frontend de Calumet: design system (Radix UI primitives + [Tailwind CSS](https://tailwindcss.com/)) y utilidades de frontend que lo acompañan, construida como monorepo con pnpm.
 

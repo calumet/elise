@@ -45,9 +45,14 @@ const Hero = ({ box }: { box: Box }) => {
       style={{ "--bento-column": column(box), "--bento-row": row(box) } as React.CSSProperties}
     >
       <BlockStack gap={3}>
-        <Heading level={1} size="6xl">
-          Elise
-        </Heading>
+        <InlineStack gap={4}>
+          <svg className="bento-logo" viewBox="32 32 192 192" aria-hidden>
+            <path d="M128 32H224V128A96 96 0 0 1 128 224H43.31L149.66 117.66 138.34 106.34 32 212.69V128A96 96 0 0 1 128 32Z" />
+          </svg>
+          <Heading level={1} size="6xl">
+            Elise
+          </Heading>
+        </InlineStack>
         <Text size="lg" tone="muted">
           {before}
           <Link href={CALUMET_URL} tone="neutral" underline="always">
