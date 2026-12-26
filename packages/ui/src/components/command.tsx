@@ -9,6 +9,7 @@ import { Command as CommandPrimitive, defaultFilter } from "cmdk";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { useElLabel } from "@/lib/i18n";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./dialog";
 import { FIELD_BOX_COMPOSITE, FIELD_SIZES, type FieldSize } from "./input";
@@ -46,8 +47,8 @@ function Command({
 
 /** La paleta dentro de un modal, que es como se abre con un atajo global. */
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title,
+  description,
   children,
   className,
   ...props
@@ -56,6 +57,9 @@ function CommandDialog({
   description?: string;
   className?: string;
 }): React.JSX.Element {
+  const defaultTitle = useElLabel("commandTitle");
+  const defaultDescription = useElLabel("commandDescription");
+
   return (
     <Dialog {...props}>
       <DialogContent
@@ -63,8 +67,8 @@ function CommandDialog({
         className={cn("overflow-hidden border border-border p-0 shadow-none", className)}
       >
         <div className="sr-only">
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
+          <DialogTitle>{title ?? defaultTitle}</DialogTitle>
+          <DialogDescription>{description ?? defaultDescription}</DialogDescription>
         </div>
         <Command className="**:data-[slot=command-input-wrapper]:h-12 [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5 **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-input]]:h-12">
           {children}
@@ -136,14 +140,32 @@ function CommandInput({
   );
 }
 
+const scrollOnlyWhileFocused = (node: HTMLElement | null | undefined): void => {
+  if (!node) return;
+  node.scrollIntoView = (options) => {
+    if (node.closest("[cmdk-root]")?.contains(document.activeElement)) {
+      Element.prototype.scrollIntoView.call(node, options);
+    }
+  };
+};
+
+const assignRef = <T,>(ref: React.Ref<T> | undefined, node: T | null): void => {
+  if (typeof ref === "function") ref(node);
+  else if (ref) ref.current = node;
+};
+
 /** La lista de resultados, que desplaza sola. */
 function CommandList({
   className,
+  label,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.List>): React.JSX.Element {
+  const suggestions = useElLabel("commandSuggestions");
+
   return (
     <CommandPrimitive.List
       data-slot="command-list"
+      label={label ?? suggestions}
       className={cn("max-h-[340px] scroll-py-1 overflow-x-hidden overflow-y-auto p-1", className)}
       {...props}
     />
@@ -167,10 +189,15 @@ function CommandEmpty({
 /** Agrupa comandos afines bajo un título. */
 function CommandGroup({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Group>): React.JSX.Element {
   return (
     <CommandPrimitive.Group
+      ref={(node) => {
+        scrollOnlyWhileFocused(node?.querySelector<HTMLElement>("[cmdk-group-heading]"));
+        assignRef(ref, node);
+      }}
       data-slot="command-group"
       className={cn(
         "overflow-hidden py-1 text-foreground **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-sm **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
@@ -198,10 +225,15 @@ function CommandSeparator({
 /** Un comando. */
 function CommandItem({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Item>): React.JSX.Element {
   return (
     <CommandPrimitive.Item
+      ref={(node) => {
+        scrollOnlyWhileFocused(node);
+        assignRef(ref, node);
+      }}
       data-slot="command-item"
       className={cn(
         "relative flex cursor-default items-center gap-2 rounded-sm px-3! py-1.5 text-base outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-state-hover data-[selected=true]:text-foreground pointer-coarse:min-h-touch [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-md [&_svg:not([class*='text-'])]:text-muted-foreground",

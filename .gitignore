@@ -3,10 +3,10 @@ dist
 .DS_Store
 **/*.tsbuildinfo
 
-# Showcase app outputs
-packages/showcase/node_modules
-packages/showcase/dist
-packages/showcase/.vite
+# Web app outputs
+packages/web/node_modules
+packages/web/dist
+packages/web/.vite
 
 # Salida del build para JSR
 jsr

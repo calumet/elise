@@ -1,8 +1,10 @@
 # Auditoría visual
 
-`pnpm audit:visual` corre con Playwright Test sobre el showcase en un Chromium
-headless y comprueba, sobre el DOM ya renderizado, cosas que el typecheck no ve
-y una captura no delata a simple vista.
+`pnpm audit:visual` corre con Playwright Test sobre la vitrina, `packages/web`,
+en un Chromium headless y comprueba, sobre el DOM ya renderizado, cosas que el
+typecheck no ve y una captura no delata a simple vista. Recorre la portada y la
+página propia de cada componente que la tenga, así que una celda o una vista
+ampliada nueva entra a la auditoría sin tocar nada más.
 
 No sustituye mirar la pantalla. Atrapa la clase de defecto que se nota tarde:
 dos iconos que se pisan por medio pixel, una fila corrida respecto de sus
@@ -11,7 +13,7 @@ hermanas, un fondo que desborda una esquina redondeada.
 ## Uso
 
 ```bash
-pnpm build                                           # el showcase se audita construido
+pnpm build                                           # la vitrina se audita construida
 pnpm audit:visual                                    # dos temas, tres anchos, con paneles
 pnpm audit:visual --project=light-360                # una combinación de tema y ancho
 pnpm audit:visual --grep="sin paneles"               # solo la página, sin abrir paneles
@@ -28,10 +30,10 @@ pnpm exec elise-audit --url=http://localhost:3000/planes --project='light-*'
 ```
 
 `--url` hace de `AUDIT_URL`, y el resto de argumentos va a Playwright Test.
-Fuera de Elise no hay showcase que levantar, así que sin URL no arranca.
+Fuera de Elise no hay vitrina que levantar, así que sin URL no arranca.
 
-Sin `AUDIT_URL`, Playwright levanta el showcase con `vite preview` en el puerto
-5173, o usa el que ya esté corriendo ahí. Con `AUDIT_URL` audita esa página, ruta
+Sin `AUDIT_URL`, Playwright levanta la vitrina con `vite preview` en el puerto
+5173, o usa la que ya esté corriendo ahí. Con `AUDIT_URL` audita esa página, ruta
 incluida. Sale con código 1 si hay hallazgos, y también si la página, tras sus
 redirecciones, no responde con un estado 2xx.
 
@@ -121,7 +123,7 @@ encontro tarde:
 - El **relleno** salió del contenido de un `Accordion` `flush`, que en una
   página de coma-front arrancaba en 40px a 360 mientras el título arrancaba en 24. En su primera pasada encontró también el `CommandGroup` con `p-1` dentro
   de un `CommandList` con `p-1`, el rótulo de su grupo 4px a la izquierda de
-  las opciones, y cuatro rellenos sueltos en el editor de temas y el showcase.
+  las opciones, y cuatro rellenos sueltos en el editor de temas y la vitrina.
 - Las **pestañas** salieron del listado de profesores de coma-front. Con
   `flush`, el texto de la primera pestaña quedaba alineado con el título, pero
   el subrayado de la activa y la línea de base cubren el relleno de la pestaña

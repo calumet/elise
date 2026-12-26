@@ -1,6 +1,12 @@
 /** Los textos de elise-ui en español, que es el idioma por defecto. */
 export const es = {
   avatarGroupMore: "y {count} más",
+  breadcrumb: "Ruta de navegación",
+  calendarNavigation: "Barra de navegación",
+  calendarSelected: "seleccionado",
+  calendarToday: "Hoy",
+  chooseMonth: "Elegir el mes",
+  chooseYear: "Elegir el año",
   clear: "Vaciar selección",
   clearSearch: "Vaciar búsqueda",
   close: "Cerrar",
@@ -13,6 +19,9 @@ export const es = {
   comboboxNoOptions: "No hay opciones",
   comboboxPlaceholder: "Elegir…",
   comboboxSearch: "Buscar…",
+  commandDescription: "Busque un comando para ejecutarlo",
+  commandSuggestions: "Sugerencias",
+  commandTitle: "Paleta de comandos",
   dateFormat: "AAAA-MM-DD",
   decrement: "Restar",
   dismiss: "Descartar",
@@ -34,6 +43,8 @@ export const es = {
   loading: "Cargando",
   more: "Más",
   navigation: "Navegación",
+  navigationMain: "Principal",
+  nextMonth: "Ir al mes siguiente",
   nextPage: "Ir a la página siguiente",
   nextSlide: "Diapositiva siguiente",
   openCalendar: "Abrir calendario",
@@ -41,6 +52,7 @@ export const es = {
   otpDigit: "Dígito",
   otpGroup: "Código de verificación",
   pagination: "Paginación",
+  previousMonth: "Ir al mes anterior",
   previousPage: "Ir a la página anterior",
   previousSlide: "Diapositiva anterior",
   ratingValue: "{value} de {max}",
@@ -73,6 +85,8 @@ export const es = {
   valueFieldClear: "Vaciar",
   valueFieldDone: "Listo",
   valueFieldEdit: "Editar",
+  weekNumber: "Semana {week}",
+  weekNumberHeader: "Número de semana",
 };
 
 export type Label = keyof typeof es;

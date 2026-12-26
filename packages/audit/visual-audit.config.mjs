@@ -6,7 +6,7 @@
  * rompe donde aprieta, así que los anchos son el estrecho, el borde del
  * breakpoint y el ancho cómodo.
  *
- * Sin `AUDIT_URL`, levanta el showcase ya construido con `vite preview`, o usa
+ * Sin `AUDIT_URL`, levanta `packages/web` ya construido con `vite preview`, o usa
  * el que ya esté corriendo en el puerto 5173. Eso solo existe dentro de Elise;
  * desde otro repositorio, `elise-audit` exige la URL.
  */
@@ -48,7 +48,7 @@ export default defineConfig({
   webServer: URL
     ? undefined
     : {
-        command: "pnpm --filter showcase preview --port 5173 --strictPort",
+        command: "pnpm --filter web preview --port 5173 --strictPort",
         url: "http://localhost:5173",
         reuseExistingServer: true,
         timeout: 60_000,

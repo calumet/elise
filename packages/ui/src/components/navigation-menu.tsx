@@ -68,6 +68,8 @@ const ROW_BOX =
 /* El reparto en JS plano, para correr al parsear el HTML del servidor, antes de pintar. */
 const LAYOUT_ON_PARSE = `(function(){var s=document.currentScript,r=s&&s.parentElement;if(!r)return;var rows=r.querySelectorAll('[data-slot="navigation-menu-list"]');for(var k=0;k<rows.length;k++){var u=rows[k];if(!u.getClientRects().length)continue;var c=u.parentElement,g=null,li=[];for(var i=0;i<u.children.length;i++){var e=u.children[i];if(e.tagName!=="LI")continue;if(e.getAttribute("data-slot")==="navigation-menu-overflow")g=e;else li.push(e)}var ar=u.closest('${SELECTOR_AREA}');if(ar&&ar.getAttribute("data-slot")==="navigation-menu-area")c=ar;if(!g||!c)continue;var w=function(e){return e.getBoundingClientRect().width},p=function(e,q){var t=getComputedStyle(e);return parseFloat(t[q+"Left"])+parseFloat(t[q+"Right"])},b=function(e){var t=getComputedStyle(e);return p(e,"padding")+parseFloat(t.borderLeftWidth)+parseFloat(t.borderRightWidth)};g.hidden=false;var ag=w(g);g.hidden=true;var a=li.map(w),d=w(c)-b(c)-p(u,"margin");for(var x=u;x&&x!==c;x=x.parentElement)d-=b(x);var n=li.length,G=parseFloat(getComputedStyle(u).columnGap)||0,o=function(m){var t=0;for(var j=0;j<m;j++)t+=a[j];var x=m<li.length?1:0;return t+x*ag+Math.max(m+x-1,0)*G};while(n>0&&o(n)>d)n--;for(i=0;i<li.length;i++)li[i].hidden=i>=n;g.hidden=n===li.length;u.removeAttribute("data-unmeasured");u.setAttribute("data-visible",String(n))}})();`;
 
+const noSubscription = () => () => {};
+
 /**
  * Raíz del menú de navegación, para la barra principal de un sitio. Envolvé con
  * ella toda la cabecera si querés poner el botón arriba, junto a la marca.
@@ -121,11 +123,19 @@ export const NavigationMenu: React.ForwardRefExoticComponent<
       [expanded, setExpanded, variant],
     );
 
+    const label = useElLabel("navigationMain");
+    const fromServer = React.useSyncExternalStore(
+      noSubscription,
+      () => false,
+      () => true,
+    );
+
     return (
       <Navigation.Provider value={ctx}>
         <Collapsible open={expanded} onOpenChange={setExpanded} asChild>
           <NavigationMenuPrimitive.Root
             data-slot="navigation-menu"
+            aria-label={label}
             ref={ref}
             className={cn(
               "group/navigation-menu relative flex w-full min-w-0 flex-col",
@@ -136,7 +146,9 @@ export const NavigationMenu: React.ForwardRefExoticComponent<
           >
             {children}
             {/* Lo que crea React no se ejecuta. */}
-            <script nonce={nonce} dangerouslySetInnerHTML={{ __html: LAYOUT_ON_PARSE }} />
+            {fromServer ? (
+              <script nonce={nonce} dangerouslySetInnerHTML={{ __html: LAYOUT_ON_PARSE }} />
+            ) : null}
           </NavigationMenuPrimitive.Root>
         </Collapsible>
       </Navigation.Provider>
