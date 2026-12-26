@@ -1,6 +1,6 @@
 export default {
   "app-shell.search": "Buscar en el colegio",
-  "app-shell.search.description": "Escribe para ir a una página",
+  "app-shell.search.description": "Escriba para ir a una página",
   "app-shell.search.results": "Resultados",
   "app-shell.search.empty": "Sin resultados",
   "app-shell.search.goTo": "Ir a",

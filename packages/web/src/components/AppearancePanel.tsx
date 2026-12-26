@@ -43,6 +43,9 @@ const MODE: Decision = {
 
 const SHOWN = [MODE, ...DECISIONS];
 
+export const followSystem = (theme: EliseTheme, dark: boolean): EliseTheme =>
+  dark && !("--background" in theme) ? set(PAPER, theme, darkTheme["--background"]) : theme;
+
 export const AppearancePanel = ({
   value,
   onChange,
@@ -59,7 +62,8 @@ export const AppearancePanel = ({
         className="h-full"
         onChange={(next) => {
           const mode = next[MARK] as Mode | undefined;
-          onChange(mode ? set(PAPER, value, SHEETS[mode]["--background"]) : next);
+          const paper = mode && SHEETS[mode]["--background"];
+          onChange(paper ? { ...set(PAPER, value, paper), "--background": paper } : next);
         }}
       />
     </aside>

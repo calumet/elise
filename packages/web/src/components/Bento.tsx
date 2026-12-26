@@ -15,6 +15,7 @@ import { Link } from "@calumet/elise-ui/link";
 import { BlockStack, InlineStack } from "@calumet/elise-ui/stack";
 import { Text } from "@calumet/elise-ui/text";
 import * as React from "react";
+import { flushSync } from "react-dom";
 
 import { CALUMET_URL, DOCS_URL, INSTALL_COMMAND, PACKAGES, REPO_URL } from "../config";
 import { type Box, pack, type Size } from "../pack";
@@ -30,6 +31,7 @@ const SIZES: Record<NonNullable<Entry["span"]>, Size> = {
 };
 const UNIT: Size = { w: 1, h: 1 };
 const MIN_COLUMN = 280;
+const JUMP = MIN_COLUMN / 4;
 
 const column = (box: Box): string => `${box.col + 1} / span ${box.w}`;
 const row = (box: Box): string => `${box.row + 1} / span ${box.h}`;
@@ -59,7 +61,7 @@ const Hero = ({ box }: { box: Box }) => {
           <Input readOnly family="mono" aria-label={t("hero.install")} value={INSTALL_COMMAND} />
           <CopyButton text={INSTALL_COMMAND} label={t("hero.copy")} />
         </div>
-        <InlineStack as="ul" gap={2} wrap>
+        <InlineStack as="ul" gap={1} wrap>
           {PACKAGES.map((name) => (
             <li key={name}>
               <Badge variant="outline" size="sm">
@@ -81,11 +83,16 @@ const Hero = ({ box }: { box: Box }) => {
   );
 };
 
+const Stage = React.memo(({ entry }: { entry: Entry }) => {
+  const { Preview } = entry;
+  return <Preview />;
+});
+
 const Cell = ({ entry, box }: { entry: Entry; box: Box }) => {
   const { t } = useTranslation("app");
   const href = componentPath(entry.slug);
   const open = () => navigate(href, true);
-  const { Preview, Detail } = entry;
+  const { Detail } = entry;
   return (
     <article
       className="cell"
@@ -134,29 +141,75 @@ const Cell = ({ entry, box }: { entry: Entry; box: Box }) => {
         ) : null}
       </div>
       <div className="cell-stage">
-        <Preview />
+        <Stage entry={entry} />
       </div>
     </article>
   );
 };
 
+type Place = { left: number; top: number };
+
+const fit = (node: HTMLElement) => Math.max(1, Math.floor(node.clientWidth / MIN_COLUMN));
+
+const settle = (node: HTMLElement, places: WeakMap<Element, Place>, glide: boolean) => {
+  const style = getComputedStyle(node);
+  const timing = {
+    duration: Number.parseFloat(style.getPropertyValue("--duration-slow")),
+    easing: style.getPropertyValue("--ease-out"),
+    composite: "add" as const,
+  };
+  for (const cell of node.children) {
+    if (!(cell instanceof HTMLElement)) continue;
+    const place = { left: cell.offsetLeft, top: cell.offsetTop };
+    const from = places.get(cell);
+    places.set(cell, place);
+    if (!glide || !from || (from.left === place.left && from.top === place.top)) continue;
+    cell.animate(
+      [
+        { translate: `${from.left - place.left}px ${from.top - place.top}px` },
+        { translate: "0 0" },
+      ],
+      timing,
+    );
+  }
+};
+
 export const Bento = ({
   entries,
   hero,
+  query,
   onReset,
 }: {
   entries: Entry[];
   hero: boolean;
+  query: string;
   onReset: () => void;
 }) => {
   const { t } = useTranslation("app");
   const [node, setNode] = React.useState<HTMLDivElement | null>(null);
   const [columns, setColumns] = React.useState(1);
+  const layout = React.useRef({
+    places: new WeakMap<Element, Place>(),
+    glide: false,
+    columns: 1,
+    width: 0,
+  });
   React.useLayoutEffect(() => {
     if (!node) return;
-    const measure = () => setColumns(Math.max(1, Math.floor(node.clientWidth / MIN_COLUMN)));
-    measure();
-    const observer = new ResizeObserver(measure);
+    const state = layout.current;
+    const observer = new ResizeObserver(() => {
+      const width = node.clientWidth;
+      const next = fit(node);
+      state.glide =
+        state.width > 0 &&
+        (next !== state.columns || Math.abs(width - state.width) > JUMP) &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      state.columns = next;
+      state.width = width;
+      flushSync(() => setColumns(next));
+      settle(node, state.places, state.glide);
+      state.glide = false;
+    });
     observer.observe(node);
     return () => observer.disconnect();
   }, [node]);
@@ -171,6 +224,9 @@ export const Bento = ({
       ),
     [entries, hero, columns],
   );
+  React.useLayoutEffect(() => {
+    if (node) settle(node, layout.current.places, layout.current.glide);
+  }, [node, boxes]);
   const offset = hero ? 1 : 0;
 
   if (entries.length === 0) {
@@ -179,7 +235,7 @@ export const Bento = ({
         <EmptyStateMedia>
           <Search aria-hidden />
         </EmptyStateMedia>
-        <EmptyStateTitle>{t("empty.title")}</EmptyStateTitle>
+        <EmptyStateTitle>{t("empty.title", { query })}</EmptyStateTitle>
         <EmptyStateDescription>{t("empty.description")}</EmptyStateDescription>
         <EmptyStateActions>
           <Button variant="outline" onClick={onReset}>

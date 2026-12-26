@@ -11,7 +11,7 @@ import { InlineStack } from "@calumet/elise-ui/stack";
 import { Text } from "@calumet/elise-ui/text";
 import * as React from "react";
 
-import { AppearancePanel } from "../components/AppearancePanel";
+import { AppearancePanel, followSystem } from "../components/AppearancePanel";
 import { Bento } from "../components/Bento";
 import { ComponentDialog, ComponentPage, type DetailedEntry } from "../components/ComponentView";
 import { type Filter, Rail } from "../components/Rail";
@@ -21,6 +21,7 @@ import { navigate, type Route } from "../router";
 
 const SEARCH_ID = "component-search";
 const THEME_KEY = "elise-web-theme";
+const DARK_SCHEME = "(prefers-color-scheme: dark)";
 
 const isTyping = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement &&
@@ -34,15 +35,26 @@ const storedTheme = (): EliseTheme => {
   }
 };
 
-const useAppliedTheme = (theme: EliseTheme) => {
+const watchScheme = (notify: () => void) => {
+  const query = window.matchMedia(DARK_SCHEME);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+const prefersDark = () => window.matchMedia(DARK_SCHEME).matches;
+
+const useTheme = () => {
+  const [theme, setTheme] = React.useState<EliseTheme>(storedTheme);
+  const dark = React.useSyncExternalStore(watchScheme, prefersDark);
+  const shown = React.useMemo(() => followSystem(theme, dark), [theme, dark]);
   const applied = React.useRef<string[]>([]);
   React.useLayoutEffect(() => {
     const root = document.documentElement;
     for (const name of applied.current) root.style.removeProperty(name);
-    applyTheme(theme, root);
-    applied.current = Object.keys(theme);
+    applyTheme(shown, root);
+    applied.current = Object.keys(shown);
     window.localStorage.setItem(THEME_KEY, JSON.stringify(theme));
-  }, [theme]);
+  }, [shown, theme]);
+  return [shown, setTheme] as const;
 };
 
 const useSearchShortcut = () => {
@@ -94,15 +106,14 @@ export const Showcase = ({ route }: { route: Route }) => {
   const [filter, setFilter] = React.useState<Filter>("all");
   const [railOpen, setRailOpen] = React.useState(false);
   const [panelOpen, setPanelOpen] = React.useState(false);
-  const [theme, setTheme] = React.useState<EliseTheme>(storedTheme);
-  useAppliedTheme(theme);
+  const [theme, setTheme] = useTheme();
   useSearchShortcut();
 
   const entry = detailOf(route);
   const standalone = route.page === "component" && !route.overlay;
 
   const needle = fold(query.trim());
-  const entries = matching(filter, needle);
+  const entries = React.useMemo(() => matching(filter, needle), [filter, needle]);
 
   const showGrid = () => {
     if (standalone) navigate("/");
@@ -183,7 +194,12 @@ export const Showcase = ({ route }: { route: Route }) => {
         <div className="shell-body">
           <div className="shell-main">
             {!standalone ? (
-              <Bento entries={entries} hero={filter === "all" && !needle} onReset={reset} />
+              <Bento
+                entries={entries}
+                hero={filter === "all" && !needle}
+                query={query.trim()}
+                onReset={reset}
+              />
             ) : entry ? (
               <ComponentPage entry={entry} />
             ) : (

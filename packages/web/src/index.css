@@ -41,7 +41,7 @@
   @apply min-w-0 flex-1;
 }
 .shell-panel {
-  @apply sticky top-14 h-[calc(100svh-3.5rem)] w-96 max-w-full flex-none border-s border-border max-lg:fixed max-lg:end-0 max-lg:z-overlay max-lg:shadow-xl;
+  @apply sticky top-14 h-[calc(100svh-3.5rem)] w-96 max-w-full flex-none border-s border-border transition-[opacity,translate] duration-(--duration-base) ease-out motion-reduce:transition-none max-lg:fixed max-lg:end-0 max-lg:z-overlay max-lg:shadow-xl starting:translate-x-4 starting:opacity-0;
 }
 .detail-page {
   @apply p-6;

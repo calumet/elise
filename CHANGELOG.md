@@ -54,7 +54,7 @@ la ventana hasta el `Command`. Ahora solo lo hace con el foco dentro.
 
 ## `@calumet/elise-themes` 0.4.0
 
-### Cambia
+### Rompe
 
 **`ThemeEditor` ya no trae encabezado.** Pintaba «Appearance» y «Every change is
 drawn here. Nothing is saved yet.» encima de los controles. El título lo pone la
