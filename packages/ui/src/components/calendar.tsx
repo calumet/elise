@@ -58,16 +58,20 @@ function Calendar({
   const defaultClassNames = getDefaultClassNames();
   const appLocale = useElLocale();
   const locale = ownLocale ?? appLocale;
+  const language = React.useMemo(
+    () => new Intl.DateTimeFormat(locale).resolvedOptions().locale,
+    [locale],
+  );
 
-  const navigation = useElLabel("calendarNavigation");
-  const previousMonth = useElLabel("previousMonth");
-  const nextMonth = useElLabel("nextMonth");
-  const chooseMonth = useElLabel("chooseMonth");
-  const chooseYear = useElLabel("chooseYear");
-  const today = useElLabel("calendarToday");
-  const selected = useElLabel("calendarSelected");
-  const weekNumber = useElLabel("weekNumber", { week: "{week}" });
-  const weekNumberHeader = useElLabel("weekNumberHeader");
+  const navigation = useElLabel("calendarNavigation", undefined, language);
+  const previousMonth = useElLabel("previousMonth", undefined, language);
+  const nextMonth = useElLabel("nextMonth", undefined, language);
+  const chooseMonth = useElLabel("chooseMonth", undefined, language);
+  const chooseYear = useElLabel("chooseYear", undefined, language);
+  const today = useElLabel("calendarToday", undefined, language);
+  const selected = useElLabel("calendarSelected", undefined, language);
+  const weekNumber = useElLabel("weekNumber", { week: "{week}" }, language);
+  const weekNumberHeader = useElLabel("weekNumberHeader", undefined, language);
 
   /* `react-day-picker` trae el inglés incrustado, así que sin esto un mes se
      escribe «August» dentro de una interfaz en español. Se formatea con `Intl`

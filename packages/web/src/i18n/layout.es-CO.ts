@@ -92,4 +92,7 @@ export default {
   "theme-scope.house": "Sede",
   "theme-scope.north": "Sede norte",
   "theme-scope.south": "Sede sur",
+  "theme-scope.night": "Jornada nocturna",
+  "theme-scope.detail.note": "Cada tarjeta lleva su propio tema, y el menú que abre también",
+  "app-shell.headerNav.note": "Con hasta cinco destinos, la navegación va en la cabecera",
 };

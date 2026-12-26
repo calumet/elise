@@ -25,7 +25,9 @@ del navegador: `Calendar`, cuando no recibe `locale`, usa el de `I18nProvider`.
 Sus etiquetas de accesibilidad, que salían siempre en inglés, también. Lo mismo
 el `aria-label` de `Breadcrumb` y de `NavigationMenu`, y el título, la
 descripción y la etiqueta de lista por defecto de `CommandDialog` y
-`CommandList`. Sin `I18nProvider` salen en español, como el resto.
+`CommandList`. Sin `I18nProvider` salen en español, como el resto, salvo las
+etiquetas de `Calendar`, que van en el idioma de sus fechas: el de `locale` o
+el del navegador.
 
 **`NavigationMenu` ya no deja un aviso de React en la consola.** El `<script>`
 que reparte la fila solo va en el HTML del servidor; en una aplicación sin
@@ -38,7 +40,8 @@ corridos a la izquierda. `--sidebar-width-icon` vale ahora 12 pasos de
 
 **`Toggle`, `ToggleGroupItem` y `AccordionTrigger` siguen la escala de altos.**
 El conmutador mide 36px, como `Input` y `Button`, en vez de 38, y 27px en
-compacto. El disparador del acordeón sigue en 44px y baja a 33px en compacto.
+compacto; como `Button`, no se encoge ni parte su rótulo. El disparador del
+acordeón sigue en 44px y baja a 33px en compacto.
 
 **El título de `AppShellNavSection` sin `onAction` lleva un solo relleno
 lateral.** Sumaba el suyo al del `div` que lo envolvía; el texto no se mueve.

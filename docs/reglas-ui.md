@@ -255,8 +255,9 @@ mismo en que `Sidebar` pasa a cajón. El `md` de `Container` mide 896 y es otra
 medida.
 
 Un panel flotante se ancla junto al control que lo abre. Un `Drawer` sube
-desde el borde de abajo: ocupa el ancho de la pantalla, mide lo que su
-contenido hasta el 85% del alto, lleva una agarradera arriba y no tiene aspa.
+desde el borde de abajo: en el teléfono ocupa el ancho de la pantalla y desde
+768px mide como mucho 620px, centrado. Mide lo que su contenido hasta el 85%
+del alto, lleva una agarradera arriba y no tiene aspa.
 Se cierra arrastrándolo hacia abajo, tocando fuera o con Escape. `Sheet` con
 `side="bottom"` no se arrastra ni mide su contenido, así que no sirve para esto.
 

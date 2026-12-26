@@ -12,7 +12,14 @@ import {
   Star,
   Users,
 } from "@calumet/elise-icons";
-import { applyTheme, type Decision, DECISIONS, set } from "@calumet/elise-themes";
+import {
+  applyTheme,
+  darkTheme,
+  type Decision,
+  DECISIONS,
+  type EliseTheme,
+  set,
+} from "@calumet/elise-themes";
 import { toast } from "@calumet/elise-toasts";
 import {
   AppShell,
@@ -20,6 +27,8 @@ import {
   AppShellHeaderAction,
   AppShellHeaderActions,
   AppShellHeaderBrand,
+  AppShellHeaderNav,
+  AppShellHeaderNavItem,
   AppShellHeaderSearch,
   AppShellMain,
   AppShellNav,
@@ -161,6 +170,90 @@ const shellPages = (t: TranslateFn): ShellPage[] => [
   { id: "settings", icon: Settings, rows: [] },
 ];
 
+const ShellPageView = ({ page, children }: { page: ShellPage; children?: React.ReactNode }) => {
+  const { t } = useTranslation("layout");
+  return (
+    <Container size="sm" align="start">
+      <BlockStack gap={4}>
+        <BlockStack gap={1}>
+          <Heading level={2}>{t(`app-shell.${page.id}.label`)}</Heading>
+          <Text size="sm" tone="muted">
+            {t(`app-shell.${page.id}.summary`)}
+          </Text>
+        </BlockStack>
+        <Section heading={t(`app-shell.${page.id}.heading`)}>
+          <BlockStack gap={3}>
+            {children}
+            {page.rows.map(([title, detail]) => (
+              <InlineStack key={title} justify="between" gap={3}>
+                <Text size="sm" weight="medium">
+                  {title}
+                </Text>
+                <Text size="sm" tone="muted">
+                  {detail}
+                </Text>
+              </InlineStack>
+            ))}
+          </BlockStack>
+        </Section>
+      </BlockStack>
+    </Container>
+  );
+};
+
+const HEADER_PAGES = ["home", "courses", "students", "grades"];
+
+const AppShellDetail = () => {
+  const { t } = useTranslation("layout");
+  const [currentId, setCurrentId] = useState("home");
+  const pages = shellPages(t).filter((page) => HEADER_PAGES.includes(page.id));
+  const current = pages.find((page) => page.id === currentId) ?? pages[0];
+  return (
+    <BlockStack gap={3}>
+      <Text size="sm" tone="muted">
+        {t("app-shell.headerNav.note")}
+      </Text>
+      <div className="h-96 overflow-hidden rounded-xl border border-border">
+        <AppShell className="h-full">
+          <AppShellHeader>
+            <AppShellHeaderBrand>
+              <Text size="lg" weight="bold" truncate>
+                Colegio San José
+              </Text>
+            </AppShellHeaderBrand>
+            <AppShellHeaderActions>
+              <AppShellUserMenu name="Juan Lipez" detail={t("app-shell.user.detail")}>
+                <DropdownMenuItem>{t("app-shell.user.profile")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("app-shell.user.signOut")}</DropdownMenuItem>
+              </AppShellUserMenu>
+            </AppShellHeaderActions>
+            <AppShellHeaderNav>
+              {pages.map((page) => (
+                <AppShellHeaderNavItem
+                  key={page.id}
+                  href="#"
+                  icon={<page.icon />}
+                  count={page.count}
+                  active={page.id === currentId}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setCurrentId(page.id);
+                  }}
+                >
+                  {t(`app-shell.${page.id}.label`)}
+                </AppShellHeaderNavItem>
+              ))}
+            </AppShellHeaderNav>
+          </AppShellHeader>
+          <AppShellMain>
+            <ShellPageView page={current} />
+          </AppShellMain>
+        </AppShell>
+      </div>
+    </BlockStack>
+  );
+};
+
 const AppShellPreview = () => {
   const { t } = useTranslation("layout");
   const [currentId, setCurrentId] = useState("math9a");
@@ -271,38 +364,16 @@ const AppShellPreview = () => {
             onSave={() => setNotify(draft)}
             onDiscard={() => setDraft(notify)}
           />
-          <Container size="sm" align="start">
-            <BlockStack gap={4}>
-              <BlockStack gap={1}>
-                <Heading level={2}>{t(`app-shell.${current.id}.label`)}</Heading>
-                <Text size="sm" tone="muted">
-                  {t(`app-shell.${current.id}.summary`)}
-                </Text>
-              </BlockStack>
-              <Section heading={t(`app-shell.${current.id}.heading`)}>
-                <BlockStack gap={3}>
-                  {current.id === "settings" ? (
-                    <Switch
-                      label={t("app-shell.settings.notify")}
-                      description={t("app-shell.settings.notify.description")}
-                      checked={draft}
-                      onCheckedChange={setDraft}
-                    />
-                  ) : null}
-                  {current.rows.map(([title, detail]) => (
-                    <InlineStack key={title} justify="between" gap={3}>
-                      <Text size="sm" weight="medium">
-                        {title}
-                      </Text>
-                      <Text size="sm" tone="muted">
-                        {detail}
-                      </Text>
-                    </InlineStack>
-                  ))}
-                </BlockStack>
-              </Section>
-            </BlockStack>
-          </Container>
+          <ShellPageView page={current}>
+            {current.id === "settings" ? (
+              <Switch
+                label={t("app-shell.settings.notify")}
+                description={t("app-shell.settings.notify.description")}
+                checked={draft}
+                onCheckedChange={setDraft}
+              />
+            ) : null}
+          </ShellPageView>
         </AppShellMain>
         <CommandDialog
           open={searching}
@@ -347,16 +418,65 @@ const GRADE_ROWS = [
 const GRADE_LEVELS = [6, 7, 8, 9, 10, 11];
 
 const BRAND = DECISIONS.find((decision) => decision.id === "brand") as Decision;
+const PAPER = DECISIONS.find((decision) => decision.id === "paper") as Decision;
 const HOUSE = set(BRAND, {}, "#0f766e");
+
+const CAMPUSES = [
+  { id: "north", theme: HOUSE },
+  { id: "south", theme: set(BRAND, {}, "#b45309") },
+  { id: "night", theme: set(PAPER, set(BRAND, {}, "#7c3aed"), darkTheme["--background"]) },
+];
+
+const Scoped = ({ theme, children }: { theme: EliseTheme; children: React.ReactNode }) => {
+  const scope = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (scope.current) applyTheme(theme, scope.current);
+  }, [theme]);
+  return <ThemeScope ref={scope}>{children}</ThemeScope>;
+};
+
+const ThemeScopeDetail = () => {
+  const { t } = useTranslation("layout");
+  return (
+    <BlockStack gap={3}>
+      <Text size="sm" tone="muted">
+        {t("theme-scope.detail.note")}
+      </Text>
+      <Grid columns={1} mdColumns={3} gap={4}>
+        {CAMPUSES.map(({ id, theme }) => (
+          <Scoped key={id} theme={theme}>
+            <Box background="card" border radius="xl" padding={5}>
+              <BlockStack gap={4}>
+                <Heading level={3}>{t(`theme-scope.${id}`)}</Heading>
+                <Switch label={t("app-shell.settings.notify")} defaultChecked />
+                <InlineStack gap={2} wrap>
+                  <Button>{t("theme-scope.enroll")}</Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="outline">{t("theme-scope.house")}</Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                      {CAMPUSES.map((campus) => (
+                        <DropdownMenuCheckboxItem key={campus.id} checked={campus.id === id}>
+                          {t(`theme-scope.${campus.id}`)}
+                        </DropdownMenuCheckboxItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </InlineStack>
+              </BlockStack>
+            </Box>
+          </Scoped>
+        ))}
+      </Grid>
+    </BlockStack>
+  );
+};
 
 const ThemeScopePreview = () => {
   const { t } = useTranslation("layout");
-  const scope = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    if (scope.current) applyTheme(HOUSE, scope.current);
-  }, []);
   return (
-    <ThemeScope ref={scope}>
+    <Scoped theme={HOUSE}>
       <BlockStack gap={3} align="center">
         <Text size="sm" tone="muted">
           {t("theme-scope.note")}
@@ -374,7 +494,7 @@ const ThemeScopePreview = () => {
           </DropdownMenu>
         </InlineStack>
       </BlockStack>
-    </ThemeScope>
+    </Scoped>
   );
 };
 
@@ -386,6 +506,7 @@ export const layout: Entry[] = [
     source: "@calumet/elise-ui/app-shell",
     span: "full",
     Preview: AppShellPreview,
+    Detail: AppShellDetail,
   },
   {
     slug: "stack",
@@ -655,5 +776,6 @@ export const layout: Entry[] = [
     category: "layout",
     source: "@calumet/elise-ui/theme-scope",
     Preview: ThemeScopePreview,
+    Detail: ThemeScopeDetail,
   },
 ];

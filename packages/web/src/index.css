@@ -28,6 +28,9 @@
 .shell-brand {
   @apply flex-none;
 }
+.shell-trail {
+  @apply max-sm:hidden;
+}
 .shell-search {
   @apply relative ms-auto min-w-0 shrink grow-0 basis-md;
 }

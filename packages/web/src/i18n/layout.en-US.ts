@@ -92,4 +92,7 @@ export default {
   "theme-scope.house": "Campus",
   "theme-scope.north": "North campus",
   "theme-scope.south": "South campus",
+  "theme-scope.night": "Evening school",
+  "theme-scope.detail.note": "Each card carries its own theme, and so does the menu it opens",
+  "app-shell.headerNav.note": "With up to five destinations, navigation goes in the header",
 };

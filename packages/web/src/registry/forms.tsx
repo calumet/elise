@@ -6,9 +6,10 @@ import {
   messageSchema,
 } from "@calumet/elise-editor";
 import { EditorContent } from "@calumet/elise-editor/render";
-import { FormField, useZodForm, z } from "@calumet/elise-forms";
-import { type TranslateFn, useLocale, useTranslation } from "@calumet/elise-i18n";
+import { FormErrorSummary, FormField, useZodForm, z } from "@calumet/elise-forms";
+import { formatDate, type TranslateFn, useLocale, useTranslation } from "@calumet/elise-i18n";
 import { Download, Plus, Star, Trash2 } from "@calumet/elise-icons";
+import { toast } from "@calumet/elise-toasts";
 import { Box } from "@calumet/elise-ui/box";
 import { Button } from "@calumet/elise-ui/button";
 import { ButtonGroup } from "@calumet/elise-ui/button-group";
@@ -18,7 +19,7 @@ import { CheckboxGroup } from "@calumet/elise-ui/checkbox-group";
 import { ColorPicker } from "@calumet/elise-ui/color-picker";
 import { ComboboxField } from "@calumet/elise-ui/combobox";
 import { DateField } from "@calumet/elise-ui/date-field";
-import { DatePicker } from "@calumet/elise-ui/date-picker";
+import { DatePicker, DateRangePicker } from "@calumet/elise-ui/date-picker";
 import { ErrorSummary } from "@calumet/elise-ui/error-summary";
 import { Field } from "@calumet/elise-ui/field";
 import { FileField } from "@calumet/elise-ui/file-field";
@@ -72,11 +73,82 @@ const CalendarPreview = () => {
   );
 };
 
+type Range = { from: Date | undefined; to?: Date };
+
+const Titled = ({ label, children }: { label: string; children: ReactNode }) => (
+  <BlockStack gap={2}>
+    <Text size="sm" tone="muted">
+      {label}
+    </Text>
+    {children}
+  </BlockStack>
+);
+
+const isWeekend = (date: Date) => date.getDay() === 0 || date.getDay() === 6;
+
+const CalendarDetail = () => {
+  const { t, locale } = useTranslation("forms");
+  const [range, setRange] = useState<Range>();
+  const day = (date: Date) => formatDate(date, { locale, month: "long" });
+  return (
+    <BlockStack gap={3} align="start">
+      <Text size="sm" tone="muted">
+        {t("calendar.note")}
+      </Text>
+      <Calendar
+        mode="range"
+        locale={locale}
+        numberOfMonths={2}
+        min={1}
+        selected={range}
+        onSelect={setRange}
+        disabled={[{ before: new Date() }, isWeekend]}
+      />
+      <Text size="sm">
+        {range?.from && range.to
+          ? t("calendar.range", { from: day(range.from), to: day(range.to) })
+          : t("calendar.empty")}
+      </Text>
+    </BlockStack>
+  );
+};
+
 const DatePickerPreview = () => {
   const [date, setDate] = useState<Date | undefined>(new Date());
   return (
     <div className="w-full max-w-60">
       <DatePicker value={date} onChange={setDate} />
+    </div>
+  );
+};
+
+const FIELD_SIZES = ["sm", "md", "lg", "xl"] as const;
+
+const DatePickerDetail = () => {
+  const { t, locale } = useTranslation("forms");
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [range, setRange] = useState<Range>({ from: undefined });
+  return (
+    <div className="w-full max-w-xs">
+      <BlockStack gap={6}>
+        <Titled label={t("date-picker.range")}>
+          <DateRangePicker value={range} onChange={setRange} />
+        </Titled>
+        <Titled label={t("date-picker.format")}>
+          <DatePicker
+            value={date}
+            onChange={setDate}
+            formatLabel={(value) =>
+              value ? formatDate(value, { locale, month: "long" }) : t("date-picker.empty")
+            }
+          />
+        </Titled>
+        <Titled label={t("date-picker.sizes")}>
+          {FIELD_SIZES.map((size) => (
+            <DatePicker key={size} size={size} value={date} onChange={setDate} />
+          ))}
+        </Titled>
+      </BlockStack>
     </div>
   );
 };
@@ -157,19 +229,88 @@ const FormPreview = () => {
   return <EnrollmentForm key={locale} />;
 };
 
+const GRADES = ["eighth", "ninth", "tenth", "eleventh"] as const;
+
+const FullEnrollmentForm = () => {
+  const { t } = useTranslation("forms");
+  const schema = useMemo(
+    () =>
+      z.object({
+        student: z.string().min(2, t("form-field.studentError")),
+        email: z.email(t("form-field.emailError")),
+        grade: z.string().min(1, t("form-field.gradeError")),
+        terms: z.boolean().refine(Boolean, t("form-field.termsError")),
+      }),
+    [t],
+  );
+  const form = useZodForm(schema, {
+    defaultValues: { student: "", email: "", grade: "", terms: false },
+    shouldFocusError: false,
+  });
+  return (
+    <form
+      method="post"
+      noValidate
+      onSubmit={form.handleSubmit(({ student }) => {
+        toast({
+          title: t("form-field.saved"),
+          description: t("form-field.savedDetail", { student }),
+        });
+        form.reset();
+      })}
+      className="flex w-full max-w-md flex-col gap-4"
+    >
+      <FormErrorSummary form={form} />
+      <FormField form={form} name="student" label={t("form-field.student")}>
+        <Input />
+      </FormField>
+      <FormField form={form} name="email" label={t("form-field.email")}>
+        <Input type="email" />
+      </FormField>
+      <FormField form={form} name="grade" label={t("select.label")}>
+        {({ value, onChange, onBlur, name, ref, ...control }) => (
+          <Select name={name} value={value} onValueChange={onChange}>
+            <SelectTrigger {...control} ref={ref} onBlur={onBlur}>
+              <SelectValue placeholder={t("select.placeholder")} />
+            </SelectTrigger>
+            <SelectContent>
+              {GRADES.map((grade) => (
+                <SelectItem key={grade} value={grade}>
+                  {t(`select.${grade}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+      </FormField>
+      <FormField form={form} name="terms">
+        {(field, state) => (
+          <Checkbox
+            id={field.id}
+            label={t("form-field.terms")}
+            error={state.error}
+            checked={field.value}
+            onCheckedChange={field.onChange}
+          />
+        )}
+      </FormField>
+      <Button type="submit">{t("form-field.submit")}</Button>
+    </form>
+  );
+};
+
+const FormDetail = () => <FullEnrollmentForm key={useLocale().locale} />;
+
 const BUTTON_VARIANTS = ["solid", "outline", "ghost"] as const;
 const BUTTON_TONES = ["success", "warning", "danger"] as const;
 const BUTTON_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 
 const ButtonRow = ({ label, children }: { label: string; children: ReactNode }) => (
-  <BlockStack gap={2}>
-    <Text size="sm" tone="muted">
-      {label}
-    </Text>
+  <Titled label={label}>
     <InlineStack gap={2} wrap align="center">
       {children}
     </InlineStack>
-  </BlockStack>
+  </Titled>
 );
 
 const ButtonDetail = () => {
@@ -506,6 +647,7 @@ export const forms: Entry[] = [
     source: "@calumet/elise-ui/calendar",
     span: "tall",
     Preview: CalendarPreview,
+    Detail: CalendarDetail,
   },
   {
     slug: "select",
@@ -756,6 +898,7 @@ export const forms: Entry[] = [
     category: "forms",
     source: "@calumet/elise-ui/date-picker",
     Preview: DatePickerPreview,
+    Detail: DatePickerDetail,
   },
   {
     slug: "rating",
@@ -808,6 +951,7 @@ export const forms: Entry[] = [
     source: "@calumet/elise-forms",
     span: "tall",
     Preview: FormPreview,
+    Detail: FormDetail,
   },
   {
     slug: "time-picker",
@@ -943,6 +1087,7 @@ export const forms: Entry[] = [
     source: "@calumet/elise-ui/error-summary",
     span: "tall",
     Preview: ErrorSummaryPreview,
+    Detail: FormDetail,
   },
   {
     slug: "save-bar",

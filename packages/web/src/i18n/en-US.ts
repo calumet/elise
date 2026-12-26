@@ -15,7 +15,7 @@ export default {
     switchLocale: "Switch language",
     notFound: "That component does not exist",
     "hero.lede":
-      "Calumet's design system. Components on Radix and Tailwind, with tables, forms, an editor and themes.",
+      "Calumet's design system brings together components, tables, forms, an editor and themes, built on Radix and Tailwind.",
     "hero.install": "Install command",
     "hero.copy": "Copy the command",
     "hero.docs": "Documentation",

@@ -15,7 +15,7 @@ export default {
     switchLocale: "Cambiar idioma",
     notFound: "Ese componente no existe",
     "hero.lede":
-      "El sistema de diseño de Calumet. Componentes sobre Radix y Tailwind, con tablas, formularios, editor y temas.",
+      "El sistema de diseño de Calumet reúne componentes, tablas, formularios, editor y temas sobre Radix y Tailwind.",
     "hero.install": "Comando de instalación",
     "hero.copy": "Copiar el comando",
     "hero.docs": "Documentación",

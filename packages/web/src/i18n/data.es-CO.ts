@@ -3,6 +3,7 @@ export default {
   "data-table.student": "Estudiante",
   "data-table.grade": "Grado",
   "data-table.average": "Promedio",
+  "data-table.enrolled": "Matrícula",
   "badge.passed": "Aprobado",
   "badge.pending": "Pendiente",
   "badge.failed": "Reprobado",

@@ -70,21 +70,30 @@ import * as React from "react";
 
 import type { Entry } from "./entry";
 
-type Student = { name: string; grade: string; average: number };
+type Student = { name: string; grade: string; average: number; enrolled: string };
 
 const students: Student[] = [
-  { name: "Karen Tatiana Pimiento", grade: "7B", average: 4.6 },
-  { name: "Juan David Escalante", grade: "7B", average: 3.9 },
-  { name: "Duvan Jamid Vargas", grade: "8A", average: 4.2 },
-  { name: "Danna Prada", grade: "8A", average: 3.4 },
-  { name: "Andrés Felipe Olivar", grade: "9C", average: 4.8 },
-  { name: "Daniel Pérez", grade: "9C", average: 3.1 },
+  { name: "Karen Tatiana Pimiento", grade: "7B", average: 4.6, enrolled: "2026-01-19" },
+  { name: "Juan David Escalante", grade: "7B", average: 3.9, enrolled: "2026-01-20" },
+  { name: "Duvan Jamid Vargas", grade: "8A", average: 4.2, enrolled: "2026-01-19" },
+  { name: "Danna Prada", grade: "8A", average: 3.4, enrolled: "2026-02-02" },
+  { name: "Andrés Felipe Olivar", grade: "9C", average: 4.8, enrolled: "2026-01-21" },
+  { name: "Daniel Pérez", grade: "9C", average: 3.1, enrolled: "2026-02-10" },
+  { name: "Romel Pérez", grade: "7B", average: 4.4, enrolled: "2026-01-19" },
+  { name: "Luis Ignacio Gonzalez", grade: "8A", average: 4.7, enrolled: "2026-01-22" },
+  { name: "Juan Lipez", grade: "9C", average: 4.1, enrolled: "2026-01-26" },
+  { name: "Anderson Acuña", grade: "8A", average: 3.7, enrolled: "2026-02-16" },
+  { name: "Nestor Clavijo", grade: "7B", average: 2.9, enrolled: "2026-03-02" },
+  { name: "Marco Pinzón", grade: "9C", average: 3.6, enrolled: "2026-01-27" },
+  { name: "Luis Andres Gonzalez", grade: "7B", average: 4.0, enrolled: "2026-02-04" },
 ];
 
-const DataTablePreview = () => {
+const firstStudents = students.slice(0, 6);
+
+const useStudentColumns = (full: boolean) => {
   const { t, locale } = useTranslation("data");
-  const columns = React.useMemo<ColumnDef<Student>[]>(
-    () => [
+  return React.useMemo<ColumnDef<Student>[]>(() => {
+    const columns: ColumnDef<Student>[] = [
       {
         accessorKey: "name",
         header: t("data-table.student"),
@@ -98,22 +107,54 @@ const DataTablePreview = () => {
       {
         accessorKey: "average",
         header: t("data-table.average"),
+        meta: full ? { filterVariant: "range" } : undefined,
         cell: ({ getValue }) =>
           formatNumber(getValue<number>(), { locale, minimumFractionDigits: 1 }),
       },
-    ],
-    [t, locale],
-  );
+    ];
+    if (!full) return columns;
+    return [
+      ...columns,
+      {
+        accessorKey: "enrolled",
+        header: t("data-table.enrolled"),
+        meta: { filterVariant: "daterange" },
+        cell: ({ getValue }) =>
+          formatDate(new Date(`${getValue<string>()}T00:00`), { locale, year: undefined }),
+      },
+    ];
+  }, [t, locale, full]);
+};
+
+const DataTablePreview = () => {
+  const { t } = useTranslation("data");
+  const columns = useStudentColumns(false);
   return (
     <div className="max-h-full w-full overflow-auto">
       <DataTable
         accessibilityLabel={t("data-table.label")}
         columns={columns}
-        data={students}
+        data={firstStudents}
         pageSizeOptions={[4, 8]}
         initialPageSize={4}
       />
     </div>
+  );
+};
+
+const DataTableDetail = () => {
+  const { t } = useTranslation("data");
+  const columns = useStudentColumns(true);
+  return (
+    <DataTable
+      name={t("data-table.label")}
+      accessibilityLabel={t("data-table.label")}
+      columns={columns}
+      data={students}
+      exportTo
+      pageSizeOptions={[5, 10, 20]}
+      initialPageSize={5}
+    />
   );
 };
 
@@ -702,6 +743,7 @@ export const data: Entry[] = [
     source: "@calumet/elise-tables",
     span: "large",
     Preview: DataTablePreview,
+    Detail: DataTableDetail,
   },
   {
     slug: "badge",

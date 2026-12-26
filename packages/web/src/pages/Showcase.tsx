@@ -42,6 +42,10 @@ const watchScheme = (notify: () => void) => {
 };
 const prefersDark = () => window.matchMedia(DARK_SCHEME).matches;
 
+applyTheme(followSystem(storedTheme(), prefersDark()), document.documentElement);
+document.documentElement.classList.remove("dark");
+document.documentElement.style.colorScheme = "";
+
 const useTheme = () => {
   const [theme, setTheme] = React.useState<EliseTheme>(storedTheme);
   const dark = React.useSyncExternalStore(watchScheme, prefersDark);
@@ -160,9 +164,11 @@ export const Showcase = ({ route }: { route: Route }) => {
             </Clickable>
           </div>
           {trail ? (
-            <Text as="span" size="sm" weight="medium">
-              {trail}
-            </Text>
+            <div className="shell-trail">
+              <Text as="span" size="sm" weight="medium">
+                {trail}
+              </Text>
+            </div>
           ) : null}
           <div className="shell-search">
             <SearchField

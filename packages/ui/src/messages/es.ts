@@ -3,7 +3,7 @@ export const es = {
   avatarGroupMore: "y {count} más",
   breadcrumb: "Ruta de navegación",
   calendarNavigation: "Barra de navegación",
-  calendarSelected: "seleccionado",
+  calendarSelected: "elegido",
   calendarToday: "Hoy",
   chooseMonth: "Elegir el mes",
   chooseYear: "Elegir el año",
