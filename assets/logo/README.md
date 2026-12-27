@@ -41,4 +41,5 @@ El verde de la marca no es `--success`. Tiene otro tono y más croma a propósit
 
 - La palabra está trazada con Geist a peso 650, la fuente del sistema, con licencia OFL.
 - Esta silueta de hoja es común entre iconos y marcas. No se ha hecho búsqueda de marcas registradas.
-- Los README de los paquetes cargan el logo por URL absoluta desde `master`, porque los registros no resuelven rutas relativas.
+- Los README llevan solo el símbolo y el nombre va como texto: un README no sabe sobre qué fondo se va a mostrar, y la palabra trazada se pierde sobre el fondo contrario.
+- Los README de los paquetes cargan el símbolo por URL absoluta desde `master`, porque los registros no resuelven rutas relativas.
