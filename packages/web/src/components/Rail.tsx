@@ -47,7 +47,9 @@ export const Rail = ({
       collapsible="icon"
       onMouseEnter={() => onExpandedChange(true)}
       onMouseLeave={() => onExpandedChange(false)}
-      onFocus={() => onExpandedChange(true)}
+      onFocus={(event) => {
+        if (event.target.matches(":focus-visible")) onExpandedChange(true);
+      }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) onExpandedChange(false);
       }}
