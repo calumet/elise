@@ -1,3 +1,7 @@
+<a href="https://github.com/calumet/elise">
+  <img src="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-symbol.svg" alt="Elise" height="40" />
+</a>
+
 # @calumet/elise-linter
 
 Configuración compartida de Oxlint y Oxfmt. Los proyectos de Calumet la consumen entera en vez de copiar reglas entre repositorios.

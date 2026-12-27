@@ -5,7 +5,7 @@ Las skills de esta lista vienen de
 `1251a9da920a3bb161f5210fa812c0d5e3405712`, con licencia MIT. Cada carpeta
 lleva su `LICENSE`.
 
-- Para encontrar fallos en un componente o una página del showcase:
+- Para encontrar fallos en un componente o una página de la vitrina:
   `break-ui`, `fix-layout-shift` y `mobile-native`.
 - Para decidir cómo se mueve y responde un componente: `emil-design-eng`,
   `apple-design`, `animate`, `review-animations`, `improve-animations`,

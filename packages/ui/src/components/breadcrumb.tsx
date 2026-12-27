@@ -9,10 +9,12 @@ import { Slot } from "@radix-ui/react-slot";
 import * as React from "react";
 
 import { cn } from "@/lib/cn";
+import { useElLabel } from "@/lib/i18n";
 
 /** La ruta de migas, dentro de un `<nav>` rotulado. */
 function Breadcrumb({ ...props }: React.ComponentProps<"nav">): React.JSX.Element {
-  return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />;
+  const label = useElLabel("breadcrumb");
+  return <nav aria-label={label} data-slot="breadcrumb" {...props} />;
 }
 
 /** La lista de tramos. */

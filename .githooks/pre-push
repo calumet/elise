@@ -6,7 +6,7 @@ pnpm format:check
 pnpm lint
 pnpm check:linter
 pnpm check:peers
-for p in ui themes forms tables editor toasts alerts i18n icons; do
+for p in ui blocks themes forms tables editor toasts alerts i18n icons web; do
   npx -y react-doctor@0.9.17 --lint --no-supply-chain --no-score --blocking warning "packages/$p"
 done
 pnpm build

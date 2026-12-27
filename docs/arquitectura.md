@@ -29,7 +29,7 @@ elise/
 │   ├── i18n/         @calumet/elise-i18n      Internacionalizacion (Intl)
 │   ├── icons/        @calumet/elise-icons     Iconos (Lucide)
 │   ├── linter/       @calumet/elise-linter    Config Oxlint + Oxfmt
-│   ├── showcase/     showcase                 App demo
+│   ├── web/          web                      Vitrina
 │   └── blocks/       @calumet/elise-blocks    Bloques compuestos
 ├── package.json                                Scripts globales
 ├── pnpm-workspace.yaml                         Config workspaces
@@ -62,7 +62,7 @@ elise/
                                                     │
 @calumet/elise-i18n    (independiente; solo React)  │
                                                     │
-showcase ──────── @calumet/elise-ui ────────────────┤
+web ───────────── @calumet/elise-ui ────────────────┤
               ├── @calumet/elise-forms              │
               ├── @calumet/elise-tables             │
               ├── @calumet/elise-toasts             │
@@ -242,9 +242,9 @@ Todos los paquetes de librería usan [tsdown](https://tsdown.dev/) como bundler:
 - **Declaraciones TypeScript**: generadas por oxc-transform, que es lo que
   `isolatedDeclarations` habilita y lo que deja de pedir la API del compilador
 - **Source maps**: habilitados
-- **Orden de build**: `icons → ui → i18n → forms → tables → toasts → alerts → showcase`
+- **Orden de build**: `icons → ui → i18n → forms → tables → toasts → alerts → web`
 
-La app de showcase usa [Vite](https://vite.dev/) con:
+La vitrina usa [Vite](https://vite.dev/) con:
 
 - `@vitejs/plugin-react` para React/JSX
 - `@tailwindcss/vite` para procesar Tailwind CSS v4 sin PostCSS

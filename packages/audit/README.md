@@ -1,3 +1,7 @@
+<a href="https://github.com/calumet/elise">
+  <img src="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-symbol.svg" alt="Elise" height="40" />
+</a>
+
 # @calumet/elise-audit
 
 La auditoría visual de Elise, para correrla sobre una página de otro

@@ -165,7 +165,7 @@ pnpm dev
 git clone https://github.com/calumet/elise.git
 cd elise
 pnpm install
-pnpm dev:showcase  # Levanta todos los paquetes + app demo en localhost:5173
+pnpm dev:web  # Levanta todos los paquetes + la vitrina en localhost:5173
 ```
 
 ## Configurar el ThemeProvider

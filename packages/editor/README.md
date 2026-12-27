@@ -1,3 +1,7 @@
+<a href="https://github.com/calumet/elise">
+  <img src="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-symbol.svg" alt="Elise" height="40" />
+</a>
+
 # @calumet/elise-editor
 
 Editor de texto enriquecido y de bloques sobre [Plate](https://platejs.org): el documento, los esquemas, el editor con su barra, el menú `/` y los diálogos hechos con componentes de Elise, y el render a HTML.

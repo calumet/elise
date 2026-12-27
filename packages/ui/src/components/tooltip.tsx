@@ -38,13 +38,17 @@ function TooltipContent({
   className,
   style,
   sideOffset = 8,
+  container,
   children,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Content>): React.JSX.Element {
+}: React.ComponentProps<typeof TooltipPrimitive.Content> & {
+  /** Dónde se monta el globo. Por defecto `document.body`. */
+  container?: Element | null;
+}): React.JSX.Element {
   const theme = useThemeScope();
 
   return (
-    <TooltipPrimitive.Portal>
+    <TooltipPrimitive.Portal container={container}>
       <TooltipPrimitive.Content
         data-slot="tooltip-content"
         style={{ ...theme.variables, ...style }}

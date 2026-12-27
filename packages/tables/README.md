@@ -1,3 +1,7 @@
+<a href="https://github.com/calumet/elise">
+  <img src="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-symbol.svg" alt="Elise" height="40" />
+</a>
+
 # @calumet/elise-tables
 
 `DataTable` arma sobre TanStack Table una tabla con filtros, orden, paginado y exportación, tomando la configuración del `meta` de cada columna.

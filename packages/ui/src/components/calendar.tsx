@@ -9,6 +9,7 @@ import * as React from "react";
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker";
 
 import { cn } from "@/lib/cn";
+import { useElLabel, useElLocale } from "@/lib/i18n";
 
 import { Button, buttonVariants } from "./button";
 
@@ -40,8 +41,9 @@ function Calendar({
   fixedWeeks = true,
   captionLayout = "label",
   buttonVariant = "ghost",
-  locale,
+  locale: ownLocale,
   formatters,
+  labels,
   components,
   ...props
 }: WithoutLocale<React.ComponentProps<typeof DayPicker>> & {
@@ -49,11 +51,27 @@ function Calendar({
 
   /**
    * Idioma de los nombres de mes y de día, en BCP 47: `"es-CO"`, `"en-US"`.
-   * Sin él se usa el del navegador.
+   * Sin él se usa el de la aplicación, y sin `I18nProvider`, el del navegador.
    */
   locale?: string;
 }): React.JSX.Element {
   const defaultClassNames = getDefaultClassNames();
+  const appLocale = useElLocale();
+  const locale = ownLocale ?? appLocale;
+  const language = React.useMemo(
+    () => new Intl.DateTimeFormat(locale).resolvedOptions().locale,
+    [locale],
+  );
+
+  const navigation = useElLabel("calendarNavigation", undefined, language);
+  const previousMonth = useElLabel("previousMonth", undefined, language);
+  const nextMonth = useElLabel("nextMonth", undefined, language);
+  const chooseMonth = useElLabel("chooseMonth", undefined, language);
+  const chooseYear = useElLabel("chooseYear", undefined, language);
+  const today = useElLabel("calendarToday", undefined, language);
+  const selected = useElLabel("calendarSelected", undefined, language);
+  const weekNumber = useElLabel("weekNumber", { week: "{week}" }, language);
+  const weekNumberHeader = useElLabel("weekNumberHeader", undefined, language);
 
   /* `react-day-picker` trae el inglés incrustado, así que sin esto un mes se
      escribe «August» dentro de una interfaz en español. Se formatea con `Intl`
@@ -68,12 +86,21 @@ function Calendar({
     const month = withIntl({ month: "long", year: "numeric" });
     const shortMonth = withIntl({ month: "short" });
     const weekday = withIntl({ weekday: "short" });
+    const longWeekday = withIntl({ weekday: "long" });
+    const day = withIntl({ dateStyle: "full" });
     return {
       month: (f: Date) => month.format(f),
       shortMonth: (f: Date) => noDot(shortMonth.format(f)),
       weekday: (f: Date) => noDot(weekday.format(f)),
+      longWeekday: (f: Date) => longWeekday.format(f),
+      day: (f: Date) => day.format(f),
     };
   }, [locale]);
+
+  const dayLabel = (date: Date, modifiers?: { today?: boolean; selected?: boolean }) =>
+    [modifiers?.today && today, names.day(date), modifiers?.selected && selected]
+      .filter(Boolean)
+      .join(", ");
 
   return (
     <div
@@ -98,6 +125,20 @@ function Calendar({
           formatMonthDropdown: names.shortMonth,
           formatWeekdayName: names.weekday,
           ...formatters,
+        }}
+        labels={{
+          labelNav: () => navigation,
+          labelPrevious: () => previousMonth,
+          labelNext: () => nextMonth,
+          labelMonthDropdown: () => chooseMonth,
+          labelYearDropdown: () => chooseYear,
+          labelWeekNumberHeader: () => weekNumberHeader,
+          labelWeekNumber: (week) => weekNumber.replace("{week}", String(week)),
+          labelGrid: names.month,
+          labelWeekday: names.longWeekday,
+          labelDayButton: dayLabel,
+          labelGridcell: (date, modifiers) => dayLabel(date, { today: modifiers?.today }),
+          ...labels,
         }}
         classNames={{
           root: cn("w-fit", defaultClassNames.root),

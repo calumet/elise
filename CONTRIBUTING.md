@@ -31,7 +31,7 @@ elise/
     i18n/         # Internacionalización y formateo (Intl)
     icons/        # Iconos (re-export de Lucide)
     linter/       # Config compartida de Oxlint + Oxfmt
-    showcase/     # App demo interactiva (Vite + React 19)
+    web/          # Vitrina interactiva (Vite + React 19)
     blocks/       # (reservado para uso futuro)
   docs/           # Documentación del proyecto
 ```
@@ -60,25 +60,25 @@ Cada paquete tiene su propio modo de desarrollo:
 # Watch para @calumet/elise-ui solamente
 pnpm dev
 
-# Watch para todos los paquetes + showcase en paralelo
-pnpm dev:showcase
+# Watch para todos los paquetes + la vitrina en paralelo
+pnpm dev:web
 ```
 
-`dev:showcase` construye las librerías antes de levantar los watchers. El
-showcase importa por subpath (`@calumet/elise-ui/dialog`) y cada subpath apunta
+`dev:web` construye las librerías antes de levantar los watchers. La
+vitrina importa por subpath (`@calumet/elise-ui/dialog`) y cada subpath apunta
 a `dist`, así que sin un build previo Vite arranca antes de que tsdown lo escriba
 y falla al resolver el primer import.
 
 ### Probar Cambios
 
-Usa la app showcase para validar tus cambios visualmente:
+Usa la vitrina para validar tus cambios visualmente:
 
 ```bash
-pnpm dev:showcase
+pnpm dev:web
 # Abre http://localhost:5173
 ```
 
-La showcase incluye demos de todos los componentes y utilidades. Si agregas un componente nuevo, crea una sección demo en `packages/showcase/src/sections/`.
+La vitrina muestra en vivo todos los componentes y utilidades. Si agregas un componente nuevo, dale una entrada en `packages/web/src/registry/<categoría>.tsx`.
 
 ## Estilo de Código
 

@@ -1,11 +1,10 @@
-import { designSystem, elise } from "@calumet/elise-linter/oxlint";
+import { elise } from "@calumet/elise-linter/oxlint";
 import { defineConfig } from "oxlint";
 
 export default defineConfig(
   elise({
     theme: [
-      { files: ["packages/showcase/**"], use: "packages/showcase/src/index.css" },
-      { files: ["packages/site/**"], use: "packages/site/src/index.css" },
+      { files: ["packages/web/**"], use: "packages/web/src/index.css" },
       { files: ["**"], use: "packages/ui/src/tailwind/elise.css" },
     ],
     ignorePatterns: [
@@ -45,16 +44,6 @@ export default defineConfig(
           "elise/prefer-primitives": "off",
           "elise/color-roles": "off",
         },
-      },
-      {
-        // En aviso mientras se salda lo que ya había.
-        files: ["packages/site/**"],
-        rules: designSystem({ severity: "warn" }).rules,
-      },
-      {
-        // La vitrina es un banco de pruebas.
-        files: ["packages/showcase/**"],
-        rules: designSystem({ severity: "off" }).rules,
       },
     ],
   }),

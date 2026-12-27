@@ -85,6 +85,9 @@ export type PopoverContentProps = React.ComponentPropsWithoutRef<
    * `Command`: sus filas y su buscador llegan al borde del panel.
    */
   padding?: "base" | "none";
+
+  /** Dónde se monta el panel. Por defecto `document.body`; en el teléfono no aplica. */
+  container?: Element | null;
 };
 
 const labelByTrigger = (content: HTMLElement) => {
@@ -141,7 +144,10 @@ export const PopoverContent: React.ForwardRefExoticComponent<
   React.PropsWithoutRef<PopoverContentProps> &
     React.RefAttributes<React.ComponentRef<typeof PopoverPrimitive.Content>>
 > = React.forwardRef<React.ComponentRef<typeof PopoverPrimitive.Content>, PopoverContentProps>(
-  ({ className, style, align = "center", sideOffset = 8, padding = "base", ...props }, ref) => {
+  (
+    { className, style, align = "center", sideOffset = 8, padding = "base", container, ...props },
+    ref,
+  ) => {
     const theme = useThemeScope();
     if (React.useContext(DrawerMode)) {
       return (
@@ -149,7 +155,7 @@ export const PopoverContent: React.ForwardRefExoticComponent<
       );
     }
     return (
-      <PopoverPrimitive.Portal>
+      <PopoverPrimitive.Portal container={container}>
         <PopoverPrimitive.Content
           data-slot="popover-content"
           style={{ ...theme.variables, ...style }}

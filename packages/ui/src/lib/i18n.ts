@@ -47,13 +47,19 @@ const fill = (template: string, vars?: Record<string, string | number>): string 
     ? template.replace(/\{(\w+)\}/g, (match, name: string) => String(vars[name] ?? match))
     : template;
 
+export const useElLocale = (): string | undefined => React.useContext(SharedI18nContext)?.locale;
+
 /**
  * El texto de `key` en el idioma activo. Lo que la app defina para la clave en
  * su catálogo manda; si no, sale el del paquete. `vars` rellena los `{nombre}`.
  */
-export const useElLabel = (key: Label, vars?: Record<string, string | number>): string => {
+export const useElLabel = (
+  key: Label,
+  vars?: Record<string, string | number>,
+  locale?: string,
+): string => {
   const ctx = React.useContext(SharedI18nContext);
-  const own = catalogFor(ctx?.locale)[key];
+  const own = catalogFor(locale ?? ctx?.locale)[key];
   if (ctx) return ctx.translate(NAMESPACE, key, { fallback: own, ...vars });
   return fill(own, vars);
 };

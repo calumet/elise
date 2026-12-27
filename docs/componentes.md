@@ -1119,6 +1119,18 @@ campo, y el aspa va la última al tabular. Un campo de `Dialog` no lleva
 `autoFocus`, porque ganaría también en el teléfono.
 `AlertDialog` se queda centrado.
 
+Un `Drawer` montado a mano en escritorio no ocupa la ventana: desde 768px mide
+como mucho 620px, el ancho de `Dialog`, y queda centrado.
+
+`PopoverContent` y `TooltipContent` aceptan `container`, el elemento donde se
+monta el panel en vez de `document.body`. Es para un panel que se queda abierto
+dentro de una caja que se desplaza: si la caja, o un ancestro suyo, lleva
+`contain: layout` o un `transform`, el panel se desplaza con ella sin
+recolocarse por script. Esa caja no puede recortar con `overflow`, o recorta
+también el panel. En el teléfono `Popover` es un `Drawer` y `container` no
+aplica. `HoverCardContent` no lo necesita, porque se monta junto a su
+disparador.
+
 `useIsMobile` dice si la ventana está por debajo de ese corte, para quien arma
 una capa propia que deba hacer lo mismo, como el formulario de enlace del
 editor.

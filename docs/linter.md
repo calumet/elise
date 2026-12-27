@@ -90,7 +90,7 @@ acepta un mapeo de rutas a hojas:
 export default defineConfig({
   extends: [react],
   ...tailwind([
-    { files: ["packages/site/**"], use: "packages/site/src/index.css" },
+    { files: ["packages/web/**"], use: "packages/web/src/index.css" },
     { files: ["**"], use: "packages/ui/src/tailwind/elise.css" },
   ]),
 });

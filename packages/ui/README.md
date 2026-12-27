@@ -1,3 +1,7 @@
+<a href="https://github.com/calumet/elise">
+  <img src="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-symbol.svg" alt="Elise" height="40" />
+</a>
+
 # @calumet/elise-ui
 
 Design system de Calumet: 83 componentes de React construidos sobre primitivas de Radix y Tailwind CSS v4.

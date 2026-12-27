@@ -558,14 +558,15 @@
      medir dónde empieza el texto no lo ve. */
   const checkTabs = (annotate) => {
     for (const list of query('[data-slot="tabs-list"]')) {
-      const column = list.closest('[data-slot="tabs-list-scroll"]')?.parentElement;
+      const scroller = list.closest('[data-slot="tabs-list-scroll"]');
+      const column = scroller?.parentElement;
       if (!column || !visible(list)) continue;
       const cs = getComputedStyle(column);
       const start =
         column.getBoundingClientRect().left +
         (parseFloat(cs.borderLeftWidth) || 0) +
         (parseFloat(cs.paddingLeft) || 0);
-      const left = list.getBoundingClientRect().left;
+      const left = list.getBoundingClientRect().left + scroller.scrollLeft;
       if (left < start - 1)
         annotate(
           "tabs",

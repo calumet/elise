@@ -1,0 +1,27 @@
+export default {
+  app: {
+    search: "Buscar componente",
+    categories: "Categorías",
+    "category.all": "Todos",
+    "category.forms": "Formularios",
+    "category.data": "Datos",
+    "category.overlays": "Capas y avisos",
+    "category.navigation": "Navegación",
+    "category.layout": "Estructura",
+    "cell.expand": "Ampliar",
+    "cell.openTab": "Abrir en una pestaña nueva",
+    openTab: "Abrir en pestaña",
+    copyImport: "Copiar la importación",
+    switchLocale: "Cambiar idioma",
+    notFound: "Ese componente no existe",
+    "hero.lede":
+      "El sistema de diseño de Calumet reúne componentes, tablas, formularios, editor y temas sobre Radix y Tailwind.",
+    "hero.install": "Comando de instalación",
+    "hero.copy": "Copiar el comando",
+    "hero.docs": "Documentación",
+    "empty.title": "Ningún componente coincide con «{query}»",
+    "empty.description": "Pruebe con otro nombre o vuelva a verlos todos",
+    "empty.reset": "Ver todos",
+    "appearance.title": "Apariencia",
+  },
+};

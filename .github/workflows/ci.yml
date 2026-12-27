@@ -6,18 +6,11 @@ on:
     branches:
       - master
 
-# `site` depende de `@calumet/suamox-*`, que vive en GitHub Packages. Ese
-# registro pide token aunque el paquete sea publico, asi que los jobs necesitan
-# permiso de lectura y `NODE_AUTH_TOKEN`. Los `@calumet/elise-*` no lo pedian
-# porque son `workspace:*` y nunca se descargan.
 jobs:
   verify:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: read
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v5
 
@@ -27,8 +20,6 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          registry-url: https://npm.pkg.github.com
-          scope: "@calumet"
 
       - run: pnpm install --frozen-lockfile
 
@@ -46,7 +37,7 @@ jobs:
 
       - name: React Doctor
         run: |
-          for p in ui themes forms tables editor toasts alerts i18n icons; do
+          for p in ui blocks themes forms tables editor toasts alerts i18n icons web; do
             npx -y react-doctor@0.9.17 --lint --no-supply-chain --no-score --blocking warning packages/$p
           done
 
@@ -60,7 +51,7 @@ jobs:
       - name: Publicación en JSR
         run: pnpm jsr:check
 
-  # La auditoria visual necesita el showcase corriendo y un Chromium, asi que va
+  # La auditoria visual necesita la vitrina corriendo y un Chromium, asi que va
   # en un job aparte: si falla, no bloquea el merge por una diferencia de render
   # entre el runner y una maquina local.
   auditoria-visual:
@@ -68,9 +59,6 @@ jobs:
     continue-on-error: true
     permissions:
       contents: read
-      packages: read
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v5
 
@@ -80,8 +68,6 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          registry-url: https://npm.pkg.github.com
-          scope: "@calumet"
 
       - run: pnpm install --frozen-lockfile
       # Solo el navegador headless: el runner ya trae sus librerías, y --with-deps
@@ -89,6 +75,6 @@ jobs:
       - run: pnpm exec playwright install --only-shell chromium
       - run: pnpm build
 
-      # Playwright levanta el showcase construido y reparte temas y anchos entre sus workers.
+      # Playwright levanta la vitrina construida y reparte temas y anchos entre sus workers.
       - name: Auditar
         run: pnpm audit:visual

@@ -1,5 +1,5 @@
 /**
- * Auditoría visual del showcase, o de otra página con `AUDIT_URL`.
+ * Auditoría visual de la vitrina, o de otra página con `AUDIT_URL`.
  *
  * Comprueba sobre el DOM ya renderizado las cosas que un typecheck no ve y una
  * captura no delata a simple vista. Cada chequeo existe porque el defecto que
@@ -169,16 +169,32 @@ const mountSections = async (page) => {
   await twoFrames(page);
 };
 
-const open = async (page, theme) => {
+/* La URL entera y no "/": contra `baseURL`, "/" resuelve a la raíz y tira la ruta de
+   `AUDIT_URL`, así que cualquier página se auditaba como la portada. */
+const HOME = process.env.AUDIT_URL ?? "/";
+
+const watchErrors = (page) => {
   const pageErrors = [];
   /* El cliente de HMR de Vite rechaza cuando su socket se cierra antes de abrir, al
      navegar o cerrar la pestaña rápido. No es un error de la página. */
   page.on("pageerror", (e) => {
     if (!/\/@vite\/client/.test(e.stack ?? "")) pageErrors.push(String(e));
   });
-  /* La URL entera y no "/": contra `baseURL`, "/" resuelve a la raíz y tira la ruta de
-     `AUDIT_URL`, así que cualquier página se auditaba como la portada. */
-  const url = process.env.AUDIT_URL ?? "/";
+  return pageErrors;
+};
+
+/* Sin `AUDIT_URL` se audita la vitrina, y con ella la página propia de cada
+   componente que enlaza: ahí están los estados que una celda no enseña. */
+const pagesOf = async (page) => {
+  if (process.env.AUDIT_URL) return [HOME];
+  await page.goto(HOME, { waitUntil: "networkidle", timeout: 60_000 });
+  const own = await page
+    .locator('a[href^="/c/"]')
+    .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute("href")))]);
+  return [HOME, ...own];
+};
+
+const open = async (page, theme, url) => {
   const response = await page.goto(url, { waitUntil: "networkidle", timeout: 60_000 });
   /* Una página de error vacía no tiene nada que fallar, y pasaba la auditoría. */
   if (response && !response.ok()) throw new Error(`${url} respondió ${response.status()}`);
@@ -194,7 +210,6 @@ const open = async (page, theme) => {
     },
     [RADII, ICONS, TYPOGRAPHY],
   );
-  return pageErrors;
 };
 
 /* ------------------------------------------------------------------ *
@@ -300,14 +315,22 @@ const report = (findings, pageErrors) => {
  * Pruebas
  * ------------------------------------------------------------------ */
 
-test("página sin paneles", async ({ page }, info) => {
+const contextOf = (info, pages, url) => {
   const { theme, width } = info.project.metadata;
-  const pageErrors = await open(page, theme);
-  const context = `${theme} @${width}px`;
-  const findings = [...(await probe(page)), ...(await axe(page))].map((f) => ({
-    ...f,
-    context,
-  }));
+  return pages.length > 1 ? `${theme} @${width}px ${url}` : `${theme} @${width}px`;
+};
+
+test("página sin paneles", async ({ page }, info) => {
+  const pageErrors = watchErrors(page);
+  const findings = [];
+  const pages = await pagesOf(page);
+  for (const url of pages) {
+    await open(page, info.project.metadata.theme, url);
+    const context = contextOf(info, pages, url);
+    for (const f of [...(await probe(page)), ...(await axe(page))]) {
+      findings.push({ ...f, context });
+    }
+  }
   report(findings, pageErrors);
 });
 
@@ -316,27 +339,30 @@ test("página sin paneles", async ({ page }, info) => {
    la sección de su disparador, porque abrirlo también mueve lo que tiene
    alrededor. */
 test("paneles abiertos", async ({ page }, info) => {
-  const { theme, width } = info.project.metadata;
-  const pageErrors = await open(page, theme);
+  const pageErrors = watchErrors(page);
   const findings = [];
-  const triggers = await page.locator('[data-slot$="-trigger"]:visible').all();
-  for (const [n, trigger] of triggers.entries()) {
-    const context = `${theme} @${width}px, panel ${n + 1}`;
-    try {
-      await trigger.scrollIntoViewIfNeeded({ timeout: 2000 });
-      const before = await stateOf(trigger);
-      await trigger.click({ timeout: 2000 });
-      await settle(page, trigger, before);
-      const panel = (await page.locator(OPEN_PANEL).count()) ? OPEN_PANEL : null;
-      for (const f of await probePanel(page, trigger)) findings.push({ ...f, context });
-      if (panel) for (const f of await axe(page, panel)) findings.push({ ...f, context });
-      const floating = page.locator(FLOATING);
-      const layers = await floating.count();
-      await page.keyboard.press("Escape");
-      if (layers) await floating.first().waitFor({ state: "detached", timeout: 2000 });
-      await twoFrames(page);
-    } catch {
-      /* un disparador que no abre no es asunto de esta auditoría */
+  const pages = await pagesOf(page);
+  for (const url of pages) {
+    await open(page, info.project.metadata.theme, url);
+    const triggers = await page.locator('[data-slot$="-trigger"]:visible').all();
+    for (const [n, trigger] of triggers.entries()) {
+      const context = `${contextOf(info, pages, url)}, panel ${n + 1}`;
+      try {
+        await trigger.scrollIntoViewIfNeeded({ timeout: 2000 });
+        const before = await stateOf(trigger);
+        await trigger.click({ timeout: 2000 });
+        await settle(page, trigger, before);
+        const panel = (await page.locator(OPEN_PANEL).count()) ? OPEN_PANEL : null;
+        for (const f of await probePanel(page, trigger)) findings.push({ ...f, context });
+        if (panel) for (const f of await axe(page, panel)) findings.push({ ...f, context });
+        const floating = page.locator(FLOATING);
+        const layers = await floating.count();
+        await page.keyboard.press("Escape");
+        if (layers) await floating.first().waitFor({ state: "detached", timeout: 2000 });
+        await twoFrames(page);
+      } catch {
+        /* un disparador que no abre no es asunto de esta auditoría */
+      }
     }
   }
   report(findings, pageErrors);

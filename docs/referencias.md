@@ -48,7 +48,7 @@ Elise se construye sobre librerías de código abierto bien documentadas. Aquí 
 | --------------------- | ------------------------------------------------------ | --------------------------------------------------------------- |
 | **pnpm**              | Package manager y workspaces                           | https://pnpm.io/                                                |
 | **tsdown**            | Bundler de paquetes de librería (ESM + CJS + .d.ts)    | https://tsdown.dev/                                             |
-| **Vite**              | Dev server de la app showcase                          | https://vite.dev/                                               |
+| **Vite**              | Dev server de la vitrina                               | https://vite.dev/                                               |
 | **@tailwindcss/vite** | Integración de Tailwind CSS v4 en Vite (sin PostCSS)   | https://tailwindcss.com/docs/installation/framework-guides/vite |
 | **Oxlint**            | Linter de código, en Rust                              | https://oxc.rs/docs/guide/usage/linter.html                     |
 | **Oxfmt**             | Formateador de código, en Rust                         | https://oxc.rs/docs/guide/usage/formatter.html                  |

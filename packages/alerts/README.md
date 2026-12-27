@@ -1,3 +1,7 @@
+<a href="https://github.com/calumet/elise">
+  <img src="https://raw.githubusercontent.com/calumet/elise/master/assets/logo/elise-symbol.svg" alt="Elise" height="40" />
+</a>
+
 # @calumet/elise-alerts
 
 Alertas modales con el mismo bus de eventos que los toasts, para pedir una confirmación desde código que no está en el árbol de React.
