@@ -74,7 +74,7 @@ Hasta la 0.69.0 de `@calumet/elise-ui` publicábamos en GitHub Packages. Esas ve
 
 1. Borra `@calumet:registry=https://npm.pkg.github.com` del `.npmrc` del proyecto y del de tu usuario (`~/.npmrc`). La línea vale para todo el scope, así que también redirige los demás paquetes `@calumet/*`.
 2. Sube los paquetes `@calumet/elise-*` a una versión que esté en npm. Las anteriores a la 0.69.0 de `elise-ui` no están.
-3. Ejecuta `pnpm install` para que el lockfile deje de apuntar a `npm.pkg.github.com`.
+3. Ejecuta `pnpm update "@calumet/elise-*"` y comprueba que `npm.pkg.github.com` ya no aparece en `pnpm-lock.yaml`. Un `pnpm install` no basta, porque conserva la dirección vieja de los paquetes que no cambian de versión.
 4. Quita de la CI y del Dockerfile el token con permiso `read:packages`, si ningún otro paquete lo usa.
 
 ## Scripts
