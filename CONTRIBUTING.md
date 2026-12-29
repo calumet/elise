@@ -94,7 +94,7 @@ La configuración de Oxlint y Oxfmt está centralizada en `@calumet/elise-linter
   tipo de cada constante. JSR publica el fuente y analiza los tipos sin correr
   `tsc`, así que lo inferido no le sirve. Nada de `declare module` ni
   `declare global`. `pnpm jsr:check` lo verifica; ver
-  [docs/publicar-jsr.md](docs/publicar-jsr.md).
+  [docs/publicar.md](docs/publicar.md#qué-exige-jsr-del-código).
 
 ### Convención de componentes en `elise-ui`
 
@@ -182,9 +182,7 @@ Usa mensajes claros y descriptivos con [Conventional Commits](https://www.conven
 
 ## Versionado y Publicación
 
-- Los paquetes se publican bajo el scope `@calumet/elise-*`, en GitHub Packages
-  y en [JSR](https://jsr.io/@calumet) a la vez. Ver
-  [docs/publicar-jsr.md](docs/publicar-jsr.md).
+- Los paquetes se publican bajo el scope `@calumet/elise-*`, en [npm](https://www.npmjs.com/org/calumet) y en [JSR](https://jsr.io/@calumet) a la vez. Lo hace la CI en cada push a `master`; ver [docs/publicar.md](docs/publicar.md).
 - No republiques una versión existente.
 - Para cualquier cambio publicable, incrementa la versión **en el `package.json`
   y en el `deno.json`** del paquete antes de publicar. Si se desincronizan, JSR

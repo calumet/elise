@@ -28,7 +28,7 @@
     "./oxfmt": "./oxfmt.js"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public"
   },
   "scripts": {
     "lint": "echo \"Config package, no lint\""

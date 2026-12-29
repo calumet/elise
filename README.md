@@ -20,7 +20,7 @@ Plataforma frontend de Calumet: design system (Radix UI primitives + [Tailwind C
 | [`@calumet/elise-i18n`](packages/i18n)     | Internacionalización: `I18nProvider`, hooks y formateo `Intl` (dates, numbers)    |
 | [`@calumet/elise-icons`](packages/icons)   | Re-export de [Lucide Icons](https://lucide.dev/icons/)                            |
 | [`@calumet/elise-linter`](packages/linter) | Configuración compartida de Oxlint y Oxfmt                                        |
-| [`@calumet/elise-audit`](packages/audit)   | Auditoría visual de cualquier página con Playwright, solo en GitHub Packages      |
+| [`@calumet/elise-audit`](packages/audit)   | Auditoría visual de cualquier página con Playwright, solo en npm                  |
 | [`web`](packages/web)                      | Vitrina interactiva con vistas en vivo de todos los componentes                   |
 
 ## Requisitos
@@ -39,40 +39,27 @@ pnpm install
 
 ## Consumir los paquetes
 
-Los paquetes se publican en dos registros a la vez, desde el mismo commit y con
-la misma API. [JSR](https://jsr.io/@calumet) sirve la salida de `tsc`, un módulo
-por archivo, y no pide token:
-
-```bash
-pnpm add jsr:@calumet/elise-ui
-```
-
-GitHub Packages sirve el bundle de tsdown, y pide un `.npmrc` con el scope
-apuntado y un token con permiso `read:packages`:
-
-```
-@calumet:registry=https://npm.pkg.github.com
-```
+Los paquetes están en [npm](https://www.npmjs.com/org/calumet) y se instalan sin token ni configuración:
 
 ```bash
 pnpm add @calumet/elise-ui
 ```
 
-Lo que cambia entre las dos es el CSS, en dos puntos.
+También los publicamos en [JSR](https://jsr.io/@calumet), desde el mismo commit y con la misma API:
 
-**Las hojas de estilo solo tienen subpath en GitHub Packages.** JSR todavía no
-deja exportar archivos que no sean JavaScript o TypeScript
-([jsr-io/jsr#293](https://github.com/jsr-io/jsr/issues/293)), así que ni
-`@calumet/elise-ui/styles.css` ni `@calumet/elise-ui/tailwind/elise.css`
-resuelven ahí. Viajan igual dentro del paquete y se importan por su ruta:
+```bash
+pnpm add jsr:@calumet/elise-ui
+```
+
+Desde JSR el CSS cambia en dos puntos.
+
+**Las hojas de estilo no tienen subpath.** JSR todavía no deja exportar archivos que no sean JavaScript o TypeScript ([jsr-io/jsr#293](https://github.com/jsr-io/jsr/issues/293)), así que ni `@calumet/elise-ui/styles.css` ni `@calumet/elise-ui/tailwind/elise.css` resuelven ahí. Viajan igual dentro del paquete y se importan por su ruta:
 
 ```css
 @import "../node_modules/@calumet/elise-ui/src/tailwind/elise.css";
 ```
 
-**Desde JSR hay que instalar a mano lo que piden las hojas.** JSR arma la lista
-de dependencias recorriendo los imports del código, y las de un `.css` no
-aparecen ahí:
+**Lo que piden las hojas se instala a mano.** JSR arma la lista de dependencias recorriendo los imports del código, y las de un `.css` no aparecen ahí:
 
 ```bash
 pnpm add -D tw-animate-css @fontsource-variable/geist \
@@ -81,21 +68,30 @@ pnpm add -D tw-animate-css @fontsource-variable/geist \
 
 El paso a paso completo está en la [Guía de inicio](docs/guia-inicio.md#instalación).
 
+### Migrar desde GitHub Packages
+
+Hasta la 0.69.0 de `@calumet/elise-ui` publicábamos en GitHub Packages. Esas versiones siguen ahí, pero las nuevas solo salen en npm y en JSR. Para pasar un proyecto:
+
+1. Borra `@calumet:registry=https://npm.pkg.github.com` del `.npmrc` del proyecto y del de tu usuario (`~/.npmrc`). La línea vale para todo el scope, así que también redirige los demás paquetes `@calumet/*`.
+2. Sube los paquetes `@calumet/elise-*` a una versión que esté en npm. Las anteriores a la 0.69.0 de `elise-ui` no están.
+3. Ejecuta `pnpm install` para que el lockfile deje de apuntar a `npm.pkg.github.com`.
+4. Quita de la CI y del Dockerfile el token con permiso `read:packages`, si ningún otro paquete lo usa.
+
 ## Scripts
 
-| Comando             | Descripción                                                                           |
-| ------------------- | ------------------------------------------------------------------------------------- |
-| `pnpm dev`          | Modo desarrollo de `@calumet/elise-ui` (watch + dts)                                  |
-| `pnpm build:libs`   | Build de los paquetes de librería, sin la vitrina                                     |
-| `pnpm dev:web`      | Build de librerías y luego desarrollo paralelo de todo + la vitrina                   |
-| `pnpm build`        | Build de producción (icons → ui → i18n → forms → tables → toasts → alerts → web)      |
-| `pnpm lint`         | Verificar Oxlint                                                                      |
-| `pnpm lint:fix`     | Corregir problemas de Oxlint                                                          |
-| `pnpm format`       | Formatear con Oxfmt                                                                   |
-| `pnpm format:check` | Verificar formato                                                                     |
-| `pnpm audit:visual` | Auditoría visual de la vitrina (ver [docs](docs/auditoria-visual.md))                 |
-| `pnpm jsr:check`    | Simular la publicación en JSR de todo el workspace (ver [docs](docs/publicar-jsr.md)) |
-| `pnpm clean`        | Limpiar carpetas dist                                                                 |
+| Comando             | Descripción                                                                       |
+| ------------------- | --------------------------------------------------------------------------------- |
+| `pnpm dev`          | Modo desarrollo de `@calumet/elise-ui` (watch + dts)                              |
+| `pnpm build:libs`   | Build de los paquetes de librería, sin la vitrina                                 |
+| `pnpm dev:web`      | Build de librerías y luego desarrollo paralelo de todo + la vitrina               |
+| `pnpm build`        | Build de producción (icons → ui → i18n → forms → tables → toasts → alerts → web)  |
+| `pnpm lint`         | Verificar Oxlint                                                                  |
+| `pnpm lint:fix`     | Corregir problemas de Oxlint                                                      |
+| `pnpm format`       | Formatear con Oxfmt                                                               |
+| `pnpm format:check` | Verificar formato                                                                 |
+| `pnpm audit:visual` | Auditoría visual de la vitrina (ver [docs](docs/auditoria-visual.md))             |
+| `pnpm jsr:check`    | Simular la publicación en JSR de todo el workspace (ver [docs](docs/publicar.md)) |
+| `pnpm clean`        | Limpiar carpetas dist                                                             |
 
 ## Estructura del proyecto
 
@@ -178,8 +174,7 @@ export default defineConfig({
 > Cada hoja trae dentro `@import "tailwindcss"` y sus `@source`, así que la app
 > no repite ninguno de los dos.
 >
-> Esos subpaths son los de GitHub Packages. Instalando desde JSR cambian, y el
-> paso a paso está en la [Guía de inicio](docs/guia-inicio.md#instalación).
+> Esos subpaths son los de npm. Instalando desde JSR cambian, y el paso a paso está en la [Guía de inicio](docs/guia-inicio.md#instalación).
 
 ## Documentación
 
@@ -197,6 +192,7 @@ Consulta la documentación completa en [`./docs`](docs/):
 - [Internacionalización (i18n)](docs/i18n.md)
 - [Linter y formato](docs/linter.md)
 - [Auditoría visual](docs/auditoria-visual.md)
+- [Publicar los paquetes](docs/publicar.md)
 - [Plan de modernización](docs/plan.md)
 - [Referencias externas](docs/referencias.md)
 

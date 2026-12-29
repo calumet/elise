@@ -1,13 +1,62 @@
-# Publicar en JSR
+# Publicar los paquetes
 
-Los paquetes se publican en dos registros desde el mismo commit: GitHub Packages
-recibe el bundle de tsdown, y [JSR](https://jsr.io/@calumet) recibe la salida de
-`tsc`, un módulo por archivo. Los dos jobs viven en
-[`.github/workflows/publish.yml`](../.github/workflows/publish.yml) y corren en
-cada push a `master`; cada registro se salta las versiones que ya tiene, así que
-publicar es subir el `version` del paquete y mergear.
+Publicar es subir la versión del paquete y mergear. En cada push a `master`, [`publish.yml`](../.github/workflows/publish.yml) publica en los dos registros las versiones que todavía no tienen:
 
-## Por qué se publica compilado y no el fuente
+| Registro                                 | Qué recibe                          | Paquetes                  |
+| ---------------------------------------- | ----------------------------------- | ------------------------- |
+| [npm](https://www.npmjs.com/org/calumet) | El bundle de tsdown (`dist`)        | Todos                     |
+| [JSR](https://jsr.io/@calumet)           | La salida de `tsc`, módulo a módulo | Todos menos `elise-audit` |
+
+La versión se sube en el `package.json` y en el `deno.json`, con la política de [CONTRIBUTING.md](../CONTRIBUTING.md#versionado-y-publicación). Una versión publicada no se puede sobrescribir en ninguno de los dos.
+
+Ninguno usa secretos. El job se identifica con el token OIDC de GitHub Actions, y cada registro comprueba que venga del repositorio enlazado al paquete. En npm ese enlace se llama [publicador de confianza](https://docs.npmjs.com/trusted-publishers/) (_trusted publisher_), y las versiones que salen por ahí llevan el certificado de procedencia (_provenance_).
+
+## Alta de un paquete nuevo
+
+Cada registro pide un alta manual, una sola vez por paquete.
+
+### En npm
+
+El publicador de confianza solo se puede configurar en un paquete que ya existe, por lo que primero se publica a mano una versión `0.0.0` vacía. Hace falta npm 11.15 o posterior, permiso de escritura en la organización `calumet` y el segundo factor activo en la cuenta.
+
+1. Inicia sesión con `npm login`.
+2. Reserva el nombre desde una carpeta vacía, con este `package.json`:
+
+   ```json
+   {
+     "name": "@calumet/elise-nuevo",
+     "version": "0.0.0",
+     "repository": { "type": "git", "url": "https://github.com/calumet/elise.git" }
+   }
+   ```
+
+   ```bash
+   npm publish --access public
+   ```
+
+3. Enlaza el paquete con el workflow:
+
+   ```bash
+   npm trust github @calumet/elise-nuevo --repo calumet/elise --file publish.yml --allow-publish
+   ```
+
+4. Mergea la primera versión real antes de dos días. npm caduca el enlace si en ese plazo no publica nada con éxito, y entonces hay que borrarlo y crearlo de nuevo.
+
+El `package.json` del paquete lleva `"publishConfig": { "access": "public" }`, porque npm publica como privado todo paquete con scope que no diga lo contrario. También lleva `repository.url`, que tiene que coincidir con este repositorio.
+
+### En JSR
+
+1. Crea el paquete en [jsr.io/new](https://jsr.io/new) dentro del scope `@calumet`. El nombre admite hasta 20 caracteres, en minúsculas, números y guiones.
+2. Enlázalo al repositorio desde la pestaña _Settings_ del paquete en jsr.io. Sin ese enlace el job falla con un error de autenticación.
+3. En el repositorio, agrega el paquete a `workspace` en el `deno.json` de la raíz y dale su propio `deno.json`.
+
+## Si el job de npm falla
+
+`ENEEDAUTH` significa que npm no aceptó el token OIDC. El paquete no está dado de alta, el enlace caducó o no coincide con `calumet/elise` y `publish.yml`. npm no valida el enlace al guardarlo, así que un nombre mal escrito solo aparece al publicar.
+
+Corregida la causa, se relanza el job: las versiones que ya salieron se saltan.
+
+## Por qué JSR recibe el compilado y no el fuente
 
 JSR prefiere que se publique TypeScript sin compilar, y así estaba al principio.
 No funciona con JSX: al armar el tarball para npm, JSR transpila cada `.ts` a
@@ -37,10 +86,9 @@ declaraciones por convención de nombre, de ahí el pragma.
 La consecuencia práctica: **el build tiene que correr antes que `jsr publish`**,
 y por eso `pnpm jsr:check` va después de `pnpm build` en CI.
 
-## Cómo está armado
+## Cómo está armado el workspace de JSR
 
-`deno.json` en la raíz declara el workspace, y cada paquete tiene el suyo con su
-nombre, versión y entrypoints. Un solo `jsr publish` desde la raíz sube los ocho.
+`deno.json` en la raíz declara el workspace, y cada paquete tiene el suyo con su nombre, versión y entrypoints. Un solo `jsr publish` desde la raíz los sube todos.
 
 Dos cosas viven en la raíz y no en los paquetes, porque Deno ignora
 `compilerOptions` de los miembros de un workspace y separar las dos mitades del
@@ -94,20 +142,5 @@ Es una funcionalidad que no existe todavía
 [#987](https://github.com/jsr-io/jsr/issues/987)). Los `.css` sí viajan dentro
 del paquete por `publish.include`, así que quien instale desde JSR los importa
 por su ruta en `node_modules`; el subpath `@calumet/elise-ui/tailwind/elise.css`
-solo funciona instalando desde GitHub Packages. Está en el
+solo funciona instalando desde npm. Está en el
 [README](../README.md#consumir-los-paquetes).
-
-## Alta de un paquete nuevo
-
-Publicar desde CI no necesita ningún secreto -- el job se autentica con el token
-OIDC de GitHub Actions -- pero sí necesita dos pasos manuales por paquete, una
-sola vez:
-
-1. Crearlo en [jsr.io/new](https://jsr.io/new) dentro del scope `@calumet`. El
-   nombre admite hasta 20 caracteres, en minúsculas, números y guiones.
-2. Enlazarlo al repositorio desde la pestaña _Settings_ del paquete en jsr.io.
-   Sin ese enlace JSR no acepta el token OIDC y el job falla con un error de
-   autenticación.
-
-Y en el repositorio: agregar el paquete a `workspace` en el `deno.json` de la
-raíz, y darle su propio `deno.json`.

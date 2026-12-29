@@ -9,11 +9,11 @@ Design system de Calumet: 83 componentes de React construidos sobre primitivas d
 ## Instalación
 
 ```bash
+pnpm add @calumet/elise-ui            # npm
 pnpm add jsr:@calumet/elise-ui        # JSR
-pnpm add @calumet/elise-ui            # GitHub Packages
 ```
 
-Requiere React 19. La configuración del registro de GitHub está en el [README del repositorio](../../README.md#consumir-los-paquetes).
+Requiere React 19.
 
 ## Hojas de estilo
 
@@ -52,7 +52,7 @@ pnpm add -D @fontsource-variable/geist \
             @fontsource-variable/source-serif-4   # los pide fonts.css
 ```
 
-Desde GitHub Packages son dependencias del paquete y se instalan solas.
+Desde npm son dependencias del paquete y se instalan solas.
 
 ## Uso
 

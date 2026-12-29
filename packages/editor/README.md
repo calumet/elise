@@ -9,8 +9,8 @@ Editor de texto enriquecido y de bloques sobre [Plate](https://platejs.org): el 
 ## Instalación
 
 ```bash
+pnpm add @calumet/elise-editor        # npm
 pnpm add jsr:@calumet/elise-editor    # JSR
-pnpm add @calumet/elise-editor        # GitHub Packages
 ```
 
 Requiere React 19. `@calumet/elise-ui`, `@calumet/elise-blocks` y `@calumet/elise-i18n` son peers (el último es opcional). `Editor.Outline` usa `SortableTree` de `elise-blocks`, así que su CSS va en la hoja de la aplicación junto al de `elise-ui`:

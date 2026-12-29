@@ -15,15 +15,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # `NODE_AUTH_TOKEN` es para publicar en GitHub Packages. La instalación no lo
-  # pide: todos los `@calumet/*` del workspace son `workspace:*`.
-  publish-gpr:
+  # npm autentica con el token OIDC del runner (`id-token: write`), contra el
+  # publicador de confianza que cada paquete tiene en npmjs.com. Sin
+  # `registry-url`: con ella `setup-node` escribe un token de relleno en el
+  # `.npmrc`, y si el OIDC falla el error habla de ese token y no de la causa.
+  publish-npm:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      id-token: write
     steps:
       - uses: actions/checkout@v5
 
@@ -32,8 +32,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-          registry-url: https://npm.pkg.github.com
-          scope: "@calumet"
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
@@ -45,7 +43,7 @@ jobs:
   # `id-token: write` es toda la autenticación de la publicación: JSR valida el
   # token OIDC contra el repositorio enlazado en la configuración de cada
   # paquete, y no hay ningún secreto que rotar. `jsr publish` lee el workspace de
-  # deno.json y sube los diez paquetes en una sola pasada, saltándose los que ya
+  # deno.json y sube los paquetes en una sola pasada, saltándose los que ya
   # tengan publicada esa versión -- por eso puede correr en cada push a master
   # sin tropezar.
   publish-jsr:

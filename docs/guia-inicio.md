@@ -10,28 +10,21 @@
 
 ### Setup recomendado (Vite + React)
 
-1. Elegí el registro. Los paquetes se publican en los dos desde el mismo commit,
-   con la misma API. Lo que cambia es de dónde salen y cómo se importa el CSS.
-
-   Desde [JSR](https://jsr.io/@calumet), que no pide token:
-
-   ```bash
-   pnpm add jsr:@calumet/elise-ui jsr:@calumet/elise-icons
-   ```
-
-   Desde GitHub Packages, que pide un `.npmrc` con el scope apuntado y un token
-   con permiso `read:packages`:
-
-   ```
-   @calumet:registry=https://npm.pkg.github.com
-   ```
+1. Instala los paquetes desde [npm](https://www.npmjs.com/org/calumet), que no pide token ni configuración:
 
    ```bash
    pnpm add @calumet/elise-ui @calumet/elise-icons
    ```
 
-   El resto de los paquetes son opcionales, y llevan el mismo prefijo `jsr:` o
-   ninguno según el registro que hayas elegido:
+   También están en [JSR](https://jsr.io/@calumet), con el prefijo `jsr:`. La API es la misma y cambia cómo se importa el CSS, en los pasos 2 y 5:
+
+   ```bash
+   pnpm add jsr:@calumet/elise-ui jsr:@calumet/elise-icons
+   ```
+
+   Si tu proyecto los instalaba desde GitHub Packages, sigue primero los pasos para [migrar](../README.md#migrar-desde-github-packages).
+
+   El resto de los paquetes son opcionales:
 
    ```bash
    pnpm add @calumet/elise-forms     # useZodForm (RHF + Zod)
@@ -41,11 +34,7 @@
    pnpm add @calumet/elise-i18n      # Formateo localizado (Intl)
    ```
 
-2. **Instalando desde JSR, agregá lo que piden las hojas de estilo.** JSR arma
-   la lista de dependencias recorriendo los imports del código, y las de un
-   `.css` no aparecen ahí, así que no las declara y hay que ponerlas a mano.
-   Desde GitHub Packages esto no hace falta: son dependencias del paquete y se
-   instalan solas.
+2. **Solo si instalas desde JSR, agrega lo que piden las hojas de estilo.** JSR arma la lista de dependencias recorriendo los imports del código, y las de un `.css` no aparecen ahí. Desde npm se instalan solas, porque son dependencias del paquete.
 
    ```bash
    pnpm add -D tw-animate-css                    # lo pide elise.css
@@ -54,9 +43,7 @@
                @fontsource-variable/source-serif-4   # los pide fonts.css
    ```
 
-   Sin `tw-animate-css` el build corta con
-   `Can't resolve 'tw-animate-css'`. Las tres fuentes solo hacen falta si
-   importás `fonts.css`.
+   Sin `tw-animate-css` el build corta con `Can't resolve 'tw-animate-css'`. Las tres fuentes solo hacen falta si importas `fonts.css`.
 
 3. Instala Tailwind CSS v4 y su plugin oficial para Vite:
 
@@ -86,7 +73,7 @@ export default defineConfig({
 > Tailwind ni configuración. A cambio no podés usar los tokens del sistema en tu
 > propio marcado.
 
-Desde GitHub Packages las hojas tienen subpath propio:
+Desde npm las hojas tienen subpath propio:
 
 ```css
 /* Tipografias autoalojadas (Geist, JetBrains Mono, Source Serif 4).
@@ -121,11 +108,11 @@ necesita para encontrar las clases, así que la app no escribe ninguno de los
 dos. Esos `@source` apuntan a la carpeta del código compilado, que cambia según
 el registro, y la que no exista se ignora sin error:
 
-| Ruta   | Qué hay                      | Quién la usa                       |
-| ------ | ---------------------------- | ---------------------------------- |
-| `src`  | Las hojas de estilo          | El `@import` de la app             |
-| `jsr`  | El código ya compilado       | El `@source` de la hoja, desde JSR |
-| `dist` | El bundle de GitHub Packages | El `@source` de la hoja, desde npm |
+| Ruta   | Qué hay                       | Quién la usa                       |
+| ------ | ----------------------------- | ---------------------------------- |
+| `src`  | Las hojas de estilo           | El `@import` de la app             |
+| `jsr`  | La salida de `tsc`, para JSR  | El `@source` de la hoja, desde JSR |
+| `dist` | El bundle de tsdown, para npm | El `@source` de la hoja, desde npm |
 
 > **No te saltees `fonts.css`.** Sin el, `--font-sans` cae en la fuente del
 > sistema y tu app se ve distinta en macOS, Windows y Linux. Las tres familias
