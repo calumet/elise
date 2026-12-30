@@ -3,6 +3,12 @@
 Cambios que afectan a quien consume los paquetes. Empieza en la 0.3.0 de
 `@calumet/elise-ui`; lo anterior está solo en el historial de git.
 
+## Publicación en npm
+
+Los paquetes salen en [npm](https://www.npmjs.com/org/calumet) a partir de la 0.69.0 de `elise-ui`, y dejan de publicarse en GitHub Packages. Se instalan sin token ni `.npmrc`. El código es el mismo, y lo ya publicado en GitHub Packages sigue disponible ahí. JSR no cambia.
+
+Para pasar un proyecto, los pasos están en el [README](README.md#migrar-desde-github-packages).
+
 ## `@calumet/elise-ui` 0.69.0
 
 `elise-alerts` 0.5.8, `elise-blocks` 0.8.2, `elise-editor` 0.4.2,

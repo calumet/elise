@@ -9,11 +9,11 @@ Alertas modales con el mismo bus de eventos que los toasts, para pedir una confi
 ## Instalación
 
 ```bash
+pnpm add @calumet/elise-alerts        # npm
 pnpm add jsr:@calumet/elise-alerts    # JSR
-pnpm add @calumet/elise-alerts        # GitHub Packages
 ```
 
-Requiere React 19 y `@calumet/elise-ui`. La configuración del registro de GitHub está en el [README del repositorio](../../README.md#consumir-los-paquetes).
+Requiere React 19 y `@calumet/elise-ui`.
 
 ## Uso
 

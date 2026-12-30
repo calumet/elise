@@ -9,11 +9,11 @@ Las variables de tema de Elise como objeto, para una aplicación que las cambia 
 ## Instalación
 
 ```bash
+pnpm add @calumet/elise-themes        # npm
 pnpm add jsr:@calumet/elise-themes    # JSR
-pnpm add @calumet/elise-themes        # GitHub Packages
 ```
 
-Necesita React 19 y `@calumet/elise-ui`, también para usar solo `set` o `themeToCss`: la entrada es una sola y trae los editores. La configuración del registro de GitHub está en el [README del repositorio](../../README.md#consumir-los-paquetes).
+Necesita React 19 y `@calumet/elise-ui`, también para usar solo `set` o `themeToCss`: la entrada es una sola y trae los editores.
 
 ## Uso
 

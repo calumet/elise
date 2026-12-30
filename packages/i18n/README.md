@@ -9,11 +9,11 @@ Traducciones y formateo localizado para las apps de Calumet. El formateo se apoy
 ## Instalación
 
 ```bash
+pnpm add @calumet/elise-i18n          # npm
 pnpm add jsr:@calumet/elise-i18n      # JSR
-pnpm add @calumet/elise-i18n          # GitHub Packages
 ```
 
-Requiere React 19. La configuración del registro de GitHub está en el [README del repositorio](../../README.md#consumir-los-paquetes).
+Requiere React 19.
 
 ## Entrypoints
 

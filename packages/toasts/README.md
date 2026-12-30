@@ -9,11 +9,11 @@ Toasts que se disparan desde cualquier parte del código, sin pasar props ni env
 ## Instalación
 
 ```bash
+pnpm add @calumet/elise-toasts        # npm
 pnpm add jsr:@calumet/elise-toasts    # JSR
-pnpm add @calumet/elise-toasts        # GitHub Packages
 ```
 
-Requiere React 19 y `@calumet/elise-ui`. La configuración del registro de GitHub está en el [README del repositorio](../../README.md#consumir-los-paquetes).
+Requiere React 19 y `@calumet/elise-ui`.
 
 ## Uso
 

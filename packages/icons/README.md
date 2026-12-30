@@ -11,11 +11,9 @@ Existe para que el resto de los paquetes dependa de un solo nombre. El día que 
 ## Instalación
 
 ```bash
+pnpm add @calumet/elise-icons         # npm
 pnpm add jsr:@calumet/elise-icons     # JSR
-pnpm add @calumet/elise-icons         # GitHub Packages
 ```
-
-La configuración del registro de GitHub está en el [README del repositorio](../../README.md#consumir-los-paquetes).
 
 ## Uso
 

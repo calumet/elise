@@ -10,8 +10,7 @@ de ancho, y mide sobre el DOM lo que un typecheck no ve: escalas de radio,
 icono y texto, solapamientos, desbordes, rellenos sumados, pestañas corridas,
 contraste y las reglas de axe-core. Sale con código 1 si encuentra algo.
 
-Solo se publica en GitHub Packages: es un ejecutable de Node con Playwright
-dentro, y JSR no instala ejecutables.
+Es un ejecutable de Node con Playwright dentro. Lo publicamos solo en npm porque JSR no instala ejecutables.
 
 ```bash
 pnpm add -D @calumet/elise-audit

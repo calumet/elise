@@ -9,11 +9,11 @@
 ## Instalación
 
 ```bash
+pnpm add @calumet/elise-tables        # npm
 pnpm add jsr:@calumet/elise-tables    # JSR
-pnpm add @calumet/elise-tables        # GitHub Packages
 ```
 
-Requiere React 19 y `@calumet/elise-ui`. La configuración del registro de GitHub está en el [README del repositorio](../../README.md#consumir-los-paquetes).
+Requiere React 19 y `@calumet/elise-ui`.
 
 ## Uso
 

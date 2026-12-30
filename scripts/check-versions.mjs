@@ -1,8 +1,8 @@
 /**
- * La versión de cada paquete vive en dos archivos: `package.json` la usa GitHub
- * Packages y `deno.json` la usa JSR. Si se desincronizan no falla nada de forma
- * visible: `jsr publish` se salta las versiones ya publicadas, así que JSR se
- * queda callado en la vieja mientras GitHub Packages sigue avanzando.
+ * La versión de cada paquete vive en dos archivos: `package.json` la usa npm y
+ * `deno.json` la usa JSR. Si se desincronizan no falla nada de forma visible:
+ * `jsr publish` se salta las versiones ya publicadas, así que JSR se queda
+ * callado en la vieja mientras npm sigue avanzando.
  *
  *   node scripts/check-versions.mjs
  *

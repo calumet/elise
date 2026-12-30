@@ -9,7 +9,7 @@
     "directory": "packages/alerts"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public"
   },
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",

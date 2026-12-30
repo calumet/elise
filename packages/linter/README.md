@@ -9,11 +9,11 @@ Configuración compartida de Oxlint y Oxfmt. Los proyectos de Calumet la consume
 ## Instalación
 
 ```bash
+pnpm add -D @calumet/elise-linter       # npm
 pnpm add -D jsr:@calumet/elise-linter   # JSR
-pnpm add -D @calumet/elise-linter       # GitHub Packages
 ```
 
-Requiere Oxlint 1.80 y Oxfmt 0.68. La configuración del registro de GitHub está en el [README del repositorio](../../README.md#consumir-los-paquetes).
+Requiere Oxlint 1.80 y Oxfmt 0.68.
 
 Dos de los presets cargan un plugin de oxlint, y ese plugin tiene que colgar del
 proyecto: oxlint resuelve los `jsPlugins` desde ahí, no desde quien los declara.
