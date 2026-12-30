@@ -16,6 +16,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@calumet/elise-ui/sidebar";
+import * as React from "react";
 
 import { CATEGORIES, type Category } from "../registry";
 
@@ -42,15 +43,18 @@ export const Rail = ({
   onExpandedChange: (expanded: boolean) => void;
 }) => {
   const { t } = useTranslation("app");
+  const windowBlurred = React.useRef(false);
   return (
     <Sidebar
       collapsible="icon"
       onMouseEnter={() => onExpandedChange(true)}
       onMouseLeave={() => onExpandedChange(false)}
-      onFocus={(event) => {
-        if (event.target.matches(":focus-visible")) onExpandedChange(true);
+      onFocus={() => {
+        if (!windowBlurred.current) onExpandedChange(true);
+        windowBlurred.current = false;
       }}
       onBlur={(event) => {
+        windowBlurred.current = !document.hasFocus();
         if (!event.currentTarget.contains(event.relatedTarget)) onExpandedChange(false);
       }}
     >
