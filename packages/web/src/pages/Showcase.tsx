@@ -17,7 +17,7 @@ import { ComponentDialog, ComponentPage, type DetailedEntry } from "../component
 import { type Filter, Rail } from "../components/Rail";
 import { VERSION } from "../config";
 import { ENTRIES, findEntry } from "../registry";
-import { navigate, type Route } from "../router";
+import { HOME_PATH, navigate, type Route } from "../router";
 
 const SEARCH_ID = "component-search";
 const THEME_KEY = "elise-web-theme";
@@ -120,7 +120,7 @@ export const Showcase = ({ route }: { route: Route }) => {
   const entries = React.useMemo(() => matching(filter, needle), [filter, needle]);
 
   const showGrid = () => {
-    if (standalone) navigate("/");
+    if (standalone) navigate(HOME_PATH);
   };
   const reset = () => {
     setQuery("");
@@ -145,7 +145,7 @@ export const Showcase = ({ route }: { route: Route }) => {
           </div>
           <div className="shell-brand">
             <Clickable
-              href="/"
+              href={HOME_PATH}
               highlight="text"
               onClick={(event) => {
                 event.preventDefault();
