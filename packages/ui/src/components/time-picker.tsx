@@ -53,19 +53,23 @@ const partsOf = (options: number[], current: number) => {
   };
 };
 
-const withHour = (options: number[], current: number, hour: number) => {
-  const next = hour * 60 + (current % 60);
-  const inHour = options.filter((m) => hourOf(m) === hour);
-  return next >= options[0] && next <= options[options.length - 1] ? next : (inHour[0] ?? next);
-};
-
-const nearestToNow = (options: number[]) => {
-  const now = new Date().getHours() * 60 + new Date().getMinutes();
-  return options.reduce(
-    (best, m) => (Math.abs(m - now) < Math.abs(best - now) ? m : best),
-    options[0] ?? 0,
+const nearest = (options: number[], target: number) =>
+  options.reduce(
+    (best, m) => (Math.abs(m - target) < Math.abs(best - target) ? m : best),
+    options[0] ?? target,
   );
-};
+
+const withHour = (options: number[], current: number, hour: number) =>
+  nearest(
+    options.filter((m) => hourOf(m) === hour),
+    hour * 60 + (current % 60),
+  );
+
+const nearestToNow = (options: number[]) =>
+  nearest(options, new Date().getHours() * 60 + new Date().getMinutes());
+
+const WHEEL_FOCUS =
+  "relative flex-1 after:pointer-events-none after:absolute after:inset-x-1 after:top-1/2 after:h-11 after:-translate-y-1/2 after:rounded-md has-focus-visible:after:ring-2 has-focus-visible:after:ring-ring";
 
 function TimeColumn({
   label,
@@ -136,7 +140,7 @@ function TimeColumn({
       className={cn(
         "relative flex-1 overflow-y-auto overscroll-contain outline-none",
         wheel
-          ? "h-55 snap-y snap-mandatory [scrollbar-width:none] mask-[linear-gradient(transparent,black_40%,black_60%,transparent)] py-22 focus-visible:underline [&::-webkit-scrollbar]:hidden"
+          ? "h-55 snap-y snap-mandatory [scrollbar-width:none] mask-[linear-gradient(transparent,black_40%,black_60%,transparent)] py-22 [&::-webkit-scrollbar]:hidden"
           : "max-h-56 rounded-sm p-1 focus-visible:ring-2 focus-visible:ring-ring",
       )}
     >
@@ -196,25 +200,29 @@ function TimeWheels({
           aria-hidden
           className="absolute inset-x-0 top-1/2 h-11 -translate-y-1/2 rounded-md bg-muted"
         />
-        <TimeColumn
-          wheel
-          label={hoursLabel}
-          options={hours}
-          value={hourOf(current)}
-          onPick={(hour) => setCurrent(withHour(options, current, hour))}
-          onEnter={done}
-        />
+        <div className={WHEEL_FOCUS}>
+          <TimeColumn
+            wheel
+            label={hoursLabel}
+            options={hours}
+            value={hourOf(current)}
+            onPick={(hour) => setCurrent(withHour(options, current, hour))}
+            onEnter={done}
+          />
+        </div>
         <span aria-hidden className="relative text-xl font-medium text-foreground">
           :
         </span>
-        <TimeColumn
-          wheel
-          label={minutesLabel}
-          options={minutes}
-          value={current % 60}
-          onPick={(minute) => setCurrent(hourOf(current) * 60 + minute)}
-          onEnter={done}
-        />
+        <div className={WHEEL_FOCUS}>
+          <TimeColumn
+            wheel
+            label={minutesLabel}
+            options={minutes}
+            value={current % 60}
+            onPick={(minute) => setCurrent(hourOf(current) * 60 + minute)}
+            onEnter={done}
+          />
+        </div>
       </div>
       <Button size="lg" className="w-full" onClick={done}>
         {doneLabel}

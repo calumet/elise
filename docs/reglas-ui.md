@@ -385,8 +385,8 @@ teléfono de 320px, donde la celda se encoge a lo que quepa en su caja.
 Lo que cambia de contenido mientras se usa no cambia de alto, para que el
 control que se acaba de tocar no se mueva bajo el dedo. `Calendar` dibuja
 siempre seis semanas, también en los meses de cinco, y el `Drawer` de un combobox
-mide el 85% de la pantalla desde que se abre, así que su buscador no baja al
-escribir.
+mide lo que su lista y conserva ese alto al filtrar, así que su buscador no baja
+al escribir.
 
 Sobre una superficie invertida o sobre el riel de navegación, `tone="muted"` y
 `text-muted-foreground` ya resuelven contra ella: la superficie declara su propio
