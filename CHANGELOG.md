@@ -9,6 +9,72 @@ Los paquetes salen en [npm](https://www.npmjs.com/org/calumet) a partir de la 0.
 
 Para pasar un proyecto, los pasos están en el [README](README.md#migrar-desde-github-packages).
 
+## `@calumet/elise-ui` 0.69.1
+
+`elise-alerts` 0.5.9, `elise-blocks` 0.8.3 y `elise-forms` 0.4.6 suben un parche,
+sin cambios, para que JSR los publique contra la 0.69.1.
+
+### Cambia
+
+**El panel de `TimePicker` separa horas y minutos.** Eran todas las horas del día
+en una sola lista. Ahora son dos columnas en escritorio y, en el teléfono, dos
+ruedas que se confirman con «Listo». Las props no cambian.
+
+### Corrige
+
+**`Drawer` se mueve con el teclado del teléfono sin saltos.** En Safari subía en
+dos tiempos al abrir, la página se corría al enfocar un campo y, al cerrar tocando
+fuera, bajaba a pasos. Todo lo que se abre como `Drawer` empieza ahora con el foco
+en el panel, y el teclado sale al tocar el campo. Tampoco se desplaza ya la página
+al arrastrar sobre el panel.
+
+**El panel de `Combobox` mide lo que su lista en el teléfono.** Ocupaba siempre el
+85% de la pantalla. No se encoge al filtrar.
+
+**El buscador de `Command`, `CommandDialog` y `Combobox` mide lo mismo.** 40px con
+ratón y 44px con el dedo.
+
+**Mantener pulsado un `ContextMenuTrigger` ya no selecciona su texto.**
+
+**Los puntos de `PasswordField` ya no salen como glifos rotos en iOS.**
+
+## `@calumet/elise-audit` 0.2.0
+
+### Agrega
+
+**La prueba «movimiento».** Abre y cierra cada control con las animaciones activas,
+y falla si algo salta al empezar o al terminar, o si la página se desplaza. Puede
+marcar fallos nuevos en una página que antes pasaba.
+
+## `@calumet/elise-editor` 0.4.3
+
+### Corrige
+
+**Cerrar el panel de enlace en móvil deja el foco en el texto.** Volvía al último
+campo enfocado y arrastraba la página hasta él.
+
+## `@calumet/elise-toasts` 0.6.9
+
+### Corrige
+
+**Los toasts se apilan.** Llegaban en columna y tapaban la pantalla. Ahora se ve el
+último con hasta dos asomando detrás, y la pila se despliega al pasar el ratón, al
+tocarla o con el teclado.
+
+**El icono va sin círculo**, a la altura del título.
+
+**Cerrar un toast ya no deja los demás en pantalla para siempre.** El foco se
+quedaba en la zona de toasts y detenía su cuenta.
+
+Pide `elise-ui` 0.69.1 o posterior, que trae la animación de salida.
+
+## `@calumet/elise-tables` 0.12.2 y `@calumet/elise-themes` 0.4.1
+
+### Corrige
+
+**El filtro de texto de `DataTable` y el buscador de `ThemeEditor` son un
+`SearchField`**, como el resto de buscadores.
+
 ## `@calumet/elise-ui` 0.69.0
 
 `elise-alerts` 0.5.8, `elise-blocks` 0.8.2, `elise-editor` 0.4.2,
