@@ -533,7 +533,9 @@ test("movimiento", async ({ page }, info) => {
     const context = contextOf(info, pages, url);
     const add = (found) => findings.push(...found.map((f) => ({ ...f, context })));
     const triggers = await page
-      .locator('[data-slot$="-trigger"]:visible, [aria-expanded]:visible')
+      .locator(
+        ':is([data-slot$="-trigger"], [aria-expanded]):visible:not(:disabled, [aria-disabled=true])',
+      )
       .all();
     /* Los localizadores van por posición y lo que se abre en línea trae disparadores nuevos. */
     const handles = await Promise.all(triggers.map((trigger) => trigger.elementHandle()));

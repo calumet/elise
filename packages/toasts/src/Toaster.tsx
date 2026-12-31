@@ -234,6 +234,11 @@ function ToastItem({
     return () => observer.disconnect();
   }, [content, hidden, id, onHeight]);
 
+  const gone = item.closed && hidden;
+  React.useEffect(() => {
+    if (gone) onRemove(id);
+  }, [gone, id, onRemove]);
+
   return (
     <Toast
       open={!item.closed}
