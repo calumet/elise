@@ -22,6 +22,10 @@ export const SURFACE =
 export const POPOVER_PANEL =
   "w-72 rounded-xl border border-border bg-popover p-4 text-foreground shadow-lg";
 
+/** El buscador de arriba de un panel: una fila con línea debajo, sin caja. */
+export const SEARCH_ROW =
+  "flex h-10 shrink-0 items-center gap-2 border-b border-border px-4 text-base pointer-coarse:h-touch pointer-coarse:text-lg/(--text-base--line-height) pointer-coarse:tracking-(--text-lg--letter-spacing)";
+
 /**
  * El panel de los menús: `DropdownMenu`, `ContextMenu` y `Menubar`. Cada uno le
  * suma su ancho mínimo y su animación.

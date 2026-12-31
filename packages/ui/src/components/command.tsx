@@ -10,6 +10,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/cn";
 import { useElLabel } from "@/lib/i18n";
+import { SEARCH_ROW } from "@/lib/surface";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./dialog";
 import { FIELD_BOX_COMPOSITE, FIELD_SIZES, type FieldSize } from "./input";
@@ -115,7 +116,7 @@ function CommandInput({
       data-variant={variant}
       className={cn(
         {
-          row: "flex h-10 shrink-0 items-center gap-2 border-b border-border px-4 pointer-coarse:h-touch",
+          row: SEARCH_ROW,
           field: [FIELD_BOX_COMPOSITE, FIELD_SIZES[size], "py-0 ps-3 pe-1"],
           bare: "flex min-w-0 items-center gap-2",
         }[variant],
@@ -129,8 +130,6 @@ function CommandInput({
         data-slot="command-input"
         className={cn(
           "flex h-full w-0 min-w-0 flex-1 bg-transparent outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
-          variant === "row" &&
-            "text-base pointer-coarse:text-lg/(--text-base--line-height) pointer-coarse:tracking-(--text-lg--letter-spacing)",
           className,
         )}
         {...props}
