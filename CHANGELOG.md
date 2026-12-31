@@ -9,16 +9,22 @@ Los paquetes salen en [npm](https://www.npmjs.com/org/calumet) a partir de la 0.
 
 Para pasar un proyecto, los pasos están en el [README](README.md#migrar-desde-github-packages).
 
-## `@calumet/elise-ui` 0.69.1
+## `@calumet/elise-ui` 0.70.0
 
-`elise-alerts` 0.5.9, `elise-blocks` 0.8.3 y `elise-forms` 0.4.6 suben un parche,
-sin cambios, para que JSR los publique contra la 0.69.1.
+`elise-alerts` 0.5.9 y `elise-forms` 0.4.6 suben un parche, sin cambios, para que
+JSR los publique contra la 0.70.0.
+
+### Añade
+
+**`variant="row"` en `SearchField`.** El buscador de arriba de una lista o un
+panel, sin recuadro y con una línea debajo, como el de `Command` y `Combobox`.
 
 ### Cambia
 
 **El panel de `TimePicker` separa horas y minutos.** Eran todas las horas del día
 en una sola lista. Ahora son dos columnas en escritorio y, en el teléfono, dos
-ruedas que se confirman con «Listo». Las props no cambian.
+ruedas que se confirman con «Listo». Al cambiar de hora elige el minuto más
+cercano de los que ofrece `step`. Las props no cambian.
 
 ### Corrige
 
@@ -30,6 +36,9 @@ al arrastrar sobre el panel.
 
 **El panel de `Combobox` mide lo que su lista en el teléfono.** Ocupaba siempre el
 85% de la pantalla. No se encoge al filtrar.
+
+**`Combobox` abre en la opción elegida**, resaltada y a la vista. Abría siempre
+arriba del todo.
 
 **El buscador de `Command`, `CommandDialog` y `Combobox` mide lo mismo.** 40px con
 ratón y 44px con el dedo.
@@ -45,6 +54,13 @@ ratón y 44px con el dedo.
 **La prueba «movimiento».** Abre y cierra cada control con las animaciones activas,
 y falla si algo salta al empezar o al terminar, o si la página se desplaza. Puede
 marcar fallos nuevos en una página que antes pasaba.
+
+## `@calumet/elise-blocks` 0.8.3
+
+### Cambia
+
+**El buscador de `ChecklistPicker` y `ChecklistDialog` va sin recuadro**, como el
+de `Combobox`. Pide `elise-ui` 0.70.0 o posterior.
 
 ## `@calumet/elise-editor` 0.4.3
 
@@ -66,7 +82,7 @@ tocarla o con el teclado.
 **Cerrar un toast ya no deja los demás en pantalla para siempre.** El foco se
 quedaba en la zona de toasts y detenía su cuenta.
 
-Pide `elise-ui` 0.69.1 o posterior, que trae la animación de salida.
+Pide `elise-ui` 0.70.0 o posterior, que trae la animación de salida.
 
 ## `@calumet/elise-tables` 0.12.2 y `@calumet/elise-themes` 0.4.1
 

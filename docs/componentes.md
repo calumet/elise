@@ -427,7 +427,9 @@ comparten la misma capa de campo que `Field`: `label`, `labelHidden`,
   escrito. El `input` es de tipo `search`, así que Escape lo vacía. Con
   `onValueCommit` avisa de la búsqueda que toca hacer, sin espacios en los
   extremos: 300ms después de la última tecla (`commitDelay`), o al instante con
-  Intro o al vaciarlo. No repite el texto que ya avisó.
+  Intro o al vaciarlo. No repite el texto que ya avisó. Arriba de una lista o un
+  panel va con `variant="row"`: sin recuadro, a todo el ancho y con una línea
+  debajo.
 - **`fold`.** No es un componente: es la comparación de las búsquedas de
   Elise, que ignora mayúsculas y tildes. `Command`, los combobox,
   `DataTable` y `ChecklistPicker` ya la usan por dentro. Quien filtra sus
