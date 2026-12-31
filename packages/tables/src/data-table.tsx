@@ -31,6 +31,7 @@ import { EmptyState, EmptyStateTitle } from "@calumet/elise-ui/empty-state";
 import { FilterTrigger } from "@calumet/elise-ui/filter-trigger";
 import { Input } from "@calumet/elise-ui/input";
 import { Label } from "@calumet/elise-ui/label";
+import { SearchField } from "@calumet/elise-ui/search-field";
 import {
   Select,
   SelectContent,
@@ -492,12 +493,12 @@ function FilterChip<TData extends RowData>({
         ) : null}
         {filterVariant === "range" ? <RangeInputs {...shared} /> : null}
         {filterVariant === "text" ? (
-          <Input
-            autoFocus
-            aria-label={labelSearch}
+          <SearchField
+            label={labelSearch}
+            labelHidden
             placeholder={labelSearch}
             value={(value ?? "") as string}
-            onChange={(e) => column.setFilterValue(e.target.value)}
+            onValueChange={(next) => column.setFilterValue(next)}
           />
         ) : null}
         {filterVariant === "date" ? (

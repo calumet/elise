@@ -24,6 +24,7 @@ import {
 import { Input } from "@calumet/elise-ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@calumet/elise-ui/popover";
 import { fold } from "@calumet/elise-ui/search";
+import { SearchField } from "@calumet/elise-ui/search-field";
 import { Slider } from "@calumet/elise-ui/slider";
 import * as React from "react";
 
@@ -370,13 +371,12 @@ export const ThemeTokenEditor = ({
           <span className="text-base font-semibold text-foreground">{title}</span>
           <span className="text-xs leading-snug text-muted-foreground">{subtitle}</span>
         </span>
-        <Input
-          type="search"
-          size="sm"
-          aria-label={search}
+        <SearchField
+          label={search}
+          labelHidden
           placeholder={search}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onValueChange={setQuery}
         />
       </div>
 
