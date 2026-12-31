@@ -286,7 +286,8 @@ function DrawerContent({
     /* Safari mide el campo al enfocarlo y desplaza la página para centrarlo sobre el teclado.
        Durante esa medida se le muestra ya centrado; vuelve a su sitio antes de pintarse. */
     const holdPage = (field: Element) => {
-      if (element.style.transform || navigator.maxTouchPoints === 0) return;
+      const element = panel.current;
+      if (!element || element.style.transform || navigator.maxTouchPoints === 0) return;
       const { top, height } = field.getBoundingClientRect();
       const center = window.innerHeight * ABOVE_KEYBOARD_CENTER;
       element.style.transition = "none";
