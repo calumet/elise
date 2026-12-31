@@ -280,6 +280,9 @@ function DrawerContent({
       element.style.paddingBottom = covered > 0 ? "0px" : "";
     };
     const settle = () => {
+      if (panel.current && typing(panel.current)) {
+        window.scrollTo({ top: page.current, behavior: "instant" });
+      }
       follow();
       reveal();
     };
