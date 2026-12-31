@@ -6,6 +6,8 @@
 
 Design system de Calumet: 83 componentes de React construidos sobre primitivas de Radix y Tailwind CSS v4.
 
+Puedes ver y probar los componentes en [calumet.uis.edu.co/elise](https://calumet.uis.edu.co/elise/).
+
 ## Instalación
 
 ```bash

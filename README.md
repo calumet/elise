@@ -6,6 +6,8 @@
 
 Plataforma frontend de Calumet: design system (Radix UI primitives + [Tailwind CSS](https://tailwindcss.com/)) y utilidades de frontend que lo acompañan, construida como monorepo con pnpm.
 
+Puedes ver y probar los componentes en [calumet.uis.edu.co/elise](https://calumet.uis.edu.co/elise/).
+
 ## Paquetes
 
 | Paquete                                    | Descripción                                                                       |
