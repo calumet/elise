@@ -9,6 +9,7 @@
  *   pnpm audit:visual                               # dos temas, tres anchos, con paneles
  *   pnpm audit:visual --project=light-360           # una combinación
  *   pnpm audit:visual --grep="sin paneles"          # sin abrir los paneles
+ *   pnpm audit:visual --grep=movimiento             # abrir y cerrar sin congelar nada
  *   elise-audit --url=http://…                      # contra otra página, desde otro repositorio
  */
 
@@ -95,6 +96,22 @@ const CHECKS = [
     title: "Pestañas que sobresalen de su columna",
     because:
       "Con el texto alineado al título, el subrayado y la línea de base cubren el relleno de la pestaña y arrancan antes.",
+  },
+  {
+    id: "jump",
+    title: "Saltos al empezar o terminar una animación",
+    because:
+      "Lo que la animación deja fuera, como la separación del contenedor, aparece o desaparece de golpe.",
+  },
+  {
+    id: "scroll",
+    title: "Controles que desplazan la página",
+    because: "Abrir o cerrar algo no debe mover el scroll de quien lo usa.",
+  },
+  {
+    id: "growth",
+    title: "Campos con asa que alargan la vitrina",
+    because: "Alargar el campo de una celda estira su fila y con ella toda la página.",
   },
 ];
 
@@ -194,11 +211,11 @@ const pagesOf = async (page) => {
   return [HOME, ...own];
 };
 
-const open = async (page, theme, url) => {
+const open = async (page, theme, url, { frozen = true } = {}) => {
   const response = await page.goto(url, { waitUntil: "networkidle", timeout: 60_000 });
   /* Una página de error vacía no tiene nada que fallar, y pasaba la auditoría. */
   if (response && !response.ok()) throw new Error(`${url} respondió ${response.status()}`);
-  await freezeMotion(page);
+  if (frozen) await freezeMotion(page);
   if (theme === "dark") await switchToDarkTheme(page);
   await mountSections(page);
   await page.addScriptTag({ path: join(import.meta.dirname, "visual-probe.js") });
@@ -273,12 +290,149 @@ const settle = async (page, trigger, before) => {
     await page
       .waitForFunction(
         ([el, prev]) => `${el.getAttribute("aria-expanded")}|${el.dataset.state}` !== prev,
-        [await trigger.elementHandle(), before],
+        [await trigger.evaluateHandle((el) => el), before],
         { timeout: 1000 },
       )
       .catch(() => {});
   }
   await twoFrames(page);
+};
+
+/* Corre dentro de la página. Las animaciones se pausan al nacer y se llevan a mano a
+   sus dos extremos, así que el resultado no depende de la velocidad de la máquina. */
+const installMotion = () => {
+  const EDGE = 2;
+  const frames = async (n) => {
+    for (let i = 0; i < n; i++) await new Promise((r) => requestAnimationFrame(r));
+  };
+  const nameOf = (el) =>
+    `${el.tagName.toLowerCase()}${el.dataset.slot ? `[data-slot="${el.dataset.slot}"]` : ""}`;
+
+  let boxes = [];
+  let scrolls = [];
+  let rest = [];
+  let held = new Set();
+  let armed = false;
+
+  const hold = (event) => {
+    if (!armed) return;
+    for (const animation of event.target.getAnimations({ subtree: true })) {
+      if (!Number.isFinite(animation.effect.getComputedTiming().endTime)) continue;
+      animation.pause();
+      held.add(animation);
+    }
+  };
+  document.addEventListener("animationstart", hold, true);
+  document.addEventListener("transitionrun", hold, true);
+
+  const read = () =>
+    boxes.map((el) => {
+      const { top, height } = el.getBoundingClientRect();
+      return { top: top + window.scrollY, height };
+    });
+  const seek = (edge) => {
+    for (const animation of held) {
+      const end = animation.effect?.getComputedTiming().endTime ?? 0;
+      animation.currentTime = edge === "start" ? 0 : Math.max(0, end - 0.1);
+    }
+  };
+
+  window.__motionArm = (trigger) => {
+    boxes = [];
+    for (let el = trigger; el && el !== document.documentElement; el = el.parentElement) {
+      boxes.push(el);
+    }
+    scrolls = [...boxes, document.scrollingElement].map((el) => [el, el.scrollTop]);
+    held = new Set();
+    armed = true;
+    rest = read();
+  };
+
+  window.__motionCheck = async () => {
+    await frames(4);
+    armed = false;
+    const findings = [];
+    if (held.size) {
+      seek("start");
+      const first = read();
+      seek("end");
+      const last = read();
+      for (const animation of held) animation.finish();
+      await frames(4);
+      const after = read();
+      boxes.some((el, i) =>
+        ["top", "height"].some((side) => {
+          if (!el.isConnected || Math.abs(last[i][side] - first[i][side]) < EDGE) return false;
+          const edges = [
+            ["al empezar", first[i][side] - rest[i][side]],
+            ["al terminar", after[i][side] - last[i][side]],
+          ].filter(([, px]) => Math.abs(px) >= EDGE);
+          if (!edges.length) return false;
+          findings.push({
+            check: "jump",
+            path: `${nameOf(boxes[0])} en ${nameOf(el)}`,
+            detail: edges
+              .map(
+                ([when, px]) =>
+                  `${side === "top" ? "posición" : "alto"} ${px.toFixed(1)}px ${when}`,
+              )
+              .join(", "),
+          });
+          return true;
+        }),
+      );
+    }
+    for (const [el, top] of scrolls) {
+      const reachable = Math.min(top, el.scrollHeight - el.clientHeight);
+      const moved = el.scrollTop - reachable;
+      if (el.isConnected && Math.abs(moved) >= EDGE) {
+        findings.push({
+          check: "scroll",
+          path: nameOf(boxes[0]),
+          detail: `${nameOf(el)} se desplaza ${moved.toFixed(0)}px`,
+        });
+      }
+    }
+    return findings;
+  };
+};
+
+const measureMotion = async (page, trigger, act) => {
+  const before = await stateOf(trigger);
+  await trigger.evaluate((el) => window.__motionArm(el));
+  await act();
+  await settle(page, trigger, before);
+  return page.evaluate(() => window.__motionCheck());
+};
+
+/* La página puede traer capas abiertas de por sí: se espera a que vuelvan a ser las de antes. */
+const layersBack = (page, count) =>
+  page.waitForFunction(
+    ([floating, n]) => document.querySelectorAll(floating).length <= n,
+    [FLOATING, count],
+    { timeout: 2000 },
+  );
+
+const isOpen = (trigger) =>
+  trigger.evaluate(
+    (el) => el.getAttribute("aria-expanded") === "true" || el.dataset.state === "open",
+  );
+
+const stretch = async (page, field) => {
+  await field.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight);
+  const before = await height();
+  const box = await field.boundingBox();
+  const x = box.x + box.width - 4;
+  const y = box.y + box.height - 4;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 300, { steps: 6 });
+  await page.mouse.up();
+  const grown = (await height()) - before;
+  if (grown < 2) return [];
+  const slot = await field.evaluate((el) => el.dataset.slot ?? el.tagName.toLowerCase());
+  return [{ check: "growth", path: slot, detail: `la página crece ${grown}px` }];
 };
 
 /* ------------------------------------------------------------------ *
@@ -350,19 +504,69 @@ test("paneles abiertos", async ({ page }, info) => {
       try {
         await trigger.scrollIntoViewIfNeeded({ timeout: 2000 });
         const before = await stateOf(trigger);
+        const resting = await page.locator(FLOATING).count();
         await trigger.click({ timeout: 2000 });
         await settle(page, trigger, before);
         const panel = (await page.locator(OPEN_PANEL).count()) ? OPEN_PANEL : null;
         for (const f of await probePanel(page, trigger)) findings.push({ ...f, context });
         if (panel) for (const f of await axe(page, panel)) findings.push({ ...f, context });
-        const floating = page.locator(FLOATING);
-        const layers = await floating.count();
         await page.keyboard.press("Escape");
-        if (layers) await floating.first().waitFor({ state: "detached", timeout: 2000 });
+        await layersBack(page, resting);
         await twoFrames(page);
       } catch {
         /* un disparador que no abre no es asunto de esta auditoría */
       }
+    }
+  }
+  report(findings, pageErrors);
+});
+
+test("movimiento", async ({ page }, info) => {
+  const { theme } = info.project.metadata;
+  test.skip(theme === "dark", "El movimiento no depende del tema.");
+  await page.addInitScript(installMotion);
+  const pageErrors = watchErrors(page);
+  const findings = [];
+  const pages = await pagesOf(page);
+  for (const url of pages) {
+    await open(page, theme, url, { frozen: false });
+    const context = contextOf(info, pages, url);
+    const add = (found) => findings.push(...found.map((f) => ({ ...f, context })));
+    const triggers = await page
+      .locator('[data-slot$="-trigger"]:visible, [aria-expanded]:visible')
+      .all();
+    /* Los localizadores van por posición y lo que se abre en línea trae disparadores nuevos. */
+    const handles = await Promise.all(triggers.map((trigger) => trigger.elementHandle()));
+    const unmeasured = [];
+    for (const trigger of handles) {
+      try {
+        await trigger.evaluate((el) => el.scrollIntoView({ block: "center" }));
+        await twoFrames(page);
+        const resting = await page.locator(FLOATING).count();
+        add(await measureMotion(page, trigger, () => trigger.click({ timeout: 2000 })));
+        const floats = (await page.locator(FLOATING).count()) > resting;
+        if (!floats && !(await isOpen(trigger))) continue;
+        add(
+          await measureMotion(page, trigger, () =>
+            floats ? page.keyboard.press("Escape") : trigger.click({ timeout: 2000 }),
+          ),
+        );
+        await layersBack(page, resting);
+      } catch (error) {
+        unmeasured.push(String(error).split("\n")[0]);
+      }
+    }
+    /* Un panel que no se cierra tapa los demás, y la prueba pasaba sin medir nada. */
+    if (unmeasured.length > handles.length / 4) {
+      throw new Error(
+        `${context}: ${unmeasured.length} de ${handles.length} controles sin medir. ${unmeasured[0]}`,
+      );
+    }
+    /* Solo en la vitrina: en un formulario real, que la página crezca es lo normal. */
+    if (process.env.AUDIT_URL || url !== HOME) continue;
+    for (const field of await page.locator("textarea:visible").all()) {
+      const resize = await field.evaluate((el) => getComputedStyle(el).resize);
+      if (resize !== "none") add(await stretch(page, field));
     }
   }
   report(findings, pageErrors);

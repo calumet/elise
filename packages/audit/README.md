@@ -8,7 +8,8 @@ La auditoría visual de Elise, para correrla sobre una página de otro
 repositorio. Abre la página en Chromium con Playwright Test, en 360, 768 y 1280
 de ancho, y mide sobre el DOM lo que un typecheck no ve: escalas de radio,
 icono y texto, solapamientos, desbordes, rellenos sumados, pestañas corridas,
-contraste y las reglas de axe-core. Sale con código 1 si encuentra algo.
+contraste y las reglas de axe-core. También abre y cierra cada control para ver si
+salta o desplaza la página. Sale con código 1 si encuentra algo.
 
 Es un ejecutable de Node con Playwright dentro. Lo publicamos solo en npm porque JSR no instala ejecutables.
 
