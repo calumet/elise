@@ -26,7 +26,20 @@ const indicatorGutter =
 /** Raíz de el menú contextual. Guarda qué está abierto; no dibuja nada por sí sola. */
 export const ContextMenu: typeof ContextMenuPrimitive.Root = ContextMenuPrimitive.Root;
 /** El control que abre el menú contextual. */
-export const ContextMenuTrigger: typeof ContextMenuPrimitive.Trigger = ContextMenuPrimitive.Trigger;
+export const ContextMenuTrigger: React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.Trigger>> &
+    React.RefAttributes<React.ComponentRef<typeof ContextMenuPrimitive.Trigger>>
+> = React.forwardRef<
+  React.ComponentRef<typeof ContextMenuPrimitive.Trigger>,
+  React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.Trigger>
+>(({ className, ...props }, ref) => (
+  <ContextMenuPrimitive.Trigger
+    ref={ref}
+    className={cn("pointer-coarse:select-none", className)}
+    {...props}
+  />
+));
+ContextMenuTrigger.displayName = ContextMenuPrimitive.Trigger.displayName;
 /** Agrupa opciones afines. Con `ContextMenuLabel` encima, les pone título. */
 export const ContextMenuGroup: typeof ContextMenuPrimitive.Group = ContextMenuPrimitive.Group;
 /** Monta el panel al final del `body`, para que no lo recorte ningún ancestro. */

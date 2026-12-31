@@ -360,7 +360,7 @@ function ComboboxContent({
       padding="none"
       /* El panel copia el ancho del disparador vía la variable de Radix. */
       className={cn(!mobile && "w-(--radix-popover-trigger-width) min-w-56", className)}
-      style={mobile ? { height: "85dvh", ...style } : style}
+      style={style}
       {...props}
     >
       <Command shouldFilter={shouldFilter} className={cn(mobile && "min-h-0 flex-1")}>
@@ -381,7 +381,6 @@ function ComboboxInput({
     <CommandInput
       data-slot="combobox-input"
       placeholder={placeholder ?? defaultPlaceholder}
-      wrapperClassName="h-10"
       className={className}
       {...props}
     />
@@ -397,7 +396,7 @@ function ComboboxList({
   return (
     <CommandList
       data-slot="combobox-list"
-      className={cn(mobile && "max-h-none flex-1", className)}
+      className={cn(mobile && "max-h-none flex-1 overscroll-contain", className)}
       {...props}
     />
   );
