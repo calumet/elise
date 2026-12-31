@@ -221,7 +221,12 @@ const PopoverPreview = () => {
   const [anchor, setAnchor] = React.useState<HTMLDivElement | null>(null);
   const resting = mobile
     ? {}
-    : { avoidCollisions: false, onOpenAutoFocus: keep, onInteractOutside: keep };
+    : {
+        avoidCollisions: false,
+        onOpenAutoFocus: keep,
+        onInteractOutside: keep,
+        onEscapeKeyDown: keep,
+      };
   return (
     <div className="cell-anchor" ref={setAnchor}>
       <Popover open={open ?? !mobile} onOpenChange={setOpen}>

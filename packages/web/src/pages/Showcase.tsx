@@ -157,7 +157,7 @@ export const Showcase = ({ route }: { route: Route }) => {
                 <Text as="span" weight="semibold">
                   Elise
                 </Text>
-                <Text as="span" family="mono" size="xs" tone="muted">
+                <Text as="span" family="mono" size="xs" tone="muted" className="max-sm:hidden">
                   {VERSION}
                 </Text>
               </InlineStack>

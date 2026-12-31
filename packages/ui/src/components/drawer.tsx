@@ -26,10 +26,10 @@ import { useElLabel } from "@/lib/i18n";
 
 import { useThemeScope } from "./theme-scope";
 
-const SETTLE = "var(--duration-slow) var(--ease-out)";
 const DISMISS_FRACTION = 1 / 3;
 const FIELDS = "input:not([type=hidden]), textarea, select, [contenteditable=true]";
 const NO_DRAG = "button, a, input, select, textarea, [data-drawer-no-drag]";
+const ABOVE_KEYBOARD_CENTER = 0.28;
 const DISMISS_VELOCITY = 0.5;
 const VELOCITY_WINDOW = 100;
 
@@ -39,6 +39,7 @@ type DragHandlers = Pick<
 >;
 
 const ChangeOpen = React.createContext<(open: boolean) => void>(() => {});
+const IsOpen = React.createContext(false);
 const Drag = React.createContext<DragHandlers>({});
 
 /** Raíz del drawer. Guarda si está abierto. */
@@ -57,14 +58,12 @@ function Drawer({
     },
     [controlled, onOpenChange],
   );
+  const open = controlled ? openProp : internal;
   return (
     <ChangeOpen.Provider value={change}>
-      <DialogPrimitive.Root
-        data-slot="drawer"
-        open={controlled ? openProp : internal}
-        onOpenChange={change}
-        {...props}
-      />
+      <IsOpen.Provider value={open}>
+        <DialogPrimitive.Root data-slot="drawer" open={open} onOpenChange={change} {...props} />
+      </IsOpen.Provider>
     </ChangeOpen.Provider>
   );
 }
@@ -80,6 +79,26 @@ function DrawerTrigger(
 function DrawerClose(props: React.ComponentProps<typeof DialogPrimitive.Close>): React.JSX.Element {
   return <DialogPrimitive.Close data-slot="drawer-close" {...props} />;
 }
+
+const focusPanel = (event: Event) => {
+  event.preventDefault();
+  (event.currentTarget as HTMLElement).focus();
+};
+
+const scrolls = (from: Element, panel: Element) => {
+  for (let element: Element | null = from; element; element = element.parentElement) {
+    const { overflowY } = getComputedStyle(element);
+    if (
+      element.tagName !== "INPUT" &&
+      (overflowY === "auto" || overflowY === "scroll") &&
+      element.scrollHeight > element.clientHeight
+    ) {
+      return true;
+    }
+    if (element === panel) break;
+  }
+  return false;
+};
 
 const translateY = (element: HTMLElement) => {
   const [, y = "0"] = getComputedStyle(element).translate.split(" ");
@@ -97,14 +116,14 @@ function useDrag(
     samples: { y: number; t: number }[];
   } | null>(null);
 
-  const place = (y: number, transition: string) => {
+  const place = (y: number, dragging: boolean) => {
     const element = panel.current;
     if (!element) return;
-    element.style.transition = transition === "none" ? "none" : `translate ${transition}`;
+    element.style.transition = dragging ? "none" : "";
     element.style.translate = `0 ${y}px`;
     const shade = overlay.current;
     if (shade) {
-      shade.style.transition = transition === "none" ? "none" : `opacity ${transition}`;
+      shade.style.transition = dragging ? "none" : "";
       shade.style.opacity = String(1 - Math.max(0, y) / element.offsetHeight);
     }
   };
@@ -126,7 +145,7 @@ function useDrag(
     if (outside || y > element.offsetHeight * DISMISS_FRACTION || velocity > DISMISS_VELOCITY) {
       changeOpen(false);
     } else {
-      place(0, SETTLE);
+      place(0, false);
     }
   };
 
@@ -136,7 +155,7 @@ function useDrag(
       if (!element || event.button !== 0) return;
       if (event.target instanceof Element && event.target.closest(NO_DRAG)) return;
       const y = translateY(element);
-      place(y, "none");
+      place(y, true);
       event.currentTarget.setPointerCapture(event.pointerId);
       drag.current = {
         start: event.clientY,
@@ -148,7 +167,7 @@ function useDrag(
       const current = drag.current;
       if (!current) return;
       const raw = event.clientY - current.origin;
-      place(raw < 0 ? raw * 0.2 : raw, "none");
+      place(raw < 0 ? raw * 0.2 : raw, true);
       current.samples.push({ y: event.clientY, t: event.timeStamp });
       if (current.samples.length > 20) current.samples.shift();
     },
@@ -168,12 +187,14 @@ function DrawerContent({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content>): React.JSX.Element {
   const theme = useThemeScope();
-  const focusReturn = useFocusReturn(onOpenAutoFocus, onCloseAutoFocus);
+  const focusReturn = useFocusReturn(onOpenAutoFocus ?? focusPanel, onCloseAutoFocus);
   const panel = React.useRef<HTMLDivElement | null>(null);
+  const [element, setElement] = React.useState<HTMLDivElement | null>(null);
   const page = React.useRef(0);
   const setPanel = (node: HTMLDivElement | null) => {
     if (node && !panel.current) page.current = window.scrollY;
     panel.current = node;
+    if (node) setElement(node);
     if (typeof ref === "function") ref(node);
     else if (ref) ref.current = node;
   };
@@ -181,10 +202,41 @@ function DrawerContent({
   const drag = useDrag(panel, overlay);
   const layer = React.useContext(DrawerLayer) === "popover" ? "z-popover" : undefined;
   const closeLabel = useElLabel("close");
+  const open = React.useContext(IsOpen);
+
+  React.useEffect(() => {
+    const field = document.activeElement;
+    if (open || !(field instanceof HTMLElement) || !field.matches(FIELDS)) return;
+    if (!panel.current?.contains(field)) return;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => field.blur());
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
+
+  React.useEffect(() => {
+    if (!element) return;
+    let start = { x: 0, y: 0 };
+    const touch = (event: TouchEvent) => {
+      start = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+    };
+    const hold = (event: TouchEvent) => {
+      if (event.touches.length !== 1 || !(event.target instanceof Element)) return;
+      const { clientX, clientY } = event.touches[0];
+      const vertical = Math.abs(clientY - start.y) > Math.abs(clientX - start.x);
+      if (vertical && event.cancelable && !scrolls(event.target, element)) event.preventDefault();
+    };
+    element.addEventListener("touchstart", touch, { passive: true });
+    element.addEventListener("touchmove", hold, { passive: false });
+    return () => {
+      element.removeEventListener("touchstart", touch);
+      element.removeEventListener("touchmove", hold);
+    };
+  }, [element]);
 
   React.useEffect(() => {
     const viewport = window.visualViewport;
-    if (!viewport) return;
+    if (!viewport || !element) return;
     const typing = (element: HTMLElement) => {
       const field = document.activeElement;
       return field instanceof HTMLElement && element.contains(field) && field.matches(FIELDS)
@@ -211,33 +263,64 @@ function DrawerContent({
       } else if (to > bottom) scroller.scrollTop += to - bottom + 16;
       else if (from < top) scroller.scrollTop -= top - from + 16;
     };
+    let shifted: number | null = null;
     const follow = () => {
       const element = panel.current;
-      if (!element || element.dataset.state === "closed") return;
+      if (!element) return;
       const field = typing(element);
-      if (field && window.scrollY !== page.current) window.scrollTo({ top: page.current });
+      if (field) shifted = window.scrollY;
+      else if (shifted !== null) {
+        if (window.scrollY === shifted) window.scrollTo({ top: page.current });
+        shifted = null;
+      }
+      if (element.dataset.state === "closed") return;
       const covered = field ? window.innerHeight - viewport.height - viewport.offsetTop : 0;
-      element.style.bottom = `${Math.max(0, covered)}px`;
+      element.style.transform = covered > 0 ? `translateY(${-covered}px)` : "";
       element.style.maxHeight = covered > 0 ? `${viewport.height - 8}px` : "";
       element.style.paddingBottom = covered > 0 ? "0px" : "";
     };
     const settle = () => {
+      if (panel.current && typing(panel.current)) {
+        window.scrollTo({ top: page.current, behavior: "instant" });
+      }
       follow();
       reveal();
     };
+    /* Safari mide el campo al enfocarlo y desplaza la página para centrarlo sobre el teclado.
+       Durante esa medida se le muestra ya centrado; vuelve a su sitio antes de pintarse. */
+    const holdPage = (field: Element) => {
+      const element = panel.current;
+      if (!element || element.style.transform || navigator.maxTouchPoints === 0) return;
+      const { top, height } = field.getBoundingClientRect();
+      const center = window.innerHeight * ABOVE_KEYBOARD_CENTER;
+      element.style.transition = "none";
+      element.style.transform = `translateY(${center - top - height / 2}px)`;
+      requestAnimationFrame(() => {
+        element.style.transform = "";
+        void element.offsetHeight;
+        element.style.transition = "";
+      });
+    };
     const enter = (event: FocusEvent) => {
-      if (event.target instanceof Element && event.target.matches(FIELDS)) settle();
+      if (!(event.target instanceof Element) || !event.target.matches(FIELDS)) return;
+      settle();
+      if (element.contains(event.target)) holdPage(event.target);
+    };
+    const resized = (event: TransitionEvent) => {
+      if (event.target === element && event.propertyName === "max-height") reveal();
     };
     follow();
+    element.addEventListener("transitionend", resized);
     viewport.addEventListener("resize", settle);
     viewport.addEventListener("scroll", follow);
     document.addEventListener("focusin", enter);
     return () => {
+      element.removeEventListener("transitionend", resized);
       viewport.removeEventListener("resize", settle);
       viewport.removeEventListener("scroll", follow);
       document.removeEventListener("focusin", enter);
     };
-  }, []);
+  }, [element]);
 
   const dismiss = (
     <DialogPrimitive.Close data-slot="drawer-dismiss" tabIndex={-1} className="sr-only">
@@ -263,7 +346,7 @@ function DrawerContent({
         style={{ ...theme.variables, ...style }}
         className={cn(
           theme.classes,
-          "fixed inset-x-0 bottom-0 z-modal flex max-h-[85dvh] flex-col rounded-t-xl border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground shadow-xl transition-[translate] duration-(--duration-slow) ease-out outline-none after:absolute after:inset-x-0 after:top-full after:h-[50dvh] after:bg-inherit data-[state=closed]:animate-out data-[state=closed]:duration-(--duration-base) data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom md:mx-auto md:max-w-[620px] md:border-x md:after:-inset-x-px",
+          "fixed inset-x-0 bottom-0 z-modal flex max-h-[85dvh] flex-col rounded-t-xl border-t border-border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground shadow-xl transition-[translate,transform,max-height] duration-(--duration-slow) ease-out outline-none after:absolute after:inset-x-0 after:top-full after:h-[50dvh] after:bg-inherit data-[state=closed]:animate-out data-[state=closed]:duration-(--duration-base) data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom md:mx-auto md:max-w-[620px] md:border-x md:after:-inset-x-px",
           layer,
           className,
         )}

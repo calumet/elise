@@ -194,11 +194,18 @@ const LinkPanel = ({
   onClose: () => void;
 }): React.JSX.Element | null => {
   const t = useLabels();
+  const editor = useEditorRef();
   const mobile = useIsMobile();
   if (mobile) {
     return (
       <Drawer open={open} onOpenChange={(next) => !next && onClose()}>
-        <DrawerContent aria-describedby={undefined}>
+        <DrawerContent
+          aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            editor.tf.focus();
+          }}
+        >
           <DrawerHeader>
             <DrawerTitle>{t.link}</DrawerTitle>
           </DrawerHeader>

@@ -193,8 +193,8 @@ export const navigation: Entry[] = [
     Preview: () => {
       const { t } = useTranslation("navigation");
       return (
-        <NavigationMenu variant="plain">
-          <InlineStack gap={3}>
+        <NavigationMenu variant="plain" className="max-md:self-start">
+          <InlineStack gapX={3}>
             <Text as="span" size="lg" weight="bold">
               {t("navigation-menu.brand")}
             </Text>

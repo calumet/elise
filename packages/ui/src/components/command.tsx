@@ -10,6 +10,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/cn";
 import { useElLabel } from "@/lib/i18n";
+import { SEARCH_ROW } from "@/lib/surface";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./dialog";
 import { FIELD_BOX_COMPOSITE, FIELD_SIZES, type FieldSize } from "./input";
@@ -70,7 +71,7 @@ function CommandDialog({
           <DialogTitle>{title ?? defaultTitle}</DialogTitle>
           <DialogDescription>{description ?? defaultDescription}</DialogDescription>
         </div>
-        <Command className="**:data-[slot=command-input-wrapper]:h-12 [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5 **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-input]]:h-12">
+        <Command className="[&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5 **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground">
           {children}
         </Command>
       </DialogContent>
@@ -115,7 +116,7 @@ function CommandInput({
       data-variant={variant}
       className={cn(
         {
-          row: "flex h-11 items-center gap-2 border-b border-border px-3",
+          row: SEARCH_ROW,
           field: [FIELD_BOX_COMPOSITE, FIELD_SIZES[size], "py-0 ps-3 pe-1"],
           bare: "flex min-w-0 items-center gap-2",
         }[variant],
@@ -129,8 +130,6 @@ function CommandInput({
         data-slot="command-input"
         className={cn(
           "flex h-full w-0 min-w-0 flex-1 bg-transparent outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
-          variant === "row" &&
-            "text-base pointer-coarse:text-lg/(--text-base--line-height) pointer-coarse:tracking-(--text-lg--letter-spacing)",
           className,
         )}
         {...props}
@@ -158,12 +157,32 @@ const assignRef = <T,>(ref: React.Ref<T> | undefined, node: T | null): void => {
 function CommandList({
   className,
   label,
+  ref,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.List>): React.JSX.Element {
   const suggestions = useElLabel("commandSuggestions");
+  const list = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    const element = list.current;
+    const sizer = element?.firstElementChild;
+    if (!element?.closest("[data-slot=drawer-scroll]") || !(sizer instanceof HTMLElement)) return;
+    let tallest = 0;
+    const observer = new ResizeObserver(() => {
+      const { paddingTop, paddingBottom } = getComputedStyle(element);
+      tallest = Math.max(tallest, sizer.offsetHeight);
+      element.style.flexBasis = `${tallest + parseFloat(paddingTop) + parseFloat(paddingBottom)}px`;
+    });
+    observer.observe(sizer);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <CommandPrimitive.List
+      ref={(node) => {
+        list.current = node;
+        assignRef(ref, node);
+      }}
       data-slot="command-list"
       label={label ?? suggestions}
       className={cn("max-h-[340px] scroll-py-1 overflow-x-hidden overflow-y-auto p-1", className)}

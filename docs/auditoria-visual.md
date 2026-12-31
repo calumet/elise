@@ -17,6 +17,7 @@ pnpm build                                           # la vitrina se audita cons
 pnpm audit:visual                                    # dos temas, tres anchos, con paneles
 pnpm audit:visual --project=light-360                # una combinación de tema y ancho
 pnpm audit:visual --grep="sin paneles"               # solo la página, sin abrir paneles
+pnpm audit:visual --grep=movimiento                  # abrir y cerrar, con las animaciones activas
 AUDIT_URL=http://localhost:3000/planes pnpm audit:visual   # contra otra página
 ```
 
@@ -54,13 +55,22 @@ responsive se rompe donde aprieta, así que auditar solo en escritorio no ve
 nada; las piezas caben de sobra y el defecto aparece cuando dejan de caber.
 Playwright reparte los proyectos entre sus workers, en paralelo.
 
-Cada proyecto corre dos pruebas. «página sin paneles» mide la página entera.
+Cada proyecto corre tres pruebas. «página sin paneles» mide la página entera.
 «paneles abiertos» pulsa cada disparador de panel, mide con el panel abierto y lo
 cierra, porque la mitad de los defectos de alineación y de recorte solo existen
 con el menú desplegado. Con un panel abierto se miden los paneles que flotan y
 la sección del disparador, que es donde se abre lo que va en línea: el resto de
 la página no cambió desde «página sin paneles». Medirla entera con cada uno de
 los 83 disparadores de la vitrina llevó la prueba de 1,5 a 3 minutos.
+
+«movimiento» es la única que no congela las animaciones, y corre solo en claro.
+Abre y cierra cada control, lleva sus animaciones al primer y al último instante
+y compara cada caja con su sitio en reposo. Así el resultado no depende de la
+velocidad de la máquina. Si más de la cuarta parte de los controles no se dejan
+medir, falla en lugar de pasar en verde.
+
+No ve lo que es propio de Safari en iOS, como el teclado que empuja un drawer o
+la selección de texto al mantener pulsado. Eso se mira en el simulador.
 
 Las esperas no son tiempos fijos. Con las transiciones congeladas, un panel se
 pinta en el siguiente frame, así que tras abrirlo se espera a que el disparador
@@ -94,6 +104,9 @@ por chequeo.
 | **Contraste**     | Pares texto/fondo por debajo de WCAG AA, componiendo capas semitransparentes      |
 | **Relleno**       | Una caja sin borde ni fondo que suma su relleno lateral al de su contenedor       |
 | **Pestañas**      | Una fila de pestañas que arranca antes que el contenido de su contenedor          |
+| **Saltos**        | Una caja que se anima y además da un brinco al empezar o al terminar              |
+| **Scroll**        | Un control que desplaza la página al abrirse o cerrarse                           |
+| **Crecimiento**   | Un `textarea` de la vitrina que al alargarlo estira la página                     |
 | **axe-core**      | Las reglas `color-contrast` y `nested-interactive` de axe, como segundo juez      |
 
 Las escalas viven al principio de `visual-audit.spec.mjs` y tienen que seguir a
@@ -129,6 +142,10 @@ encontro tarde:
   el subrayado de la activa y la línea de base cubren el relleno de la pestaña
   y arrancaban 16px antes. Se midió dónde empieza el texto, que no es lo que
   dibuja la línea, y se dio por alineado.
+- Los **saltos**, el **scroll** y el **crecimiento** salieron de la vitrina en un
+  iPhone: el `NavigationMenu` bajaba 6px al terminar de cerrarse y el `Textarea`
+  alargaba la página. En su primera pasada encontró que cerrar el enlace del
+  editor devolvía el foco, y la página, al campo anterior.
 - **axe-core** encontró en su primera pasada el quitar de las fichas del
   MultiSelect: un `span` con `role="button"` y `tabIndex={-1}` dentro del
   `button` disparador. La sonda no lo veía, porque busca `button`, enlaces y

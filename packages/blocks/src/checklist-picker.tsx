@@ -137,6 +137,7 @@ export function ChecklistPicker({
   const [filter, setFilter] = React.useState(ALL);
 
   const grouped = layout === "groups";
+  const tabs = !grouped && filters.length > 0;
   const term = fold(query.trim(), locale);
   const visible = React.useMemo(() => {
     const collator = new Intl.Collator(locale);
@@ -200,42 +201,46 @@ export function ChecklistPicker({
 
   return (
     <>
-      <Box
-        data-slot="checklist-picker-header"
-        padding={4}
-        border
-        borderSide="bottom"
+      <SearchField
+        variant="row"
         className="shrink-0"
-      >
-        <BlockStack gap={4}>
-          <SearchField
-            label={searchLabel}
-            labelHidden
-            placeholder={searchLabel}
-            value={query}
-            onValueChange={setQuery}
-          />
-          {!grouped && filters.length > 0 && (
-            <Tabs value={filter} onValueChange={setFilter}>
-              <TabsList variant="capsule" aria-label={filtersLabel}>
-                <TabsTrigger value={ALL}>{allLabel}</TabsTrigger>
-                {filters.map(({ value, label }) => (
-                  <TabsTrigger key={value} value={value}>
-                    {label}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-          )}
-          {max !== undefined && (
-            <Text size="sm" tone="muted" aria-live="polite">
-              {countTemplate
-                .replace("{count}", String(selected.size))
-                .replace("{max}", String(max))}
-            </Text>
-          )}
-        </BlockStack>
-      </Box>
+        label={searchLabel}
+        labelHidden
+        placeholder={searchLabel}
+        value={query}
+        onValueChange={setQuery}
+      />
+      {(tabs || max !== undefined) && (
+        <Box
+          data-slot="checklist-picker-header"
+          padding={4}
+          border
+          borderSide="bottom"
+          className="shrink-0"
+        >
+          <BlockStack gap={4}>
+            {tabs && (
+              <Tabs value={filter} onValueChange={setFilter}>
+                <TabsList variant="capsule" aria-label={filtersLabel}>
+                  <TabsTrigger value={ALL}>{allLabel}</TabsTrigger>
+                  {filters.map(({ value, label }) => (
+                    <TabsTrigger key={value} value={value}>
+                      {label}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+              </Tabs>
+            )}
+            {max !== undefined && (
+              <Text size="sm" tone="muted" aria-live="polite">
+                {countTemplate
+                  .replace("{count}", String(selected.size))
+                  .replace("{max}", String(max))}
+              </Text>
+            )}
+          </BlockStack>
+        </Box>
+      )}
       <div
         ref={bodyRef}
         data-slot="checklist-picker-body"

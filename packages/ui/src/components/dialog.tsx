@@ -135,13 +135,7 @@ export const DialogContent: React.ForwardRefExoticComponent<
           ref={ref}
           className={className}
           style={style}
-          onOpenAutoFocus={
-            onOpenAutoFocus ??
-            ((event) => {
-              event.preventDefault();
-              (event.currentTarget as HTMLElement).focus();
-            })
-          }
+          onOpenAutoFocus={onOpenAutoFocus}
           onCloseAutoFocus={onCloseAutoFocus}
           {...props}
         >

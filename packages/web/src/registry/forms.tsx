@@ -829,6 +829,7 @@ export const forms: Entry[] = [
         <div className="w-full max-w-60">
           <Textarea
             key={locale}
+            className="max-h-38"
             aria-label={t("textarea.label")}
             defaultValue={t("textarea.value")}
           />

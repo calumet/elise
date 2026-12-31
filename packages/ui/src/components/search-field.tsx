@@ -22,6 +22,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/cn";
 import { useElLabel } from "@/lib/i18n";
+import { SEARCH_ROW } from "@/lib/surface";
 
 import { Field } from "./field";
 import { FIELD_BOX_COMPOSITE, BARE_FIELD, INVALID_FIELD } from "./input";
@@ -45,6 +46,9 @@ export type SearchFieldProps = {
 
   /** Mensaje de error. Su presencia marca el campo como inválido. */
   error?: React.ReactNode;
+
+  /** `field` es la caja de un campo; `row`, la fila sin recuadro de arriba de una lista o un panel, a todo su ancho. */
+  variant?: "field" | "row";
 
   required?: boolean;
   readOnly?: boolean;
@@ -97,6 +101,7 @@ export const SearchField: React.ForwardRefExoticComponent<
       labelHidden,
       description,
       error,
+      variant = "field",
       required,
       readOnly,
       disabled,
@@ -177,7 +182,13 @@ export const SearchField: React.ForwardRefExoticComponent<
       >
         {(control) => (
           <div
-            className={cn(FIELD_BOX_COMPOSITE, INVALID_FIELD)}
+            data-variant={variant}
+            className={cn(
+              variant === "row"
+                ? [SEARCH_ROW, "focus-within:border-ring has-[input:disabled]:opacity-50"]
+                : FIELD_BOX_COMPOSITE,
+              INVALID_FIELD,
+            )}
             aria-invalid={control["aria-invalid"]}
           >
             <Search className="size-icon-md shrink-0 text-muted-foreground" aria-hidden="true" />

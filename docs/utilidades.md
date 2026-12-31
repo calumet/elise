@@ -215,6 +215,9 @@ function App() {
 }
 ```
 
+Los toasts se apilan: el último va delante y asoman hasta dos detrás. La pila se
+despliega al pasar el ratón, al tocarla o al llegar con el teclado.
+
 ### Disparar un toast
 
 ```tsx

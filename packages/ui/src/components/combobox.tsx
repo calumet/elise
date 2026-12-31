@@ -343,6 +343,28 @@ export type ComboboxContentProps = Omit<React.ComponentProps<typeof PopoverConte
   shouldFilter?: boolean;
 };
 
+function ComboboxCommand(props: React.ComponentProps<typeof Command>): React.JSX.Element {
+  const { values } = useCombobox("ComboboxContent");
+  const initial = React.useRef(values);
+  const root = React.useRef<HTMLDivElement>(null);
+  const [highlighted, setHighlighted] = React.useState<string>();
+
+  React.useLayoutEffect(() => {
+    const items = root.current?.querySelectorAll<HTMLElement>("[data-slot=combobox-item]") ?? [];
+    const chosen = [...items].find((item) =>
+      initial.current.some((value) => value.trim() === item.dataset.value),
+    );
+    const list = chosen?.closest("[data-slot=combobox-list]");
+    if (!chosen || !list) return;
+    setHighlighted(chosen.dataset.value);
+    const row = chosen.getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+    list.scrollTop += row.top + row.height / 2 - box.top - box.height / 2;
+  }, []);
+
+  return <Command ref={root} value={highlighted} onValueChange={setHighlighted} {...props} />;
+}
+
 /** El panel con el campo de búsqueda y la lista. */
 function ComboboxContent({
   className,
@@ -360,12 +382,12 @@ function ComboboxContent({
       padding="none"
       /* El panel copia el ancho del disparador vía la variable de Radix. */
       className={cn(!mobile && "w-(--radix-popover-trigger-width) min-w-56", className)}
-      style={mobile ? { height: "85dvh", ...style } : style}
+      style={style}
       {...props}
     >
-      <Command shouldFilter={shouldFilter} className={cn(mobile && "min-h-0 flex-1")}>
+      <ComboboxCommand shouldFilter={shouldFilter} className={cn(mobile && "min-h-0 flex-1")}>
         {children}
-      </Command>
+      </ComboboxCommand>
     </PopoverContent>
   );
 }
@@ -381,7 +403,6 @@ function ComboboxInput({
     <CommandInput
       data-slot="combobox-input"
       placeholder={placeholder ?? defaultPlaceholder}
-      wrapperClassName="h-10"
       className={className}
       {...props}
     />
@@ -397,7 +418,7 @@ function ComboboxList({
   return (
     <CommandList
       data-slot="combobox-list"
-      className={cn(mobile && "max-h-none flex-1", className)}
+      className={cn(mobile && "max-h-none flex-1 overscroll-contain", className)}
       {...props}
     />
   );

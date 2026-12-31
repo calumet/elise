@@ -86,13 +86,21 @@
 
   /* Animación de salida por swipe de los toasts (Radix Toast) */
   --animate-swipe-out: swipe-out 150ms ease-out;
+  --animate-toast-out: toast-out 150ms ease-out;
+
+  @keyframes toast-out {
+    to {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
 
   @keyframes swipe-out {
     from {
-      transform: translateX(var(--radix-toast-swipe-end-x));
+      translate: var(--radix-toast-swipe-end-x) 0;
     }
     to {
-      transform: translateX(calc(100% + 1rem));
+      translate: calc(100% + 1rem) 0;
     }
   }
 
@@ -739,6 +747,11 @@
        400 del navegador, medio paso por debajo del resto. */
     font-weight: var(--font-weight-normal);
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* La máscara que pinta iOS no está en las fuentes web y sale como glifo ausente. */
+  input[type="password"]:not(:placeholder-shown) {
+    font-family: system-ui, sans-serif;
   }
 
   ::selection {

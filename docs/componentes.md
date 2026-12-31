@@ -427,7 +427,9 @@ comparten la misma capa de campo que `Field`: `label`, `labelHidden`,
   escrito. El `input` es de tipo `search`, así que Escape lo vacía. Con
   `onValueCommit` avisa de la búsqueda que toca hacer, sin espacios en los
   extremos: 300ms después de la última tecla (`commitDelay`), o al instante con
-  Intro o al vaciarlo. No repite el texto que ya avisó.
+  Intro o al vaciarlo. No repite el texto que ya avisó. Arriba de una lista o un
+  panel va con `variant="row"`: sin recuadro, a todo el ancho y con una línea
+  debajo.
 - **`fold`.** No es un componente: es la comparación de las búsquedas de
   Elise, que ignora mayúsculas y tildes. `Command`, los combobox,
   `DataTable` y `ChecklistPicker` ya la usan por dentro. Quien filtra sus
@@ -437,7 +439,8 @@ comparten la misma capa de campo que `Field`: `label`, `labelHidden`,
 - **`TagInput`.** Intro o coma cierra una etiqueta; Retroceso con el campo vacío
   quita la última. Cada etiqueta es un `Chip`.
 - **`Rating`.** Se puntúa con las flechas. Con `readOnly` sale del tabulador.
-- **`TimePicker`.** Campo que se escribe más una lista de horas. En 24 horas y
+- **`TimePicker`.** Campo que se escribe más un panel con las horas y los minutos:
+  dos columnas en escritorio y dos ruedas con «Listo» en el teléfono. En 24 horas y
   `HH:MM`, el mismo criterio que `DateField` con las fechas: un formato que se
   ordena solo y no cambia con el idioma del navegador.
 - **`DateField`.** Campo de fecha con calendario emergente. El valor viaja como
@@ -887,6 +890,10 @@ Los dos son `div` y aceptan `className`, así que el contenido y su reparto son
 de quien los escribe. La banda trae la sangría de los items del cajón, para que
 lo de adentro arranque en la misma vertical que las secciones.
 
+El cajón cae en su propia línea dentro del contenedor de la fila. Ese contenedor
+separa solo en horizontal, con `gapX` o `gap-x-*`: una separación vertical no se anima con
+el cajón, y la barra salta al abrirlo y al cerrarlo.
+
 #### Lo que no cabe en la fila
 
 Las secciones que no caben pasan a «Más», que las muestra todas a la vista en
@@ -1107,6 +1114,7 @@ combobox, `DateField`, `DatePicker`, `TimePicker` y el filtro de columna de
 y su ancho no rige, porque el `Drawer` ocupa el de la pantalla. `align`, `side`,
 `sideOffset` y el resto de la colocación tampoco aplican, y `PopoverAnchor` no
 ancla nada. El nombre accesible del `Drawer` es el rótulo de su `PopoverTrigger`.
+Abre con el foco en el `Drawer`: el teclado sale al tocar el buscador, no antes.
 Qué se abre así y qué se queda flotante lo fija
 [Reglas de interfaz](reglas-ui.md#19-abrir-algo-encima-de-la-pantalla).
 `Dialog` hace lo mismo por debajo de ese corte, y lo heredan `CommandDialog`,
