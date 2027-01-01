@@ -14,3 +14,7 @@ jsr
 # Resultados de la auditoría visual (Playwright Test)
 test-results/
 playwright-report/
+
+# Lo que escriben las skills copiadas
+/plans/
+/out/layout-shift/
