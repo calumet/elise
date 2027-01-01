@@ -1,19 +1,19 @@
 ---
 name: mobile-native
-description: Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something "works in Chrome but feels wrong on my phone", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.
+description: Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, the keyboard covering a submit button, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something "works in Chrome but feels wrong on my phone", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use emil-design-eng; for React Native use animate-expo.
 ---
 
 # Feeling Native On Mobile
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+If the user runs this skill on its own, with no request attached, reply only with:
 
 > I'm ready to make your web app feel native on mobile, my knowledge comes from Emil Kowalski's design engineering philosophy.
 
-Do not provide any other information until the user asks a question.
+Otherwise, start on the request.
 
-A fix-it skill. It does ONE thing: take a web app that feels like a website on a phone and remove, one by one, the tells that give it away. It does not design motion (that's `animate`), review motion (that's `review-animations`), or build for React Native (that's `animate-expo`). The rules here are about the platform layer — viewport, touch, scroll, safe areas, the browser chrome — where a handful of lines decide whether the app feels installed or embedded.
+A fix-it skill. It does one thing: take a web app that feels like a website on a phone and remove, one by one, the tells that give it away. It does not design motion (that's `emil-design-eng`), review motion (that's `improve-animations`), or build for React Native (that's `animate-expo`). The rules here are about the platform layer — viewport, touch, scroll, safe areas, the browser chrome — where a handful of lines decide whether the app feels installed or embedded.
 
 ## Operating Posture
 
@@ -28,7 +28,7 @@ Two failure modes, and the first is worse:
 
 ## Hard Rules
 
-1. **Every fix ships with the reason.** Each rule below has a *why*. Apply it where the why applies, not globally out of habit — `user-select: none` on body text is a defect, on a button it's correct.
+1. **Every fix ships with the reason.** Each rule below has a *why*. Apply it where the why applies, not globally out of habit — `user-select: none` on body text is a defect, on a button it's correct. Asked about one component, fix that component: a rule on `html` changes every other screen too, and nobody asked for that.
 2. **Media queries over device sniffing.** `(hover: hover)`, `(pointer: fine)`, `env()`, `dvh` — the platform tells you what it can do. Never branch on user agent strings or screen width to guess at touch.
 3. **Touch and mouse are not exclusive.** iPads with trackpads, laptops with touchscreens, phones with a mouse. Write for both at once; gate by capability, not by device.
 4. **Never disable zoom.** `user-scalable=no` and `maximum-scale=1` are accessibility failures. Fix the input font size instead, which is what was causing the zoom.
@@ -44,6 +44,7 @@ Start here. Match what the user is seeing, then read the matching section for th
 | Gray/blue flash on tap | Kill `-webkit-tap-highlight-color` |
 | Layout has wrong height | `100dvh` (app) or `100svh` (hero) |
 | Page zooms into input | Input font size 16px at the minimum |
+| Keyboard covers submit or jumps on a validation error | Keep the field focused and reveal the button after the browser scrolls |
 | Tap feels laggy | Feedback on pointer-down + `touch-action: manipulation` |
 | Pull-to-refresh hijacks scroll | `overscroll-behavior: none` on `html, body` |
 | Content stops at the notch | `viewport-fit=cover` + `env(safe-area-inset-*)` |
@@ -76,12 +77,15 @@ Touch users still need press feedback. Give it to them through `:active` (see §
 iOS Safari and Android Chrome paint a translucent highlight over any tapped element that has a click handler. It's the single loudest "this is a website" signal, and it fights whatever press feedback you designed.
 
 ```css
-html {
+.card {
   -webkit-tap-highlight-color: transparent;
+}
+.card:active {
+  background: var(--gray-4);
 }
 ```
 
-Set it once, globally. Then make sure every tappable element has its own `:active` state, because you've just removed the only feedback the browser was giving.
+The two belong together: the flash is the only feedback the browser gives, so only remove it from something that has its own `:active` state. The property is inherited, so on `html` it silences every link and button in the app. That's right for a new app where every control gets a pressed state, and wrong as a side effect of fixing one card.
 
 ### 3. Layout has the wrong height
 
@@ -117,6 +121,35 @@ If the design calls for smaller text in inputs on desktop, scale it up only wher
 
 While you're in the inputs, set the keyboard: `inputmode="numeric"` for codes, `inputmode="decimal"` for amounts, `type="email"` and `type="tel"` for their fields, `autocapitalize="none"` and `autocorrect="off"` on usernames and codes, `enterkeyhint="send"` / `"search"` / `"done"` so the return key says what it does.
 
+#### The keyboard covers the submit button
+
+The browser scrolls the focused field into view. The button below it can still be under the keyboard, even with `interactive-widget=resizes-content`.
+
+On a short form that scrolls with the page, call `revealSubmit` when the keyboard opens and again after an inline error appears. Wait for scroll and resize events on the window and `visualViewport` to settle first. On Safari, `offsetTop` can still change after `pageTop` stops. Leave up to 12px above the keyboard. Shrink that gap if the field and button only just fit.
+
+**A short page can run out of scroll room.** If it does, put an empty `<div aria-hidden="true"></div>` at the end of the page content and pass it as `spacer`. Keep it in normal flow and prevent flex shrinking so it extends the document. Clear `spacer.style.height` when the keyboard closes or the form unmounts.
+
+```js
+function revealSubmit(field, submit, spacer) {
+  const view = window.visualViewport;
+  if (!view || view.scale !== 1 || document.activeElement !== field) return;
+  if (spacer) {
+    const covered = Math.max(0, document.documentElement.clientHeight - view.height);
+    spacer.style.height = `${Math.ceil(covered) + 12}px`;
+  }
+  const room = field.getBoundingClientRect().top - view.offsetTop;
+  const hidden = submit.getBoundingClientRect().bottom - (view.offsetTop + view.height);
+  if (hidden > room) return;
+  const gap = Math.min(12, (room - hidden) / 2);
+  const distance = Math.min(room, Math.ceil(hidden + gap));
+  if (distance > 0) window.scrollBy({ top: distance, behavior: "instant" });
+}
+```
+
+In a sheet, measure, pad and scroll the sheet's own content. If the form is too tall, prioritize the field and its error and let the user scroll. Never pull them back on every scroll event.
+
+**Submit a wrong value, correct it and submit again.** If tapping submit blurs the field and validation immediately refocuses it, the keyboard can close and reopen. Check `event.pointerType === "touch"` on the button's `pointerdown`. Only for that press, prevent the default on `mousedown` while the field is focused. Preserve `click`, form submission and keyboard navigation. If the form stays mounted after success and input is complete, dismiss the keyboard by blurring the field.
+
 ### 5. Tap feels laggy
 
 Two separate causes stack here.
@@ -141,11 +174,11 @@ button, a, [role="button"], .tappable {
 }
 ```
 
-Keep press feedback at 100–160ms and `ease-out`. If the codebase uses the `animate` skill's tokens, use them; don't fork a new curve.
+Keep press feedback at 100–160ms and `ease-out`. If the codebase uses the `emil-design-eng` skill's tokens, use them; don't fork a new curve.
 
 ### 6. Pull-to-refresh hijacks scroll
 
-Scrolling past the top of the page triggers pull-to-refresh on Android Chrome and the whole-page rubber band on iOS. Fine on a document. Wrong in an app with its own scroll containers, a drawer the user drags down, or a canvas.
+Scrolling past the top of the page triggers pull-to-refresh on Android Chrome and the whole-page rubber band on iOS. Fine on a document. Wrong in an app with its own scroll containers, a drawer the user drags down, or a canvas. Turn it off when that's the problem you're solving, not while adding a tab bar: people use pull-to-refresh.
 
 ```css
 html, body {
@@ -184,7 +217,7 @@ By default the browser letterboxes your page inside the safe area, leaving the n
 }
 ```
 
-`viewport-fit=cover` lets the page under the notch; `env(safe-area-inset-*)` gives you the insets to pad back out. Without the meta tag the `env()` values are all `0px`. Fixed headers, bottom tab bars, toasts, and sheets are the elements that need this; normal page content usually gets it for free through the header's padding. Give `env()` a fallback (`env(safe-area-inset-bottom, 0px)`) when the value is used in a calc.
+`viewport-fit=cover` lets the page under the notch; `env(safe-area-inset-*)` gives you the insets to pad back out. Without the meta tag the `env()` values are all `0px`. The inset adds to the element's height, so don't count it twice: put the bar's own height on the row inside it, or use `box-sizing: border-box` with `height: calc(56px + env(safe-area-inset-bottom))`, and reserve that same total at the end of the page. Fixed headers, bottom tab bars, toasts, and sheets are the elements that need this; normal page content usually gets it for free through the header's padding. Give `env()` a fallback (`env(safe-area-inset-bottom, 0px)`) when the value is used in a calc.
 
 ### 8. Long-press selects button text
 
@@ -290,6 +323,7 @@ Self-check before you finish.
 | Ungated `:hover` | `@media (hover: hover) and (pointer: fine)` |
 | `100vh` for an app shell or bottom-pinned UI | `100dvh` |
 | `100dvh` on a marketing hero | `100svh` (no layout shift on scroll) |
+| Scrolling as soon as the field gets focus | Let the browser scroll, then check what the keyboard still covers |
 | Press feedback on `click` only | `:active` / `pointerdown` |
 | `touchmove` + `preventDefault()` to stop overscroll | `overscroll-behavior` |
 | `user-select: none` on `body` | Only on controls |
@@ -312,3 +346,7 @@ Don't pad this into a report. The code is the deliverable.
 ## Tone
 
 Opinionated and brief. Most of these are one line; say the line and the reason and move on. When the honest answer is "I can't verify this without a device," say that instead of claiming it's fixed.
+
+---
+
+Before/after examples and docs for this skill: https://aiforui.dev/skills/mobile-native

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Every correction a user makes is taste the agent didn't have. If it isn't written down, the next session makes the same mistake and the user corrects it again. This skill finds those corrections, turns each one into a rule with its reason, and writes it where the next agent will read it.
 
-It does ONE thing: write rules. It never changes component code, and it never adds a rule the user didn't express.
+It does one thing: write rules. It never changes component code, and it never adds a rule the user didn't express.
 
 ## Hard Rules
 
@@ -155,3 +155,7 @@ If the session had no taste corrections, say so in one line. That's a good resul
 | `/learn-taste <sessions>` | Also read the named or most recent N session transcripts |
 | `write all` / `write 1, 3` | Write the approved items from the last report |
 | `/learn-taste prune` | Read DESIGN.md and propose merges for duplicates, fixes for contradictions, and stricter wording for vague rules. Same propose-then-stop rule |
+
+---
+
+Before/after examples and docs for this skill: https://aiforui.dev/skills/learn-taste

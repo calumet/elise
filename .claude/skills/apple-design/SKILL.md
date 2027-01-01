@@ -7,11 +7,11 @@ description: Apple's approach to interface design and fluid, physical motion, tr
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+If the user runs this skill on its own, with no request attached, reply only with:
 
 > I'm ready to help you build fluid, Apple-style interfaces on the web, my knowledge comes from Apple's WWDC design talks, translated for the web.
 
-Do not provide any other information until the user asks a question.
+Otherwise, start on the request.
 
 How Apple builds interfaces that stop feeling like a computer and start feeling like an extension of you. This knowledge comes from Apple's WWDC design talks — chiefly *Designing Fluid Interfaces* (WWDC 2018) — distilled and translated into the web platform (CSS, Pointer Events, `requestAnimationFrame`, spring libraries like Motion/Framer Motion).
 
@@ -172,7 +172,7 @@ function rubberband(overshoot, dimension, constant = 0.55) {
 Smoothness is about *what's in the frames*, not just the frame rate.
 
 - For very fast motion, a subtle **motion blur / stretch** encodes speed and reads better than a hard sharp streak.
-- `requestAnimationFrame` is the web's display-synced clock (Apple uses `CADisplayLink`). Animate only compositor-friendly properties — `transform` and `opacity` — and add `will-change` only after you measure a shift or dropped frames (see `../animation-performance/SKILL.md`).
+- `requestAnimationFrame` is the web's display-synced clock (Apple uses `CADisplayLink`). Animate only compositor-friendly properties — `transform` and `opacity` — and add `will-change` only after you measure a shift or dropped frames (see `/improve-animations performance`).
 
 ## 12. Materials & depth — translucency conveys hierarchy
 
@@ -216,10 +216,16 @@ Also: avoid full-viewport moving backgrounds, slow looping oscillations (near 0.
 @media (prefers-reduced-motion: reduce) {
   .sheet { transition: opacity 200ms ease; transform: none !important; }
 }
-@media (prefers-reduced-transparency: reduce) {
-  .toolbar { background: white; backdrop-filter: none; }
+/* After the light and dark rules, so these win. Set both the surface and its
+   text, once per theme, or dark mode ends up with light text on white. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .toolbar { background: Canvas; color: CanvasText; backdrop-filter: none; }
 }
 ```
+
+`Canvas` and `CanvasText` follow the element's `color-scheme`. In an app with its own theme class, use that theme's solid surface and text tokens instead. Check both settings on at once, in light and in dark.
+
+Don't add a dark version to an app that only has a light one. The toolbar would turn dark with the system while its text stays black.
 
 ## 15. Typography — optical sizing, tracking, leading
 
@@ -285,3 +291,7 @@ Tactical rules that serve these:
 | Translucent chrome | `backdrop-filter` layer | content scrolls under |
 | Type tracking | Size-specific, never fixed | tighten large text (`-0.02em`), body near `0` |
 | Reduced motion | Cross-fade, not slide/spring | `@media (prefers-reduced-motion)` |
+
+---
+
+Before/after examples and docs for this skill: https://aiforui.dev/skills/apple-design
